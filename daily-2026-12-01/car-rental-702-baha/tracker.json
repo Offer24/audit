@@ -1,0 +1,22 @@
+{
+  "slug": "car-rental-702-baha",
+  "business": "شركة 702 لتاجير السيارات",
+  "vertical": "تأجير سيارات",
+  "city": "الباحة",
+  "theme": "t29",
+  "theme_name": "باقات",
+  "place_id": "ChIJxUbDah9H7xUR1EmpQyOeP5M",
+  "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJxUbDah9H7xUR1EmpQyOeP5M&hl=ar",
+  "phone": "+966558880419",
+  "wa": "966558880419",
+  "rating": 4.4,
+  "reviews": 84,
+  "photos": 11,
+  "hours_recorded": true,
+  "live_url": "https://offer24.github.io/audit/daily-2026-12-01/car-rental-702-baha/",
+  "needs_owner_confirmation": [
+    "الأسعار التقديرية (تُراجع وتُثبّت من المالك)",
+    "نص السياسات القانونية",
+    "رقم الواتساب وتفاصيل التوصيل"
+  ]
+}

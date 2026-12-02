@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تقرير حالة عيادة دكتور محمد العثمان — تشخيص الظهور في جوجل</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16222c; --ink2:#3d4f5c; --sand:#f6f2ea; --card:#ffffff;
+  --teal:#0f3d3e; --teal2:#17595a; --gold:#c08a2e; --line:#e3dccf;
+  --red:#a8342a; --redbg:#fbeeec; --amber:#a9691a; --amberbg:#fdf4e5;
+  --green:#2c6e49; --greenbg:#eef6f0; --grey:#6b7b87;
+}
+*{box-sizing:border-box}
+.d4-body{margin:0;background:var(--sand);color:var(--ink);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.85 !important;font-size:16px}
+.d4-nav{position:sticky;top:0;z-index:50;background:rgba(15,61,62,.97);color:#fff;backdrop-filter:blur(6px);box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.d4-nav-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:9px 16px;flex-wrap:wrap}
+.d4-brand{font-weight:800;font-size:15px;letter-spacing:.2px;color:#f4e9d2}
+.d4-brand span{color:#8fc7bd;font-weight:500}
+.d4-links{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.d4-links a{color:#dfeee9;text-decoration:none;font-size:13px;padding:4px 9px;border-radius:20px;transition:.15s}
+.d4-links a:hover{background:rgba(255,255,255,.12);color:#fff}
+.d4-links a.on{background:#c08a2e;color:#231a08;font-weight:700}
+.d4-print{background:#f4e9d2;color:#0f3d3e;border:0;border-radius:20px;padding:5px 13px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.d4-wrap{max-width:1080px;margin:0 auto;padding:22px 16px 60px}
+.d4-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(22,34,44,.05),0 8px 24px -18px rgba(22,34,44,.35)}
+.d4-sec{margin:26px 0}
+.d4-sec > h2{font-size:22px;font-weight:800;margin:0 0 4px;color:var(--teal);display:flex;align-items:center;gap:10px}
+.d4-sec > h2 i{font-style:normal;background:var(--teal);color:#f4e9d2;width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:none}
+.d4-sub{color:var(--grey);font-size:13.5px;margin:0 0 14px 40px}
+.d4-cover{padding:0;overflow:hidden}
+.d4-cover-top{background:linear-gradient(135deg,#0f3d3e 0%,#123f47 55%,#1d2b33 100%);color:#fff;padding:26px 26px 22px;position:relative}
+.d4-eyebrow{display:inline-block;font-size:11.5px;letter-spacing:1.4px;color:#f0cf95;border:1px solid rgba(240,207,149,.45);padding:3px 10px;border-radius:20px;margin-bottom:12px}
+.d4-cover-top h1{font-size:26px;line-height:1.5;margin:0 0 8px;font-weight:800}
+.d4-cover-top h1 small{display:block;font-size:14px;font-weight:400;color:#bcd8d2;margin-top:6px}
+.d4-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.d4-chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:4px 10px;font-size:12.5px;color:#e6f1ee}
+.d4-cover-body{display:grid;grid-template-columns:290px 1fr;gap:22px;padding:22px 26px 26px;align-items:center}
+.d4-score{background:linear-gradient(180deg,#fbf8f1,#f2ece0);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.d4-score b{display:block;font-size:52px;line-height:1;font-weight:800;color:var(--teal)}
+.d4-score b em{font-style:normal;font-size:16px;color:var(--grey);font-weight:600}
+.d4-score p{margin:6px 0 0;font-size:12.5px;color:var(--grey)}
+.d4-meter{display:flex;gap:3px;margin:12px 0 6px;direction:ltr}
+.d4-meter i{flex:1;height:26px;border-radius:3px;background:#e6dfd1}
+.d4-meter i.f{background:var(--sc)}
+.d4-verdict{font-size:13px;font-weight:700;color:var(--sc)}
+.d4-lead{font-size:15.5px;color:var(--ink2)}
+.d4-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.d4-kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;border-inline-start:4px solid var(--kc)}
+.d4-kpi b{display:block;font-size:24px;line-height:1.2;color:var(--ink)}
+.d4-kpi span{font-size:12px;color:var(--grey)}
+.d4-note{border-inline-start:4px solid var(--teal2);background:#f3f7f6;border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+.d4-note h4{margin:0 0 8px;font-size:14.5px;color:var(--teal);font-weight:800}
+.d4-note .q{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.d4-note .q div{background:#fff;border:1px solid #e4ece9;border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink2)}
+.d4-note .q div b{display:block;color:var(--teal2);font-size:12.5px;margin-bottom:3px}
+.d4-tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.d4-tools button{font-family:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:6px 13px;border-radius:20px;cursor:pointer;font-weight:600}
+.d4-tools button.on{background:var(--teal);border-color:var(--teal);color:#f4e9d2}
+.d4-log{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.d4-row{display:grid;grid-template-columns:38px 1fr 84px 92px;gap:10px;align-items:start;padding:11px 14px;border-bottom:1px solid #efeae0;font-size:14px}
+.d4-row:last-child{border-bottom:0}
+.d4-row.hide{display:none}
+.d4-row .no{font-weight:800;color:#b9ad97;font-size:13px;text-align:center}
+.d4-row .tx{color:var(--ink)}
+.d4-pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.p-crit{background:var(--redbg);color:var(--red);border:1px solid #efc9c4}
+.p-imp{background:var(--amberbg);color:var(--amber);border:1px solid #ecd6ae}
+.p-mid{background:#fbf6e2;color:#8a6a12;border:1px solid #eadfb8}
+.p-low{background:#f1f4f6;color:var(--grey);border:1px solid #dde4e9}
+.d4-eff{font-size:11.5px;color:var(--grey);text-align:center;border-inline-start:1px solid #f0ece3;padding-inline-start:8px}
+.d4-pts{font-size:12px;font-weight:800;color:var(--red);text-align:center;direction:ltr}
+.d4-tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#151f1e;border-radius:12px;overflow:hidden}
+.d4-tbl th{background:#eef2f1;color:var(--teal);font-weight:800;font-size:12.5px;padding:9px 10px;text-align:start;border-bottom:1px solid var(--line)}
+.d4-tbl td{padding:9px 10px;border-bottom:1px solid #f1ede5;vertical-align:top;color:var(--ink2)}
+.d4-tbl tr:last-child td{border-bottom:0}
+.d4-tbl .ok{color:var(--green);font-weight:700}
+.d4-tbl .bad{color:var(--red);font-weight:700}
+.d4-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.d4-chk{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.d4-chk.two{grid-template-columns:repeat(2,1fr)}
+.d4-chk div{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#fff;font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.d4-chk div b{flex:none;width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#fff;margin-top:3px}
+.d4-chk div.g b{background:var(--green)}
+.d4-chk div.b b{background:var(--red)}
+.d4-chk div span{color:var(--ink2)}
+.d4-chk div span em{display:block;font-style:normal;font-size:11.5px;color:var(--grey)}
+.d4-perf{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}
+.d4-perf div{background:#faf7f0;border:1px solid var(--line);border-radius:11px;padding:9px 11px;text-align:center}
+.d4-perf b{display:block;font-size:19px;color:var(--teal)}
+.d4-perf span{font-size:11.5px;color:var(--grey)}
+.d4-el{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.d4-el div{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff}
+.d4-el p{margin:0 0 6px;font-weight:800;font-size:13.5px;color:var(--teal);display:flex;justify-content:space-between;gap:8px}
+.d4-el p em{font-style:normal;font-weight:600;font-size:11.5px;color:var(--grey)}
+.d4-el q{display:block;quotes:none;background:#faf7f0;border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink2);min-height:38px;word-break:break-word}
+.d4-el small{display:block;font-size:11.5px;color:var(--grey);margin-top:6px}
+.d4-phase{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.d4-phase>div{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.d4-phase .pn{display:inline-block;background:var(--teal);color:#f4e9d2;font-size:11.5px;font-weight:800;padding:2px 10px;border-radius:20px;margin-bottom:4px}
+.d4-phase h4{margin:6px 0 4px;font-size:14.5px;color:var(--teal);font-weight:800}
+.d4-phase .wk{font-size:11.5px;color:var(--gold);font-weight:700;margin-bottom:6px}
+.d4-phase ul{margin:0;padding-inline-start:16px;font-size:13px;color:var(--ink2)}
+.d4-phase ul li{margin-bottom:4px}
+.d4-phase .out{margin-top:8px;font-size:12.5px;color:var(--green);font-weight:700}
+.d4-faq details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;padding:0}
+.d4-faq summary{cursor:pointer;padding:12px 15px;font-weight:700;font-size:14px;color:var(--teal);list-style:none}
+.d4-faq summary::-webkit-details-marker{display:none}
+.d4-faq summary::before{content:'+';color:var(--gold);font-weight:800;margin-inline-end:8px}
+.d4-faq details[open] summary::before{content:'−'}
+.d4-faq p{margin:0;padding:0 15px 14px;font-size:13.5px;color:var(--ink2)}
+.d4-foot{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;font-size:12px;color:var(--grey);line-height:1.9}
+.d4-sig{margin-top:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--teal);font-weight:700}
+.d4-sig span{font-weight:400;color:var(--grey);font-size:12px}
+.d4-band{background:var(--teal);color:#eaf3f1;border-radius:14px;padding:16px 18px;margin:16px 0;font-size:13.5px}
+.d4-band b{color:#f4d79c}
+@media(max-width:860px){
+  .d4-cover-body{grid-template-columns:1fr;gap:14px}
+  .d4-kpis{grid-template-columns:repeat(2,1fr)}
+  .d4-chk,.d4-chk.two,.d4-phase{grid-template-columns:1fr}
+  .d4-el,.d4-note .q{grid-template-columns:1fr}
+  .d4-perf{grid-template-columns:repeat(2,1fr)}
+  .d4-row{grid-template-columns:28px 1fr;grid-row-gap:4px}
+  .d4-row .eff,.d4-row .pts{display:none}
+  .d4-links{display:none}
+  .d4-cover-top h1{font-size:21px}
+}
+@media print{.d4-nav{display:none}.d4-body{background:#fff}.d4-card{box-shadow:none}.d4-phase>div,.d4-note,.d4-faq details,.d4-tbl tr,.d4-log,.d4-el>div,.d4-chk>div{break-inside:avoid;page-break-inside:avoid}.d4-sec{break-inside:auto}}
+
+:root{--ink:#241a1f;--ink2:#4d4046;--sand:#0f1918;--card:#fff;--teal:#3b1f2b;--gold:#b06a3b;--line:#e7ddce;
+--red:#9d2f26;--redbg:#fbeeec;--amber:#96601a;--amberbg:#fdf3e3;--green:#41653f;--greenbg:#eef4ec;--grey:#7a6f72}
+.v5-body{margin:0;background:var(--sand);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;font-size:16px;line-height:1.85 !important}
+.v5-bar{position:sticky;top:0;z-index:40;background:#3b1f2b;color:#f6e8dc;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.v5-bar-in{max-width:1060px;margin:0 auto;display:flex;gap:12px;align-items:center;padding:9px 16px;flex-wrap:wrap}
+.v5-brand{font-weight:800;font-size:15px;color:#f3d9c4}
+.v5-dots{display:flex;gap:5px;margin-inline-start:auto}
+.v5-dots a{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);color:#f6e8dc;font-size:11.5px;display:flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid rgba(255,255,255,.18)}
+.v5-dots a.on{background:#b06a3b;color:#241a1f;font-weight:800}
+.v5-print{background:#f3d9c4;color:#3b1f2b;border:0;border-radius:18px;padding:5px 12px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.v5-wrap{max-width:1060px;margin:0 auto;padding:20px 16px 56px}
+.v5-hero{display:grid;grid-template-columns:170px 1fr;gap:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.v5-grade{text-align:center;border-inline-end:1px dashed var(--line);padding-inline-end:16px}
+.v5-grade .g{font-size:60px;font-weight:800;line-height:1;color:var(--gc)}
+.v5-grade .lab{font-size:11.5px;color:var(--grey);letter-spacing:.5px}
+.v5-therm{width:34px;height:150px;background:#efe7d9;border-radius:18px;margin:12px auto 0;position:relative;overflow:hidden;border:1px solid var(--line)}
+.v5-therm i{position:absolute;bottom:0;left:0;right:0;background:var(--gc);border-radius:18px}
+.v5-hero h1{font-size:25px;line-height:1.5;margin:0 0 8px;color:var(--teal);font-weight:800}
+.v5-hero .sub{font-size:13px;color:var(--grey);margin:0 0 12px}
+.v5-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.v5-stats div{background:#0f1918;border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+.v5-stats b{display:block;font-size:19px;color:var(--teal)}
+.v5-stats span{font-size:11px;color:var(--grey)}
+.v5-sec{margin:26px 0}
+.v5-sec>h2{font-size:21px;font-weight:800;color:var(--teal);margin:0 0 3px;border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:3px}
+.v5-sec>.lead{color:var(--grey);font-size:13.5px;margin:8px 0 14px}
+.v5-tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#151f1e;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.v5-tbl th{background:#3b1f2b;color:#f6e8dc;font-size:12.5px;padding:9px 10px;text-align:start;font-weight:700}
+.v5-tbl td{padding:9px 10px;border-top:1px solid #f0e9dd;vertical-align:top;color:var(--ink2)}
+.v5-tbl .sev{white-space:nowrap;font-weight:700}
+.v5-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.v5-chips span{background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 11px;font-size:12.5px;color:var(--teal)}
+.v5-el{display:grid;gap:8px}
+.v5-el>div{border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 13px}
+.v5-el b{font-size:13.5px;color:var(--teal)}
+.v5-el .val{background:#0f1918;border-radius:8px;padding:7px 9px;font-size:13px;margin:5px 0;color:var(--ink2);word-break:break-word}
+.v5-el .m{height:6px;background:#eee5d6;border-radius:4px;overflow:hidden}
+.v5-el .m i{display:block;height:6px}
+.v5-el small{color:var(--grey);font-size:11.5px}
+.v5-ph{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.v5-ph>div{border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px;position:relative}
+.v5-ph .n{position:absolute;top:-9px;inset-inline-start:11px;background:var(--gold);color:#241a1f;font-size:11px;font-weight:800;border-radius:12px;padding:1px 9px}
+.v5-ph h4{margin:6px 0 3px;font-size:14px;color:var(--teal)}
+.v5-ph .wk{font-size:11px;color:var(--gold);font-weight:700}
+.v5-ph ul{margin:6px 0 0;padding-inline-start:15px;font-size:12.5px;color:var(--ink2)}
+.v5-plan{background:#3b1f2b;color:#f6e8dc;border-radius:14px;padding:16px 18px;margin-top:14px}
+.v5-plan h4{margin:0 0 8px;font-size:15px;color:#f3d9c4}
+.v5-plan label{display:block;font-size:13.5px;margin-bottom:5px;cursor:pointer}
+.v5-plan #out{margin-top:10px;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-size:13px;color:#fff}
+.v5-faq details{border:1px solid var(--line);border-radius:11px;background:#fff;margin-bottom:7px}
+.v5-faq summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:13.5px;color:var(--teal);list-style:none}
+.v5-faq summary::-webkit-details-marker{display:none}
+.v5-faq p{margin:0;padding:0 14px 12px;font-size:13px;color:var(--ink2)}
+.v5-foot{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--grey)}
+@media(max-width:860px){.v5-hero{grid-template-columns:1fr}.v5-grade{order:2}.v5-grade{border:0;border-bottom:1px dashed var(--line);padding:0 0 12px}.v5-stats{grid-template-columns:repeat(2,1fr)}.v5-ph{grid-template-columns:1fr}.v5-dots{display:none}}
+@media print{.v5-bar{display:none}.v5-body{background:#fff}}
+
+body.v5-body{background:#0e1514;color:#e8f1ee}
+.v7-on{--ink:#e8f1ee;--ink2:#b9cbc6;--sand:#0e1514;--card:#151f1e;--teal:#9fe3d2;--gold:#7fe0c4;--line:#27413d;--grey:#8aa59f;--red:#ff8d7e;--redbg:#2a1715;--amber:#f0c36b;--amberbg:#2a2412;--green:#7bd99a;--greenbg:#12261b}
+.v7-on .v5-bar{background:#0a1110;border-bottom:1px solid #27413d;box-shadow:none}
+.v7-on .v5-hero{background:radial-gradient(900px 400px at 85% -10%,rgba(127,224,196,.14),transparent),#121b1a;border:1px solid #27413d;border-radius:22px}
+.v7-on .v5-hero h1{font-size:clamp(30px,5vw,50px);line-height:1.2;letter-spacing:-.5px;color:#fff}
+.v7-on .v5-grade .g{font-size:120px;line-height:1;color:var(--gc)}
+.v7-on .v5-stats{grid-template-columns:repeat(4,1fr);gap:10px}
+.v7-on .v5-stats>div{background:rgba(255,255,255,.04);border:1px solid #27413d;border-radius:16px}
+.v7-on .v5-tbl,.v7-on .v5-el>div,.v7-on .v5-ph>div,.v7-on .v5-faq details{background:#151f1e;border-color:#27413d;color:#d5e4e0}
+.v7-on .v5-tbl th{background:#0a1110;color:#9fe3d2}
+.v7-on .v5-tbl td{border-top-color:#22373a;color:#d5e4e0}
+.v7-on .v5-el .val,.v7-on .v5-chips span{background:#0f1918;color:#d5e4e0;border-color:#27413d}
+.v7-on .v5-plan{background:#0a1110;border:1px solid #27413d}
+.v7-on .v5-sec>h2{color:#fff;border-bottom:0}
+.v7-on .v5-therm{background:#22373a}.v7-on .v5-el .m{background:#22373a}.v7-on .v5-dots a{background:#151f1e}
+.v5-dots{display:none !important}.v7-head .ix{white-space:nowrap;flex:0 0 auto}.v7-head span:nth-child(2){flex:1 1 auto}
+.v7-card{border:1px solid #27413d;border-radius:20px;background:#121b1a;margin:14px 0;overflow:hidden}
+.v7-head{display:flex;align-items:center;gap:14px;width:100%;background:transparent;border:0;color:#fff;font-family:inherit;font-size:19px;font-weight:800;padding:16px 20px;cursor:pointer;text-align:start}
+.v7-head .ix{font-size:13px;color:#7fe0c4;border:1px solid #27413d;border-radius:20px;padding:2px 10px;letter-spacing:1px}
+.v7-head .ar{margin-inline-start:auto;transition:transform .25s;color:#7fe0c4}
+.v7-card.open .v7-head .ar{transform:rotate(180deg)}
+.v7-body{display:none;padding:0 20px 20px;border-top:1px solid #1e302d}
+.v7-card.open .v7-body{display:block}
+.v7-tool{display:flex;justify-content:flex-end;gap:8px;margin:10px 0}
+.v7-tool button{background:#151f1e;color:#9fe3d2;border:1px solid #27413d;border-radius:20px;padding:6px 14px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+@media(max-width:860px){.v7-on .v5-stats{grid-template-columns:repeat(2,1fr)}.v7-on .v5-grade .g{font-size:84px}}
+@media print{.v7-body{display:block !important}.v7-tool{display:none}}
+</style></head><body class="v5-body">
+<div class="v5-bar"><div class="v5-bar-in"><div class="v5-brand">أحمد عاشور · تقرير حالة الموقع</div>
+<div class="v5-dots"><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a></div>
+<button class="v5-print" onclick="window.print()">طباعة / PDF</button></div></div>
+<div class="v5-wrap">
+<div class="v5-hero">
+<div class="v5-grade"><div class="lab">تقدير الحالة</div><div class="g" style="--gc:var(--green)">B</div><div class="v5-therm" style="--gc:var(--green)"><i style="height:86%"></i></div><div class="lab" style="margin-top:6px">86 من 100</div></div>
+<div><h1>تقرير حالة عيادة دكتور محمد العثمان<br><span style="font-size:15px;font-weight:400;color:var(--grey)">تشخيص فني فعلي لظهوركم في نتائج جوجل</span></h1>
+<p class="sub">الدومين <span dir="ltr">alothmandental.com</span> · المنصة Other/custom · 4 صفحة مفحوصة · 2026-12-02</p>
+<p style="margin:0 0 6px;font-size:14.5px;color:var(--ink2)">السلام عليكم ورحمة الله وبركاته. فحصنا موقعكم فحصاً فنياً فعلياً صفحة بصفحة، ثم رتّبنا ما وجدناه بحسب أثره على وصول العملاء إليكم. الخلاصة: <b>أساس جيد مع فجوات تكلّفكم عملاء</b>.</p>
+<div class="v5-stats"><div><b>0</b><span>حرجة</span></div><div><b>1</b><span>مهمة</span></div><div><b>3</b><span>تكميلية</span></div><div><b>559</b><span>كلمة بالرئيسية</span></div></div></div></div>
+
+<div class="v5-sec" id="s1"><h2>١. ما وجدناه: السبب والنتيجة</h2><p class="lead">كل ملاحظة مربوطة بنتيجتها التجارية، ومرتبة بالأثقل أولاً — لأن معالجة البند الخطأ أولاً تهدر الوقت والميزانية.</p>
+<table class="v5-tbl"><thead><tr><th>الملاحظة</th><th>النتيجة على عملكم</th><th>الخطورة والخصم</th><th>الجانب</th></tr></thead><tbody><tr><td>53 من 81 صورة بدون نص بديل (Alt) فتضيع عليكم زيارات بحث الصور</td><td>يخفض نسبة النقر من نفس الترتيب</td><td class="sev" style="color:#96601a">مهم −6</td><td>داخل الصفحة</td></tr><tr><td>لا يوجد رابط Canonical يمنع تكرار الصفحات</td><td>يمنع جوجل من الوصول أو يدفع الزائر للمغادرة</td><td class="sev" style="color:#8a6a12">متوسط −3</td><td>تقني</td></tr><tr><td>لا يوجد تتبع (Analytics / Pixel)، فلا تعرفون من اين يأتي زوارُكم ولا تقيسون الاعلانات</td><td>يمنع جوجل من الوصول أو يدفع الزائر للمغادرة</td><td class="sev" style="color:#8a6a12">متوسط −3</td><td>تقني</td></tr><tr><td>لم نجد روابط حسابات التواصل في الموقع (اشارات الثقة)</td><td>يضعف ثقة جوجل بموقعكم أمام المنافس</td><td class="sev" style="color:#7a6f72">بسيط −2</td><td>خارجي</td></tr></tbody></table>
+<div class="v5-chips"><span>تقني: 88/100</span><span>داخل الصفحة: 88/100</span><span>المحتوى: 100/100</span><span>خارجي: 70/100</span></div></div>
+
+<div class="v5-sec" id="s2"><h2>٢. الفحص التقني بنداً بنداً</h2><p class="lead">أحد عشر بنداً نفحصها في كل موقع، وأي خلل فيها يضعف أثر كل جهد آخر في المحتوى أو الإعلان.</p>
+<table class="v5-tbl"><thead><tr><th>البند</th><th>الحالة</th><th>لماذا يهم</th></tr></thead><tbody><tr><td>HTTPS</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">شرط ثقة</td></tr><tr><td>تحويل HTTP</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">يمنع التكرار</td></tr><tr><td>الجوال</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">أغلب البحث</td></tr><tr><td>robots.txt</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">يوجّه الزحف</td></tr><tr><td>Sitemap</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">يسرّع الأرشفة</td></tr><tr><td>Canonical</td><td style="color:var(--red);font-weight:700">ناقص</td><td style="color:var(--grey)">يمنع التكرار</td></tr><tr><td>Schema</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">نتائج مميزة</td></tr><tr><td>Open Graph</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">شكل المشاركة</td></tr><tr><td>مسموح بالأرشفة</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">الظهور في جوجل</td></tr><tr><td>Analytics</td><td style="color:var(--red);font-weight:700">ناقص</td><td style="color:var(--grey)">قياس الزوار</td></tr><tr><td>ضغط</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">سرعة التحميل</td></tr>
+<tr><td>زمن الاستجابة</td><td style="font-weight:700">0.52 ثانية</td><td style="color:var(--grey)">المعيار الجيد أقل من 2.5</td></tr>
+<tr><td>حجم الصفحة</td><td style="font-weight:700">31 كيلوبايت</td><td style="color:var(--grey)">كلما قلّ كان أفضل للجوال</td></tr>
+<tr><td>سكربتات / أنماط</td><td style="font-weight:700">2 / 2</td><td style="color:var(--grey)">الكثرة تبطئ العرض</td></tr>
+<tr><td>روابط داخلية</td><td style="font-weight:700">20</td><td style="color:var(--grey)">تحدد عمق الزحف</td></tr>
+<tr><td>روابط معطلة (عينة)</td><td style="font-weight:700;color:var(--green)">لا يوجد</td><td style="color:var(--grey)">تضر الزائر والأرشفة</td></tr></tbody></table></div>
+
+<div class="v5-sec" id="s3"><h2>٣. الصفحة الرئيسية كما يقرأها جوجل</h2><p class="lead">هذه هي الواجهة التي يحدد عليها جوجل ظهوركم، ونسبة النقر من نفس الترتيب.</p><div class="v5-el">
+<div><b>عنوان الصفحة Title</b><div class="val">عيادة دكتور محمد العثمان | طبيب أسنان في الرياض</div><div class="m"><i style="width:72%;background:var(--green)"></i></div><small>47 حرفاً · المثالي 30-60 مع الكلمة والمدينة</small></div>
+<div><b>الوصف Meta Description</b><div class="val">width=device-width,initial-scale=1,viewport-fit=cover&quot; name=&quot;viewport&quot;/&gt;&lt;meta content=&quot;#082b22&quot; name=&quot;theme-color&quot;/&gt;&lt;meta content=</div><div class="m"><i style="width:81%;background:var(--green)"></i></div><small>130 حرفاً · المثالي 120-155 مع دعوة للنقر</small></div>
+<div><b>العنوان الرئيسي H1</b><div class="val">ابتسامة استثنائية  تبدأ برعاية أدق</div><small>عدد H1: 1 (المطلوب واحد) · H2: 8 · H3: 29</small></div>
+<div><b>الصور والنص البديل</b><div class="val">53 صورة بدون Alt من أصل 81</div><small>كل صورة بلا نص بديل تفقدكم زيارة من بحث الصور</small></div></div><div class="v5-sec" style="margin-top:14px"><table class="v5-tbl"><thead><tr><th>صفحة داخلية</th><th>العنوان</th><th>كلمات</th><th>ملاحظة</th></tr></thead><tbody><tr><td dir="ltr" style="text-align:start">/about.html</td><td>عن عيادة دكتور محمد العثمان لطب وتجميل الأسنان | الرياض</td><td style="text-align:center">325</td><td>وصف مكرر</td></tr><tr><td dir="ltr" style="text-align:start">/services.html</td><td>خدمات علاج وتجميل الأسنان في الرياض | د. محمد العثمان</td><td style="text-align:center">344</td><td>وصف مكرر</td></tr><tr><td dir="ltr" style="text-align:start">/blog.html</td><td>مقالات ونصائح طب الأسنان | د. محمد العثمان بالرياض</td><td style="text-align:center">303</td><td>وصف مكرر</td></tr></tbody></table></div></div>
+
+<div class="v5-sec" id="s4"><h2>٤. الكلمات المفتاحية لمجال طبي وصحي</h2><p class="lead">ليست قائمة كلمات، بل ربط كل كلمة بالصفحة الأنسب في موقعكم.</p>
+<div class="v5-chips"><span>عيادة اسنان</span><span>مركز طبي</span><span>حجز موعد طبيب</span><span>مركز تجميل</span></div>
+<table class="v5-tbl"><thead><tr><th>الكلمة</th><th>العنوان</th><th>H1</th><th>H2</th><th>الوصف</th></tr></thead><tbody><tr><td style="font-weight:700">عيادة اسنان</td><td style="text-align:center">✓</td><td style="text-align:center">✗</td><td style="text-align:center">✗</td><td style="text-align:center">✗</td></tr><tr><td style="font-weight:700">مركز طبي</td><td style="text-align:center">✓</td><td style="text-align:center">✗</td><td style="text-align:center">✓</td><td style="text-align:center">✗</td></tr><tr><td style="font-weight:700">حجز موعد طبيب</td><td style="text-align:center">✗</td><td style="text-align:center">✗</td><td style="text-align:center">✗</td><td style="text-align:center">✗</td></tr><tr><td style="font-weight:700">مركز تجميل</td><td style="text-align:center">✗</td><td style="text-align:center">✗</td><td style="text-align:center">✗</td><td style="text-align:center">✗</td></tr></tbody></table>
+<p style="font-size:12.5px;color:var(--grey);margin-top:8px">2 من 4 كلمات ظاهرة في عناصر الصفحة الرئيسية.</p>
+<div style="background:#0f1918;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-top:12px;font-size:13.5px;color:var(--ink2)"><b style="color:var(--teal)">قراءتنا لسوق طبي وصحي:</b> المريض يبحث بعد مشكلة صحية او قرار تجميلي ويقارن بين المراكز بالتقييمات وصفحات الاطباء والخدمات. صفحات تفصيلية لكل خدمة وطبيب، مع تقييمات وخرائط جوجل، هي اللي تحجز لك المواعيد وتبني الثقة قبل الاتصال.</div></div>
+
+<div class="v5-sec" id="s5"><h2>٥. المحتوى والسلطة والمنظومة التقنية</h2><p class="lead">ما وجدناه في ملفات موقعكم وبنية صفحاته — قياس لا تقدير.</p>
+<table class="v5-tbl"><thead><tr><th>الجانب</th><th>القياس</th><th>القراءة</th></tr></thead><tbody>
+<tr><td>كلمات الرئيسية</td><td>559</td><td>مقبول</td></tr>
+<tr><td>البيانات المنظمة</td><td>City, ContactPoint, Dentist, PostalAddress, WebPage, WebSite</td><td>تحتاج استكمالاً</td></tr>
+<tr><td>حسابات التواصل</td><td>لم نرصدها</td><td>إشارات الثقة ضعيفة</td></tr>
+<tr><td>ملف الروابط والمقاييس</td><td>بأدوات متخصصة</td><td>ضمن التقرير المفصل</td></tr></tbody></table>
+<div style="margin-top:12px"><div class="d4-card" style="padding:18px">
+<div class="d4-chk two">
+<div class="g"><b>✓</b><span>ملف robots.txt<em>موجود (0 قاعدة منع) — يوجّه زحف محركات البحث</em></span></div>
+<div class="g"><b>✓</b><span>خريطة الموقع Sitemap<em>موجودة (26 رابط) — تسرّع اكتشاف الصفحات</em></span></div></div>
+<div class="d4-perf"><div><b>26</b><span>روابط الخريطة</span></div><div><b>9</b><span>مقالات</span></div><div><b>0</b><span>منتجات</span></div><div><b>0</b><span>أقسام</span></div></div><div class="d4-scroll" style="margin-top:10px"><table class="d4-tbl"><thead><tr><th>القسم في خريطة الموقع</th><th>عدد الصفحات</th></tr></thead><tbody><tr><td dir="ltr" style="text-align:start">/services/</td><td>10</td></tr><tr><td dir="ltr" style="text-align:start">/articles/</td><td>8</td></tr><tr><td dir="ltr" style="text-align:start">/about.html/</td><td>1</td></tr><tr><td dir="ltr" style="text-align:start">/blog.html/</td><td>1</td></tr><tr><td dir="ltr" style="text-align:start">/contact.html/</td><td>1</td></tr><tr><td dir="ltr" style="text-align:start">/doctor.html/</td><td>1</td></tr></tbody></table></div><div class="d4-scroll" style="margin-top:12px"><table class="d4-tbl"><thead><tr><th>التقنية المرصودة</th><th>قراءة الخبير</th></tr></thead><tbody><tr><td style="font-weight:700">الخادم: hcdn</td><td>مرصودة ضمن منظومة الموقع</td></tr></tbody></table></div><div class="d4-band"><b>عمر الدومين:</b> مسجَّل منذ 2026-11-03 (نحو 0 سنة). عمر الدومين عامل ثقة تراكمي عند جوجل، والدومين الأقدم مع محتوى مضبوط يتفوق أسرع من الجديد.</div></div></div></div>
+
+<div class="v5-sec" id="s6"><h2>٦. من يظهر أمام عملائكم</h2><p class="lead">بحث فعلي في جوجل بكلمات مجالكم، ومن ظهر في النتائج.</p><div class="d4-scroll"><table class="d4-tbl"><thead><tr><th>كلمة البحث التي فحصناها</th><th>الظاهر في النتيجة</th><th>الموقع</th><th>الترتيب</th></tr></thead><tbody><tr><td style="font-weight:700">مركز تجميل</td><td>أفضل عيادة تجميل غرب الرياض|مركز تجميل بروف كلينك</td><td dir="ltr" style="text-align:start">profclinic.sa</td><td style="text-align:center;font-weight:800;color:var(--teal)">1</td></tr><tr><td style="font-weight:700">مركز تجميل</td><td>مركز دار الجمال للتجميل والأسنان | أ.د. إبراهيم كامل</td><td dir="ltr" style="text-align:start">dar-eljamal.com</td><td style="text-align:center;font-weight:800;color:var(--teal)">2</td></tr><tr><td style="font-weight:700">مركز تجميل</td><td>مركز تجميل اربد | عيادة جلدية | دكتور تجميل | 0779613316</td><td dir="ltr" style="text-align:start">tuleenclinics.com</td><td style="text-align:center;font-weight:800;color:var(--teal)">3</td></tr><tr><td style="font-weight:700">مركز تجميل</td><td>اعرف كل المعلومات عن أفضل مركز جراحة تجميل في مصر    -  دكتو</td><td dir="ltr" style="text-align:start">doctorak.com</td><td style="text-align:center;font-weight:800;color:var(--teal)">4</td></tr></tbody></table></div>
+<div class="d4-note"><h4>قراءة المنافسة</h4><p style="margin:0;font-size:13.5px;color:var(--ink2)">من يتصدر هذه الكلمات ليس بالضرورة الأفضل في مجالكم، بل الأضبط سيو. هذا يعني أن تجاوزهم ممكن بخطة صحيحة. تحليل نقاط قوتهم وضعفهم (محتواهم، صفحاتهم، ملف روابطهم) يأتي كاملاً في <b>التقرير المفصل</b>.</p></div></div>
+
+<div class="v5-sec" id="s7"><h2>٧. خطتك المقترحة</h2><p class="lead">أربع مراحل واضحة، واختر أولوياتك لترى الخطة المخصصة لك.</p><div class="v5-ph">
+<div><span class="n">1</span><h4>إطفاء الحرائق</h4><div class="wk">الأسبوع 1-2</div><ul><li>كل بند حرج في الجدول</li><li>العناوين والوصف وH1 وAlt</li><li>الأرشفة وزمن الاستجابة (0.52ث)</li></ul></div>
+<div><span class="n">2</span><h4>بناء الظهور</h4><div class="wk">الأسبوع 3-6</div><ul><li>خريطة كلمات لمجال طبي وصحي</li><li>صفحة لكل خدمة/قسم</li><li>Schema وملف جوجل بزنس</li></ul></div>
+<div><span class="n">3</span><h4>المحتوى</h4><div class="wk">الشهر 2</div><ul><li>مقالات تجيب أسئلة العملاء</li><li>روابط داخلية بينها</li><li>تحديث الصفحات القديمة</li></ul></div>
+<div><span class="n">4</span><h4>السلطة</h4><div class="wk">الشهر 3</div><ul><li>إشارات خارجية طبيعية</li><li>تقييمات وحضور محلي</li><li>متابعة أسبوعية للترتيب</li></ul></div></div>
+<div class="v5-plan"><h4>اختر أولوياتك الآن</h4>
+<label><input type="checkbox" class="pri" value="إصلاح البنود الحرجة في الأسبوع الأول"> إصلاح البنود الحرجة أولاً</label>
+<label><input type="checkbox" class="pri" value="ضبط عناصر الصفحات لرفع نسبة النقر"> رفع نسبة النقر من نفس الترتيب</label>
+<label><input type="checkbox" class="pri" value="بناء خريطة كلمات وصفحات خدمات جديدة"> التوسع في كلمات جديدة</label>
+<label><input type="checkbox" class="pri" value="بناء محتوى وسلطة خارجية"> بناء المحتوى والسلطة</label>
+<div id="out">اختر بنداً أو أكثر وسيظهر ترتيب التنفيذ المقترح هنا.</div></div>
+<h3 style="font-size:16px;font-weight:800;color:var(--teal);margin:18px 0 8px">أسئلة متكررة</h3>
+<div class="v5-faq"><details><summary>هل الروابط الخارجية شرط للظهور؟</summary><p>ليست شرطاً للظهور، لكنها العامل الذي يفصل بين موقعين متقاربين في المحتوى. في التقرير المفصل نفكك ملف الروابط ونضع خطة بناء سلطة طبيعية تناسب مجالكم دون مخاطرة.</p></details><details><summary>كم يستغرق ظهور النتائج؟</summary><p>التحسينات التقنية والداخلية تظهر آثارها عادة خلال ٤ إلى ١٢ أسبوعاً بحسب المنافسة وعمر الموقع، والمحتوى والسلطة يبنيان نمواً تراكمياً بعدها. من يعدكم بنتائج في أسبوع لا يقول الحقيقة.</p></details><details><summary>هل أحتاج إعلانات مدفوعة مع السيو؟</summary><p>الإعلان يشتري زيارات فورية مقابل ميزانية مستمرة، والسيو يبني أصلاً يعمل لصالحكم باستمرار. الأفضل عادة أن يبقى الإعلان للعروض الموسمية، وأن يُبنى الظهور الطبيعي بالتوازي.</p></details><details><summary>محتوى موقعي قليل — هل أحتاج موقعاً جديداً؟</summary><p>لا، الأساس قائم ويُبنى عليه. المطلوب هو توسيع المحتوى حول ما يبحث عنه عميلكم فعلاً، بصفحات خدمات ومقالات مترابطة، وهذا ما يُنفَّذ داخل الموقع الحالي دون إعادة بنائه.</p></details></div></div>
+
+<div class="v5-sec" id="s8"><section id="solutions" class="bg-white shadow-xl rounded-2xl p-8 border-t-4 border-green-500"><!-- EXACT STATIC TEXT STARTS HERE --><h3 id="i3ptih"><b>ما هي التحسينات التي يمكننا عملها بالنسبة للسيو في الموقع؟ إن شاء الله تعالى</b></h3><ul class="list-disc list-inside text-slate-700 space-y-2 mb-8 leading-relaxed"><li>إصلاح مشاكل السيو الداخلية للموقع الخاصة بـ title و description و وصف الصفحات والمقالات والمنتجات، وتوزيع الكلمات المفتاحية بشكل صحيح على المحتوى والعناوين.</li><li id="iin6er">إصلاح مشاكل الهيكلة الداخلية والوسوم H1 و H2 و Alt tag وبنية الروابط.</li><li>العمل على تحسين الأرشفة ومعالجة مشكلاتها لزيادة عدد نتائج الموقع في محرك البحث.</li><li>تحسين العناوين والأوصاف Meta للصفحات الرئيسية والأقسام والمنتجات لتحسين الظهور في محرك البحث وزيادة عدد الكلمات المفتاحية المستهدفة.</li><li>عمل بحث وتحليل الكلمات المفتاحية في هذا التخصص للوصول لأفضل كلمات مفتاحية لاستهدافها.</li><li>إنشاء خطة محتوى Content Clusters &amp; Topic Authority: (مجموعات مقالات مترابطة تعزز قوة الموقع) مع إنشاء صفحات ركيزة (Pillar Pages) مع روابط داخلية قوية للمقالات الداعمة.</li><li>إنشاء 12 مقال مميزة جديدة باللغة العربية كل مقال أكثر من 1500 كلمة، متوافقين مع معايير الـ SEO، باستهداف 12 كلمة مفتاحية جديدة بعد دراستهم وعمل تحليل وتقرير كامل حول الكلمات المفتاحية.</li><li>تحليل لأهم المنافسيين العضويين، لمعرفة الاستراتيجيات والحيل ونقاط القوة والضعف لدى المنافسين وإنشاء استراتيجية مناسبة للتغلب عليهم إن شاء الله تعالى</li><li>العمل على رفع الدومين ريتنج في ahrefs إلى 30+، سيزيد ذلك كثيرا من قوة الدومين إن شاء الله في محركات البحث، ويتبعه بذلك زيادة وارتفاع في الترتيب للموقع في نتائج البحث إن شاء الله تعالى.</li><li>زيادة الدومين أوثوريتي للموقع 30+ في Moz لتقوية الدومين وزيادة قدرته على المنافسة في محركات البحث.</li><li>ندلكم على دومينات ذات أوثوريتي وعدد باك لينك مرتفع، وتحويلها للموقع، تسمى باستراتيجية التحويل الذهبية، وهي من اسرار السيو، ويمكن أن تزيد من ثقة محرك البحث جوجل في الموقع بشكل عام إن شاء الله تعالى.</li><li>انشاء عدد 100 باك لينك من نوع Redirect Backlink للموقع، يستهدف تحسين سلطة الموقع ورفع ترتيبه.</li><li>انشاء عدد 50 باك لينك متنوع (Profile &amp; Contextual &amp; Web 2.0) للموقع، يستهدف وجود رابط الموقع في عدة مواقع بأنواع مختلفة وبناء لينك بروفايل جيد للموقع في عدة مواقع مهمة لزيادة ثقة محركات البحث في الموقع، على أن تكون الباك لينك من نوع DoFollow و أوثوريتي مرتفع لتكون مفيدة لموقعك ولتحسين ترتيبه.</li><li>إنشاء باكلينك تحريري "مدفوع" من نوع Guest Post في مواقع قوية جدا (اختياري ولكن نوصي به بشدة) مختارة بعناية وخبرة ولديها زيارات مليونية وموثوقية عالية لدى جوجل لزيادة قوة الـ Brand Mentions وزيادة قوة الموقع وقدرته على المنافسة في محركات البحث ومسك الكلمات إن شاء الله تعالى</li><li>تقديم ملف توصيات لأفضل مقدمي خدمات الجيست بوست، وكيفية شراؤه للموقع والنصائح الخاصة به، كما يمكننا إدارة هذه العملية في الشهور التالية إن شاء الله، وذلك لتحسين ظهور الموقع أكثر في محركات البحث إن شاء الله تعالى.</li></ul><h2 class="text-2xl font-bold mt-8 mb-4 text-center text-slate-800">باقات تحسين محركات البحث (SEO) الاحترافية</h2><p class="text-center mb-6 text-slate-600">اختر الخطة التي تناسب طموح مشروعك مما يلي.</p><div class="grid grid-cols-1 md:grid-cols-3 gap-6"><!-- Package 1 --><div class="border-2 border-green-500 rounded-xl p-6 bg-green-50/10 relative overflow-hidden flex flex-col"><div class="absolute top-0 right-0 bg-green-500 text-white px-3 py-1 text-xs font-bold rounded-bl-lg">1️⃣ موصى به</div><h3 class="text-xl font-bold text-green-700 mb-2">باقة "الهيمنة والسيطرة"<br><span class="text-sm font-normal text-slate-600">(The Authority Package)</span></h3><p class="text-sm text-slate-500 mb-4 font-bold">[الحل المتكامل للمنافسة على الكلمات الصعبة وتصدر النتائج]</p><p class="text-sm text-slate-600 mb-4">هذه الباقة ليست مجرد تحسين، بل هي عملية بناء سلطة كاملة لموقعك. تتضمن جميع البنود الـ 15 بلا استثناء.</p><ul class="text-sm space-y-2 mb-6 flex-grow text-slate-700"><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span><b>ميزة حصرية:</b> 4 جيست بوست (Guest Posts) في مواقع مليونية.</span></li><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span><b>المحتوى:</b> 12 مقال حصري (1500 كلمة).</span></li><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span><b>سكربت حماية من SPAM:</b> سكريبت حصري جدا من تطويرنا يتم تركيبه للموقع لحماية الموقع من 80% من هجمات SPAM والمنافسين التي تؤثر على إنخفاض ترتيب الموقع وضياع جهود الـ SEO لا قدر الله.</span></li><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span><b>الباك لينك:</b> حملة ضخمة (150 رابط + Redirect) بالإضافة لحملة باكلينك من أنواع متنوعة Wiki و Web 2.0 ..الخ.</span></li><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span><b>الاستراتيجية:</b> خطة Content Clusters كاملة.</span></li><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span>تشمل جميع الإصلاحات التقنية والداخلية والمحتوى والباكلينك والسيو الخارجي وتعزيز الموقع لمحركات الذكاء الصناعي.</span></li></ul><div class="text-center mt-auto bg-white p-3 rounded-lg shadow-sm border border-green-100"><p class="text-xs text-slate-400 line-through">بدلاً من 1200$</p><p class="text-3xl font-extrabold text-green-700">567$ <span class="text-sm text-slate-500 font-normal">فقط</span></p><p class="text-xs text-green-600 mt-1 font-bold bg-green-100 inline-block px-2 py-1 rounded-full">توفر أكثر من 600$</p></div></div><!-- Package 2 --><div class="border border-yellow-500 rounded-xl p-6 bg-yellow-50/10 relative flex flex-col"><div class="absolute top-0 right-0 bg-yellow-500 text-white px-3 py-1 text-xs font-bold rounded-bl-lg">2️⃣</div><h3 class="text-xl font-bold text-yellow-700 mb-2">باقة "النمو والانتشار"<br><span class="text-sm font-normal text-slate-600">(The Growth Package)</span></h3><p class="text-sm text-slate-500 mb-4 font-bold">[الحل المثالي للإصلاح الشامل والمحتوى القوي]</p><p class="text-sm text-slate-600 mb-4">جعل موقعك "مثالياً" في عين جوجل تقنياً ومحتوى. تشمل البنود من 1 إلى 7.</p><ul class="text-sm space-y-2 mb-6 flex-grow text-slate-700"><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span><b>تحليل الكلمات:</b> استخراج الكنوز السهلة المنافسة.</span></li><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span><b>المحتوى:</b> خطة هيكلة + 8 مقالات احترافية.</span></li><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span><b>الباك لينك:</b> حملة ضخمة (80 رابط + Redirect).</span></li><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span><b>الإصلاح التقني:</b> الأرشفة، السرعة، الميتا تاج.</span></li><li class="flex items-start gap-2"><span class="text-red-500">❌</span> <span>الجيست بوست المدفوع + وسكريبت الحماية غير مشمولة.</span></li></ul><div class="text-center mt-auto bg-white p-3 rounded-lg shadow-sm border border-yellow-100"><p class="text-3xl font-extrabold text-yellow-700">367$ <span class="text-sm text-slate-500 font-normal">فقط</span></p><p class="text-xs text-slate-500 mt-2 font-medium">للتجهيز الداخلي قبل الانطلاق</p></div></div><!-- Package 3 --><div class="border border-red-500 rounded-xl p-6 bg-red-50/10 relative flex flex-col"><div class="absolute top-0 right-0 bg-red-500 text-white px-3 py-1 text-xs font-bold rounded-bl-lg">3️⃣</div><h3 class="text-xl font-bold text-red-700 mb-2">باقة "التأسيس"<br><span class="text-sm font-normal text-slate-600">(The Starter Package)</span></h3><p class="text-sm text-slate-500 mb-4 font-bold">[الإسعافات الأولية للمواقع الجديدة أو المتعثرة]</p><p class="text-sm text-slate-600 mb-4">الإصلاحات الأساسية الضرورية للظهور بشكل صحيح. تشمل البنود من 1 إلى 5.</p><ul class="text-sm space-y-2 mb-6 flex-grow text-slate-700"><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span><b>السيو التقني:</b> Robots, Sitemap, H1/H2.</span></li><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span><b>تحسين الظهور:</b> عناوين وأوصاف جذابة ومتوافقة مع معايير الـ SEO.</span></li><li class="flex items-start gap-2"><span class="text-green-600">✅</span> <span id="imq8fv"><b>حل المشاكل:</b> معالجة أخطاء الأرشفة ومشكلات الموقع الأساسية.</span></li><li class="flex items-start gap-2"><span class="text-red-500">❌</span> <span>لا تشمل خطة المحتوى أو الروابط.</span></li></ul><div class="text-center mt-auto bg-white p-3 rounded-lg shadow-sm border border-red-100"><p class="text-3xl font-extrabold text-red-700">247$ <span class="text-sm text-slate-500 font-normal">فقط</span></p><p class="text-xs text-slate-500 mt-2 font-medium">الأساسيات التقنية فقط</p></div></div></div><div class="mt-12 pt-6 border-t border-slate-200 text-center text-slate-500 text-sm"><span id="iu4e4k" class="block mb-2"><b class="text-slate-700">ملاحظة هامة</b></span><span id="icaivh" class="block leading-relaxed">بالنسبة للتحويلات المالية، نحن نقبل فقط التحويل الكامل المبكر، <b>او </b>تقسيم التحويل على دفعتين متساويتين، دفعة أولى قبل البدء، ودفعة ثانية في منتصف الشهر بعد اكمال نصف العمل الأول.</span></div><div class="mt-4 pt-4 border-t border-slate-100 text-center text-slate-400 text-sm italic">
+            إن أصبنا وأحسنا فمن الله تعالى وحده، وإن أخطأنا أو قصرنا فمن أنفسنا ومن الشيطان، ونسال الله العظيم لنا ولكم التوفيق والسداد لكل خير ..
+        </div><!-- EXACT STATIC TEXT ENDS HERE --></section></div>
+<div style="background:#0f1918;border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-size:12.5px;color:var(--ink2);margin-top:16px">كل رقم في هذا التقرير مقيس فعلياً من موقعكم بتاريخ 2026-12-02. ما لم يُقس مباشرة (Moz وSemrush والزيارات) لم نضع له رقماً، ويُقدَّم كتحليل كامل في <b>التقرير المفصل</b>. الكلمات المقترحة تقريبية وتُبنى على بحث السوق.</div>
+<div class="v5-foot">منهجية: قراءة فعلية لصفحات موقعكم بتاريخ 2026-12-02 (العناوين، الوصف، H1/H2، الصور، البيانات المنظمة، الروابط، robots، خريطة الموقع، زمن الاستجابة). الدرجة محسوبة من هذه القياسات وحدها. التحليل المتقدم للمنافسين والسلطة يُقدَّم في التقرير المفصل.
+<div style="margin-top:10px;font-weight:700;color:var(--teal)">أحمد عاشور — خبير سيو وتنمية مواقع وتسويق إلكتروني (+10 سنوات خبرة)</div></div>
+</div>
+<script>
+(function(){
+ var boxes=document.querySelectorAll('.pri'), out=document.getElementById('out');
+ var order=['إصلاح البنود الحرجة في الأسبوع الأول','ضبط عناصر الصفحات لرفع نسبة النقر','بناء خريطة كلمات وصفحات خدمات جديدة','بناء محتوى وسلطة خارجية'];
+ function upd(){
+   var sel=[].filter.call(boxes,function(b){return b.checked}).map(function(b){return b.value});
+   if(!sel.length){out.textContent='اختر بنداً أو أكثر وسيظهر ترتيب التنفيذ المقترح هنا.';return}
+   var ordered=order.filter(function(x){return sel.indexOf(x)>-1});
+   out.innerHTML='<b>ترتيب التنفيذ المقترح:</b><br>'+ordered.map(function(x,i){return (i+1)+'. '+x}).join('<br>');
+ }
+ boxes.forEach(function(b){b.onchange=upd});
+ var dots=document.querySelectorAll('.v5-dots a'), secs=[].map.call(dots,function(a){return document.querySelector(a.getAttribute('href'))});
+ function spy(){var p=window.scrollY+150,idx=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=p)idx=i});dots.forEach(function(a,i){a.classList.toggle('on',i===idx)})}
+ window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+<script>
+(function(){
+ document.body.classList.add('v7-on');
+ var wrap=document.querySelector('.v5-wrap');if(!wrap)return;
+ var secs=[].filter.call(wrap.children,function(e){return e.classList.contains('v5-sec')&&e.id&&e.querySelector('h2')});
+ if(secs.length<2)return;
+ var tool=document.createElement('div');tool.className='v7-tool';
+ var a=document.createElement('button');a.type='button';a.textContent='فتح الكل';var c=document.createElement('button');c.type='button';c.textContent='طي الكل';
+ tool.appendChild(a);tool.appendChild(c);wrap.insertBefore(tool,secs[0]);
+ var cards=secs.map(function(s,i){
+  var h2=s.querySelector('h2');var title=h2.textContent;h2.parentNode.removeChild(h2);
+  var card=document.createElement('div');card.className='v7-card';card.id=s.id+'-c';
+  var hd=document.createElement('button');hd.type='button';hd.className='v7-head';hd.setAttribute('aria-expanded','false');
+  hd.innerHTML='<span class="ix">'+(i<9?'0':'')+(i+1)+' / '+(secs.length<10?'0':'')+secs.length+'</span><span></span><span class="ar">▼</span>';
+  hd.children[1].textContent=title.replace(/^[٠-٩0-9]+[.\s]*/,'');
+  var body=document.createElement('div');body.className='v7-body';
+  while(s.firstChild)body.appendChild(s.firstChild);
+  s.appendChild(card);card.appendChild(hd);card.appendChild(body);
+  s.style.margin='0';
+  hd.onclick=function(){var o=card.classList.toggle('open');hd.setAttribute('aria-expanded',o)};
+  return card});
+ cards[0].classList.add('open');cards[0].firstChild.setAttribute('aria-expanded','true');
+ a.onclick=function(){cards.forEach(function(x){x.classList.add('open')})};c.onclick=function(){cards.forEach(function(x){x.classList.remove('open')})};
+ function fromHash(){var id=(location.hash||'').slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var cd=el.closest?el.closest('.v7-card'):null;if(cd){cd.classList.add('open');setTimeout(function(){el.scrollIntoView()},50)}}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script></body></html>

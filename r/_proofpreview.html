@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملف تشخيص ظهور Aqar360 في جوجل</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16222c; --ink2:#3d4f5c; --sand:#f6f2ea; --card:#ffffff;
+  --teal:#0f3d3e; --teal2:#17595a; --gold:#c08a2e; --line:#e3dccf;
+  --red:#a8342a; --redbg:#fbeeec; --amber:#a9691a; --amberbg:#fdf4e5;
+  --green:#2c6e49; --greenbg:#eef6f0; --grey:#6b7b87;
+}
+*{box-sizing:border-box}
+.d4-body{margin:0;background:var(--sand);color:var(--ink);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.85 !important;font-size:16px}
+.d4-nav{position:sticky;top:0;z-index:50;background:rgba(15,61,62,.97);color:#fff;backdrop-filter:blur(6px);box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.d4-nav-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:9px 16px;flex-wrap:wrap}
+.d4-brand{font-weight:800;font-size:15px;letter-spacing:.2px;color:#f4e9d2}
+.d4-brand span{color:#8fc7bd;font-weight:500}
+.d4-links{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.d4-links a{color:#dfeee9;text-decoration:none;font-size:13px;padding:4px 9px;border-radius:20px;transition:.15s}
+.d4-links a:hover{background:rgba(255,255,255,.12);color:#fff}
+.d4-links a.on{background:#c08a2e;color:#231a08;font-weight:700}
+.d4-print{background:#f4e9d2;color:#0f3d3e;border:0;border-radius:20px;padding:5px 13px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.d4-wrap{max-width:1080px;margin:0 auto;padding:22px 16px 60px}
+.d4-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(22,34,44,.05),0 8px 24px -18px rgba(22,34,44,.35)}
+.d4-sec{margin:26px 0}
+.d4-sec > h2{font-size:22px;font-weight:800;margin:0 0 4px;color:var(--teal);display:flex;align-items:center;gap:10px}
+.d4-sec > h2 i{font-style:normal;background:var(--teal);color:#f4e9d2;width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:none}
+.d4-sub{color:var(--grey);font-size:13.5px;margin:0 0 14px 40px}
+.d4-cover{padding:0;overflow:hidden}
+.d4-cover-top{background:linear-gradient(135deg,#0f3d3e 0%,#123f47 55%,#1d2b33 100%);color:#fff;padding:26px 26px 22px;position:relative}
+.d4-eyebrow{display:inline-block;font-size:11.5px;letter-spacing:1.4px;color:#f0cf95;border:1px solid rgba(240,207,149,.45);padding:3px 10px;border-radius:20px;margin-bottom:12px}
+.d4-cover-top h1{font-size:26px;line-height:1.5;margin:0 0 8px;font-weight:800}
+.d4-cover-top h1 small{display:block;font-size:14px;font-weight:400;color:#bcd8d2;margin-top:6px}
+.d4-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.d4-chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:4px 10px;font-size:12.5px;color:#e6f1ee}
+.d4-cover-body{display:grid;grid-template-columns:290px 1fr;gap:22px;padding:22px 26px 26px;align-items:center}
+.d4-score{background:linear-gradient(180deg,#fbf8f1,#f2ece0);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.d4-score b{display:block;font-size:52px;line-height:1;font-weight:800;color:var(--teal)}
+.d4-score b em{font-style:normal;font-size:16px;color:var(--grey);font-weight:600}
+.d4-score p{margin:6px 0 0;font-size:12.5px;color:var(--grey)}
+.d4-meter{display:flex;gap:3px;margin:12px 0 6px;direction:ltr}
+.d4-meter i{flex:1;height:26px;border-radius:3px;background:#e6dfd1}
+.d4-meter i.f{background:var(--sc)}
+.d4-verdict{font-size:13px;font-weight:700;color:var(--sc)}
+.d4-lead{font-size:15.5px;color:var(--ink2)}
+.d4-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.d4-kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;border-inline-start:4px solid var(--kc)}
+.d4-kpi b{display:block;font-size:24px;line-height:1.2;color:var(--ink)}
+.d4-kpi span{font-size:12px;color:var(--grey)}
+.d4-note{border-inline-start:4px solid var(--teal2);background:#f3f7f6;border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+.d4-note h4{margin:0 0 8px;font-size:14.5px;color:var(--teal);font-weight:800}
+.d4-note .q{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.d4-note .q div{background:#fff;border:1px solid #e4ece9;border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink2)}
+.d4-note .q div b{display:block;color:var(--teal2);font-size:12.5px;margin-bottom:3px}
+.d4-tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.d4-tools button{font-family:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:6px 13px;border-radius:20px;cursor:pointer;font-weight:600}
+.d4-tools button.on{background:var(--teal);border-color:var(--teal);color:#f4e9d2}
+.d4-log{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.d4-row{display:grid;grid-template-columns:38px 1fr 84px 92px;gap:10px;align-items:start;padding:11px 14px;border-bottom:1px solid #efeae0;font-size:14px}
+.d4-row:last-child{border-bottom:0}
+.d4-row.hide{display:none}
+.d4-row .no{font-weight:800;color:#b9ad97;font-size:13px;text-align:center}
+.d4-row .tx{color:var(--ink)}
+.d4-pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.p-crit{background:var(--redbg);color:var(--red);border:1px solid #efc9c4}
+.p-imp{background:var(--amberbg);color:var(--amber);border:1px solid #ecd6ae}
+.p-mid{background:#fbf6e2;color:#8a6a12;border:1px solid #eadfb8}
+.p-low{background:#f1f4f6;color:var(--grey);border:1px solid #dde4e9}
+.d4-eff{font-size:11.5px;color:var(--grey);text-align:center;border-inline-start:1px solid #f0ece3;padding-inline-start:8px}
+.d4-pts{font-size:12px;font-weight:800;color:var(--red);text-align:center;direction:ltr}
+.d4-tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:12px;overflow:hidden}
+.d4-tbl th{background:#eef2f1;color:var(--teal);font-weight:800;font-size:12.5px;padding:9px 10px;text-align:start;border-bottom:1px solid var(--line)}
+.d4-tbl td{padding:9px 10px;border-bottom:1px solid #f1ede5;vertical-align:top;color:var(--ink2)}
+.d4-tbl tr:last-child td{border-bottom:0}
+.d4-tbl .ok{color:var(--green);font-weight:700}
+.d4-tbl .bad{color:var(--red);font-weight:700}
+.d4-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.d4-chk{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.d4-chk.two{grid-template-columns:repeat(2,1fr)}
+.d4-chk div{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#fff;font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.d4-chk div b{flex:none;width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#fff;margin-top:3px}
+.d4-chk div.g b{background:var(--green)}
+.d4-chk div.b b{background:var(--red)}
+.d4-chk div span{color:var(--ink2)}
+.d4-chk div span em{display:block;font-style:normal;font-size:11.5px;color:var(--grey)}
+.d4-perf{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}
+.d4-perf div{background:#faf7f0;border:1px solid var(--line);border-radius:11px;padding:9px 11px;text-align:center}
+.d4-perf b{display:block;font-size:19px;color:var(--teal)}
+.d4-perf span{font-size:11.5px;color:var(--grey)}
+.d4-el{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.d4-el div{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff}
+.d4-el p{margin:0 0 6px;font-weight:800;font-size:13.5px;color:var(--teal);display:flex;justify-content:space-between;gap:8px}
+.d4-el p em{font-style:normal;font-weight:600;font-size:11.5px;color:var(--grey)}
+.d4-el q{display:block;quotes:none;background:#faf7f0;border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink2);min-height:38px;word-break:break-word}
+.d4-el small{display:block;font-size:11.5px;color:var(--grey);margin-top:6px}
+.d4-phase{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.d4-phase>div{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.d4-phase .pn{display:inline-block;background:var(--teal);color:#f4e9d2;font-size:11.5px;font-weight:800;padding:2px 10px;border-radius:20px;margin-bottom:4px}
+.d4-phase h4{margin:6px 0 4px;font-size:14.5px;color:var(--teal);font-weight:800}
+.d4-phase .wk{font-size:11.5px;color:var(--gold);font-weight:700;margin-bottom:6px}
+.d4-phase ul{margin:0;padding-inline-start:16px;font-size:13px;color:var(--ink2)}
+.d4-phase ul li{margin-bottom:4px}
+.d4-phase .out{margin-top:8px;font-size:12.5px;color:var(--green);font-weight:700}
+.d4-faq details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;padding:0}
+.d4-faq summary{cursor:pointer;padding:12px 15px;font-weight:700;font-size:14px;color:var(--teal);list-style:none}
+.d4-faq summary::-webkit-details-marker{display:none}
+.d4-faq summary::before{content:'+';color:var(--gold);font-weight:800;margin-inline-end:8px}
+.d4-faq details[open] summary::before{content:'−'}
+.d4-faq p{margin:0;padding:0 15px 14px;font-size:13.5px;color:var(--ink2)}
+.d4-foot{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;font-size:12px;color:var(--grey);line-height:1.9}
+.d4-sig{margin-top:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--teal);font-weight:700}
+.d4-sig span{font-weight:400;color:var(--grey);font-size:12px}
+.d4-band{background:var(--teal);color:#eaf3f1;border-radius:14px;padding:16px 18px;margin:16px 0;font-size:13.5px}
+.d4-band b{color:#f4d79c}
+@media(max-width:860px){
+  .d4-cover-body{grid-template-columns:1fr;gap:14px}
+  .d4-kpis{grid-template-columns:repeat(2,1fr)}
+  .d4-chk,.d4-chk.two,.d4-phase{grid-template-columns:1fr}
+  .d4-el,.d4-note .q{grid-template-columns:1fr}
+  .d4-perf{grid-template-columns:repeat(2,1fr)}
+  .d4-row{grid-template-columns:28px 1fr;grid-row-gap:4px}
+  .d4-row .eff,.d4-row .pts{display:none}
+  .d4-links{display:none}
+  .d4-cover-top h1{font-size:21px}
+}
+@media print{.d4-nav{display:none}.d4-body{background:#fff}.d4-card{box-shadow:none}.d4-phase>div,.d4-note,.d4-faq details,.d4-tbl tr,.d4-log,.d4-el>div,.d4-chk>div{break-inside:avoid;page-break-inside:avoid}.d4-sec{break-inside:auto}}
+
+.px-card{background:#fff;border:1px solid var(--line);border-radius:16px;margin:16px 0;overflow:hidden;box-shadow:0 1px 2px rgba(22,34,44,.05),0 8px 24px -18px rgba(22,34,44,.35)}
+.px-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.px-h b{font-size:17px;color:var(--ink)}
+.px-n{background:var(--red);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+.px-body{padding:14px 18px 6px;font-size:15px;color:var(--ink2)}
+.px-body p{margin:0 0 10px}
+.px-fig{margin:6px 0 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fafafa}
+.px-fig img{display:block;width:100%;height:auto}
+.px-fig figcaption{font-size:12.5px;color:var(--grey);padding:7px 12px;border-top:1px solid var(--line);background:#fff}
+.px-fix{background:var(--greenbg);border:1px solid #cfe5d6;color:var(--green);border-radius:10px;padding:9px 13px;margin:0 0 14px;font-size:14px}
+.px-fix b{font-weight:800}
+.px-code{direction:ltr;text-align:left;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;margin:6px 0 14px;font:13.5px/1.75 'DejaVu Sans Mono',Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.px-code .b{background:#7f1d1d;color:#fecaca;padding:1px 6px;border-radius:4px}
+.px-code .g{color:#86efac}.px-code .c{color:#94a3b8}
+.px-tbl{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}
+.px-tbl th{background:var(--teal);color:#fff;padding:8px 10px;text-align:right}
+.px-tbl td{padding:8px 10px;border-top:1px solid var(--line)}
+.px-tbl .dup{background:var(--redbg);color:var(--red);font-weight:700}
+</style></head><body class="d4-body"><div class="d4-wrap"><div class="d4-sec" id="proof"><h2><i>◆</i>الأدلة المصورة من موقعكم</h2><p class="d4-sub">فحص فعلي لموقعكم بتاريخ 2026-11-29: لقطات حقيقية وعلّمنا عليها موضع كل خلل باللون الأحمر، ونتائج اختبارات لما لا يظهر في الصفحة، لترون ما يراه جوجل وما يراه عملاؤكم.</p><div class="px-card"><div class="px-h"><span class="px-n">1</span><b>لا يوجد عنوان رئيسي H1 في الصفحة الرئيسية</b><span class="d4-pill p-crit">حرج</span></div><div class="px-body"><p>العنوان الأبرز في واجهتكم مكتوب بوسم H2 وليس H1. جوجل يبحث عن H1 ليعرف موضوع الصفحة، وحين لا يجده يخمّن، وقد يخمّن خطأ.</p><figure class="px-fig"><a href="../s/img/aqar360.com.sa/01_h1.jpg" target="_blank"><img src="../s/img/aqar360.com.sa/01_h1.jpg" alt="العنوان الأبرز ليس H1 ولا يوجد H1 في الصفحة"></a><figcaption>لقطة حقيقية لموقعكم بتاريخ 2026-11-29 · العنوان الأبرز ليس H1 ولا يوجد H1 في الصفحة</figcaption></figure><div class="px-fix"><b>الحل:</b> جعل العنوان الأهم H1 واحداً يحمل نشاطكم والمدينة، وتحويل البقية إلى H2.</div></div></div><div class="px-card"><div class="px-h"><span class="px-n">2</span><b>كود رأس الصفحة: عناصر ناقصة أو ضعيفة</b><span class="d4-pill p-crit">حرج</span></div><div class="px-body"><p>العنوان والوصف هما إعلانكم المجاني في نتائج جوجل، وبقية الوسوم (Canonical وOpen Graph وSchema) تحدد كيف يفهم جوجل صفحتكم وكيف تظهر روابطكم عند المشاركة. الأسطر الحمراء هي المفقود أو الضعيف.</p><div class="px-code"><span class="g">&lt;head&gt;</span>
+  <span class="b">&lt;title&gt;Aqar360&lt;/title&gt;</span>   <span class="c">// 7 chars (ideal 30-60)</span>
+  <span class="b">&lt;!-- MISSING: meta description --&gt;</span>
+  <span class="b">&lt;!-- MISSING: link canonical --&gt;</span>
+  <span class="b">&lt;!-- MISSING: Open Graph --&gt;</span>
+  <span class="b">&lt;!-- MISSING: Schema (JSON-LD) --&gt;</span>
+<span class="g">&lt;/head&gt;</span>
+<span class="c">// source: homepage HTML as Google receives it, 2026-11-29</span></div><div class="px-fix"><b>الحل:</b> عنوان بين 30 و60 حرفاً بالكلمة الرئيسية والمدينة، ووصف بين 120 و155 حرفاً مع دعوة للنقر، وإضافة الوسوم الناقصة.</div></div></div><div class="px-card"><div class="px-h"><span class="px-n">3</span><b>خريطة الموقع Sitemap غير موجودة</b><span class="d4-pill p-imp">مهم</span></div><div class="px-body"><p>الرابط المعتاد لخريطة الموقع يعيد خطأ 404. بدون الخريطة تتأخر أرشفة الصفحات الجديدة.</p><div class="px-code"><span class="c">$ GET https://aqar360.com.sa/sitemap.xml</span>
+<span class="b">HTTP 404</span>
+<span class="c">// test result 2026-11-29</span></div><div class="px-fix"><b>الحل:</b> إنشاء sitemap.xml وإرساله إلى Google Search Console.</div></div></div><div class="px-card"><div class="px-h"><span class="px-n">4</span><b>ملف robots.txt غير موجود</b><span class="d4-pill p-mid">متوسط</span></div><div class="px-body"><p>هذا الملف يوجّه زواحف جوجل، وغيابه يعني أنكم لا تتحكمون بما يُزحف. الرابط يعيد 404.</p><div class="px-code"><span class="c">$ GET https://aqar360.com.sa/robots.txt</span>
+<span class="b">HTTP 404</span>
+<span class="c">// test result 2026-11-29</span></div><div class="px-fix"><b>الحل:</b> إنشاء robots.txt يسمح بالصفحات المهمة ويشير إلى خريطة الموقع.</div></div></div><div class="px-card"><div class="px-h"><span class="px-n">5</span><b>صور بدون نص بديل Alt</b><span class="d4-pill p-imp">مهم</span></div><div class="px-body"><p>الصور المعلّمة تظهر لزوار موقعكم بوضوح، لكن جوجل لا يرى الصورة وإنما يقرأ نصها البديل، وهو فارغ هنا. فلا تدخل هذه الصور في بحث الصور ولا تدعم ترتيب الصفحة.</p><figure class="px-fig"><a href="../s/img/aqar360.com.sa/02_alt.jpg" target="_blank"><img src="../s/img/aqar360.com.sa/02_alt.jpg" alt="صور بدون نص بديل مظللة بالأحمر"></a><figcaption>لقطة حقيقية لموقعكم بتاريخ 2026-11-29 · صور بدون نص بديل مظللة بالأحمر</figcaption></figure><div class="px-fix"><b>الحل:</b> إضافة وصف قصير لكل صورة يذكر محتواها ونشاطكم.</div></div></div><div class="px-card"><div class="px-h"><span class="px-n">6</span><b>صفحات داخلية بنفس عنوان الصفحة الرئيسية</b><span class="d4-pill p-imp">مهم</span></div><div class="px-body"><p>صفحات داخلية من العينة المفحوصة تحمل نفس عنوان الصفحة الرئيسية. جوجل لا يفرّق بينها، وكلها تتنافس على نفس الكلمة بدل أن تغطي كلمات مختلفة.</p><table class="px-tbl"><tr><th>الصفحة</th><th>العنوان (Title)</th></tr><tr><td dir="ltr" style="text-align:right">/ (الرئيسية)</td><td>Aqar360</td></tr><tr><td dir="ltr" style="text-align:right">/Client/About</td><td class="dup">Aqar360 ← مكرر من الرئيسية</td></tr></table><div class="px-fix"><b>الحل:</b> عنوان فريد لكل صفحة يصف محتواها.</div></div></div></div>
+</div></body></html>

@@ -1,0 +1,83 @@
+/* t18 دفتر — notebook: ruled paper, sticky side index, checklists, polaroid gallery */
+:root{--font-head:"Cairo",sans-serif;--font-body:"Tajawal",sans-serif;--ink:#1c2431;--bg:#fdfcf5;--acc:#1f4bd8;--line:#dcd8c4;--muted:#77726a;--hdr-bg:#fdfcf5;--mark-bg:#e7ecfb;--mark-r:10px;--btn-r:10px;--cart-bg:#fdfcf5;--cart-foot:#f3f0e2;--foot-bg:#1c2431;--foot-ink:#eff1f4;--foot-head:#9aa3b0}
+body{background-image:repeating-linear-gradient(var(--bg),var(--bg) 31px,#eeeade 31px,#eeeade 32px);background-attachment:local}
+.main-nav{display:flex;gap:18px;font-size:14px;font-weight:600}
+.main-nav a{padding:6px 0;border-bottom:2px solid transparent}
+.main-nav a.active,.main-nav a:hover{border-color:var(--acc);color:var(--acc)}
+.nb-wrap{display:grid;grid-template-columns:210px 1fr;gap:34px;padding:34px 0 10px;align-items:start}
+.nb-index{position:sticky;top:84px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:16px}
+.nb-index h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.nb-index ol{list-style:none;margin:0;padding:0;counter-reset:i;font-size:14px}
+.nb-index li{counter-increment:i;padding:7px 0;border-bottom:1px dotted var(--line)}
+.nb-index li::before{content:counter(i) ". ";color:var(--acc);font-weight:700}
+.nb-index a{color:inherit}
+.nb-hero h1{font-size:clamp(30px,4.8vw,54px);letter-spacing:-1px;line-height:1.1;margin-bottom:12px}
+.nb-hero h1 em{font-style:normal;color:var(--acc);display:block;font-size:.5em;letter-spacing:0;margin-top:8px}
+.nb-hero .lead{font-size:17px;color:#3a4250;max-width:48ch}
+.nb-hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.nb-hero .meta span{font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.nb-hero .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.nb-photo{margin-top:24px;border:1px solid var(--line);background:#fff;padding:10px 10px 34px;box-shadow:0 10px 26px rgba(28,36,49,.1);transform:rotate(-.6deg)}
+.nb-photo img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.nb-photo .cap{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+.nb-sec{padding:34px 0;border-top:1px dashed var(--line)}
+.nb-sec:first-of-type{border-top:0}
+.sec-head{margin-bottom:18px}
+.sec-head .kicker{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.sec-head h2{font-size:clamp(21px,2.9vw,31px);margin:4px 0 0}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.check-list li{display:grid;grid-template-columns:26px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.check-list li::before{content:"✓";color:var(--acc);font-weight:800;line-height:1.5}
+.check-list b{display:block;font-size:15.5px}
+.check-list span{font-size:13.8px;color:#4a5260}
+.nb-price{list-style:none;margin:0;padding:0}
+.nb-price li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px dotted var(--line);align-items:baseline}
+.nb-price dt{font-weight:700;font-size:15.5px}
+.nb-price .ds{grid-column:1;font-size:13px;color:#57606e}
+.nb-price .amt{grid-row:1;grid-column:2;font-weight:800;color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nb-price .amt small{font-weight:500;font-size:11px;color:var(--muted)}
+.nb-price .add{grid-column:2;justify-self:end;font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:4px 12px;margin-top:4px}
+.polaroids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.polaroids figure{margin:0;background:#fff;border:1px solid var(--line);padding:8px 8px 26px;box-shadow:0 8px 20px rgba(28,36,49,.1);cursor:zoom-in}
+.polaroids figure:nth-child(3n+1){transform:rotate(-1.2deg)}
+.polaroids figure:nth-child(3n+2){transform:rotate(.9deg)}
+.polaroids figure:nth-child(3n){transform:rotate(-.4deg)}
+.polaroids img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.polaroids figcaption{font-size:11px;color:var(--muted);margin-top:6px;text-align:center}
+.hf{display:grid;grid-template-columns:1fr 1.35fr;gap:22px}
+.hf>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.hours-table{width:100%;border-collapse:collapse;font-size:14px}
+.hours-table td{padding:8px 0;border-bottom:1px dotted var(--line)}
+.hours-table td:last-child{text-align:left}
+.faq details{border-bottom:1px dotted var(--line);padding:12px 0}
+.faq details:last-child{border:0}
+.faq summary{font-weight:700;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"✎";color:var(--acc)}
+.faq p{margin:9px 0 0;font-size:14px;color:#4a5260}
+.contact-band{background:var(--acc);color:#fff;padding:36px 0;margin-top:26px}
+.contact-band .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.contact-band h2{color:#fff;font-size:clamp(20px,2.7vw,29px);margin:0 0 4px}
+.contact-band .tel{font-weight:800;font-size:22px;color:#fff}
+.contact-band .btn{background:#fff;color:var(--acc)}
+.cart-panel{inset-block:0;inset-inline-start:0;width:min(430px,92vw);transform:translateX(100%)}
+.cart-panel.on{transform:translateX(0)}
+@media(max-width:960px){
+ .nb-wrap{grid-template-columns:1fr;gap:18px}
+ .nb-index{position:static;order:2;margin-top:10px}
+ .hf{grid-template-columns:1fr}
+ .polaroids{grid-template-columns:1fr 1fr}
+ .main-nav{position:fixed;inset-block-start:64px;inset-inline:0;background:var(--bg);flex-direction:column;gap:0;padding:8px 6vw 18px;border-bottom:1px solid var(--line);display:none;z-index:59}
+ .main-nav.open{display:flex}
+ .main-nav a{padding:13px 0;border-bottom:1px solid var(--line)}
+}
+
+/* overflow-fix v3 (2026-12-02): nothing may extend past the viewport on mobile */
+.skip{position:absolute!important;left:auto!important;inset-inline-start:0!important;top:0!important;transform:translateY(-300%)!important}
+.skip:focus{transform:none!important}
+.cart-panel:not(.on),.cart-drawer:not(.open):not(.on):not(.sheet-up):not(.cart-full){display:none!important}
+.cart-panel.on,.cart-drawer.open,.cart-drawer.on,.cart-drawer.sheet-up,.cart-drawer.cart-full{animation:ovfade .25s ease}
+@keyframes ovfade{from{opacity:0}to{opacity:1}}
+.wa-float{position:fixed!important}
+.split>*{min-width:0}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)!important}}

@@ -1,0 +1,22 @@
+{
+  "slug": "alkhushayban-workshop",
+  "business": "ورشة الخشيبان لصيانة السيارات",
+  "vertical": "ورش صيانة سيارات",
+  "city": "عنيزة",
+  "theme": "t30",
+  "theme_name": "إيصال",
+  "place_id": "ChIJZ6sGIa3ugRURIe0gYjODG6Y",
+  "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJZ6sGIa3ugRURIe0gYjODG6Y&hl=ar",
+  "phone": "+966505127939",
+  "wa": "966505127939",
+  "rating": 4.3,
+  "reviews": 177,
+  "photos": 11,
+  "hours_recorded": true,
+  "live_url": "https://offer24.github.io/audit/daily-2026-12-01/alkhushayban-workshop/",
+  "needs_owner_confirmation": [
+    "الأسعار التقديرية (تُراجع وتُثبّت من المالك)",
+    "نص السياسات القانونية",
+    "رقم الواتساب وتفاصيل التوصيل"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "man-room-abha",
+  "business": "Man Room Men's Barber",
+  "vertical": "صالون حلاقة",
+  "city": "أبها",
+  "theme": "t34",
+  "theme_name": "فسيفساء",
+  "place_id": "ChIJgYwJjRBV4xURuBsnQEGlxqU",
+  "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJgYwJjRBV4xURuBsnQEGlxqU&hl=ar",
+  "phone": "+966510587817",
+  "wa": "966510587817",
+  "rating": 4.6,
+  "reviews": 194,
+  "photos": 11,
+  "hours_recorded": false,
+  "live_url": "https://offer24.github.io/audit/daily-2026-12-02/man-room-abha/",
+  "needs_owner_confirmation": [
+    "الأسعار التقديرية (تُراجع وتُثبّت من المالك)",
+    "ساعات العمل",
+    "نص السياسات القانونية",
+    "رقم الواتساب وتفاصيل التوصيل"
+  ]
+}

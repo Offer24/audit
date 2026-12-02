@@ -1,0 +1,74 @@
+/* t15 زجاج — glass: blurred photo hero with glass card, glass tiles, dark base */
+:root{--font-head:"El Messiri",serif;--font-body:"Tajawal",sans-serif;--ink:#f2f7f6;--bg:#0c1a1c;--acc:#38d6b0;--line:rgba(255,255,255,.16);--muted:#9fb4b3;--hdr-bg:rgba(12,26,28,.86);--mark-bg:rgba(56,214,176,.16);--mark-r:14px;--btn-r:14px;--cart-bg:#0f2225;--cart-foot:#0a1719;--foot-bg:#081315;--foot-ink:#dfe9e8;--foot-head:#7f9796}
+body{background:var(--bg);color:var(--ink)}
+.site-header{backdrop-filter:blur(12px)}
+.main-nav{display:flex;gap:16px;font-size:14px}
+.main-nav a{padding:6px 12px;border-radius:99px;border:1px solid transparent}
+.main-nav a:hover,.main-nav a.active{border-color:var(--line);background:rgba(255,255,255,.07);color:var(--acc)}
+.hero-glass{position:relative;padding:56px 0 60px;overflow:hidden}
+.hero-glass .bgimg{position:absolute;inset:0;z-index:0}
+.hero-glass .bgimg img{width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.42) saturate(1.1);transform:scale(1.06)}
+.hero-glass .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(8,19,21,.55),rgba(8,19,21,.9))}
+.hero-glass .container{position:relative;z-index:1}
+.glass-card{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:22px;padding:34px 32px;backdrop-filter:blur(16px);max-width:720px}
+.glass-card .kicker{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.glass-card h1{font-size:clamp(30px,4.6vw,52px);letter-spacing:-.5px;margin-bottom:12px}
+.glass-card h1 em{font-style:normal;color:var(--acc);display:block;font-size:.58em;margin-top:6px;letter-spacing:0}
+.glass-card p{font-size:16.5px;color:#cfdedd;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.chips span{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:6px 13px;background:rgba(255,255,255,.06)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-cta .btn-primary{background:var(--acc);color:#04211c}
+section{padding:48px 0}
+.sec-head{margin-bottom:24px}
+.sec-head .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.sec-head h2{font-size:clamp(23px,3.2vw,34px);margin:4px 0 0}
+.glass-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.glass-tiles article{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(8px)}
+.glass-tiles b{display:block;font-size:16.5px;margin-bottom:5px;color:#eaf6f4}
+.glass-tiles span{font-size:14px;color:#b3c6c4}
+.glass-price{display:grid;gap:10px}
+.glass-price .row{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.glass-price dt{font-weight:700;font-size:15.5px}
+.glass-price dd{margin:2px 0 0;font-size:13px;color:#a9bcba;grid-column:1/-1}
+.glass-price .amt{font-weight:800;color:var(--acc);white-space:nowrap}
+.glass-price .amt small{display:block;font-size:11px;color:var(--muted);font-weight:500;text-align:end}
+.glass-price .add{font-size:12.5px;font-weight:700;color:#04211c;background:var(--acc);border-radius:99px;padding:8px 16px}
+.gal-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gal-2 figure{margin:0;cursor:zoom-in;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.gal-2 img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal-2 figcaption{font-size:11.5px;color:var(--muted);padding:8px 12px}
+.hours-card{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:18px;padding:22px}
+.hours-table{width:100%;border-collapse:collapse;font-size:14px}
+.hours-table td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.hours-table td:last-child{text-align:left;color:#cfdedd}
+.faq details{border-bottom:1px solid rgba(255,255,255,.12);padding:14px 0}
+.faq summary{font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;color:#eaf6f4}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{margin:10px 0 0;font-size:14.5px;color:#b3c6c4}
+.two-col{display:grid;grid-template-columns:1fr 1.25fr;gap:20px}
+.contact-band{background:rgba(56,214,176,.1);border-block:1px solid var(--line);padding:34px 0}
+.contact-band .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.contact-band h2{color:#eaf6f4;font-size:clamp(20px,2.6vw,28px);margin:0 0 4px}
+.contact-band .tel{font-weight:800;font-size:22px;color:var(--acc)}
+.price-note{color:var(--muted)}
+.cart-panel{inset-block:0;inset-inline-start:0;width:min(430px,92vw);transform:translateX(100%)}
+.cart-panel.on{transform:translateX(0)}
+@media(max-width:900px){
+ .glass-card{padding:26px 20px}
+ .glass-tiles,.gal-2,.two-col{grid-template-columns:1fr}
+ .glass-price .row{grid-template-columns:1fr auto}
+ .main-nav{position:fixed;inset-block-start:64px;inset-inline:0;background:#0f2225;flex-direction:column;gap:0;padding:8px 6vw 18px;border-bottom:1px solid var(--line);display:none;z-index:59}
+ .main-nav.open{display:flex}
+ .main-nav a{padding:13px 12px;border-radius:0;border-bottom:1px solid var(--line)}
+}
+
+/* overflow-fix v3 (2026-12-02): nothing may extend past the viewport on mobile */
+.skip{position:absolute!important;left:auto!important;inset-inline-start:0!important;top:0!important;transform:translateY(-300%)!important}
+.skip:focus{transform:none!important}
+.cart-panel:not(.on),.cart-drawer:not(.open):not(.on):not(.sheet-up):not(.cart-full){display:none!important}
+.cart-panel.on,.cart-drawer.open,.cart-drawer.on,.cart-drawer.sheet-up,.cart-drawer.cart-full{animation:ovfade .25s ease}
+@keyframes ovfade{from{opacity:0}to{opacity:1}}
+.wa-float{position:fixed!important}
+.split>*{min-width:0}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)!important}}

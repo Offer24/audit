@@ -1,0 +1,23 @@
+{
+  "slug": "fresh-fish-market",
+  "business": "مطعم سوق السمك الطازج",
+  "vertical": "مأكولات بحرية",
+  "city": "جدة",
+  "theme": "t15",
+  "theme_name": "زجاج",
+  "place_id": "ChIJ9x7JzsjRwxURCS99F7ozMXk",
+  "maps_url": "https://www.google.com/maps/search/?api=1&query=Fresh+Fish+Market&query_place_id=ChIJ9x7JzsjRwxURCS99F7ozMXk",
+  "phone": "+966552256633",
+  "wa": "966552256633",
+  "rating": 4.6,
+  "reviews": 3848,
+  "photos": 9,
+  "hours_recorded": false,
+  "live_url": "https://offer24.github.io/audit/daily-2026-11-29/fresh-fish-market/",
+  "needs_owner_confirmation": [
+    "الأسعار التقديرية (تُراجع وتُثبّت من المالك)",
+    "ساعات العمل",
+    "نص السياسات القانونية",
+    "رقم الواتساب وتفاصيل التوصيل"
+  ]
+}
