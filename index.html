@@ -3,56 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أوفر أطلس | Offer Atlas — سيو وتنمية مواقع وتسويق إلكتروني</title>
-<meta name="description" content="أوفر أطلس (Offer Atlas): تحسين محركات البحث، تنمية المواقع، وتسويق إلكتروني. تقارير مواقع منشورة ومتاحة للاطلاع.">
+<title>أوفر أطلس | Offer Atlas</title>
+<meta name="description" content="أوفر أطلس (Offer Atlas): تحسين محركات البحث، تنمية المواقع، وتسويق إلكتروني.">
 <meta name="robots" content="index, follow">
 <style>
   :root{
-    --ink:#0f172a; --muted:#5b6b7c; --line:#e2e8f0; --bg:#f7f9fb; --card:#ffffff;
-    --accent:#0e7490; --accent-soft:#e6f4f8;
+    --ink:#0f172a; --muted:#5b6b7c; --line:#e2e8f0; --bg:#f7f9fb; --card:#ffffff; --accent:#0e7490;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
     font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,-apple-system,sans-serif;
     color:var(--ink); background:var(--bg); line-height:1.7; font-size:16px;
+    min-height:100vh; display:flex; flex-direction:column;
   }
-  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px;width:100%}
   header.hero{
     background:linear-gradient(135deg,#0e7490 0%,#0b5566 60%,#083f4c 100%);
-    color:#fff; padding:56px 0 48px;
+    color:#fff; padding:64px 0 56px; text-align:center;
   }
-  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:.2px}
+  .brand{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:22px}
   .brand .mark{
-    width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.14);
+    width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);
     border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;
-    font-size:18px;font-weight:700
+    font-size:19px;font-weight:700
   }
-  .brand .en{font-weight:400;font-size:14px;color:#cfe9ef}
-  h1{font-size:32px;line-height:1.35;margin:22px 0 10px}
-  .lead{margin:0;color:#dbedf2;max-width:640px;font-size:17px}
-  .langs{margin-top:18px;font-size:14px;color:#cfe9ef}
-  .langs a{color:#fff;text-decoration:underline}
-  main{padding:44px 0 10px}
-  h2{font-size:22px;margin:0 0 16px}
+  .brand .en{font-weight:400;font-size:15px;color:#cfe9ef}
+  h1{font-size:30px;line-height:1.4;margin:26px auto 12px;max-width:620px}
+  .lead{margin:0 auto;color:#dbedf2;max-width:560px;font-size:17px}
+  main{flex:1;padding:44px 0 20px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
-  .card h3{margin:0 0 6px;font-size:17px;color:var(--accent)}
+  .card h2{margin:0 0 6px;font-size:17px;color:var(--accent)}
   .card p{margin:0;color:var(--muted);font-size:15px}
-  ul.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
-  ul.links li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-  ul.links a{color:var(--accent);text-decoration:none;font-weight:600;font-size:15px}
-  ul.links a:hover{text-decoration:underline}
-  ul.links span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-  .en{direction:ltr;text-align:left;margin-top:44px;border-top:1px solid var(--line);padding-top:28px}
-  .en h2{font-size:20px}
-  .en p{color:var(--muted)}
-  .en .grid{margin-top:14px}
-  footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--muted);font-size:13px}
-  footer p{margin:0 0 6px}
+  .en{direction:ltr;text-align:center;margin-top:34px;color:var(--muted);font-size:14px}
+  footer{border-top:1px solid var(--line);margin-top:34px;padding:18px 0 34px;color:var(--muted);font-size:13px;text-align:center}
+  footer p{margin:0}
   @media (max-width:560px){
-    h1{font-size:25px}
-    header.hero{padding:40px 0 34px}
+    h1{font-size:24px}
+    header.hero{padding:46px 0 40px}
     .lead{font-size:16px}
   }
 </style>
@@ -65,114 +54,33 @@
       <span class="mark">OA</span>
       <span>أوفر أطلس <span class="en">Offer Atlas</span></span>
     </div>
-    <h1>سيو وتنمية مواقع وتسويق إلكتروني</h1>
-    <p class="lead">
-      بنقرا الموقع، نظهر المشاكل الحقيقية اللي بتمنعه يظهر في نتايج البحث، وبنرتّب الإصلاحات بالأولوية.
-      تحت تقارير مواقع منشورة ومتاحة للاطلاع، تقدر تفتحها وتشوف شكل الشغل.
-    </p>
-    <p class="langs"><a href="#english">English version ↓</a></p>
+    <h1>بنساعد الأنشطة تظهر في نتايج البحث وتنمو من الموقع نفسه</h1>
+    <p class="lead">سيو، وتنمية مواقع، وتسويق إلكتروني.</p>
   </div>
 </header>
 
 <main class="wrap">
-
-  <h2>الخدمات</h2>
   <div class="grid">
     <div class="card">
-      <h3>تحسين محركات البحث (SEO)</h3>
-      <p>فحص الصفحة الرئيسية والصفحات المهمة: العنوان والوصف، بنية الروابط، السرعة، البيانات المنظمة، والكلمات اللي الموقع بيظهر بيها فعلًا.</p>
+      <h2>تحسين محركات البحث (SEO)</h2>
+      <p>فحص الصفحات المهمة: العنوان والوصف، بنية الروابط، السرعة، والكلمات اللي الموقع بيظهر بيها فعلًا.</p>
     </div>
     <div class="card">
-      <h3>تنمية المواقع</h3>
-      <p>خطة إصلاح مرتّبة بالأولوية: إيه اللي يتصلح الأول، وإيه اللي بيأثر على الظهور أكتر، وإيه اللي مالوش لازمة دلوقتي.</p>
+      <h2>تنمية المواقع</h2>
+      <p>خطة إصلاح مرتّبة بالأولوية: إيه اللي يتصلح الأول، وإيه اللي بيأثر على الظهور أكتر.</p>
     </div>
     <div class="card">
-      <h3>تسويق إلكتروني</h3>
-      <p>رسائل تواصل معبّأة لكل نشاط، ومحتوى وصفحات هبوط متوافقة مع اللي الناس بتدور عليه فعلًا.</p>
+      <h2>تسويق إلكتروني</h2>
+      <p>رسائل تواصل معبّأة لكل نشاط، ومحتوى وصفحات هبوط متوافقة مع اللي الناس بتدور عليه.</p>
     </div>
   </div>
 
-  <h2 style="margin-top:36px">تقارير منشورة</h2>
-  <ul class="links">
-    <li>
-      <a href="https://offer24.github.io/audit/daily-2026-12-05/">متابعة مواقع — 5 ديسمبر 2026</a>
-      <span>20 نشاط في يوم واحد، كل واحد بصفحة تقرير مستقلة.</span>
-    </li>
-    <li>
-      <a href="https://offer24.github.io/audit/daily-2026-12-04/">متابعة مواقع — 4 ديسمبر 2026</a>
-      <span>دفعة التقارير اليومية.</span>
-    </li>
-    <li>
-      <a href="https://offer24.github.io/audit/daily-2026-12-03/">متابعة مواقع — 3 ديسمبر 2026</a>
-      <span>دفعة التقارير اليومية.</span>
-    </li>
-    <li>
-      <a href="https://offer24.github.io/audit/daily-2026-12-02/">متابعة مواقع — 2 ديسمبر 2026</a>
-      <span>دفعة التقارير اليومية.</span>
-    </li>
-    <li>
-      <a href="https://offer24.github.io/audit/daily-2026-12-01/">متابعة مواقع — 1 ديسمبر 2026</a>
-      <span>دفعة التقارير اليومية.</span>
-    </li>
-    <li>
-      <a href="https://offer24.github.io/audit/daily-2026-11-30/">متابعة مواقع — 30 نوفمبر 2026</a>
-      <span>دفعة التقارير اليومية.</span>
-    </li>
-    <li>
-      <a href="https://offer24.github.io/audit/daily-2026-11-29/">متابعة مواقع — 29 نوفمبر 2026</a>
-      <span>دفعة التقارير اليومية.</span>
-    </li>
-    <li>
-      <a href="https://offer24.github.io/audit/daily-2026-11-28/">متابعة مواقع — 28 نوفمبر 2026</a>
-      <span>دفعة التقارير اليومية.</span>
-    </li>
-    <li>
-      <a href="https://offer24.github.io/audit/daily-2026-11-27/">متابعة مواقع — 27 نوفمبر 2026</a>
-      <span>دفعة التقارير اليومية.</span>
-    </li>
-    <li>
-      <a href="https://offer24.github.io/audit/sheam-flower/">تقرير موقع: ورد الشيم — أبها</a>
-      <span>نموذج تقرير لموقع نشاط واحد.</span>
-    </li>
-    <li>
-      <a href="https://offer24.github.io/audit/zain.html">تقرير موقع: زين</a>
-      <span>نموذج تقرير صفحة واحدة.</span>
-    </li>
-    <li>
-      <a href="https://offer24.github.io/qanas/">قنّاس</a>
-      <span>صفحة المشروع.</span>
-    </li>
-  </ul>
-
-  <section class="en" id="english">
-    <h2>Offer Atlas — SEO, site growth and digital marketing</h2>
-    <p>
-      We read a site the way a search engine does, show the problems that actually keep it out of
-      results, and order the fixes by impact. The reports linked above are published and open to
-      read — they are analyses of publicly available websites.
-    </p>
-    <div class="grid">
-      <div class="card">
-        <h3>Search engine optimisation</h3>
-        <p>Titles, descriptions, URL structure, speed, structured data, and the queries a site can realistically rank for.</p>
-      </div>
-      <div class="card">
-        <h3>Site growth</h3>
-        <p>A prioritised fix list: what to do first, what moves visibility most, and what can wait.</p>
-      </div>
-      <div class="card">
-        <h3>Digital marketing</h3>
-        <p>Outreach messages written per business, plus content and landing pages built around real search demand.</p>
-      </div>
-    </div>
-  </section>
-
+  <p class="en">Offer Atlas — search engine optimisation, site growth and digital marketing.</p>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>أوفر أطلس — Offer Atlas. التقارير المنشورة هنا بتخص مواقع متاحة للعامة، ومفيش فيها بيانات عملاء داخلية.</p>
-    <p>All reports linked on this page analyse publicly available websites.</p>
+    <p>أوفر أطلس — Offer Atlas</p>
   </div>
 </footer>
 
