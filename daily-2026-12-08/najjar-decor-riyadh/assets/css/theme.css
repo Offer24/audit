@@ -1,0 +1,47 @@
+/* t54 شريط جانبي داكن */
+:root{--font-head:"Lalezar","Cairo",sans-serif;--font-body:"Tajawal",sans-serif;--ink:#1b1713;--bg:#fffdfa;--acc:#8a3b2e;--acc2:#e8c48a;--soft:#f7f1e9;--line:#e8dfd3;--muted:#6a6058;--hdr-bg:#fffdfa;--mark-bg:#f2e7da;--mark-r:4px;--btn-r:4px;--rad:6px;--foot-bg:#17130f;--foot-ink:#f1e7da;--foot-head:#bda98f;--on-acc:#fff}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.18;margin:10px 0 12px}
+h2{font-size:clamp(20px,2.4vw,27px);margin:0 0 14px}
+.dr-rail{position:fixed;inset-block:0;inset-inline-end:0;width:64px;background:var(--foot-bg);color:var(--foot-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:55}
+.dr-vname{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:16px;letter-spacing:.06em}
+.dr-vlabel{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;opacity:.7}
+.dr-rail a{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;color:var(--acc2)}
+.dr-page{margin-inline-end:64px}
+.dr-hero{position:relative}
+.dr-hero>img{width:100%;height:min(64vh,540px);object-fit:cover}
+.dr-ov{position:absolute;inset-block-end:0;inset-inline:0;padding:28px 0 30px;background:linear-gradient(to top,rgba(12,10,8,.97) 0%,rgba(12,10,8,.93) 55%,rgba(12,10,8,.82) 100%)}
+.dr-ov h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}.dr-ov .deck{color:#f2e9dc}.dr-rate{color:var(--acc2);font-weight:700;font-size:13px}
+.dr-h2{font-size:clamp(20px,2.4vw,27px);margin:34px 0 16px;padding-inline-start:12px;border-inline-start:4px solid var(--acc)}
+.dr-rows{list-style:none;margin:0;padding:0}
+.dr-rows li{display:grid;grid-template-columns:1fr auto auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.dr-u{font-size:12px;color:var(--muted)}
+.dr-rows em{font-style:normal;font-weight:800;color:var(--acc);white-space:nowrap}
+.dr-add{font-size:12px;padding:6px 11px;border:1px solid var(--acc);color:var(--acc);border-radius:4px;background:none}
+.dr-alts{display:grid;gap:0}
+.dr-row{display:grid;grid-template-columns:70px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dr-letter{font-weight:800;font-size:30px;color:var(--acc);opacity:.35;line-height:1}
+.dr-row b{display:block;font-size:16.5px}.dr-row p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+.dr-pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dr-pairs figure{margin:0}.dr-pairs img{width:100%;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:820px){.dr-rail{display:none}.dr-page{margin-inline-end:0}.dr-rows li{grid-template-columns:1fr auto}.dr-pairs{grid-template-columns:1fr}}
+.contact-band{background:var(--foot-bg);color:var(--foot-ink);padding:26px 0}
+.contact-band h2{color:inherit;font-size:clamp(20px,2.6vw,28px);margin:0 0 4px}
+.contact-band .addr{font-size:13px;opacity:.85}
+.contact-band .tel{font-weight:800;font-size:22px}
+.cart-panel{inset-block:0;inset-inline-start:0;width:min(430px,92vw);transform:translateX(100%)}
+.cart-panel.on{transform:translateX(0)}
+.skip{position:absolute!important;left:auto!important;inset-inline-start:0!important;top:0!important;transform:translateY(-300%)!important}
+.skip:focus{transform:none!important}
+.cart-panel:not(.on),.cart-drawer:not(.open):not(.on):not(.sheet-up):not(.cart-full){display:none!important}
+.wa-float{position:fixed!important}
+.split>*{min-width:0}
+@media(max-width:900px){.main-nav{position:fixed;inset-block-start:64px;inset-inline:0;background:var(--hdr-bg);flex-direction:column;gap:0;padding:8px 6vw 18px;border-bottom:1px solid var(--line);display:none;z-index:59}.main-nav.open{display:flex}.main-nav a{padding:13px 10px;border-radius:0;border-bottom:1px solid var(--line)}.two{grid-template-columns:1fr}.split{grid-template-columns:minmax(0,1fr)!important}}
+@media(min-width:721px) and (max-width:900px){.menu-toggle{display:grid}}
+.dr-ov .btn-outline{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+.dr-ov .btn-outline:hover{background:rgba(255,255,255,.16)}
+
+/* site palette: hue 27 from activity+photo-peak */
+:root{--ink:#291b0f;--bg:#f8f3ef;--acc:#8a582e;--soft:#f0e2d6;--line:#ddd0c6;--muted:#695b4f;--hdr-bg:#fdfbfa;--mark-bg:#f0e2d6;--foot-bg:#2a1b0e;--foot-ink:#f0e5db;--foot-head:#c2a68e;--acc2:#d6f04c}
+main{display:flex;flex-direction:column}main>*{order:10}main>section:first-child{order:0}
+main>section#menu{order:1}main>section#gallery{order:2}main>section#services{order:3}
+@media(min-width:801px){.dr-pairs{grid-template-columns:repeat(3,1fr)}}

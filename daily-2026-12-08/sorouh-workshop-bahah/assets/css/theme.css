@@ -1,0 +1,45 @@
+/* t51 عمودان مائلان */
+:root{--font-head:"Almarai","Cairo",sans-serif;--font-body:"Tajawal",sans-serif;--ink:#1c1a17;--bg:#fffdf9;--acc:#7a4a2b;--soft:#f6efe6;--line:#e7ded2;--muted:#6b6259;--hdr-bg:#fffdf9;--mark-bg:#f3e9dd;--mark-r:8px;--btn-r:8px;--rad:10px;--foot-bg:#241f1a;--foot-ink:#efe7dc;--foot-head:#b7a894;--on-acc:#fff}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.2;letter-spacing:-.5px;margin:10px 0 12px}
+h2{font-size:clamp(21px,2.5vw,28px);margin:0 0 14px}
+.sp-hero{padding:30px 0 0}
+.sp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center}
+.sp-shot figure{margin:0}
+.sp-shot img{width:100%;aspect-ratio:4/3;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 92%,0 100%)}
+.sp-meta{display:flex;flex-wrap:wrap;gap:8px 18px;padding:14px 0;margin-top:18px;border-block:1px solid var(--line);font-size:13px;color:var(--muted)}
+.sp-rate{margin-inline-start:auto;color:var(--acc);font-weight:700}
+.sp-open{color:#1c6b3a}.sp-warn{color:#9a3b12}
+.sp-h2{font-size:clamp(20px,2.4vw,27px);margin:34px 0 16px}
+.sp-board{list-style:none;margin:0;padding:0;columns:2;column-gap:34px}
+.sp-board li{break-inside:avoid;display:flex;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sp-nm{font-weight:700}.sp-nm small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.sp-lead{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.sp-pr{font-weight:800;color:var(--acc);white-space:nowrap}.sp-pr small{font-weight:400;color:var(--muted);font-size:11px}
+.sp-add{font-size:12px;padding:5px 9px;border:1px solid var(--acc);color:var(--acc);border-radius:8px;background:none}
+.sp-spine{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.sp-spine li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sp-step{font-weight:800;font-size:26px;color:var(--acc);opacity:.45;line-height:1}
+.sp-spine b{display:block;font-size:16.5px}.sp-spine p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.sp-mos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp-mos figure{margin:0}.sp-mos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sp-mos figure:nth-child(3n){grid-column:span 2}.sp-mos figure:nth-child(3n) img{aspect-ratio:16/7}
+@media(max-width:800px){.sp-grid{grid-template-columns:1fr}.sp-board{columns:1}.sp-meta{font-size:12px}}
+.contact-band{background:var(--foot-bg);color:var(--foot-ink);padding:26px 0}
+.contact-band h2{color:inherit;font-size:clamp(20px,2.6vw,28px);margin:0 0 4px}
+.contact-band .addr{font-size:13px;opacity:.85}
+.contact-band .tel{font-weight:800;font-size:22px}
+.cart-panel{inset-block:0;inset-inline-start:0;width:min(430px,92vw);transform:translateX(100%)}
+.cart-panel.on{transform:translateX(0)}
+.skip{position:absolute!important;left:auto!important;inset-inline-start:0!important;top:0!important;transform:translateY(-300%)!important}
+.skip:focus{transform:none!important}
+.cart-panel:not(.on),.cart-drawer:not(.open):not(.on):not(.sheet-up):not(.cart-full){display:none!important}
+.wa-float{position:fixed!important}
+.split>*{min-width:0}
+@media(max-width:900px){.main-nav{position:fixed;inset-block-start:64px;inset-inline:0;background:var(--hdr-bg);flex-direction:column;gap:0;padding:8px 6vw 18px;border-bottom:1px solid var(--line);display:none;z-index:59}.main-nav.open{display:flex}.main-nav a{padding:13px 10px;border-radius:0;border-bottom:1px solid var(--line)}.two{grid-template-columns:1fr}.split{grid-template-columns:minmax(0,1fr)!important}}
+@media(min-width:721px) and (max-width:900px){.menu-toggle{display:grid}}
+
+/* site palette: hue 80 from activity+signage */
+:root{--ink:#20290f;--bg:#f5f8ef;--acc:#5f7a29;--soft:#e7f0d6;--line:#d5ddc6;--muted:#60694f;--hdr-bg:#fcfdfa;--mark-bg:#e7f0d6;--foot-bg:#212a0e;--foot-ink:#e9f0db;--foot-head:#b1c28e;--acc2:#4cf052}
+main{display:flex;flex-direction:column}main>*{order:10}main>section:first-child{order:0}
+main>section#gallery{order:1}main>section#menu{order:2}main>section#services{order:3}
+@media(min-width:801px){.sp-grid{grid-template-columns:.9fr 1.1fr}.sp-shot img{aspect-ratio:1/1}}
