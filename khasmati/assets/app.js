@@ -334,9 +334,13 @@
         ? 'النتائج من Google Programmable Search جوه الصفحة، ومحصورة في مواقع المتاجر اللي عندنا (مش الويب كله — جوجل أوقفت البحث الشامل للمحركات الجديدة). العلامة والإعلانات (إن وجدت) تخص جوجل.'
         : 'النتائج من ' + (p === 'brave' ? 'Brave Search' : 'Google Programmable Search') + ' داخل قائمة مواقع مختارة.') +
       '</div>' +
-      '<div id="cse-slot"' + (onCSE ? ' class="gcse-searchresults-only" data-queryParameterName="wq" data-gname="khasmati"' : '') + '></div>' +
       '<div id="web-results"></div>';
-    if (onCSE) mountCSE();
+    if (onCSE) {
+      host.className = 'gcse-searchresults-only';
+      host.setAttribute('data-queryParameterName', 'wq');
+      host.setAttribute('data-gname', 'khasmati');
+      mountCSE();
+    }
     document.getElementById('web-form').addEventListener('submit', function (e) {
       e.preventDefault();
       var q = this.querySelector('input[name=wq]').value.trim();

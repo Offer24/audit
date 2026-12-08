@@ -673,3 +673,12 @@ code.mini:hover{background:#FFF1E4}
 .eng-note{margin-top:12px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .eng-note svg{width:13px;height:13px;flex-shrink:0}
 @media (max-width:700px){ .eng-row{grid-template-columns:1fr 1fr} }
+
+/* CSE: نتايج جوجل تظهر جوه تبويب البحث مش في طبقة فوق الصفحة */
+.gsc-modal-background-image{display:none!important}
+.gsc-results-wrapper-overlay{position:static!important;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;box-shadow:none!important;border:0!important;background:transparent!important;z-index:auto!important}
+.gsc-results-wrapper-overlay .gsc-results-wrapper-visible{position:static!important}
+.gsc-control-cse{padding:0!important;background:transparent!important;border:0!important;font-family:inherit!important}
+.gsc-above-wrapper-area{border:0!important}
+#cse-slot .gsc-results-wrapper-overlay{position:static!important;width:auto!important;max-width:none!important;height:auto!important;inset:auto!important;margin:0!important;padding:0!important;overflow:visible!important;box-shadow:none!important;background:transparent!important;z-index:auto!important}
+#cse-slot .gsc-modal-background-image{display:none!important}
