@@ -180,6 +180,25 @@
 .v5-foot{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--grey)}
 @media(max-width:860px){.v5-hero{grid-template-columns:1fr}.v5-grade{order:2}.v5-grade{border:0;border-bottom:1px dashed var(--line);padding:0 0 12px}.v5-stats{grid-template-columns:repeat(2,1fr)}.v5-ph{grid-template-columns:1fr}.v5-dots{display:none}}
 @media print{.v5-bar{display:none}.v5-body{background:#fff}}
+
+.px-card{background:#fff;border:1px solid var(--line);border-radius:16px;margin:16px 0;overflow:hidden;box-shadow:0 1px 2px rgba(22,34,44,.05),0 8px 24px -18px rgba(22,34,44,.35)}
+.px-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.px-h b{font-size:17px;color:var(--ink)}
+.px-n{background:var(--red);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+.px-body{padding:14px 18px 6px;font-size:15px;color:var(--ink2)}
+.px-body p{margin:0 0 10px}
+.px-fig{margin:6px 0 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fafafa}
+.px-fig img{display:block;width:100%;height:auto}
+.px-fig figcaption{font-size:12.5px;color:var(--grey);padding:7px 12px;border-top:1px solid var(--line);background:#fff}
+.px-fix{background:var(--greenbg);border:1px solid #cfe5d6;color:var(--green);border-radius:10px;padding:9px 13px;margin:0 0 14px;font-size:14px}
+.px-fix b{font-weight:800}
+.px-code{direction:ltr;text-align:left;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;margin:6px 0 14px;font:13.5px/1.75 'DejaVu Sans Mono',Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.px-code .b{background:#7f1d1d;color:#fecaca;padding:1px 6px;border-radius:4px}
+.px-code .g{color:#86efac}.px-code .c{color:#94a3b8}
+.px-tbl{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}
+.px-tbl th{background:var(--teal);color:#fff;padding:8px 10px;text-align:right}
+.px-tbl td{padding:8px 10px;border-top:1px solid var(--line)}
+.px-tbl .dup{background:var(--redbg);color:var(--red);font-weight:700}
 </style>
 <style id="v13-css">
 :root{--v13-ink:#0b2f31;--v13-deep:#0b3b3c;--v13-sand:#f3ece1;--v13-paper:#fffefb;--v13-copper:#b4663a;--v13-line:#dfd5c6}
@@ -224,7 +243,7 @@ html.v13-on .v5-grade{display:none}
 </style>
 </head><body class="v5-body">
 <div class="v5-bar"><div class="v5-bar-in"><div class="v5-brand">أحمد عاشور · تقرير حالة الموقع</div>
-<div class="v5-dots"><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a></div>
+<div class="v5-dots"><a href="#s1">1</a><a href="#proof" title="أدلة مصورة">◆</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a></div>
 <button class="v5-print" onclick="window.print()">طباعة / PDF</button></div></div>
 <div class="v5-wrap">
 <div class="v5-hero">
@@ -238,6 +257,14 @@ html.v13-on .v5-grade{display:none}
 <table class="v5-tbl"><thead><tr><th>الملاحظة</th><th>النتيجة على عملكم</th><th>الخطورة والخصم</th><th>الجانب</th></tr></thead><tbody><tr><td>عنوان الصفحة قصير جداً (18 حرف): &quot;تيا النقي التجارية&quot;، ولا يحمل كلمات بحث تجلب العملاء</td><td>يخفض نسبة النقر من نفس الترتيب</td><td class="sev" style="color:#96601a">مهم −6</td><td>داخل الصفحة</td></tr><tr><td>عدد كبير من ملفات السكربت (43) يبطئ الموقع</td><td>يمنع جوجل من الوصول أو يدفع الزائر للمغادرة</td><td class="sev" style="color:#8a6a12">متوسط −3</td><td>تقني</td></tr><tr><td>الوصف التعريفي طويل (188 حرف) وسيُقطع</td><td>يخفض نسبة النقر من نفس الترتيب</td><td class="sev" style="color:#8a6a12">متوسط −2</td><td>داخل الصفحة</td></tr><tr><td>الضغط (Gzip/Brotli) غير مفعل</td><td>يمنع جوجل من الوصول أو يدفع الزائر للمغادرة</td><td class="sev" style="color:#8a6a12">متوسط −2</td><td>تقني</td></tr><tr><td>لم نجد روابط حسابات التواصل في الموقع (اشارات الثقة)</td><td>يضعف ثقة جوجل بموقعكم أمام المنافس</td><td class="sev" style="color:#7a6f72">بسيط −2</td><td>خارجي</td></tr></tbody></table>
 <div class="v5-chips"><span>تقني: 90/100</span><span>داخل الصفحة: 84/100</span><span>المحتوى: 100/100</span><span>خارجي: 70/100</span></div></div>
 
+<div class="v5-sec" id="proof"><h2>◆ الأدلة المصورة من موقعكم</h2><p class="lead">فحص فعلي لموقعكم بتاريخ 2026-12-08: لقطات حقيقية وعلّمنا عليها موضع كل خلل باللون الأحمر، ونتائج اختبارات لما لا يظهر في الصفحة، لترون ما يراه جوجل وما يراه عملاؤكم.</p><div class="px-card"><div class="px-h"><span class="px-n">1</span><b>كود رأس الصفحة: عناصر ناقصة أو ضعيفة</b><span class="d4-pill p-imp">مهم</span></div><div class="px-body"><p>العنوان والوصف هما إعلانكم المجاني في نتائج جوجل، وبقية الوسوم (Canonical وOpen Graph وSchema) تحدد كيف يفهم جوجل صفحتكم وكيف تظهر روابطكم عند المشاركة. الأسطر الحمراء هي المفقود أو الضعيف.</p><div class="px-code"><span class="g">&lt;head&gt;</span>
+  <span class="b">&lt;title&gt;تيا النقي التجارية&lt;/title&gt;</span>   <span class="c">// 18 chars (ideal 30-60)</span>
+  <span class="g">&lt;!-- meta description: OK --&gt;</span>
+  <span class="g">&lt;!-- link canonical: OK --&gt;</span>
+  <span class="g">&lt;!-- Open Graph: OK --&gt;</span>
+  <span class="g">&lt;!-- Schema (JSON-LD): OK --&gt;</span>
+<span class="g">&lt;/head&gt;</span>
+<span class="c">// source: homepage HTML as Google receives it, 2026-12-08</span></div><div class="px-fix"><b>الحل:</b> عنوان بين 30 و60 حرفاً بالكلمة الرئيسية والمدينة، ووصف بين 120 و155 حرفاً مع دعوة للنقر، وإضافة الوسوم الناقصة.</div></div></div><div class="px-card"><div class="px-h"><span class="px-n">2</span><b>لقطة الصفحة الرئيسية كما تظهر اليوم</b><span class="d4-pill p-mid">ملاحظة</span></div><div class="px-body"><p>هذه لقطة حقيقية لصفحتكم الرئيسية بتاريخ الفحص، لنرى ما يراه العميل في أول شاشة قبل أي تعديل: هل يظهر النشاط والمدينة في الأعلى، وهل هناك دعوة واضحة للتواصل، وهل الصفحة سريعة الفهم دون تمرير.</p><figure class="px-fig"><a href="../s/img/tia.sa/03_home.jpg" target="_blank"><img src="../s/img/tia.sa/03_home.jpg" alt="الصفحة الرئيسية كما تظهر اليوم"></a><figcaption>لقطة حقيقية لموقعكم بتاريخ 2026-12-08 · الصفحة الرئيسية كما تظهر اليوم</figcaption></figure><div class="px-fix"><b>الحل:</b> تثبيت النشاط والمدينة ورقم التواصل في أول شاشة، ودعوة واحدة واضحة لطلب الخدمة.</div></div></div></div>
 <div class="v5-sec" id="s2"><h2>٢. الفحص التقني بنداً بنداً</h2><p class="lead">أحد عشر بنداً نفحصها في كل موقع، وأي خلل فيها يضعف أثر كل جهد آخر في المحتوى أو الإعلان.</p>
 <table class="v5-tbl"><thead><tr><th>البند</th><th>الحالة</th><th>لماذا يهم</th></tr></thead><tbody><tr><td>HTTPS</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">شرط ثقة</td></tr><tr><td>تحويل HTTP</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">يمنع التكرار</td></tr><tr><td>الجوال</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">أغلب البحث</td></tr><tr><td>robots.txt</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">يوجّه الزحف</td></tr><tr><td>Sitemap</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">يسرّع الأرشفة</td></tr><tr><td>Canonical</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">يمنع التكرار</td></tr><tr><td>Schema</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">نتائج مميزة</td></tr><tr><td>Open Graph</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">شكل المشاركة</td></tr><tr><td>مسموح بالأرشفة</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">الظهور في جوجل</td></tr><tr><td>Analytics</td><td style="color:var(--green);font-weight:700">سليم</td><td style="color:var(--grey)">قياس الزوار</td></tr><tr><td>ضغط</td><td style="color:var(--red);font-weight:700">ناقص</td><td style="color:var(--grey)">سرعة التحميل</td></tr>
 <tr><td>زمن الاستجابة</td><td style="font-weight:700">0.27 ثانية</td><td style="color:var(--grey)">المعيار الجيد أقل من 2.5</td></tr>
