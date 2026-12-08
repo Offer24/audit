@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /search/
+
+Sitemap: https://offer24.github.io/audit/khasmati/sitemap.xml
