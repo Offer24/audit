@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل ميتا العملي: تطبيق واحد، توكن لكل صفحة، وإنشاء الصفحات عبر الـAPI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,system-ui,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.85}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px}
+header.hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:16px;padding:26px 24px;margin-bottom:18px}
+header.hero h1{margin:0 0 6px;font-size:26px;font-weight:800}
+header.hero .sub{color:#cbd5e1;font-size:13px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px 18px 22px;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 12px;font-weight:800;color:#0f172a;border-right:5px solid #f59e0b;padding-right:10px}
+h3{font-size:15px;margin:16px 0 8px;font-weight:700;color:#334155}
+p{margin:8px 0;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:22px;font-weight:800;color:#0f172a}
+.kpi span{font-size:12px;color:#64748b}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+th{background:#f59e0b;color:#fff;font-weight:700;padding:9px 6px;text-align:right}
+td{padding:8px 6px;border-bottom:1px solid #eef2f7;vertical-align:top}
+tbody tr:nth-child(even){background:#f8fafc}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.note{background:#eff6ff;border-right:4px solid #2563eb;padding:12px 14px;border-radius:8px;font-size:13px;margin:10px 0}
+.warnbox{background:#fff7ed;border-right:4px solid #f59e0b;padding:12px 14px;border-radius:8px;font-size:13px;margin:10px 0}
+.danger{background:#fef2f2;border-right:4px solid #dc2626;padding:12px 14px;border-radius:8px;font-size:13px;margin:10px 0}
+.okbox{background:#f0fdf4;border-right:4px solid #16a34a;padding:12px 14px;border-radius:8px;font-size:13px;margin:10px 0}
+.r{font-size:12px;color:#475569}
+ul{margin:8px 0;padding-right:18px} li{font-size:13px;margin:5px 0}
+ol{margin:8px 0;padding-right:20px} ol li{font-size:13px;margin:5px 0}
+a{color:#1d4ed8}
+.verdict{border-radius:14px;padding:16px 18px;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,#166534,#15803d)}
+.verdict h2{color:#fff;border-right-color:#bbf7d0;margin-bottom:8px}
+.verdict p{color:#dcfce7;font-size:14px}
+.step{background:#fff;border:1px solid #e5e7eb;border-right:5px solid #2563eb;border-radius:12px;padding:14px 16px;margin:12px 0}
+.step h3{margin:0 0 6px;font-size:15px;color:#0f172a}
+.step .expect{background:#f0fdf4;border-radius:8px;padding:8px 12px;font-size:12.5px;color:#166534;margin-top:8px}
+.pill{display:inline-block;white-space:nowrap;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-inline-start:6px}
+.pill.no{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.pill.unk{background:#fffbeb;color:#b45309;border-color:#fde68a}
+footer{text-align:center;color:#64748b;font-size:12px;padding:18px 0}
+@media(max-width:640px){table{font-size:11.5px} th,td{padding:6px 4px} header.hero h1{font-size:20px}}
+</style></head><body><div class="wrap">
+<header class="hero"><h1>دليل ميتا العملي: تطبيق واحد، توكن لكل صفحة، وإنشاء الصفحات وإدارتها</h1>
+<div class="sub">developers.facebook.com · Graph API v27.0 · كل ما هنا مقروء من وثائق ميتا الرسمية في 2026-12-09 · ما لم يُتحقق منه مذكور صراحةً في آخر الصفحة</div></header>
+
+<div class="kpis">
+<div class="kpi"><b>1</b><span>تطبيق واحد يكفي لكل الصفحات</span></div>
+<div class="kpi"><b>لكل صفحة</b><span>توكن منفصل، لا توكن واحد للكل</span></div>
+<div class="kpi"><b>3</b><span>صلاحيات مطلوبة لنشر الريلز</span></div>
+<div class="kpi"><b>30</b><span>ريل كحد أقصى في 24 ساعة</span></div>
+<div class="kpi"><b>29 يومًا</b><span>أقصى مدة جدولة مسبقة</span></div>
+</div>
+
+<div class="verdict"><h2>الخلاصة في ثلاثة أسطر</h2>
+<p><b>التطبيق واحد، والتوكن لكل صفحة.</b> تُنشئ تطبيقًا واحدًا على ميتا وتضيف له استخدام «Manage everything on your Page»، ثم يدخل كل حساب فيسبوك يدير صفحات مرة واحدة ويوافق، فتخرج توكنات: توكن مستقل لكل صفحة. ست صفحات = ستة توكنات، وتطبيق واحد.</p>
+<p><b>الجدولة مدعومة رسميًا في الـAPI.</b> ترفع الريل وتقفله بحالة SCHEDULED مع وقت النشر، وميتا تنشره في الميعاد دون أن يبقى سيرفر يعمل.</p>
+<p><b>إنشاء صفحة جديدة عبر الـAPI غير متاح للعامة.</b> الوثيقة تقول إنها «متاحة لمطورين مختارين فقط». أما تعديل بيانات صفحة قائمة فمتاح عبر <span class="num">POST /{page-id}</span>، مع استثناءات مذكورة في الجدول أدناه.</p>
+</div>
+<div class="card"><h2>1) هل تتكرر الخطوات لكل حساب؟ — ما يُعمل مرة واحدة وما يتكرر</h2>
+<p>الخلط الشائع أن «التطبيق» مرتبط بالحساب. ليس كذلك: التطبيق قطعة برمجية واحدة تسجّلها مرة على <span class="num">developers.facebook.com</span>، ويمكن أن يخدم كل الحسابات والصفحات التي تديرها. الذي يتكرر هو <b>الموافقة</b> و<b>التوكن</b>.</p>
+<table><thead><tr><th>الخطوة</th><th>مرة واحدة</th><th>لكل حساب فيسبوك</th><th>لكل صفحة</th></tr></thead><tbody>
+<tr><td>إنشاء التطبيق (Business) على ميتا</td><td><span class="pill">نعم</span></td><td>—</td><td>—</td></tr>
+<tr><td>إضافة استخدام «Manage everything on your Page» والصلاحيات</td><td><span class="pill">نعم</span></td><td>—</td><td>—</td></tr>
+<tr><td>ربط التطبيق ببزنس مانجر (اختياري لكنه يسهّل كل شيء)</td><td><span class="pill">نعم</span></td><td>—</td><td>—</td></tr>
+<tr><td>تسجيل الدخول والموافقة على الصلاحيات (Facebook Login)</td><td>—</td><td><span class="pill">نعم</span></td><td>—</td></tr>
+<tr><td>توليد توكن طويل الأمد</td><td>—</td><td>توكن مستخدم واحد</td><td><span class="pill">نعم</span> توكن لكل صفحة</td></tr>
+<tr><td>تخزين التوكن ومعرّف الصفحة</td><td>—</td><td>—</td><td><span class="pill">نعم</span></td></tr>
+<tr><td>إعادة الربط عند إبطال التوكن</td><td>—</td><td>عند تغيير الباسورد</td><td>عند سحب الصلاحية</td></tr>
+</tbody></table>
+<div class="note"><b>لماذا توكن لكل صفحة؟</b> وثيقة «Pages API overview» تنص أن توكنات الوصول إلى الصفحات «فريدة لكل صفحة ولكل مستخدم تطبيق ولكل تطبيق». وعمليًا: نداء واحد إلى <span class="num">GET /me/accounts</span> يرجع قائمة صفحاتك، ومع كل صفحة توكنها الخاص ومعرّفها.<br>
+المصدر: <a href="https://developers.facebook.com/docs/pages/overview" target="_blank" rel="noopener">Pages API overview</a> · <a href="https://developers.facebook.com/documentation/pages-api/manage-pages" target="_blank" rel="noopener">Manage a Page</a></div>
+<h3>هل يوفّر System User شيئًا؟</h3>
+<p>نعم، في حالة واحدة: إذا كانت الصفحات مسجّلة كأصول داخل بزنس مانجر. حينها تنشئ <b>مستخدم نظام</b> واحدًا، وتُسند له الصفحات، وتولّد لكل صفحة توكنًا من داخل إعدادات البزنس دون أن يعيد كل حساب تسجيل الدخول من جديد. المستخدم النظامي مخصّص للسيرفرات والبرمجيات التي تنادي الـAPI.</p>
+<p>القيد المهم: ميتا تنص على أن استخدام توكن مستخدم نظام للعمل على صفحات «نيابةً عن مستخدم حقيقي» لا يربط تلك الأفعال بهذا المستخدم إلا إذا مرّ عبر Facebook Login. أي أن مستخدم النظام مناسب لأتمتة صفحتك أنت، لا لبناء أداة تبيعها لعملاء يديرون صفحاتهم.</p>
+<p class="r">المصدر: <a href="https://developers.facebook.com/docs/business-management-apis/system-users/" target="_blank" rel="noopener">System Users</a></p>
+<div class="danger"><b>حد صريح:</b> الـAPI تنشر على <b>صفحات فيسبوك</b> فقط. لا يمكن إدارة بروفايل شخصي أو النشر عليه عبر الـAPI. وثيقة الريلز تقول حرفيًا: «يمكنك نشر الريلز على صفحات فيسبوك فقط».</div>
+</div>
+
+<div class="card"><h2>2) التوكن: من أين يأتي، وكم يعيش، ومتى يموت</h2>
+<h3>المسار</h3>
+<ol>
+<li>تسجيل دخول بصلاحيات محددة (Facebook Login) → يخرج <b>توكن مستخدم قصير الأمد</b> (ساعات).</li>
+<li>تحويله إلى <b>توكن مستخدم طويل الأمد</b> عبر <span class="num">GET /oauth/access_token?grant_type=fb_exchange_token</span> → يعيش نحو <span class="num">60</span> يومًا.</li>
+<li>من التوكن الطويل تُولّد <b>توكنات الصفحات</b> عبر <span class="num">GET /{user-id}/accounts</span> → وهذه لا تاريخ انتهاء لها، وتبطل فقط بشروط محددة.</li>
+</ol>
+<div class="okbox"><b>النتيجة العملية:</b> بعد هذه الخطوة لا تحتاج متصفحًا ولا باسوردًا في أي نداء لاحق. التوكن هو المفتاح، ويُخزَّن مشفّرًا عندك.</div>
+<h3>متى يبطل التوكن؟</h3>
+<ul>
+<li>تغيير كلمة مرور الحساب الذي أنشأ التوكن.</li>
+<li>إزالة التطبيق من الحساب أو سحب الصلاحية.</li>
+<li>تغيير دور المستخدم على الصفحة أو إزالته.</li>
+<li>إيقاف التطبيق أو إعادة ضبط مفتاحه السري.</li>
+</ul>
+<p class="r">الوثيقة تصف التوكن الطويل بأنه «بلا تاريخ انتهاء ويبطل في ظروف معينة» دون تفصيل القائمة؛ البنود أعلاه هي المتعارف عليها عمليًا — <a href="https://developers.facebook.com/docs/facebook-login/guides/access-tokens/get-long-lived/" target="_blank" rel="noopener">Long-lived access tokens</a></p>
+<h3>كيف تتأكد أن التوكن سليم الآن؟</h3>
+<p>افتح <a href="https://developers.facebook.com/tools/debug/accesstoken/" target="_blank" rel="noopener">Access Token Debugger</a> والصق التوكن: سترى نوعه، والصلاحيات الممنوحة، وتاريخ الانتهاء، والصفحة المرتبط بها. هذه أسرع طريقة لكشف توكن منتهٍ قبل أن تفشل عمليات النشر.</p>
+</div>
+<div class="card"><h2>3) إنشاء الصفحات وتعديل بروفايلاتها — بند بند</h2>
+<h3>أولًا: إنشاء صفحة جديدة عبر الـAPI</h3>
+<div class="danger"><b>غير متاح للعامة.</b> مرجع الصفحة في ميتا يبدأ قسم «Creating» بعبارة: «هذا متاح لمطورين مختارين فقط. تواصل مع شريك فيسبوك لمزيد من المعلومات». أي أنه ليس بابًا مفتوحًا لكل مطور، ولا توجد وثيقة عامة تشرح كيف تُنشئ صفحة برمجيًا.<br>
+<b>البديل العملي:</b> تُنشأ الصفحة من واجهة فيسبوك أو تطبيق Business Suite مرة واحدة، ثم تُدار بالكامل عبر الـAPI بعد ذلك. إنشاء ست صفحات يدويًا يستغرق دقائق، ولا يستحق انتظار وصول غير مضمون.<br>
+<span class="r">المصدر: <a href="https://developers.facebook.com/docs/graph-api/reference/page/" target="_blank" rel="noopener">Page — Graph API Reference</a> (قسم Creating)</span></div>
+
+<h3>ثانيًا: تعديل بيانات صفحة قائمة</h3>
+<p>المسار واحد لكل ما هو متاح: <span class="num">POST /{page-id}</span> بمعرّف الصفحة وتوكنها، مع الباراميتر المطلوب. الشرط أن يكون المستخدم صاحب مهمة <span class="num">MANAGE</span> على الصفحة.</p>
+<table><thead><tr><th>البند</th><th>الحالة</th><th>الطريقة</th><th>ملاحظة</th></tr></thead><tbody>
+<tr><td>الوصف المختصر (About)</td><td><span class="pill">متاح</span></td><td class="num">POST /{page-id} · about</td><td>محدَّد بـ100 حرف</td></tr>
+<tr><td>المعلومات الإضافية (Description)</td><td><span class="pill">متاح</span></td><td class="num">POST /{page-id} · description</td><td>يظهر في «Additional Information»</td></tr>
+<tr><td>الفئة (Category)</td><td><span class="pill">متاح</span></td><td class="num">POST /{page-id} · category_list</td><td>—</td></tr>
+<tr><td>العنوان / بيانات التواصل</td><td><span class="pill">متاح</span></td><td class="num">POST /{page-id} · contact_address</td><td>يشمل الشارع والمدينة والرمز البريدي</td></tr>
+<tr><td>صورة الغلاف</td><td><span class="pill">متاح</span></td><td class="num">POST /{page-id} · cover</td><td>يحتاج صلاحية <span class="num">EDIT_PROFILE</span> + <span class="num">business_management</span></td></tr>
+<tr><td>صورة البروفايل (اللوجو)</td><td><span class="pill">متاح</span></td><td class="num">POST /{page-id}/picture · photo</td><td>ترفع الصورة أولًا ثم تمرّر معرّفها</td></tr>
+<tr><td>إعدادات الصفحة (من ينشر، من يراسل…)</td><td><span class="pill">متاح</span></td><td class="num">POST /{page-id}/settings · option</td><td>مثال: <span class="num">USERS_CAN_POST</span></td></tr>
+<tr><td>رقم الهاتف والموقع والموقع الإلكتروني</td><td><span class="pill unk">مرجَّح</span></td><td class="num">POST /{page-id}</td><td>حقول موثّقة للقراءة، والتحديث يمرّ بنفس المسار — لم أتحقق من اسم الباراميتر حرفيًا</td></tr>
+<tr><td>ساعات العمل</td><td><span class="pill unk">مرجَّح</span></td><td class="num">POST /{page-id} · hours</td><td>حقل <span class="num">hours</span> موثّق بصيغة أيام/فتح/إغلاق — الكتابة لم أتحقق منها حرفيًا</td></tr>
+<tr><td>تغيير اسم الصفحة</td><td><span class="pill unk">غير مؤكد</span></td><td>—</td><td>تغيير الاسم له قيود من ميتا؛ لم أجد بندًا صريحًا في هذه النسخة من المرجع</td></tr>
+<tr><td>أزرار الحث على الإجراء (CTA)</td><td><span class="pill no">غير متاح</span></td><td>—</td><td>مرجع <span class="num">call_to_actions</span> ينص: «لا يمكن تنفيذ هذه العملية على هذا الـendpoint». الأزرار تُضبط من الواجهة فقط</td></tr>
+</tbody></table>
+<div class="warnbox"><b>قاعدة عملية:</b> كل ما هو «متاح» أعلاه يحتاج توكن الصفحة نفسها، لا توكن حسابك. ولو أعطاك الـAPI خطأ <span class="num">200</span> فالمعنى صلاحية ناقصة، ولو أعطاك <span class="num">100</span> فالمعنى باراميتر خاطئ أو غير مدعوم لهذه الصفحة.</div>
+<h3>ثالثًا: المحتوى نفسه</h3>
+<table><thead><tr><th>ما تريد فعله</th><th>الصلاحية</th><th>المسار</th></tr></thead><tbody>
+<tr><td>نشر منشور أو صورة أو فيديو</td><td class="num">pages_manage_posts</td><td class="num">POST /{page-id}/feed · photos · videos</td></tr>
+<tr><td>نشر ريل</td><td class="num">pages_manage_posts</td><td class="num">POST /{page-id}/video_reels</td></tr>
+<tr><td>الرد على التعليقات وحذفها</td><td class="num">pages_manage_engagement</td><td class="num">POST /{comment-id}/comments</td></tr>
+<tr><td>قراءة المنشورات والتفاعل</td><td class="num">pages_read_engagement</td><td class="num">GET /{page-id}/…</td></tr>
+<tr><td>قراءة قائمة صفحاتك وتوكناتها</td><td class="num">pages_show_list</td><td class="num">GET /me/accounts</td></tr>
+<tr><td>إدارة بيانات الصفحة وإعداداتها</td><td class="num">pages_manage_metadata</td><td class="num">POST /{page-id} · /settings</td></tr>
+<tr><td>رفع فيديو (مع بعض المسارات)</td><td class="num">publish_video</td><td>حسب نوع الرفع</td></tr>
+</tbody></table>
+<p class="r">المصدر: <a href="https://developers.facebook.com/documentation/pages-api/manage-pages" target="_blank" rel="noopener">Manage a Page</a> · <a href="https://developers.facebook.com/docs/graph-api/reference/page/picture/" target="_blank" rel="noopener">Page Picture</a> · <a href="https://developers.facebook.com/docs/graph-api/reference/page/call_to_actions/" target="_blank" rel="noopener">Call To Actions</a> · <a href="https://developers.facebook.com/docs/graph-api/reference/page/settings/" target="_blank" rel="noopener">Page Settings</a></p>
+</div>
+<div class="card"><h2>4) دليل التنفيذ خطوة بخطوة — بالروابط المباشرة</h2>
+<p>الترتيب مقصود: كل خطوة تعتمد على التي قبلها. المدة التقديرية للخطوات 1–6 نحو نصف ساعة أول مرة، ثم لا تتكرر إلا عند إضافة حساب جديد.</p>
+
+<div class="step"><h3>الخطوة 1 — إنشاء التطبيق</h3>
+<p>افتح <a href="https://developers.facebook.com/apps/creation/" target="_blank" rel="noopener">developers.facebook.com/apps/creation</a> واختر نوع <b>Business</b>، واكتب اسمًا للتطبيق وبريد تواصل.</p>
+<div class="expect"><b>ما تتوقعه:</b> لوحة تحكم التطبيق (App Dashboard) وفيها قائمة استخدامات فارغة. التطبيق يبدأ في وضع التطوير تلقائيًا.</div></div>
+
+<div class="step"><h3>الخطوة 2 — إضافة الاستخدام والصلاحيات</h3>
+<p>من لوحة التحكم اختر <b>Manage everything on your Page</b>. الصلاحيات الافتراضية التي تأتي معه: <span class="num" dir="ltr">business_management, pages_show_list, public_profile</span>. أضف بعدها <span class="num" dir="ltr">pages_read_engagement, pages_manage_posts, pages_manage_metadata</span>.</p>
+<p class="r"><a href="https://developers.facebook.com/documentation/development/create-an-app/pages-use-case" target="_blank" rel="noopener">وثيقة تخصيص استخدام الصفحات</a></p>
+<div class="expect"><b>ما تتوقعه:</b> قائمة الصلاحيات تظهر بعلامات «مطلوب» و«قابل للإضافة». لا تحذف الصلاحيات الإلزامية، فهي غير قابلة للإزالة.</div></div>
+
+<div class="step"><h3>الخطوة 3 — ربط التطبيق ببزنس مانجر (يُنصح به)</h3>
+<p>من <a href="https://business.facebook.com/settings/" target="_blank" rel="noopener">إعدادات بزنس مانجر</a> اربط التطبيق بالبزنس، ثم أنشئ <b>System User</b> وأسند له الصفحات. هذه الخطوة هي التي تجعل إدارة ست صفحات ممكنة من مكان واحد دون تكرار تسجيل الدخول.</p>
+<p class="r"><a href="https://developers.facebook.com/docs/business-management-apis/system-users/" target="_blank" rel="noopener">System Users</a></p>
+<div class="expect"><b>ما تتوقعه:</b> في إعدادات البزنس تظهر قائمة «مستخدمون نظام» وقائمة «حسابات» و«صفحات»، ويمكنك توليد توكن لكل صفحة من هناك.</div></div>
+
+<div class="step"><h3>الخطوة 4 — توليد أول توكن</h3>
+<p>افتح <a href="https://developers.facebook.com/tools/explorer/" target="_blank" rel="noopener">Graph API Explorer</a>، اختر تطبيقك، أضف الصلاحيات المذكورة، ثم اضغط <b>Generate Access Token</b> ووافق من الحساب الذي يدير الصفحات.</p>
+<p>بعدها نفّذ <span class="num">GET /me/accounts</span> في نفس الأداة.</p>
+<div class="expect"><b>ما تتوقعه:</b> استجابة فيها مصفوفة صفحات، ومع كل صفحة: <span class="num">id</span> و<span class="num">access_token</span> و<span class="num">tasks</span>. إن ظهرت الصفحات بلا توكن فالحساب لا يملك مهمة <span class="num">CREATE_CONTENT</span> عليها.</div></div>
+
+<div class="step"><h3>الخطوة 5 — تحويل التوكن إلى طويل الأمد وحفظه</h3>
+<p>استخدم مسار تبديل التوكن من السيرفر (لا من المتصفح، لأن مفتاح التطبيق السري يظهر في النداء):<br>
+<span class="num">GET /oauth/access_token?grant_type=fb_exchange_token&amp;client_id={app-id}&amp;client_secret={app-secret}&amp;fb_exchange_token={token}</span></p>
+<p>ثم خزّن توكنات الصفحات الناتجة في مخزن أسرار مشفّر — لا في الكود ولا في ملف نصي عادي.</p>
+<p class="r"><a href="https://developers.facebook.com/docs/facebook-login/guides/access-tokens/get-long-lived/" target="_blank" rel="noopener">Long-lived access tokens</a></p>
+<div class="expect"><b>ما تتوقعه:</b> استجابة فيها <span class="num">access_token</span> و<span class="num">expires_in</span> بقرابة 5 ملايين ثانية (نحو 60 يومًا).</div></div>
+
+<div class="step"><h3>الخطوة 6 — التحقق قبل أي استخدام</h3>
+<p>الصق التوكن في <a href="https://developers.facebook.com/tools/debug/accesstoken/" target="_blank" rel="noopener">Access Token Debugger</a>.</p>
+<div class="expect"><b>ما تتوقعه:</b> نوع التوكن، وتاريخ الانتهاء، وقائمة الصلاحيات، والصفحة المرتبط بها. لو ظهرت صلاحية ناقصة، فهنا تُكتشف قبل أن تفشل عمليات النشر.</div></div>
+
+<div class="step"><h3>الخطوة 7 — أول ريل مجدول (ثلاثة نداءات)</h3>
+<p>المسار الكامل موثّق في <a href="https://developers.facebook.com/docs/video-api/guides/reels-publishing/" target="_blank" rel="noopener">Reels Publishing API</a>:</p>
+<ol>
+<li><b>بدء الجلسة:</b> <span class="num">POST /{page-id}/video_reels</span> مع <span class="num">upload_phase=start</span> → يرجع <span class="num">video_id</span> و<span class="num">upload_url</span>.</li>
+<li><b>رفع الملف:</b> <span class="num">POST</span> إلى <span class="num">https://rupload.facebook.com/video-upload/v27.0/{video-id}</span> مع الهيدر <span class="num">Authorization: OAuth {page-token}</span> و<span class="num">offset: 0</span> و<span class="num">file_size</span>، أو بتمرير <span class="num">file_url</span> لملف مستضاف عندك.</li>
+<li><b>الإقفال والجدولة:</b> <span class="num">POST /{page-id}/video_reels</span> مع <span class="num">video_id</span> و<span class="num">upload_phase=finish</span> و<span class="num">video_state=SCHEDULED</span> و<span class="num">scheduled_publish_time</span> (توقيت يونكس) و<span class="num">description</span>.</li>
+</ol>
+<div class="expect"><b>ما تتوقعه:</b> <span class="num">{"success": true}</span> من النداء الثالث. الميعاد يجب أن يكون بعد <b>10 دقائق</b> على الأقل وخلال <b>29 يومًا</b>، وإلا رفض الـAPI الطلب.</div></div>
+
+<div class="step"><h3>الخطوة 8 — التأكد أن الريل فعلاً مجدول</h3>
+<p>نداء تحقق: <span class="num">GET /{video-id}?fields=status</span> بتوكن الصفحة.</p>
+<div class="expect"><b>ما تتوقعه:</b> داخل <span class="num">publishing_phase</span> تجد <span class="num">publish_status = scheduled</span> و<span class="num">publish_time</span> بالميعاد الذي حددته. وللاطمئنان أكثر: <span class="num">GET /{page-id}/video_reels</span> يعرض الريلز المنشورة على الصفحة.</div></div>
+
+<div class="note"><b>ملاحظة عن الموافقات:</b> طالما التطبيق يستخدمه أشخاص لهم دور عليه (أو دور في البزنس الذي يملكه)، فهو يعمل في وضع التطوير بلا مراجعة. المراجعة (App Review) والتوثيق يصبحان لازمين حين يستخدم التطبيق أشخاص لا دور لهم — أي حين تتحول الأداة إلى خدمة لعملاء.<br>
+<span class="r"><a href="https://developers.facebook.com/docs/development/build-and-test/app-modes/" target="_blank" rel="noopener">App modes</a> · <a href="https://developers.facebook.com/docs/development/release/access-verification/" target="_blank" rel="noopener">Access verification</a></span></div>
+</div>
+<div class="card"><h2>5) الحدود والمخاطر — بصراحة</h2>
+<h3>حدود النشر والجدولة</h3>
+<table><thead><tr><th>الحد</th><th>القيمة</th><th>ماذا يعني عمليًا</th></tr></thead><tbody>
+<tr><td>عدد الريلز المنشورة عبر الـAPI</td><td class="num">30</td><td>في أي 24 ساعة متحركة لكل صفحة. تجاوزها يعيد خطأ تعدّي الحد</td></tr>
+<tr><td>أقصى جدولة مسبقة</td><td class="num">29 يومًا</td><td>ما بعد ذلك يُرفض الطلب</td></tr>
+<tr><td>أدنى مهلة قبل النشر</td><td class="num">10 دقائق</td><td>لا يمكن جدولة ريل بعد دقيقة</td></tr>
+<tr><td>مدة الفيديو</td><td class="num">3–90 ثانية</td><td>وإن نُشر كستوري على الصفحة فلا يتجاوز 60 ثانية</td></tr>
+<tr><td>النسبة والدقة</td><td class="num">9:16 · 1080×1920</td><td>الحد الأدنى 540×960، وإلا رفض المعالجة</td></tr>
+<tr><td>الترميز</td><td class="num">MP4 · H.264 · AAC</td><td>24–60 إطارًا، صوت 48kHz</td></tr>
+</tbody></table>
+<p class="r">المصدر: <a href="https://developers.facebook.com/docs/video-api/guides/reels-publishing/" target="_blank" rel="noopener">Reels Publishing API</a></p>
+
+<h3>أخطاء ستقابلها ومعناها</h3>
+<table><thead><tr><th>الكود</th><th>المعنى</th><th>ما تفعله</th></tr></thead><tbody>
+<tr><td class="num">190</td><td>توكن غير صالح</td><td>أعد توليد التوكن — الحساب غيّر باسورد أو سحب الصلاحية</td></tr>
+<tr><td class="num">200</td><td>صلاحية ناقصة</td><td>راجع الصلاحيات على التطبيق وعلى الصفحة</td></tr>
+<tr><td class="num">613</td><td>تعدّي حد المعدل</td><td>أبطئ النداءات وأعد المحاولة لاحقًا</td></tr>
+<tr><td class="num">32</td><td>حد طلبات الصفحة</td><td>حد أعلى على مستوى الصفحة، لا التطبيق</td></tr>
+<tr><td class="num">368</td><td>العملية اعتُبرت إساءة</td><td>توقف — تكرارها قد يعرّض التطبيق للإيقاف</td></tr>
+<tr><td class="num">100</td><td>باراميتر خاطئ</td><td>راجع اسم الباراميتر ونوعه</td></tr>
+</tbody></table>
+<p class="r"><a href="https://developers.facebook.com/docs/graph-api/reference/page/video_reels/" target="_blank" rel="noopener">مرجع video_reels</a> · <a href="https://developers.facebook.com/docs/graph-api/overview/rate-limiting/" target="_blank" rel="noopener">Rate limiting</a></p>
+
+<div class="danger"><b>الخطر الأول: سكربت يدخل باليوزر والباسورد.</b> ممنوع في شروط ميتا، ويعرّض الحساب لتحقق أمني أو قفل. وميتا تنص على أن الإنفاذ قد يكون آليًا ومباشرًا، وقد يصل إلى إيقاف التطبيق والحساب. الطريق الرسمي (تطبيق + توكن) هو الطريق الآمن الوحيد.</div>
+<div class="warnbox"><b>الخطر الثاني: التوكن يموت في صمت.</b> لو غيّرت باسورد الحساب الذي أنشأ التوكن، أو أزلت التطبيق، ستفشل كل عمليات النشر التالية. الحل: تحقق دوري من التوكن، وتنبيه عند أول خطأ <span class="num">190</span>.</div>
+<div class="warnbox"><b>الخطر الثالث: نسخ الـAPI تتغير.</b> النسخة الحالية <span class="num">v27.0</span>، وميتا تطلق نسخة كل بضعة أشهر وتُهمل القديم. الكود الذي يكتب اسم النسخة صراحةً يحتاج تحديثًا دوريًا.</div>
+<div class="warnbox"><b>الخطر الرابع: فحص الحقوق.</b> كل ريل يخضع لفحص محتوى محمي عند الرفع، وقد يُقيَّد إن احتوى موسيقى أو مشاهد محمية. الفحص متاح عبر <span class="num">copyright_check_information</span> بصلاحية <span class="num">pages_read_engagement</span>.</div>
+<div class="note"><b>وما لا تقوله الوثائق:</b> لا يوجد التزام من ميتا بالنشر في الثانية المحددة تمامًا؛ الوقت المُجدول تقديري والمنصة قد تتأخر دقائق.</div>
+</div>
+
+<div class="card"><h2>6) ما لم أتحقق منه في هذه الصفحة</h2>
+<ul>
+<li><b>باراميترات تحديث الهاتف والموقع والموقع الإلكتروني وساعات العمل:</b> الحقول موثّقة للقراءة، ومسار التحديث موثّق عمومًا بمثال <span class="num">about</span>، لكن قائمة الباراميترات الكاملة في مرجع الصفحة طالت أكثر مما استطعت قراءته كاملًا. مُعلَّمة أعلاه بـ«مرجَّح».</li>
+<li><b>تغيير اسم الصفحة عبر الـAPI:</b> لم أجد بندًا صريحًا يسمح به أو يمنعه في هذه النسخة من المرجع. مُعلَّم بـ«غير مؤكد».</li>
+<li><b>جدولة الريلز من داخل Business Suite:</b> الجدولة الأصلية للمنشورات والستوريز موثّقة رسميًا، أما الريلز فمتاحة في الواجهة فعليًا دون سطر وثيقة صريح وصلت إليه.</li>
+<li><b>إنستجرام ريلز:</b> له مسار مختلف بصلاحية <span class="num">instagram_content_publish</span> وشروط حساب احترافي؛ لم أبحثه هنا لأنه خارج السؤال.</li>
+</ul>
+</div>
+
+<footer>أُعدّت هذه الصفحة بناءً على وثائق ميتا الرسمية · آخر تحقق 2026-12-09 · Graph API v27.0</footer>
+</div></body></html>
