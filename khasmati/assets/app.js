@@ -3,6 +3,7 @@
   'use strict';
   var DATA_URL = window.KH_DATA || 'data/coupons.json';
   var WEB = window.KH_WEB_SEARCH || {};
+  var CSE = window.KH_CSE || {};
   var DATA = null, loading = null, INDEX = null;
 
   /* ---------------- تطبيع عربي ---------------- */
@@ -242,10 +243,37 @@
   }
 
   /* ---------------- البحث في الويب ---------------- */
+  function cseReady() { return !!(CSE.enabled && CSE.cx); }
+
   function webConfigured() {
+    if (cseReady()) return true;
     var p = WEB.provider || 'google';
     if (p === 'brave') return !!(WEB.brave && WEB.brave.key && WEB.brave.endpoint);
     return !!(WEB.google && WEB.google.cx && WEB.google.key);
+  }
+
+  /* محرك بحث جوجل المخصص (Element — بدون مفتاح API) */
+  function cseElement() {
+    try {
+      return (window.google && google.search && google.search.cse && google.search.cse.element)
+        ? google.search.cse.element.getElement('khasmati') : null;
+    } catch (e) { return null; }
+  }
+
+  function mountCSE() {
+    var host = document.getElementById('cse-slot');
+    if (!host || !cseReady()) return;
+    if (document.getElementById('cse-js')) return;
+    var s = document.createElement('script');
+    s.id = 'cse-js';
+    s.async = true;
+    s.src = 'https://cse.google.com/cse.js?cx=' + encodeURIComponent(CSE.cx) + (CSE.hl ? '&hl=' + CSE.hl : '');
+    document.head.appendChild(s);
+  }
+
+  function cseQueryParam() {
+    var m = location.search.match(/[?&]wq=([^&]*)/);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
   }
 
   var ENGINES = {
@@ -297,13 +325,18 @@
       return;
     }
     var p = WEB.provider || 'google';
+    var onCSE = cseReady();
     host.innerHTML = '<form class="web-form" id="web-form"><div class="field">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
       '<input name="wq" placeholder="ابحث في الويب (جوجل)…" autocomplete="off"></div>' +
       '<button class="btn btn-primary" type="submit">ابحث</button></form>' +
-      '<div class="web-note">النتائج من ' + (p === 'brave' ? 'Brave Search' : 'Google Programmable Search') + ' داخل قائمة مواقع مختارة. ' +
-      (p === 'google' ? 'العلامة والإعلانات (إن وجدت) تخص جوجل.' : '') + '</div>' +
+      '<div class="web-note" id="cse-note">' + (onCSE
+        ? 'النتائج من Google Programmable Search جوه الصفحة، ومحصورة في مواقع المتاجر اللي عندنا (مش الويب كله — جوجل أوقفت البحث الشامل للمحركات الجديدة). العلامة والإعلانات (إن وجدت) تخص جوجل.'
+        : 'النتائج من ' + (p === 'brave' ? 'Brave Search' : 'Google Programmable Search') + ' داخل قائمة مواقع مختارة.') +
+      '</div>' +
+      '<div id="cse-slot"' + (onCSE ? ' class="gcse-searchresults-only" data-queryParameterName="wq" data-gname="khasmati"' : '') + '></div>' +
       '<div id="web-results"></div>';
+    if (onCSE) mountCSE();
     document.getElementById('web-form').addEventListener('submit', function (e) {
       e.preventDefault();
       var q = this.querySelector('input[name=wq]').value.trim();
@@ -312,6 +345,40 @@
   }
 
   function webSearch(q) {
+    if (cseReady()) {
+      location.search = '?wq=' + encodeURIComponent(q);
+      return;
+    }
+    var el = cseElement();
+    if (!el && cseReady()) {
+      var wr0 = document.getElementById('web-results');
+      if (wr0) wr0.innerHTML = '<div class="web-loading">بنجهّز محرك البحث…</div>';
+      var tries = 0;
+      var iv = setInterval(function () {
+        var e2 = cseElement();
+        if (e2) {
+          clearInterval(iv);
+          if (wr0) wr0.innerHTML = '';
+          e2.execute(q);
+          /* محرك جوجل ممكن يستقبل الأمر قبل ما يجهّز حاويته — إعادة المحاولة مرة أو مرتين */
+          var rt = 0;
+          var rv = setInterval(function () {
+            var got = document.querySelector('#cse-slot .gsc-results, #cse-slot .gsc-webResult, #cse-slot .gsc-result, #cse-slot .gs-title');
+            if (got || ++rt > 3) { clearInterval(rv); if (!got) { try { e2.execute(q); } catch (e) {} } }
+          }, 1200);
+        } else if (++tries > 25) {
+          clearInterval(iv);
+          if (wr0) wr0.innerHTML = '<div class="empty"><b>محرك البحث لسه بيحمّل</b><p>جرّب تاني بعد لحظة أو حدّث الصفحة.</p></div>';
+        }
+      }, 300);
+      return;
+    }
+    if (el) {
+      var wr = document.getElementById('web-results');
+      if (wr) wr.innerHTML = '';
+      el.execute(q);
+      return;
+    }
     var out = document.getElementById('web-results');
     out.innerHTML = '<div class="web-loading">بيدور…</div>';
     var p = WEB.provider || 'google';
@@ -391,6 +458,14 @@
     var params = new URLSearchParams(location.search);
     var q = params.get('q') || '';
     if (q) inputs.forEach(function (i) { i.value = q; });
+    /* لو جاي من بحث الويب ?wq= — افتح تبويب الويب واملا الخانة */
+    var wq = params.get('wq') || '';
+    if (wq) {
+      var tw = document.querySelector('.tab[data-tab="web"]');
+      if (tw) tw.click();
+      var wi = document.querySelector('input[name="wq"]');
+      if (wi) wi.value = wq;
+    }
 
     if (document.getElementById('results')) {
       render(q);
