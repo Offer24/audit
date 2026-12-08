@@ -223,7 +223,7 @@ html.v13-on .v5-grade{display:none}
 .v13-station{position:relative;padding:30px 0 34px;border-top:1px solid var(--v13-line)}
 .v13-station:nth-of-type(even){background:rgba(255,255,255,.55)}
 .v13-station .num{position:absolute;inset-inline-end:-8px;top:6px;font-size:96px;font-weight:800;color:rgba(11,59,60,.07);line-height:1;letter-spacing:-4px;pointer-events:none}
-.v13-station .kick{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.18em;color:var(--v13-copper);font-weight:700;margin:0 0 8px}
+.v13-station .kick{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.18em;color:var(--v13-copper);font-weight:700;margin:0 0 8px}
 .v13-station .kick:before{content:"";width:26px;height:2px;background:var(--v13-copper);display:inline-block}
 .v13-station>h2{border:0!important;font-size:23px!important;color:var(--v13-deep)!important;padding:0!important;margin:0 0 10px!important;display:block!important}
 .v13-station>.lead{font-size:14.5px!important;color:#5d5449!important;max-width:74ch}
@@ -348,15 +348,13 @@ html.v13-on .v5-grade{display:none}
   if(stats){ [].slice.call(stats.children).forEach(function(c){ tiles.push(c); }); }
   var dec=document.createElement('div'); dec.className='v13-decide';
   var picked=tiles.slice(0,3);
-  if(!picked.length && hero){
-    var big=hero.querySelector('.big,.score,.num');
-    picked=[];
-  }
   picked.forEach(function(t,i){
-    var lab=t.querySelector('.lab,.k'), val=t.querySelector('.val,.v,.n');
+    var txt=(t.textContent||'').replace(/\s+/g,' ').trim();
+    var mv=txt.match(/([\d.,]+)/);
+    var val=mv?mv[1]:'—';
+    var lab=txt.replace(val,'').trim()||('مؤشر '+(i+1));
     var d=document.createElement('div'); d.className='v13-tile'+(i===0?' hot':'');
-    d.innerHTML='<p class="k">'+(lab?lab.textContent.trim():'مؤشر '+(i+1))+'</p>'+
-                '<p class="v">'+(val?val.textContent.trim():'—')+'</p>';
+    d.innerHTML='<p class="k">'+lab.slice(0,28)+'</p><p class="v">'+val+'</p>';
     dec.appendChild(d);
   });
   if(!dec.children.length){
@@ -364,6 +362,7 @@ html.v13-on .v5-grade{display:none}
     if(g){ var d2=document.createElement('div'); d2.className='v13-tile hot';
       d2.innerHTML='<p class="k">التقدير</p><p class="v">'+g.textContent.trim().slice(0,40)+'</p>'; dec.appendChild(d2); }
   }
+  if(dec.children.length && stats){ stats.style.display='none'; }
   if(dec.children.length){ var h1=wrap.querySelector('.v5-hero'); if(h1&&h1.parentNode===wrap){ wrap.insertBefore(dec,h1.nextSibling); } else { wrap.insertBefore(dec,wrap.firstChild); } }
   // ---- rail
   var rail=document.createElement('nav'); rail.className='v13-rail';
