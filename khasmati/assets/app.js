@@ -124,7 +124,7 @@
       '<div class="coupon-body">' +
         '<div class="coupon-top">' + logo({ bg: c.bgc, fg: c.fgc, letter: c.l }, 'sm') +
           '<a class="nm" href="../stores/' + c.st + '/">' + c.sn + '</a>' +
-          (c.v ? '<span class="verified" style="margin-inline-start:auto">تحقق اليوم</span>' : '<span class="pill tiny" style="margin-inline-start:auto">' + c.tl + '</span>') +
+          (c.v ? '<span class="verified" style="margin-inline-start:auto">من المصدر</span>' : '<span class="pill tiny" style="margin-inline-start:auto">' + c.tl + '</span>') +
         '</div>' +
         '<h3><a href="../coupons/' + c.sl + '/">' + c.t + '</a></h3>' +
         '<div class="coupon-meta"><span class="i">ينتهي ' + c.e + '</span><span class="i">استُخدم ' + c.u2 + ' مرة</span></div>' +
@@ -154,7 +154,7 @@
     load().then(function (d) {
       if (!tokens(q).length) {
         var top = d.coupons.filter(function (c) { return c.v; }).slice(0, 6);
-        box.innerHTML = section('الأكثر تحققًا', 'كوبونات جاهزة الآن', '<div class="grid g3">' + top.map(couponCard).join('') + '</div>', '../coupons/') +
+        box.innerHTML = section('أحدث الأكواد', 'أكواد منشورة في مصادرها', '<div class="grid g3">' + top.map(couponCard).join('') + '</div>', '../coupons/') +
           section('المتاجر', 'متاجر نغطيها', '<div class="grid g4">' + d.stores.slice(0, 8).map(storeTile).join('') + '</div>', '../stores/');
         return;
       }
@@ -317,7 +317,7 @@
       host.innerHTML = '<div class="web-locked">' +
         '<div class="wl-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div>' +
         '<b>البحث في الويب قيد التجهيز</b>' +
-        '<p>إحنا بنربط محرك بحث جوجل المخصص بالموقع دلوقتي، والتبويب ده هيشتغل أول ما الربط يخلص. لحد ساعتها، كل الأكواد المُتحققة موجودة في تبويب «الأكواد» وبتشتغل بالعربي والإنجليزي.</p>' +
+        '<p>إحنا بنربط محرك بحث جوجل المخصص بالموقع دلوقتي، والتبويب ده هيشتغل أول ما الربط يخلص. لحد ساعتها، كل الأكواد المنشورة في المصادر موجودة في تبويب «الأكواد» وبتشتغل بالعربي والإنجليزي.</p>' +
         '<div class="row gap10" style="justify-content:center;flex-wrap:wrap;margin-top:6px">' +
         '<button class="btn btn-primary" data-goto="codes">ابحث في الأكواد الآن</button>' +
         '<a class="btn btn-ghost" href="../stores/">فهرس المتاجر</a></div>' +

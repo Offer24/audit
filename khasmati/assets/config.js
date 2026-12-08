@@ -14,7 +14,7 @@ window.KH_CSE = {
   hl: 'ar',
   // جوجل أوقفت "البحث في الويب بالكامل" للمحركات الجديدة (إيقاف نهائي 1 يناير 2027)،
   // فالمحرك مقيّد بقائمة مواقع المتاجر (حد 50 نطاقًا) — نفس قائمة KH_WEB_SEARCH.sites.
-  sites: ["noon.com","amazon-sa.com","namshi.com","shein.com","extra.com","jarir.com","aliexpress.com","iherb.com","vogacloset.com","centrepoint.com","homebox.com","lulu.com","carrefour.com","othaim.com","danube.com","tamimi.com","saco.com","ace.com","ikea.com","hm.com","zara.com","ounass.com","faces.com","sephora.com","nice-one.com","bath-body-works.com","adidas.com","nike.com","puma.com","sun-sand-sports.com","american-eagle.com","gap.com","mumzworld.com","toys-r-us.com","booking.com","agoda.com","almosafer.com","flyin.com","talabat.com","hungerstation.com","jahez.com","careem.com","nana.com","ninja.com","decathlon.com","crocs.com","skechers.com","samsung.com","xiaomi.com","huawei.com"]
+  sites: ["6thstreet-sa.com","aliexpress-ae.com","aliexpress-bh.com","aliexpress-kw.com","aliexpress-om.com","aliexpress-qa.com","amazon-sa.com","iherb-ae.com","iherb-bh.com","iherb-sa.com","mumzworld-ae.com","mumzworld-bh.com","mumzworld-kw.com","mumzworld-om.com","mumzworld-qa.com","mumzworld-sa.com","namshi-sa.com","noon-ae.com","noon-sa.com","shein-sa.com","extra-sa.com","jarir-sa.com","vogacloset.com"]
 };
 window.KH_WEB_SEARCH = {
   provider: 'google',
@@ -22,5 +22,5 @@ window.KH_WEB_SEARCH = {
   brave: { key: '', endpoint: '' },
   maxResults: 10,
   // النطاقات المسموح بها داخل محرك البحث المخصّص (حد الخطة المجانية 50)
-  sites: ["noon.com","amazon-sa.com","namshi.com","shein.com","extra.com","jarir.com","aliexpress.com","iherb.com","vogacloset.com","centrepoint.com","homebox.com","lulu.com","carrefour.com","othaim.com","danube.com","tamimi.com","saco.com","ace.com","ikea.com","hm.com","zara.com","ounass.com","faces.com","sephora.com","nice-one.com","bath-body-works.com","adidas.com","nike.com","puma.com","sun-sand-sports.com","american-eagle.com","gap.com","mumzworld.com","toys-r-us.com","booking.com","agoda.com","almosafer.com","flyin.com","talabat.com","hungerstation.com","jahez.com","careem.com","nana.com","ninja.com","decathlon.com","crocs.com","skechers.com","samsung.com","xiaomi.com","huawei.com"]
+  sites: ["6thstreet-sa.com","aliexpress-ae.com","aliexpress-bh.com","aliexpress-kw.com","aliexpress-om.com","aliexpress-qa.com","amazon-sa.com","iherb-ae.com","iherb-bh.com","iherb-sa.com","mumzworld-ae.com","mumzworld-bh.com","mumzworld-kw.com","mumzworld-om.com","mumzworld-qa.com","mumzworld-sa.com","namshi-sa.com","noon-ae.com","noon-sa.com","shein-sa.com","extra-sa.com","jarir-sa.com","vogacloset.com"]
 };
