@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /audit/gulfbase/samples/
-
-Sitemap: https://offer24.github.io/audit/gulfbase/sitemap.xml
