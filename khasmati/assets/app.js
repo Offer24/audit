@@ -160,7 +160,7 @@
       }
       var r = search(q);
       var head = '<div class="sbar"><div class="count">نتائج «<b>' + esc(q) + '</b>»: ' +
-        r.coupon.length + ' كوبونًا • ' + r.product.length + ' منتجًا • ' + r.store.length + ' متجرًا</div></div>';
+        r.coupon.length + ' كوبونًا' + (r.product.length ? ' • ' + r.product.length + ' منتجًا' : '') + ' • ' + r.store.length + ' متجرًا</div></div>';
       if (r.corrected.length) {
         head += '<div class="typo-note">تم البحث أيضًا عن: ' + r.corrected.map(function (p) {
           return '<a href="?q=' + encodeURIComponent(p[1]) + '">' + esc(p[1]) + '</a>';
@@ -473,6 +473,15 @@
 
     if (document.getElementById('results')) {
       render(q);
+      /* كل خانات البحث في الصفحة تفلتر (الهيدر + الهيرو) */
+      inputs.forEach(function (i2) {
+        if (i2 === input) return;
+        var t2;
+        i2.addEventListener('input', function () {
+          clearTimeout(t2);
+          t2 = setTimeout(function () { render(i2.value); }, 140);
+        });
+      });
       if (input) {
         var field = input.parentNode;
         if (getComputedStyle(field).position === 'static') field.style.position = 'relative';
