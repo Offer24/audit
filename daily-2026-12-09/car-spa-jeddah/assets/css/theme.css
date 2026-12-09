@@ -1,0 +1,49 @@
+/* t56 شريط علوي وجدول أسعار */
+:root{--font-head:"Almarai","Cairo",sans-serif;--font-body:"Tajawal",sans-serif;--ink:#1b1a18;--bg:#fdfcfa;--acc:#7a4a2b;--soft:#f4efe8;--line:#e5ded4;--muted:#6c645b;--hdr-bg:#fdfcfa;--mark-bg:#f1e9de;--mark-r:6px;--btn-r:6px;--rad:8px;--foot-bg:#221e19;--foot-ink:#efe8dc;--foot-head:#b3a794;--on-acc:#fff}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.18;letter-spacing:-.4px;margin:10px 0 12px}
+h2{font-size:clamp(20px,2.4vw,27px);margin:0 0 14px}
+.bl-bar{background:var(--foot-bg);color:var(--foot-ink);font-size:12.5px}
+.bl-barin{display:flex;flex-wrap:wrap;gap:6px 20px;padding:8px 0;align-items:center}
+.bl-barin span:last-child{margin-inline-start:auto}
+.bl-head{padding:26px 0 6px}
+.bl-head .container{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:28px;align-items:center}
+.bl-hero figure{margin:0}
+.bl-hero img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--rad);border:1px solid var(--line)}
+.bl-menu{padding:14px 0 0}
+.bl-menu .container{display:grid;grid-template-columns:104px minmax(0,1fr);gap:22px;align-items:start}
+.bl-rail{display:grid;gap:10px}
+.bl-rail figure{margin:0}
+.bl-rail img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.bl-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.bl-table th{text-align:right;font-size:11.5px;letter-spacing:.6px;color:var(--muted);border-bottom:2px solid var(--ink);padding:0 0 8px}
+.bl-table td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.bl-table td.nm{font-weight:800;width:32%}
+.bl-table td.ds{color:var(--muted);font-size:13px}
+.bl-table td.pr{font-weight:800;color:var(--acc);white-space:nowrap;width:96px}
+.bl-table td.pr small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.bl-add{font-size:12px;padding:6px 10px;border:1px solid var(--acc);color:var(--acc);border-radius:6px}
+.bl-feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:30px 0 0}
+.bl-feats>li{list-style:none;border-top:2px solid var(--acc);padding-top:10px}
+.bl-feats b{display:block;font-size:15.5px;margin-bottom:4px}
+.bl-feats p{margin:0;font-size:13px;color:var(--muted)}
+.bl-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bl-gal figure{margin:0}
+.bl-gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.bl-h2{margin:34px 0 16px}
+@media(max-width:800px){.bl-head .container{grid-template-columns:1fr}.bl-menu .container{grid-template-columns:1fr}.bl-rail{grid-template-columns:repeat(4,1fr);grid-auto-flow:column}.bl-feats{grid-template-columns:1fr 1fr}.bl-table td.nm{width:auto}.bl-table td.pr{width:80px}}
+.contact-band{background:var(--foot-bg);color:var(--foot-ink);padding:26px 0}
+.contact-band h2{color:inherit;font-size:clamp(20px,2.6vw,28px);margin:0 0 4px}
+.contact-band .addr{font-size:13px;opacity:.85}
+.contact-band .tel{font-weight:800;font-size:22px}
+.cart-panel{inset-block:0;inset-inline-start:0;width:min(430px,92vw);transform:translateX(100%)}
+.cart-panel.on{transform:translateX(0)}
+.skip{position:absolute!important;left:auto!important;inset-inline-start:0!important;top:0!important;transform:translateY(-300%)!important}
+.skip:focus{transform:none!important}
+.cart-panel:not(.on),.cart-drawer:not(.open):not(.on):not(.sheet-up):not(.cart-full){display:none!important}
+.wa-float{position:fixed!important}
+.split>*{min-width:0}
+@media(max-width:900px){.main-nav{position:fixed;inset-block-start:64px;inset-inline:0;background:var(--hdr-bg);flex-direction:column;gap:0;padding:8px 6vw 18px;border-bottom:1px solid var(--line);display:none;z-index:59}.main-nav.open{display:flex}.main-nav a{padding:13px 10px;border-radius:0;border-bottom:1px solid var(--line)}.two{grid-template-columns:1fr}.split{grid-template-columns:minmax(0,1fr)!important}}
+@media(min-width:721px) and (max-width:900px){.menu-toggle{display:grid}}
+
+/* site palette: hue 195 from activity+signage */
+:root{--ink:#0f2229;--bg:#eff6f8;--acc:#2e728a;--soft:#d6e9f0;--line:#c6d7dd;--muted:#4f6269;--hdr-bg:#fafcfd;--mark-bg:#d6e9f0;--foot-bg:#0e232a;--foot-ink:#dbeaf0;--foot-head:#8eb5c2;--acc2:#4c52f0}
