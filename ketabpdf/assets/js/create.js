@@ -22,7 +22,7 @@
   function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
   var INTRO='هذه مسودة منظّمة أُعدّت تلقائيًا من العنوان الذي أدخلته. تحتوي على هيكل الكتاب وفصوله وأسئلة توجيهية ومساحات للكتابة. لا تتضمن معلومات متخصصة عن الموضوع، فهي إطار تملؤه بمحتواك أو بما تجمعه من مصادر موثوقة.';
   function render(){
-    var m=model(),h='<h2>'+esc(m.T)+'</h2><p class="badge auto">أُعدّ تلقائيًا · مسودة منظّمة</p><p>'+INTRO+'</p><h3>الفهرس</h3><ol>';
+    var m=model(),h='<h2>'+esc(m.T)+'</h2><p class="badge auto">مسودة منظّمة من قوالب الموقع</p><p>'+INTRO+'</p><h3>الفهرس</h3><ol>';
     m.chs.forEach(function(c){h+='<li>'+esc(c)+'</li>'});h+='</ol>';
     m.chs.forEach(function(c,i){h+='<h3>الفصل '+KPDF.ar(i+1)+': '+esc(c)+'</h3><ul>';m.qs.forEach(function(q){h+='<li>'+esc(q)+'</li>'});h+='</ul>'});
     prev.innerHTML=h;
@@ -39,8 +39,8 @@
         m.qs.forEach(function(q){blocks.push({t:'li',text:q})});
         blocks.push({t:'h2',text:'ملاحظاتك'},{t:'ruled',n:12});
       });
-      var bytes=await KPDF.build({base:base,title:m.T,footerText:'كتاب PDF — أُعدّ تلقائيًا',
-        cover:{title:m.T,sub:m.K.sub,note:'مسودة منظّمة أُعدّت تلقائيًا ولا تمثل عملًا لمؤلف'+(m.by?' · إعداد: '+m.by:''),brand:'كتاب PDF'},blocks:blocks});
+      var bytes=await KPDF.build({base:base,title:m.T,footerText:'كتاب PDF — مسودة منظّمة',
+        cover:{title:m.T,sub:m.K.sub,note:'مسودة منظّمة من قوالب الموقع — تملؤها بمحتواك'+(m.by?' · إعداد: '+m.by:''),brand:'كتاب PDF'},blocks:blocks});
       var u=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download='book.pdf';document.body.appendChild(a);a.click();a.remove();
       st.className='status ok';st.textContent='تم إنشاء الكتاب ('+Math.round(bytes.length/1024)+' ك.ب). إن لم يبدأ التنزيل فاضغط الزر مرة أخرى.';
     }catch(e){st.className='status err';st.textContent='تعذّر إنشاء الملف: '+(e&&e.message||e)}
