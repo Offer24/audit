@@ -18,7 +18,7 @@ body{background-image:repeating-linear-gradient(var(--bg),var(--bg) 31px,#eeeade
 .nb-hero .meta span{font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
 .nb-hero .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .nb-photo{margin-top:24px;border:1px solid var(--line);background:#fff;padding:10px 10px 34px;box-shadow:0 10px 26px rgba(28,36,49,.1);transform:rotate(-.6deg)}
-.nb-photo img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.nb-photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .nb-photo .cap{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
 .nb-sec{padding:34px 0;border-top:1px dashed var(--line)}
 .nb-sec:first-of-type{border-top:0}
@@ -42,7 +42,7 @@ body{background-image:repeating-linear-gradient(var(--bg),var(--bg) 31px,#eeeade
 .polaroids figure:nth-child(3n+1){transform:rotate(-1.2deg)}
 .polaroids figure:nth-child(3n+2){transform:rotate(.9deg)}
 .polaroids figure:nth-child(3n){transform:rotate(-.4deg)}
-.polaroids img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.polaroids img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .polaroids figcaption{font-size:11px;color:var(--muted);margin-top:6px;text-align:center}
 .hf{display:grid;grid-template-columns:1fr 1.35fr;gap:22px}
 .hf>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}

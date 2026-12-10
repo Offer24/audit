@@ -27,7 +27,7 @@
 .svc-card h3{font-size:17px;margin:8px 0 6px}
 .svc-card p{font-size:13.8px;color:#475569;margin:0}
 .prod-card{width:min(260px,74vw);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.prod-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.prod-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .prod-card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .prod-card h3{font-size:15.5px;margin:0}
 .prod-card .desc{font-size:13px;color:#64748b;margin:0;flex:1}
@@ -36,7 +36,7 @@
 .prod-card .p small{font-weight:600;color:var(--muted);font-size:11px}
 .prod-card .add{border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700}
 .gallery-rail .shot{width:min(420px,86vw);border-radius:14px;overflow:hidden;cursor:zoom-in}
-.gallery-rail img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.gallery-rail img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:34px 0}
 .panel{border:1px solid var(--line);border-radius:16px;padding:22px}
 .panel h3{font-size:17px;margin-bottom:12px}

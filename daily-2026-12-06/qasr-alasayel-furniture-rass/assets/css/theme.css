@@ -9,7 +9,7 @@ h2{font-size:clamp(21px,2.6vw,29px);margin:0 0 18px}
 .np-card dl{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin:14px 0 0;font-size:13.5px}
 .np-card dt{color:var(--muted)}.np-card dd{margin:0;font-weight:600}
 .np-open{color:#1c6b3a}.np-open-warn{color:#9a3b12}
-.np-strip{margin:26px 0 0}.np-strip figure{margin:0}.np-strip img{width:100%;aspect-ratio:21/8;object-fit:cover}
+.np-strip{margin:26px 0 0}.np-strip figure{margin:0}.np-strip img{width:100%;height:auto;aspect-ratio:21/8;object-fit:cover}
 .np-h2{display:flex;align-items:center;gap:14px;font-weight:800}
 .np-h2:after{content:"";flex:1;height:1px;background:var(--line)}
 .np-list{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}

@@ -3,7 +3,7 @@
 h1{font-size:clamp(30px,5.6vw,60px);line-height:1.15;font-weight:800;margin:8px 0 12px}
 h2{font-size:clamp(20px,2.5vw,28px);margin:0}
 .sh-hero{position:relative;color:#fff;padding:0}
-.sh-hero img{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;filter:saturate(.95)}
+.sh-hero img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;display:block;filter:saturate(.95)}
 .sh-over{position:absolute;inset:auto 0 0 0;padding:26px 0 30px;background:linear-gradient(to top,rgba(8,20,16,.94) 0%,rgba(8,20,16,.62) 42%,rgba(8,20,16,.12) 100%)}
 .sh-over h1,.sh-over .deck,.sh-over .rate{color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6)}
 .sh-over .deck{max-width:52ch}
@@ -20,7 +20,7 @@ h2{font-size:clamp(20px,2.5vw,28px);margin:0}
 .sh-feats li{background:var(--soft);border-radius:10px;padding:14px 16px}
 .sh-feats b{display:block;font-size:16px;margin-bottom:4px}.sh-feats span{font-size:13.5px;color:var(--muted)}
 .sh-gal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.sh-gal figure{margin:0}.sh-gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.sh-gal figure{margin:0}.sh-gal img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px}
 .sh-gal figure:first-child{grid-column:span 2;grid-row:span 2}.sh-gal figure:first-child img{aspect-ratio:1}
 @media(max-width:800px){.sh-hero img{aspect-ratio:4/3}.sh-sheet{padding:18px 16px 22px;margin-top:18px}.sh-feats{grid-template-columns:1fr}.sh-gal{grid-template-columns:1fr 1fr}.sh-gal figure:first-child{grid-column:span 2;grid-row:span 1}}
 

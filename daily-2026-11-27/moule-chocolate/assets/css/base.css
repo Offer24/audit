@@ -1,6 +1,6 @@
 /* base.css — functional layer (cart drawer, lightbox, toast). Visuals live in theme CSS. */
 *{margin:0;padding:0;box-sizing:border-box}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{text-decoration:none;color:inherit}
 body{font-family:'Tajawal',Tahoma,sans-serif;line-height:1.7}
 .container{width:min(1180px,92%);margin-inline:auto}

@@ -6,7 +6,7 @@ h2{font-size:clamp(20px,2.4vw,27px);margin:0 0 14px}
 .tl-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:28px;align-items:center}
 .tl-photo{position:relative}
 .tl-photo figure{margin:0;border-radius:var(--rad);overflow:hidden}
-.tl-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.tl-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .tl-badge{position:absolute;inset-block-start:12px;inset-inline-start:12px;background:#fff;border-radius:99px;padding:6px 13px;font-size:12.5px;font-weight:800;color:var(--acc);box-shadow:0 4px 14px rgba(0,0,0,.14)}
 .tl-steps{list-style:none;margin:0;padding:0;position:relative}
 .tl-steps::before{content:"";position:absolute;inset-block:6px;inset-inline-start:13px;width:2px;background:var(--line)}
@@ -24,7 +24,7 @@ h2{font-size:clamp(20px,2.4vw,27px);margin:0 0 14px}
 .tl-add{grid-column:1/-1;justify-self:start;font-size:12px;padding:6px 13px;border-radius:99px;border:1px solid var(--acc);color:var(--acc);background:none}
 .tl-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
 .tl-gal figure{margin:0;border-radius:10px;overflow:hidden}
-.tl-gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.tl-gal img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .tl-feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tl-feats li{list-style:none;padding:14px 16px;border-radius:var(--rad);background:var(--soft)}
 .tl-feats b{display:block;font-size:15px;margin-bottom:4px}

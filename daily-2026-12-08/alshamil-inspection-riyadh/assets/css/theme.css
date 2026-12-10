@@ -19,7 +19,7 @@ h2{font-size:clamp(20px,2.4vw,27px);margin:0 0 14px}
 .fc-feats li{border-top:3px solid var(--acc);padding-top:12px}
 .fc-feats b{display:block;font-size:16px;margin-bottom:4px}.fc-feats p{margin:0;font-size:13.5px;color:var(--muted)}
 .fc-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.fc-strip figure{margin:0}.fc-strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.fc-strip figure{margin:0}.fc-strip img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
 @media(max-width:800px){.fc-grid{grid-template-columns:1fr}.fc-feats{grid-template-columns:1fr}.fc-cardbox{margin-top:-56px}.fc-hero>img{height:44vh}.fc-strip{grid-template-columns:1fr 1fr}.fc-strip img{aspect-ratio:1/1}}
 .contact-band{background:var(--foot-bg);color:var(--foot-ink);padding:26px 0}
 .contact-band h2{color:inherit;font-size:clamp(20px,2.6vw,28px);margin:0 0 4px}
