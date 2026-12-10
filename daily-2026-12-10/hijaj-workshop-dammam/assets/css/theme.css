@@ -25,7 +25,7 @@ h2{font-size:clamp(20px,2.4vw,27px);margin:0 0 14px}
 .ac-feats span{font-size:12.5px;color:var(--muted)}
 .ac-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
 .ac-gal figure{margin:0;border-radius:10px;overflow:hidden}
-.ac-gal img{width:100%;aspect-ratio:1;object-fit:cover}
+.ac-gal img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .ac-sec{padding:32px 0 0}
 @media(max-width:800px){.ac-hero .container{grid-template-columns:1fr}.ac-band{height:auto;flex-direction:column;gap:8px}.ac-pan{height:92px;flex:0 0 auto;transition:height .3s}.ac-pan.on{height:190px}.ac-list{columns:1}.ac-feats{grid-template-columns:1fr 1fr}.ac-gal{grid-template-columns:1fr 1fr}}
 .contact-band{background:var(--foot-bg);color:var(--foot-ink);padding:26px 0}
