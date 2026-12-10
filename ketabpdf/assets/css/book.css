@@ -21,12 +21,12 @@
 .rd-head{margin:10px 0 26px;border-bottom:1px solid #e0d6bd;padding-bottom:18px}
 .rd-head h1{font-family:BAmiri;font-weight:700;font-size:40px;margin:0 0 6px;color:#1c2b2a}
 .rd-sub{font-family:BAmiri;font-size:19px;color:#3d4a48;margin:0 0 16px}
-.bk-reader{display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:start}
+.bk-reader{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
 .bk-reader .toc{position:sticky;top:18px;font-size:14px;line-height:1.9;background:#faf7f0;padding:14px;border-radius:4px}
 .bk-reader .toc b{display:block;font-family:BKufi;font-size:12px;letter-spacing:1px;color:#8a6a2f;margin-bottom:8px}
 .bk-reader .toc a{display:block;color:#2a3a38;text-decoration:none;padding:3px 0;border-bottom:1px solid #efe7d6}
 .bk-reader .toc a:hover{color:#8a6a2f}
-.bk-text{font-family:BAmiri;font-size:19px;line-height:2;color:#1c2b2a;max-width:760px}
+.bk-text{font-family:BAmiri;font-size:19px;line-height:2;color:#1c2b2a;max-width:760px;min-width:0;overflow-wrap:anywhere}
 .bk-text p{text-indent:0;margin:0 0 14px;text-align:justify}
 .bk-text p+p{text-indent:22px}
 .bk-text h2.ch-h{font-family:BAmiri;font-weight:700;font-size:30px;line-height:1.45;margin:6px 0 10px}
@@ -54,7 +54,8 @@
 .bk-text .src{color:#7d7768;font-size:13px}
 .bk-text .tbl{margin:26px 0;overflow-x:auto}
 .bk-text .tbl .cap{font-size:15px;color:#3d4a48;margin-bottom:8px}
-.bk-text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.8;min-width:520px}
+.bk-text table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.8;min-width:0}
+.bk-text .tbl{max-width:100%;overflow-x:auto}
 .bk-text th{text-align:right;font-weight:700;border-top:2px solid #1c2b2a;border-bottom:1px solid #1c2b2a;padding:8px}
 .bk-text td{text-align:right;border-bottom:1px solid #e8dfc9;padding:8px;vertical-align:top}
 .bk-text tr:last-child td{border-bottom:2px solid #1c2b2a}
@@ -94,3 +95,5 @@
  .bk-text h2.ch-h{font-size:25px}
  .bk-text .pull p{font-size:20px}
 }
+
+.ext-src{font-size:15px;color:#4a5a57;border-top:1px solid #e8dfc9;padding-top:14px;margin-top:8px}
