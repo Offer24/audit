@@ -162,7 +162,12 @@ async function downloadImage(url, id) {
         if (!res.ok) return null;
         const buf = Buffer.from(await res.arrayBuffer());
         if (buf.length < 1000) return null;
-        return { path: `${DIR}/img/${id}.jpg`, content: buf };
+        let ext = "jpg";
+        try {
+            const m = /\.(webp|png|jpe?g|gif)(?:$|\?)/i.exec(new URL(url).pathname);
+            if (m) ext = m[1].toLowerCase().replace("jpeg", "jpg");
+        } catch { /* keep jpg */ }
+        return { path: `${DIR}/img/${id}.${ext}`, content: buf };
     } catch {
         return null;
     }
@@ -227,7 +232,6 @@ async function main() {
             for (const s of snapshot) {
                 const existing = byId.get(s.id);
                 if (!existing) {
-                    const imagePath = `${DIR}/img/${s.id}.jpg`;
                     const img = await downloadImage(s.image, s.id);
                     if (img) changed.push(img);
                     else summary.imageFailures.push(s.id);
@@ -237,7 +241,7 @@ async function main() {
                         category: guessCategory(s.name),
                         price: s.price,
                         url: s.url,
-                        image: img ? imagePath : "",
+                        image: img ? img.path : "",
                         available: true,
                         added: today,
                     });
