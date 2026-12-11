@@ -277,6 +277,10 @@ a{color:inherit;text-decoration:none}
   transition:transform .12s ease,color .16s ease,border-color .16s ease;
 }
 .sound-btn svg{width:24px;height:24px}
+/* حالة الصوت: نتحكم فيها بالكلاس (سمة hidden مش بتشتغل على عناصر SVG) */
+.sound-btn .i-sound{display:none}
+.sound-btn.on .i-sound{display:block}
+.sound-btn.on .i-muted{display:none}
 .sound-btn.on{color:var(--accent);border-color:rgba(255,255,255,.5)}
 .sound-btn:active{transform:scale(.92)}
 
