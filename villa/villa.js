@@ -286,9 +286,15 @@ export function buildVilla(THREE, M, opts = {}) {
   hotspot('chandelier', chand, 0.35);
   place(F.artwork, 9.86, 4.6, -Math.PI / 2, 1.95).scale.setScalar(0.5);
 
+  // dining: oak slat feature wall on the north side
+  box(M.oak, 4.6, 3.0, 0.07, 8.0, 1.5, 0.16);
+  for (let i = 0; i < 22; i++) box(M.darkStone, 0.03, 2.9, 0.02, 5.8 + i * 0.2, 1.5, 0.21);
+
   /* kitchen */
   const islandG = place(F.kitchenIsland, 8, -3.2, 0);
   hotspot('kitchen', islandG);
+  // marble splashback
+  box(M.marble, 4.0, 1.35, 0.05, 8, 1.62, -7.42);
   // back counter + tall units
   box(M.walnut, 4, 0.9, 0.65, 8, 0.45, -7.55);
   box(M.marble, 4.05, 0.06, 0.68, 8, 0.93, -7.55);
@@ -310,6 +316,9 @@ export function buildVilla(THREE, M, opts = {}) {
   obstacles.push({ x1: 6, x2: 10, z1: -8, z2: -7.2 });
 
   /* bedroom */
+  // upholstered panel behind the bed
+  box(M.linen, 4.2, 2.6, 0.06, -8, 1.3, 0.16);
+  for (let i = 0; i < 7; i++) box(M.fabricDeep, 0.02, 2.5, 0.02, -9.8 + i * 0.6, 1.3, 0.2);
   const bedG = place(F.bed, -8, 5.2, 0);
   hotspot('bed', bedG);
   const wardG = place(F.wardrobe, -8, 7.6, Math.PI);
@@ -358,6 +367,18 @@ export function buildVilla(THREE, M, opts = {}) {
   sea.rotation.x = -Math.PI / 2;
   sea.position.set(0, -0.35, 120);
   add(sea);
+
+  // night backdrop outside every opening, so the glass reads as glass
+  const nightBackdrop = (x, y, z, w, h, ry) => {
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), M.nightView);
+    p.position.set(x, y, z);
+    p.rotation.y = ry;
+    add(p);
+  };
+  nightBackdrop(0, 6, 46, 90, 26, Math.PI);
+  nightBackdrop(46, 6, 0, 90, 26, -Math.PI / 2);
+  nightBackdrop(-46, 6, 0, 90, 26, Math.PI / 2);
+  nightBackdrop(0, 6, -46, 90, 26, 0);
 
   // sky dome
   const sky = new THREE.Mesh(

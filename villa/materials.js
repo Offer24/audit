@@ -253,6 +253,57 @@ function limestoneCanvas({ size = 1024, seed = 71 } = {}) {
   return c;
 }
 
+/* ---------- night view seen through the glass ---------- */
+function nightViewCanvas({ w = 1024, h = 512, seed = 91 } = {}) {
+  const c = makeCanvas(w, h);
+  const ctx = c.getContext('2d');
+  const R = rnd(seed);
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0.0, '#0b1526');
+  g.addColorStop(0.42, '#22304a');
+  g.addColorStop(0.62, '#6b5a55');
+  g.addColorStop(0.70, '#c98d63');
+  g.addColorStop(0.76, '#3a3129');
+  g.addColorStop(1.0, '#15120f');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  // distant hills
+  ctx.fillStyle = '#20241f';
+  ctx.beginPath();
+  ctx.moveTo(0, h * 0.70);
+  for (let x = 0; x <= w; x += 40) {
+    ctx.lineTo(x, h * 0.70 - Math.sin(x * 0.006) * 14 - R() * 8);
+  }
+  ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+  // tree silhouettes
+  for (let i = 0; i < 26; i++) {
+    const x = R() * w, base = h * (0.72 + R() * 0.05), th = 30 + R() * 70;
+    ctx.strokeStyle = '#14170f'; ctx.lineWidth = 3 + R() * 3;
+    ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x, base - th); ctx.stroke();
+    ctx.fillStyle = '#1b2116';
+    for (let k = 0; k < 5; k++) {
+      ctx.beginPath();
+      ctx.ellipse(x + (R() - 0.5) * 26, base - th + (R() - 0.5) * 26, 12 + R() * 16, 8 + R() * 12, R() * 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  // warm garden lights
+  for (let i = 0; i < 26; i++) {
+    const x = R() * w, y = h * (0.74 + R() * 0.2);
+    const rg = ctx.createRadialGradient(x, y, 0, x, y, 10 + R() * 16);
+    rg.addColorStop(0, 'rgba(255,206,150,0.95)');
+    rg.addColorStop(1, 'rgba(255,180,110,0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath(); ctx.arc(x, y, 26, 0, Math.PI * 2); ctx.fill();
+  }
+  // pool glow
+  const pg = ctx.createLinearGradient(0, h * 0.86, 0, h);
+  pg.addColorStop(0, 'rgba(120,200,205,0.55)');
+  pg.addColorStop(1, 'rgba(40,90,105,0.1)');
+  ctx.fillStyle = pg;
+  ctx.fillRect(w * 0.2, h * 0.86, w * 0.6, h * 0.14);
+  return c;
+}
+
 /* ---------- sky (equirectangular) ---------- */
 function skyCanvas({ w = 1024, h = 512 } = {}) {
   const c = makeCanvas(w, h);
@@ -315,6 +366,7 @@ export function buildMaterials(quality = 'high') {
   const artMap = tex(artCanvas(), { repeat: [1, 1] });
   const limestoneMap = tex(limestoneCanvas({ size: S }), { repeat: [2, 1] });
   const skyTex = tex(skyCanvas(), { repeat: [1, 1] });
+  const nightTex = tex(nightViewCanvas(), { repeat: [1, 1] });
   skyTex.mapping = THREE.EquirectangularReflectionMapping;
   skyTex.wrapS = THREE.RepeatWrapping;
 
@@ -353,5 +405,6 @@ export function buildMaterials(quality = 'high') {
     mirror: new THREE.MeshStandardMaterial({ color: 0xdfe6e8, roughness: 0.05, metalness: 0.9, envMapIntensity: 1.2 })
   };
   M.skyTexture = skyTex;
+  M.nightView = new THREE.MeshBasicMaterial({ map: nightTex, toneMapped: false });
   return M;
 }
