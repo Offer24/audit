@@ -1,0 +1,444 @@
+import * as THREE from './three.module.min.js';
+/* Villa Sukoon — architecture, lighting and scene assembly */
+
+import { buildFurniture } from './furniture.js';
+
+const WALL_T = 0.16;
+
+export function buildVilla(THREE, M, opts = {}) {
+  const mobile = !!opts.mobile;
+  const F = buildFurniture(THREE, M);
+  const scene = new THREE.Scene();
+  const colliders = [];
+  const obstacles = [];
+  const hotspots = [];
+  const animated = [];
+
+  /* ---------------- helpers ---------------- */
+  const add = (m) => { scene.add(m); return m; };
+
+  function box(mat, w, h, d, x, y, z, ry = 0) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    m.rotation.y = ry;
+    m.castShadow = true; m.receiveShadow = true;
+    return add(m);
+  }
+
+  function segX(x1, x2, y0, y1, z, mat) {
+    if (x2 - x1 < 1e-3 || y1 - y0 < 1e-3) return;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(x2 - x1, y1 - y0, WALL_T), mat);
+    m.position.set((x1 + x2) / 2, (y0 + y1) / 2, z);
+    m.castShadow = true; m.receiveShadow = true;
+    add(m);
+    if (y0 < 1.2) colliders.push({ ax: x1, az: z, bx: x2, bz: z });
+  }
+
+  function segZ(z1, z2, y0, y1, x, mat) {
+    if (z2 - z1 < 1e-3 || y1 - y0 < 1e-3) return;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(WALL_T, y1 - y0, z2 - z1), mat);
+    m.position.set(x, (y0 + y1) / 2, (z1 + z2) / 2);
+    m.castShadow = true; m.receiveShadow = true;
+    add(m);
+    if (y0 < 1.2) colliders.push({ ax: x, az: z1, bx: x, bz: z2 });
+  }
+
+  function wallX(x1, x2, z, { h = 3.4, y0 = 0, holes = [], mat = M.wall } = {}) {
+    const hs = holes.slice().sort((a, b) => a.x1 - b.x1);
+    let cur = x1;
+    for (const o of hs) {
+      if (o.x1 > cur) segX(cur, o.x1, y0, h, z, mat);
+      if (o.y0 > y0) segX(o.x1, o.x2, y0, o.y0, z, mat);
+      if (o.y1 < h) segX(o.x1, o.x2, o.y1, h, z, mat);
+      cur = o.x2;
+    }
+    if (cur < x2) segX(cur, x2, y0, h, z, mat);
+  }
+
+  function wallZ(z1, z2, x, { h = 3.4, y0 = 0, holes = [], mat = M.wall } = {}) {
+    const hs = holes.slice().sort((a, b) => a.z1 - b.z1);
+    let cur = z1;
+    for (const o of hs) {
+      if (o.z1 > cur) segZ(cur, o.z1, y0, h, x, mat);
+      if (o.y0 > y0) segZ(o.z1, o.z2, y0, o.y0, x, mat);
+      if (o.y1 < h) segZ(o.z1, o.z2, o.y1, h, x, mat);
+      cur = o.z2;
+    }
+    if (cur < z2) segZ(cur, z2, y0, h, x, mat);
+  }
+
+  function floorPlane(x1, x2, z1, z2, y, mat) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(x2 - x1, z2 - z1), mat);
+    m.rotation.x = -Math.PI / 2;
+    m.position.set((x1 + x2) / 2, y, (z1 + z2) / 2);
+    m.receiveShadow = true;
+    return add(m);
+  }
+
+  function ceiling(x1, x2, z1, z2, y, mat = M.ceiling) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(x2 - x1, z2 - z1), mat);
+    m.rotation.x = Math.PI / 2;
+    m.position.set((x1 + x2) / 2, y, (z1 + z2) / 2);
+    return add(m);
+  }
+
+  function glassWallX(x1, x2, z, y1, y2, mullions = true) {
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(x2 - x1, y2 - y1), M.glass);
+    g.position.set((x1 + x2) / 2, (y1 + y2) / 2, z);
+    add(g);
+    if (mullions) {
+      const n = Math.max(1, Math.round((x2 - x1) / 1.55));
+      for (let i = 0; i <= n; i++) {
+        const x = x1 + ((x2 - x1) * i) / n;
+        box(M.darkMetal, 0.05, y2 - y1, 0.07, x, (y1 + y2) / 2, z);
+      }
+      box(M.darkMetal, x2 - x1, 0.06, 0.07, (x1 + x2) / 2, y2, z);
+      box(M.darkMetal, x2 - x1, 0.06, 0.07, (x1 + x2) / 2, y1, z);
+    }
+  }
+
+  function glassWallZ(z1, z2, x, y1, y2) {
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(z2 - z1, y2 - y1), M.glass);
+    g.rotation.y = Math.PI / 2;
+    g.position.set(x, (y1 + y2) / 2, (z1 + z2) / 2);
+    add(g);
+    const n = Math.max(1, Math.round((z2 - z1) / 1.55));
+    for (let i = 0; i <= n; i++) {
+      const z = z1 + ((z2 - z1) * i) / n;
+      box(M.darkMetal, 0.07, y2 - y1, 0.05, x, (y1 + y2) / 2, z);
+    }
+  }
+
+  /* ---------------- floors & ceilings ---------------- */
+  floorPlane(-10, 10, -8, 8, 0, M.floor);
+  // kitchen marble strip
+  const marbleFloor = new THREE.Mesh(new THREE.PlaneGeometry(4, 8), M.marble);
+  marbleFloor.rotation.x = -Math.PI / 2;
+  marbleFloor.position.set(8, 0.006, -4);
+  marbleFloor.receiveShadow = true;
+  add(marbleFloor);
+
+  ceiling(-6, 6, 0, 8, 4.62);
+  ceiling(6, 10, -8, 8, 3.42);
+  ceiling(-6, 6, -8, 0, 3.42);
+  ceiling(-10, -6, 1, 8, 3.22);
+  ceiling(-10, -6, -8, 1, 3.42);
+
+  // ceiling beams in living room (warm walnut) for depth
+  for (let i = 0; i < 4; i++) {
+    box(M.walnut, 12, 0.14, 0.16, 0, 4.55, 0.9 + i * 2.0);
+  }
+
+  /* ---------------- exterior walls ---------------- */
+  // south facade (z = 8)
+  wallX(-10, -6, 8, { h: 3.22, holes: [{ x1: -9.2, x2: -6.8, y0: 0.9, y1: 2.5 }] });
+  wallX(-6, 6, 8, {
+    h: 4.62,
+    holes: [
+      { x1: -6, x2: -1.1, y0: 0.0, y1: 4.1 },
+      { x1: 1.1, x2: 6, y0: 0.0, y1: 4.1 }
+    ]
+  });
+  wallX(6, 10, 8, { h: 3.42, holes: [{ x1: 7.2, x2: 9.4, y0: 0.9, y1: 2.7 }] });
+  glassWallX(-6, -1.1, 8, 0, 4.1);
+  glassWallX(1.1, 6, 8, 0, 4.1);
+
+  // east facade (x = 10)
+  wallZ(-8, 8, 10, {
+    h: 3.42,
+    holes: [
+      { z1: 1.2, z2: 6.8, y0: 0.05, y1: 3.0 },
+      { z1: -6.2, z2: -2.8, y0: 1.1, y1: 2.6 }
+    ]
+  });
+  glassWallZ(1.2, 6.8, 10, 0.05, 3.0);
+
+  // west facade (x = -10)
+  wallZ(1, 8, -10, { h: 3.22, holes: [{ z1: 3, z2: 6.6, y0: 0.5, y1: 2.7 }] });
+  wallZ(-8, 1, -10, { h: 3.42 });
+  glassWallZ(3, 6.6, -10, 0.5, 2.7);
+
+  // north facade (z = -8)
+  wallX(-10, 10, -8, {
+    h: 3.42,
+    holes: [
+      { x1: -5, x2: 4, y0: 2.15, y1: 3.0 },
+      { x1: 6.5, x2: 9, y0: 1.4, y1: 2.6 }
+    ]
+  });
+
+  /* ---------------- interior walls ---------------- */
+  // living | dining-kitchen (x = 6)
+  wallZ(-8, 1.6, 6, { h: 3.42 });
+  wallZ(1.6, 6.4, 6, { h: 4.62, holes: [{ z1: 1.6, z2: 6.4, y0: 0, y1: 3.05 }] });
+  wallZ(6.4, 8, 6, { h: 4.62 });
+
+  // living | gallery (z = 0)
+  wallX(-6, 6, 0, { h: 4.62, holes: [{ x1: -1.5, x2: 1.5, y0: 0, y1: 3.2 }] });
+
+  // living | bedroom (x = -6)
+  wallZ(1, 8, -6, { h: 4.62, holes: [{ z1: 5.0, z2: 6.1, y0: 0, y1: 2.4 }] });
+  // gallery | utility (x = -6)
+  wallZ(-8, 1, -6, { h: 3.42 });
+  // bedroom | utility (z = 1)
+  wallX(-10, -6, 1, { h: 3.22 });
+
+  // door reveal trim
+  box(M.walnut, 0.1, 2.42, 0.22, -6, 1.21, 5.55);
+  box(M.walnut, 0.1, 2.42, 0.22, -6, 1.21, 6.1);
+
+  /* ---------------- pivot front door ---------------- */
+  const door = new THREE.Group();
+  door.position.set(-1.1, 0, 8);
+  const doorLeaf = new THREE.Group();
+  const leaf = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.0, 0.1), M.walnut);
+  leaf.position.set(1.1, 1.5, 0);
+  leaf.castShadow = true; leaf.receiveShadow = true;
+  doorLeaf.add(leaf);
+  for (let i = 0; i < 9; i++) {
+    const groove = new THREE.Mesh(new THREE.BoxGeometry(0.03, 2.7, 0.02), M.darkStone);
+    groove.position.set(0.35 + i * 0.19, 1.5, 0.06);
+    doorLeaf.add(groove);
+  }
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.1, 10), M.brass);
+  handle.position.set(1.95, 1.5, 0.09);
+  doorLeaf.add(handle);
+  door.add(doorLeaf);
+  add(door);
+  // door frame
+  box(M.walnut, 0.12, 3.06, 0.24, -1.16, 1.53, 8);
+  box(M.walnut, 0.12, 3.06, 0.24, 1.16, 1.53, 8);
+  box(M.walnut, 2.44, 0.12, 0.24, 0, 3.06, 8);
+
+  /* ---------------- stairs in the gallery ---------------- */
+  const stair = new THREE.Group();
+  for (let i = 0; i < 12; i++) {
+    const h = 0.2 * (i + 1);
+    const s = new THREE.Mesh(new THREE.BoxGeometry(0.34, h, 1.25), M.stone);
+    s.position.set(-1.5 - i * 0.34, h / 2, -5.6);
+    s.castShadow = true; s.receiveShadow = true;
+    stair.add(s);
+  }
+  const landing = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.22, 1.25), M.stone);
+  landing.position.set(-5.3, 2.29, -5.6);
+  landing.castShadow = true; landing.receiveShadow = true;
+  stair.add(landing);
+  // railing
+  for (let i = 0; i < 8; i++) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.0, 6), M.brass);
+    post.position.set(-1.5 - i * 0.49, 0.2 * (i * 1.5 + 1) + 0.5, -5.0);
+    stair.add(post);
+  }
+  add(stair);
+  obstacles.push({ x1: -6, x2: -1.2, z1: -6.3, z2: -4.9 });
+
+  /* ---------------- furniture placement ---------------- */
+  function place(builder, x, z, ry = 0, y = 0) {
+    const g = builder(THREE, M);
+    g.position.set(x, y, z);
+    g.rotation.y = ry;
+    add(g);
+    return g;
+  }
+  function anchorOf(g, yOff = 0.15) {
+    const b = new THREE.Box3().setFromObject(g);
+    const c = new THREE.Vector3();
+    b.getCenter(c);
+    return new THREE.Vector3(c.x, b.max.y + yOff, c.z);
+  }
+  function hotspot(id, group, yOff = 0.18) {
+    hotspots.push({ id, pos: anchorOf(group, yOff), obj: group });
+  }
+
+  const rugG = place(F.rug, 0.4, 3.4);
+  const sofaG = place(F.sofa, 0.4, 5.1, Math.PI);
+  hotspot('rug', rugG, 0.05);
+  hotspot('sofa', sofaG);
+
+  const armG = place(F.armchair, -3.1, 3.4, Math.PI / 2 + 0.25);
+  hotspot('armchair', armG);
+
+  const coffeeG = place(F.coffeeTable, 0.4, 3.3);
+  hotspot('coffee-table', coffeeG);
+
+  const lampG = place(F.floorLamp, -2.7, 6.6, -0.4);
+  hotspot('lamp', lampG, 0.35);
+
+  const tvG = place(F.tvWall, 0.4, 0.12, 0);
+  hotspot('tv', tvG);
+
+  // living art + plant
+  const art1 = place(F.artwork, -5.9, 3.9, Math.PI / 2, 2.05);
+  art1.scale.setScalar(0.85);
+  place(F.oliveTree, 5.2, 6.9, 0, 0).scale.setScalar(1.15);
+  place(F.vase, 5.0, 0.9, 0).scale.setScalar(0.9);
+  const curt1 = F.curtain(THREE, M, 1.7, 3.9); curt1.position.set(-3.6, 0.15, 7.8); add(curt1);
+  const curt2 = F.curtain(THREE, M, 1.7, 3.9); curt2.position.set(3.6, 0.15, 7.8); add(curt2);
+  const curt3 = F.curtain(THREE, M, 1.4, 3.0); curt3.position.set(9.8, 0.05, 7.8); curt3.rotation.y = Math.PI / 2; add(curt3);
+
+  /* dining room */
+  const diningG = place(F.diningSet, 8, 4.6, Math.PI / 2);
+  hotspot('dining', diningG);
+  const chand = place(F.chandelier, 8, 4.6, 0, 3.05);
+  hotspot('chandelier', chand, 0.35);
+  place(F.artwork, 9.85, 4.6, -Math.PI / 2, 1.9).scale.setScalar(0.7);
+
+  /* kitchen */
+  const islandG = place(F.kitchenIsland, 8, -3.2, 0);
+  hotspot('kitchen', islandG);
+  // back counter + tall units
+  box(M.walnut, 4, 0.9, 0.65, 8, 0.45, -7.55);
+  box(M.marble, 4.05, 0.06, 0.68, 8, 0.93, -7.55);
+  box(M.walnut, 0.7, 2.4, 0.65, 6.4, 1.2, -7.55);
+  box(M.walnut, 0.7, 2.4, 0.65, 9.6, 1.2, -7.55);
+  // pendants
+  for (const x of [7.2, 8.8]) {
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.9, 6), M.darkMetal);
+    rod.position.set(x, 2.95, -3.2);
+    add(rod);
+    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.22, 20, 1, true), M.brass);
+    shade.position.set(x, 2.42, -3.2);
+    add(shade);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), M.emissiveWarm);
+    bulb.position.set(x, 2.36, -3.2);
+    add(bulb);
+  }
+  obstacles.push({ x1: 6.45, x2: 9.55, z1: -3.8, z2: -2.6 });
+  obstacles.push({ x1: 6, x2: 10, z1: -8, z2: -7.2 });
+
+  /* bedroom */
+  const bedG = place(F.bed, -8, 5.2, 0);
+  hotspot('bed', bedG);
+  const wardG = place(F.wardrobe, -8, 7.6, Math.PI);
+  hotspot('wardrobe', wardG);
+  const art2 = place(F.artwork, -9.9, 3.2, Math.PI / 2, 1.85);
+  art2.scale.setScalar(0.75);
+  place(F.rug, -8, 4.2).scale.set(0.85, 1, 0.8);
+  place(F.vase, -6.6, 7.4, 0).scale.setScalar(0.8);
+  obstacles.push({ x1: -9.1, x2: -6.9, z1: 4.1, z2: 6.3 });
+  obstacles.push({ x1: -9.3, x2: -6.7, z1: 7.2, z2: 8 });
+
+  /* gallery decor */
+  place(F.oliveTree, 4.6, -2.4, 0).scale.setScalar(1.0);
+  place(F.artwork, 0, -7.85, 0, 1.9).scale.setScalar(1.1);
+
+  /* ---------------- exterior landscape ---------------- */
+  const terrace = new THREE.Mesh(new THREE.PlaneGeometry(60, 26), M.stone);
+  terrace.rotation.x = -Math.PI / 2;
+  terrace.position.set(0, -0.02, 21);
+  terrace.receiveShadow = true;
+  add(terrace);
+
+  // pool
+  const poolDeck = new THREE.Mesh(new THREE.PlaneGeometry(14, 12), M.stone);
+  poolDeck.rotation.x = -Math.PI / 2;
+  poolDeck.position.set(0, 0.01, 15);
+  add(poolDeck);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(12, 9), M.water);
+  water.rotation.x = -Math.PI / 2;
+  water.position.set(0, -0.06, 15);
+  add(water);
+  // pool coping
+  box(M.stone, 12.6, 0.12, 0.3, 0, 0.03, 10.35);
+  box(M.stone, 12.6, 0.12, 0.3, 0, 0.03, 19.65);
+  box(M.stone, 0.3, 0.12, 9.3, 6.15, 0.03, 15);
+  box(M.stone, 0.3, 0.12, 9.3, -6.15, 0.03, 15);
+
+  // distant sea
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 200), M.water);
+  sea.rotation.x = -Math.PI / 2;
+  sea.position.set(0, -0.35, 120);
+  add(sea);
+
+  // sky dome
+  const sky = new THREE.Mesh(
+    new THREE.SphereGeometry(300, 32, 20),
+    new THREE.MeshBasicMaterial({ map: M.skyTexture, side: THREE.BackSide, depthWrite: false })
+  );
+  add(sky);
+
+  // outdoor palms / shrubs (simple silhouettes)
+  const shrubGeo = new THREE.IcosahedronGeometry(0.9, 0);
+  for (let i = 0; i < 10; i++) {
+    const a = -1 + (i / 9) * 2;
+    const s = new THREE.Mesh(shrubGeo, i % 2 ? M.foliage : M.foliageLight);
+    s.position.set(a * 12, 0.35, 9.2 + Math.abs(a) * 0.6);
+    s.scale.set(1 + Math.abs(a), 0.8, 0.9);
+    add(s);
+  }
+  place(F.oliveTree, -7.4, 10.2, 0, -0.02).scale.setScalar(1.7);
+  place(F.oliveTree, 7.4, 10.2, 0, -0.02).scale.setScalar(1.7);
+  place(F.oliveTree, 9.5, 2.2, 0, -0.02).scale.setScalar(1.4);
+
+  /* ---------------- lighting ---------------- */
+  const hemi = new THREE.HemisphereLight(0xa8c0e0, 0x30251c, 0.55);
+  add(hemi);
+
+  const sun = new THREE.DirectionalLight(0xffcf9e, 3.1);
+  sun.position.set(-16, 8.5, 34);
+  sun.target.position.set(0, 1.2, 2);
+  add(sun.target);
+  if (!mobile) {
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    const d = 15;
+    sun.shadow.camera.left = -d; sun.shadow.camera.right = d;
+    sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d;
+    sun.shadow.camera.near = 1; sun.shadow.camera.far = 80;
+    sun.shadow.bias = -0.0009;
+    sun.shadow.normalBias = 0.02;
+  }
+  add(sun);
+
+  // warm interior points
+  const warm = (x, y, z, intensity, dist) => {
+    const l = new THREE.PointLight(0xffb974, intensity, dist, 2);
+    l.position.set(x, y, z);
+    return add(l);
+  };
+  warm(0.4, 4.1, 4.0, 26, 16);      // living
+  warm(0.66 - 2.7, 1.9, 0.3 + 6.6, 9, 7); // floor lamp
+  warm(8, 2.9, 4.6, 22, 13);        // dining chandelier
+  warm(8, 2.4, -3.2, 14, 9);        // kitchen
+  warm(-8, 2.6, 5.2, 12, 9);        // bedroom
+  warm(0, 3.2, -5.0, 10, 11);       // gallery
+
+  // ambient bounce from the glass wall
+  const bounce = new THREE.DirectionalLight(0x8fb6d8, 0.5);
+  bounce.position.set(0, 3, 20);
+  add(bounce);
+
+  scene.fog = new THREE.Fog(0x1a1b20, 45, 170);
+
+  /* ---------------- dust motes ---------------- */
+  const moteCount = mobile ? 90 : 220;
+  const moteGeo = new THREE.BufferGeometry();
+  const pos = new Float32Array(moteCount * 3);
+  const seeds = new Float32Array(moteCount);
+  for (let i = 0; i < moteCount; i++) {
+    pos[i * 3] = (Math.random() - 0.5) * 11;
+    pos[i * 3 + 1] = Math.random() * 4.2 + 0.3;
+    pos[i * 3 + 2] = 1 + Math.random() * 6.5;
+    seeds[i] = Math.random() * Math.PI * 2;
+  }
+  moteGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({
+    color: 0xffd9a8, size: 0.022, transparent: true, opacity: 0.5,
+    depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+  }));
+  add(motes);
+  animated.push((t) => {
+    const p = moteGeo.attributes.position;
+    for (let i = 0; i < moteCount; i++) {
+      p.setY(i, p.getY(i) + Math.sin(t * 0.35 + seeds[i]) * 0.0006);
+      p.setX(i, p.getX(i) + Math.sin(t * 0.22 + seeds[i] * 1.7) * 0.0007);
+    }
+    p.needsUpdate = true;
+  });
+
+  return {
+    scene, colliders, obstacles, hotspots, door, doorLeaf, sun, sky, motes,
+    animated,
+    bounds: { x1: -9.7, x2: 9.7, z1: -7.7, z2: 7.7 }
+  };
+}
