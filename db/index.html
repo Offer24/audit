@@ -51,6 +51,18 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .pg button{padding:6px 10px}
 .hint{font-size:12px;color:var(--ink2)}
 .mobhint{display:none;font-size:12px;color:var(--warn);margin:6px 2px}
+.cards{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.card .num{font-size:12px;color:var(--ink2)}
+.card .dom{font-size:16px;font-weight:800;direction:ltr}
+.card .nm{font-size:13.5px;color:var(--ink);margin-bottom:6px}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.card .ln{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;border-top:1px dashed var(--line);padding:6px 0}
+.card .ln b{font-weight:700;color:var(--ink2);font-size:12px}
+.card .cp{border:1px solid var(--line);background:#f8fbfa;border-radius:7px;padding:2px 8px;font-size:11.5px}
+.card .st{max-width:none;grid-template-columns:1fr 1fr;margin-top:6px}
+@media(max-width:767px){.tablewrap{display:none}.cards{display:block}}
 .fld{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .fld .hint{white-space:nowrap}
 td,th{text-align:right}
@@ -89,11 +101,12 @@ table{table-layout:auto;min-width:860px}
     </div>
   </div>
   <div class="hint mobhint">اسحب الجدول أفقياً لرؤية كل الأعمدة</div>
-  <div class="panel" style="padding:0;overflow:auto">
+  <div class="panel tablewrap" style="padding:0;overflow:auto">
     <table><colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:17%"><col style="width:8.5%"><col style="width:9.5%"><col style="width:6.5%"><col style="width:12%"><col style="width:12%"><col style="width:5.5%"><col style="width:7.5%"><col style="width:10.5%"></colgroup><thead><tr>
       <th>#</th><th>الدومين</th><th>الاسم</th><th>المدينة</th><th>المجال</th><th>الدولة</th><th>التليفون</th><th>الإيميل</th><th>درجة السيو</th><th>تاريخ الإضافة</th><th>الحالة</th>
     </tr></thead><tbody id="tb"></tbody></table>
   </div>
+  <div class="cards" id="cards"></div>
   <div class="pg" id="pg"></div>
   <div class="hint" style="text-align:center;margin-bottom:18px">الحالة محفوظة في متصفحك (localStorage) ومربوطة بالدومين، فتفضل موجودة لما ترجع للصفحة. استخدم «حفظ نسخة الحالات» لنقلها لجهاز تاني.</div>
 </div>
@@ -147,6 +160,20 @@ function render(){
   const view=rows.slice(0,shown);
   el('cnt').textContent='نتائج الفلتر: '+fmt(rows.length)+' · معروض في الصفحة: '+fmt(view.length)+' من '+fmt(rows.length)+' (الإجمالي '+fmt(DATA.length)+')';
   const slice=view;
+  const mobile=window.innerWidth<768;
+  const cardHTML=(r,i)=>{
+    const s=statusOf(r.d),w=whenOf(r.d);
+    const rep='https://offer24.github.io/audit/r/'+r.d+'.html';
+    const wa=r.ph?'https://wa.me/'+r.ph:'';
+    const stbtns=['talk','rep','no','cli'].map(k=>'<button class="s-'+k+(s===k?' on':'')+'" data-d="'+r.d+'" data-s="'+k+'">'+LBL[k]+'</button>').join('')+(s?'<button data-d="'+r.d+'" data-s="">إلغاء</button>':'');
+    return '<div class="card"><div class="top"><span class="num">#'+(i+1)+'</span><a class="dom" href="'+rep+'" target="_blank" rel="noopener">'+r.d+'</a></div>'
+      +'<div class="nm">'+(r.n||'—')+'</div>'
+      +'<div class="meta">'+(r.city?'<span class="tag">'+r.city+'</span>':'')+(r.cc?'<span class="tag">'+r.cc+'</span>':'')+(r.niche?'<span class="tag">'+r.niche+'</span>':'')+(r.dup?'<span class="tag w">رقم مكرر</span>':'')+'</div>'
+      +'<div class="ln"><b>التليفون</b><span dir="ltr">'+(r.ph?'+'+r.ph:'—')+'</span>'+(r.ph?'<button class="cp" data-copy="+'+r.ph+'">نسخ</button><a class="cp" href="'+wa+'" target="_blank" rel="noopener">واتساب</a>':'')+'</div>'
+      +'<div class="ln"><b>الإيميل</b><span dir="ltr" style="overflow:hidden;text-overflow:ellipsis">'+(r.em?String(r.em).split(',')[0].trim():'—')+'</span>'+(r.em?'<button class="cp" data-copy="'+String(r.em).split(',')[0].trim().replace(/"/g,'')+'">نسخ</button>':'')+'</div>'
+      +'<div class="ln"><b>درجة السيو</b><span>'+(r.sc==null?'—':r.sc)+'</span><b>تاريخ الإضافة</b><span>'+(r.date||'—')+'</span></div>'
+      +'<div class="st">'+stbtns+'</div></div>';
+  };
   el('tb').innerHTML=slice.map((r,i)=>{
     const s=statusOf(r.d),w=whenOf(r.d);
     const wa=r.ph?'https://wa.me/'+r.ph:'';
@@ -163,6 +190,7 @@ function render(){
       +(w?'<span class="hint" style="align-self:center">'+w.slice(0,10)+'</span>':'')
       +'</div></td></tr>';
   }).join('');
+  el('cards').innerHTML=mobile?slice.map(cardHTML).join(''):'';
   let ph='';
   const rest=rows.length-view.length;
   if(rest>0){ph+='<button id="more">تحميل المزيد ('+Math.min(STEP,rest)+')</button>';ph+='<button id="allb">عرض الكل ('+fmt(rows.length)+')</button>';}
@@ -171,6 +199,7 @@ function render(){
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.copy!==undefined){const v=b.dataset.copy.replace(/^\+/,'');if(navigator.clipboard)navigator.clipboard.writeText(v);b.textContent='تم النسخ';setTimeout(()=>{b.textContent='نسخ'},1200);return;}
   if(b.dataset.d!==undefined){
     const d=b.dataset.d,s=b.dataset.s;
     if(!s)delete ST[d];else ST[d]={s:s,t:new Date().toISOString().slice(0,16).replace('T',' ')};
@@ -197,6 +226,7 @@ el('file').addEventListener('change',ev=>{
   rd.readAsText(f);
 });
 ['q','fst','fcc','fni','fph','fem','fd1','fd2'].forEach(i=>{el(i).addEventListener('input',()=>{shown=STEP;render()});el(i).addEventListener('change',()=>{shown=STEP;render()})});
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>render(),200)});
 render();
 </script>
 </body></html>
