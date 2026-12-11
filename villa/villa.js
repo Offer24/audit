@@ -211,21 +211,25 @@ export function buildVilla(THREE, M, opts = {}) {
   const stair = new THREE.Group();
   for (let i = 0; i < 12; i++) {
     const h = 0.2 * (i + 1);
-    const s = new THREE.Mesh(new THREE.BoxGeometry(0.34, h, 1.25), M.stone);
+    const s = new THREE.Mesh(new THREE.BoxGeometry(0.34, h, 1.25), M.oak);
     s.position.set(-1.5 - i * 0.34, h / 2, -5.6);
     s.castShadow = true; s.receiveShadow = true;
     stair.add(s);
   }
-  const landing = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.22, 1.25), M.stone);
+  const landing = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.22, 1.25), M.oak);
   landing.position.set(-5.3, 2.29, -5.6);
   landing.castShadow = true; landing.receiveShadow = true;
   stair.add(landing);
-  // railing
-  for (let i = 0; i < 8; i++) {
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.0, 6), M.brass);
-    post.position.set(-1.5 - i * 0.49, 0.2 * (i * 1.5 + 1) + 0.5, -5.0);
+  // railing: slim brass posts + a continuous handrail
+  for (let i = 0; i < 9; i++) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.95, 6), M.brass);
+    post.position.set(-1.45 - i * 0.47, 0.2 * (i * 1.45 + 1) + 0.47, -4.98);
     stair.add(post);
   }
+  const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 4.6, 8), M.brass);
+  rail.position.set(-3.35, 1.62, -4.98);
+  rail.rotation.z = Math.PI / 2 - 0.40;
+  stair.add(rail);
   add(stair);
   obstacles.push({ x1: -6, x2: -1.2, z1: -6.3, z2: -4.9 });
 
@@ -405,7 +409,7 @@ export function buildVilla(THREE, M, opts = {}) {
 
   // cove lighting washing the tall living-room walls
   const cove = (x1, x2, z, y) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(x2 - x1, 0.04, 0.06), M.emissiveSoft);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(x2 - x1, 0.02, 0.05), M.emissiveSoft);
     m.position.set((x1 + x2) / 2, y, z);
     add(m);
   };

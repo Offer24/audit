@@ -301,7 +301,7 @@ function clamp(v) { return v < 0 ? 0 : v > 255 ? 255 : v; }
 export function buildMaterials(quality = 'high') {
   const S = quality === 'low' ? 512 : 1024;
 
-  const floorMap = tex(woodCanvas({ size: S, planks: 6, base: '#b9905f', dark: '#7b5634', seed: 7 }), { repeat: [5, 5] });
+  const floorMap = tex(woodCanvas({ size: S, planks: 6, base: '#9d7443', dark: '#5f3f22', seed: 7 }), { repeat: [5, 5] });
   const floorRough = tex(woodCanvas({ size: 256, planks: 6, base: '#8a8a8a', dark: '#5a5a5a', seed: 8 }), { repeat: [5, 5], srgb: false });
 
   const walnutMap = tex(woodCanvas({ size: 512, planks: 3, base: '#5c3d29', dark: '#31200f', seed: 19 }), { repeat: [1, 1] });
@@ -347,8 +347,8 @@ export function buildMaterials(quality = 'high') {
     foliageLight: new THREE.MeshStandardMaterial({ color: 0x59704a, roughness: 0.9, flatShading: true }),
     trunk: new THREE.MeshStandardMaterial({ color: 0x5a4633, roughness: 0.9 }),
     ceramic: new THREE.MeshStandardMaterial({ color: 0xd8cbb6, roughness: 0.6 }),
-    emissiveWarm: new THREE.MeshStandardMaterial({ color: 0xfff0d4, emissive: 0xffb86b, emissiveIntensity: 1.6, roughness: 0.6 }),
-    emissiveSoft: new THREE.MeshStandardMaterial({ color: 0xfff4e0, emissive: 0xffc98a, emissiveIntensity: 0.9, roughness: 0.9 }),
+    emissiveWarm: new THREE.MeshStandardMaterial({ color: 0xffeccd, emissive: 0xffb86b, emissiveIntensity: 0.75, roughness: 0.7 }),
+    emissiveSoft: new THREE.MeshStandardMaterial({ color: 0xf3e3c9, emissive: 0xffbe84, emissiveIntensity: 0.32, roughness: 0.95 }),
     screen: new THREE.MeshStandardMaterial({ color: 0x08080a, roughness: 0.08, metalness: 0.4, envMapIntensity: 1.2 }),
     mirror: new THREE.MeshStandardMaterial({ color: 0xdfe6e8, roughness: 0.05, metalness: 0.9, envMapIntensity: 1.2 })
   };
