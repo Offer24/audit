@@ -257,7 +257,6 @@
     cats.forEach(c => {
       const n = itemsOf(c.id).length;
       const card = el('button', 'cat-card');
-      card.setAttribute('role', 'listitem');
       card.style.setProperty('--h', String(c.hue == null ? 268 : c.hue));
       card.innerHTML = `
         ${iconFor(c)}
@@ -580,9 +579,12 @@
   }
 
   async function mountYT(slide, host, it, i) {
-    if (ytPromises.has(i)) { const p = await ytPromises.get(i); tryPlay(p, i); return; }
+    if (host.dataset.mounted === '1') { const p = ytPromises.get(i); if (p) tryPlay(p, i); return; }
     const prom = (async () => {
-      const YT = await loadYT();
+      const YT = await Promise.race([
+        loadYT(),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('yt-api-timeout')), 4500))
+      ]);
       if (!YT || !YT.Player) throw new Error('no YT');
       const mount = document.createElement('div');
       mount.id = 'ytp-' + i;
@@ -619,7 +621,24 @@
       return player;
     })();
     ytPromises.set(i, prom);
-    try { const p = await prom; tryPlay(p, i); } catch (e) { console.warn(e); }
+    try { const p = await prom; tryPlay(p, i); }
+    catch (e) { console.warn('yt mount failed', e); fallbackIframe(slide, host, it); }
+  }
+
+  // لو YouTube IFrame API اتحجب أو ما حملش، نشغّل التضمين العادي بدل ما الشاشة تفضل سودة
+  function fallbackIframe(slide, host, it) {
+    if (!host || host.dataset.mounted === '1') return;
+    host.dataset.mounted = '1';
+    host.innerHTML = '';
+    const ifr = document.createElement('iframe');
+    ifr.src = 'https://www.youtube.com/embed/' + it.id +
+      '?autoplay=1&mute=' + (state.muted ? 1 : 0) +
+      '&playsinline=1&rel=0&loop=1&playlist=' + it.id + '&controls=0&modestbranding=1';
+    ifr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+    ifr.setAttribute('allowfullscreen', '');
+    ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    host.appendChild(ifr);
+    setTimeout(() => slide.classList.add('is-playing'), 1200);
   }
 
   function tryPlay(player, i) {
