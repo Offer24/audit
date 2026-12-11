@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=38';
+import { buildFurniture } from './furniture.js?v=39';
 
 const WALL_T = 0.16;
 
@@ -144,11 +144,11 @@ export function buildVilla(THREE, M, opts = {
   marbleFloor.receiveShadow = true;
   add(marbleFloor);
 
-  ceiling(-6, 6, 0, 8, 4.62);
-  ceiling(6, 10, -8, 8, 3.42);
-  ceiling(-6, 6, -8, 0, 3.42);
-  ceiling(-10, -6, 1, 8, 3.22);
-  ceiling(-10, -6, -8, 1, 3.42);
+  ceiling(-6.2, 6.2, -0.2, 8.2, 4.62);
+  ceiling(6, 10.2, -8.2, 8.2, 3.42);
+  ceiling(-6.2, 6, -8.2, 0.2, 3.42);
+  ceiling(-10.2, -6, 0.9, 8.2, 3.22);
+  ceiling(-10.2, -6, -8.2, 1.1, 3.42);
 
   // ceiling beams in living room (warm walnut) for depth
   for (let i = 0; i < 4; i++) {
@@ -448,18 +448,6 @@ export function buildVilla(THREE, M, opts = {
     t.scale.setScalar(1.15 + ((i * 3) % 5) / 5);
     t.traverse((o) => { if (o.isMesh) o.material = silhouette; });
   }
-  // far layer: dark hills and tree masses receding into the haze
-  const farMat = new THREE.MeshStandardMaterial({ color: 0x1f2a2c, roughness: 1, flatShading: true });
-  const farRing = [];
-  for (let i = 0; i < 26; i++) {
-    const a = (i / 26) * Math.PI * 2;
-    const rad = 52 + (i % 5) * 7;
-    const h = 5 + ((i * 7) % 9);
-    const hill = new THREE.Mesh(new THREE.IcosahedronGeometry(h, 0), farMat);
-    hill.position.set(Math.cos(a) * rad, h * 0.28, Math.sin(a) * rad);
-    hill.scale.set(1.6, 0.55, 1.6);
-    farRing.push(hill); add(hill);
-  }
   for (let i = 0; i < 8; i++) {
     const l = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), M.emissiveWarm);
     l.position.set(-21 + i * 6, 1.15, 36.5);
@@ -578,7 +566,7 @@ export function buildVilla(THREE, M, opts = {
   fill.position.set(6, 4, -6);
   add(fill);
 
-  scene.fog = new THREE.Fog(0x232c42, 17, 78);
+  scene.fog = new THREE.Fog(0x2b3446, 22, 120);
 
   /* ---------------- dust motes ---------------- */
   const moteCount = 0;
