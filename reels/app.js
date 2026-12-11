@@ -437,6 +437,14 @@
     else h = Math.round(W * 16 / 9);
     const frame = $('.frame', slide);
     if (frame) { frame.style.width = w + 'px'; frame.style.height = h + 'px'; }
+    // نكبّر الإطار رأسياً شوية ونقصّه، عشان شريط يوتيوب (العنوان فوق والعلامة تحت) يطلع برة الحاوية
+    const ifr = frame && frame.querySelector('iframe');
+    if (ifr && !horiz) {
+      const crop = 34;
+      ifr.style.width = w + 'px';
+      ifr.style.height = (h + crop * 2) + 'px';
+      ifr.style.top = (-crop) + 'px';
+    }
     const poster = $('.poster', slide);
     if (poster) { poster.style.width = w + 'px'; poster.style.height = h + 'px'; }
   }
