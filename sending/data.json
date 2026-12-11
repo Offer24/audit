@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:22:09+02:00",
+ "updated": "2026-12-11T07:26:21+02:00",
  "today": "2026-12-11",
  "totals": {
   "today": 29,
@@ -17,8 +17,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "setup",
-     "note": "لم يُختبر بعد",
+     "status": "paused",
+     "note": "سياسة MailerLite تمنع الإرسال بلا موافقة (سكراب) — محتاجة قرار",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -33,7 +33,7 @@
     {
      "platform": "GetResponse",
      "status": "setup",
-     "note": "الدخول شغال بعد إعادة تعيين الباسورد — بنفحص حالة الإرسال",
+     "note": "داخل الحساب بعد إعادة تعيين الباسورد — مستني إرسال تجريبي",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -48,7 +48,7 @@
     {
      "platform": "systeme.io",
      "status": "paused",
-     "note": "محتاج توثيق عنوان مرسل",
+     "note": "محتاج توثيق دومين إرسال قبل إنشاء أي نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -63,7 +63,7 @@
     {
      "platform": "Gmail مباشر",
      "status": "active",
-     "note": "الحد ٦ رسائل/يوم",
+     "note": "الحد ٦ رسائل/يوم — مقفول النهاردة",
      "sent": 6,
      "ok": 6,
      "fail": 0,
@@ -82,8 +82,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "active",
-     "note": "اختبار وصل للإنبوكس ١١ ديسمبر",
+     "status": "paused",
+     "note": "سياسة MailerLite تمنع الإرسال بلا موافقة (سكراب) — محتاجة قرار",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -98,7 +98,7 @@
     {
      "platform": "GetResponse",
      "status": "paused",
-     "note": "محتاج إعادة تعيين باسورد (الإيميل مش بيوصل)",
+     "note": "الحساب معمول بالدخول بجوجل — مفيش باسورد يعمل ريست",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -112,8 +112,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "setup",
-     "note": "العنوان موثّق — مستني إرسال تجريبي",
+     "status": "paused",
+     "note": "محتاج توثيق دومين إرسال قبل إنشاء أي نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -128,7 +128,7 @@
     {
      "platform": "Gmail مباشر",
      "status": "active",
-     "note": "الحد ٦ رسائل/يوم",
+     "note": "الحد ٦ رسائل/يوم — مقفول النهاردة",
      "sent": 6,
      "ok": 6,
      "fail": 0,
@@ -147,8 +147,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "setup",
-     "note": "لم يُختبر بعد",
+     "status": "paused",
+     "note": "سياسة MailerLite تمنع الإرسال بلا موافقة (سكراب) — محتاجة قرار",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -163,7 +163,7 @@
     {
      "platform": "GetResponse",
      "status": "paused",
-     "note": "محتاج إعادة تعيين باسورد",
+     "note": "الحساب معمول بالدخول بجوجل — مفيش باسورد يعمل ريست",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -178,7 +178,7 @@
     {
      "platform": "systeme.io",
      "status": "paused",
-     "note": "محتاج توثيق عنوان مرسل",
+     "note": "محتاج توثيق دومين إرسال قبل إنشاء أي نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -193,7 +193,7 @@
     {
      "platform": "Gmail مباشر",
      "status": "active",
-     "note": "الحد ٦ رسائل/يوم",
+     "note": "الحد ٦ رسائل/يوم — مقفول النهاردة",
      "sent": 6,
      "ok": 6,
      "fail": 0,
@@ -212,8 +212,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "setup",
-     "note": "لم يُختبر بعد",
+     "status": "paused",
+     "note": "سياسة MailerLite تمنع الإرسال بلا موافقة (سكراب) — محتاجة قرار",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -228,7 +228,7 @@
     {
      "platform": "GetResponse",
      "status": "paused",
-     "note": "محتاج إعادة تعيين باسورد",
+     "note": "الحساب معمول بالدخول بجوجل — مفيش باسورد يعمل ريست",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -243,7 +243,7 @@
     {
      "platform": "systeme.io",
      "status": "paused",
-     "note": "محتاج توثيق عنوان مرسل",
+     "note": "محتاج توثيق دومين إرسال قبل إنشاء أي نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -258,7 +258,7 @@
     {
      "platform": "Gmail مباشر",
      "status": "active",
-     "note": "الحد ٦ رسائل/يوم",
+     "note": "الحد ٦ رسائل/يوم — مقفول النهاردة",
      "sent": 6,
      "ok": 6,
      "fail": 0,
@@ -277,8 +277,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "setup",
-     "note": "لم يُختبر بعد",
+     "status": "paused",
+     "note": "سياسة MailerLite تمنع الإرسال بلا موافقة (سكراب) — محتاجة قرار",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -293,7 +293,7 @@
     {
      "platform": "GetResponse",
      "status": "paused",
-     "note": "محتاج إعادة تعيين باسورد",
+     "note": "الحساب معمول بالدخول بجوجل — مفيش باسورد يعمل ريست",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -308,7 +308,7 @@
     {
      "platform": "systeme.io",
      "status": "paused",
-     "note": "محتاج توثيق عنوان مرسل",
+     "note": "محتاج توثيق دومين إرسال قبل إنشاء أي نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -323,7 +323,7 @@
     {
      "platform": "Gmail مباشر",
      "status": "active",
-     "note": "الحد ٦ رسائل/يوم",
+     "note": "الحد ٦ رسائل/يوم — مقفول النهاردة",
      "sent": 5,
      "ok": 5,
      "fail": 0,
@@ -343,7 +343,7 @@
     {
      "platform": "MailerLite",
      "status": "paused",
-     "note": "مفيش حساب مسجل",
+     "note": "سياسة MailerLite تمنع الإرسال بلا موافقة (سكراب) — محتاجة قرار",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -358,7 +358,7 @@
     {
      "platform": "GetResponse",
      "status": "paused",
-     "note": "مفيش حساب مسجل",
+     "note": "الحساب معمول بالدخول بجوجل — مفيش باسورد يعمل ريست",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -373,7 +373,7 @@
     {
      "platform": "systeme.io",
      "status": "paused",
-     "note": "مفيش حساب مسجل",
+     "note": "محتاج توثيق دومين إرسال قبل إنشاء أي نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -388,7 +388,7 @@
     {
      "platform": "Gmail مباشر",
      "status": "active",
-     "note": "الحد ٦ رسائل/يوم",
+     "note": "الحد ٦ رسائل/يوم — مقفول النهاردة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
