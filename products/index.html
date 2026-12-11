@@ -25,14 +25,21 @@ h2{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:clamp
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
 .chip{padding:9px 14px;min-height:42px;font:inherit;color:var(--ink2);background:#fff;border:1px solid var(--hair);border-radius:999px;cursor:pointer}
 .chip.on{color:var(--ink);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);font-weight:600}
+@media(max-width:639px){
+.frame{height:180px}
+.chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:2px 0 4px;margin:12px 0 8px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;scroll-snap-align:start}
+.chip:first-child{position:sticky;inset-inline-start:0;z-index:2;box-shadow:0 0 0 6px var(--cream)}
+}
 .count{margin:0 0 16px;color:var(--ink2);font-size:13px}
 .grid{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
 @media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
 .card{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:#fff}
 .card.off{opacity:.72}
-.frame{background:var(--frame);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative}
-.frame img{width:100%;height:100%;object-fit:contain;display:block}
+.frame{background:var(--frame);height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
 .badge{position:absolute;inset-block-start:10px;inset-inline-start:10px;background:#8a3b2e;color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
 .body{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;flex:1}
 .type{margin:0;font-size:12px;color:var(--ink2)}
