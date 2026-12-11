@@ -9,9 +9,9 @@ let THREE = null, buildMaterials = null, buildVilla = null, sceneLoad = null;
 function loadScene() {
   if (!sceneLoad) {
     sceneLoad = Promise.all([
-      import('./three.module.min.js?v=7'),
-      import('./materials.js?v=7'),
-      import('./villa.js?v=7')
+      import('./three.module.min.js?v=8'),
+      import('./materials.js?v=8'),
+      import('./villa.js?v=8')
     ]).then(([t, m, v]) => {
       THREE = t; buildMaterials = m.buildMaterials; buildVilla = v.buildVilla;
       return true;
@@ -234,7 +234,7 @@ async function initInterior() {
   intro = { active: !reduceMotion, t: 0 };
   if (reduceMotion) {
     yaw = targetYaw = 0; pitch = targetPitch = 0;
-    villa.doorLeaf.rotation.y = 1.9;
+    villa.doorLeaf.rotation.y = 1.32;
   }
 
   mark('sprites');
@@ -364,7 +364,13 @@ function moveJoystick(x, y) {
 }
 
 function skipIntro() {
-  if (intro.active) { intro.active = false; intro.t = 0; }
+  if (!intro.active) return;
+  intro.active = false;
+  intro.t = 0;
+  if (villa) villa.doorLeaf.rotation.y = 1.32;
+  yaw = targetYaw = 0;
+  pitch = targetPitch = 0;
+  if (pos) pos.set(0, 1.62, 4.95);
 }
 
 /* ------------------------------------------------------------------ */
@@ -492,14 +498,14 @@ function animate() {
   // intro timeline
   if (intro.active) {
     intro.t += dt;
-    const dOpen = clamp(intro.t / 1.9, 0, 1);
-    villa.doorLeaf.rotation.y = easeOutCubic(dOpen) * 1.85;
-    if (intro.t > 2.1) {
-      const k = clamp((intro.t - 2.1) / 2.3, 0, 1);
+    const dOpen = clamp(intro.t / 1.3, 0, 1);
+    villa.doorLeaf.rotation.y = easeOutCubic(dOpen) * 1.32;
+    if (intro.t > 1.45) {
+      const k = clamp((intro.t - 1.45) / 1.75, 0, 1);
       yaw = targetYaw = Math.PI * (1 - easeInOutCubic(k));
       if (k >= 1) { intro.active = false; }
     }
-    pos.set(0, 1.62, 5.35 - clamp((intro.t - 1.4) / 3, 0, 1) * 0.5);
+    pos.set(0, 1.62, 5.35 - clamp((intro.t - 1.0) / 2.2, 0, 1) * 0.4);
   }
 
   // flight
