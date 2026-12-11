@@ -1,11 +1,36 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=20';
+import { buildFurniture } from './furniture.js?v=21';
 
 const WALL_T = 0.16;
 
-export function buildVilla(THREE, M, opts = {}) {
+export function buildVilla(THREE, M, opts = {
+}) {
+  let glowTex = null;
+  const glow = (x, y, z, s = 0.9, o = 0.5) => {
+    if (!glowTex) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 128;
+      const g2 = c.getContext('2d');
+      const rg = g2.createRadialGradient(64, 64, 0, 64, 64, 64);
+      rg.addColorStop(0, 'rgba(255,226,180,0.85)');
+      rg.addColorStop(0.35, 'rgba(255,190,120,0.32)');
+      rg.addColorStop(1, 'rgba(255,170,100,0)');
+      g2.fillStyle = rg; g2.fillRect(0, 0, 128, 128);
+      glowTex = new THREE.CanvasTexture(c);
+      glowTex.colorSpace = THREE.SRGBColorSpace;
+    }
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, transparent: true, opacity: o, depthWrite: false,
+      blending: THREE.AdditiveBlending, toneMapped: false
+    }));
+    sp.position.set(x, y, z);
+    sp.scale.setScalar(s);
+    add(sp);
+  };
+
+
   const mobile = !!opts.mobile;
   const F = buildFurniture(THREE, M);
   const scene = new THREE.Scene();
@@ -423,30 +448,6 @@ export function buildVilla(THREE, M, opts = {}) {
     sun.shadow.normalBias = 0.03;
   }
   add(sun);
-
-  // cheap bloom: additive glow sprites around each light source
-  const glowTex = (() => {
-    const c = document.createElement('canvas');
-    c.width = c.height = 128;
-    const g = c.getContext('2d');
-    const rg = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-    rg.addColorStop(0, 'rgba(255,226,180,0.85)');
-    rg.addColorStop(0.35, 'rgba(255,190,120,0.32)');
-    rg.addColorStop(1, 'rgba(255,170,100,0)');
-    g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    return t;
-  })();
-  const glow = (x, y, z, s = 0.9, o = 0.5) => {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: glowTex, transparent: true, opacity: o, depthWrite: false,
-      blending: THREE.AdditiveBlending, toneMapped: false
-    }));
-    sp.position.set(x, y, z);
-    sp.scale.setScalar(s);
-    add(sp);
-  };
 
   // ceiling downlights (emissive discs) - cheap, they read as fixtures
   const downlight = (x, z, y) => {
