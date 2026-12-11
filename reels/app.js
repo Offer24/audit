@@ -618,8 +618,8 @@
     if (!b) return;
     b.classList.toggle('on', audioOn);
     b.setAttribute('aria-pressed', audioOn ? 'true' : 'false');
-    $('.i-muted', b).hidden = audioOn;
-    $('.i-sound', b).hidden = !audioOn;
+    // الأيقونة بتتبدّل بالكلاس .on في الـCSS لأن سمة hidden مش شغالة على SVG
+    b.querySelectorAll('.i-muted,.i-sound').forEach(n => n.removeAttribute('hidden'));
     const hint = $('#sound-hint');
     if (hint) hint.hidden = audioOn || state.view !== 'feed' || state.activeIdx < 0;
   }
