@@ -22,7 +22,7 @@ header .sub{opacity:.85;font-size:13px;margin-top:4px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;max-width:100%}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 input,select,button{font-family:inherit;font-size:14px}
-input[type=text],input[type=date],select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink);min-width:120px}
+input[type=text],input[type=date],select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink);min-width:0;box-sizing:border-box;max-width:100%}
 input[type=text]{flex:1 1 260px}
 button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:600}
 button:hover{background:var(--acc2)}
@@ -50,7 +50,6 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .pg{display:flex;gap:6px;justify-content:center;align-items:center;margin:14px 0;flex-wrap:wrap}
 .pg button{padding:6px 10px}
 .hint{font-size:12px;color:var(--ink2)}
-.mobhint{display:none;font-size:12px;color:var(--warn);margin:6px 2px}
 .cards{display:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
 .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
@@ -63,14 +62,14 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .card .cp{border:1px solid var(--line);background:#f8fbfa;border-radius:7px;padding:2px 8px;font-size:11.5px}
 .card .st{max-width:none;grid-template-columns:1fr 1fr;margin-top:6px}
 @media(max-width:767px){.tablewrap{display:none}.cards{display:block}}
-.fld{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.fld{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%;min-width:0}
+.fld input{flex:1 1 84px;min-width:0;width:auto}
 .fld .hint{white-space:nowrap}
 td,th{text-align:right}
 .st{justify-content:flex-start}
 footer{padding:18px;text-align:center;font-size:12px;color:var(--ink2)}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-table{table-layout:auto;min-width:860px}
-.mobhint{display:block!important}}
+table{table-layout:auto;min-width:860px}}
 </style>
 </head>
 <body>
@@ -100,7 +99,6 @@ table{table-layout:auto;min-width:860px}
       <span class="hint" id="cnt"></span>
     </div>
   </div>
-  <div class="hint mobhint">اسحب الجدول أفقياً لرؤية كل الأعمدة</div>
   <div class="panel tablewrap" style="padding:0;overflow:auto">
     <table><colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:17%"><col style="width:8.5%"><col style="width:9.5%"><col style="width:6.5%"><col style="width:12%"><col style="width:12%"><col style="width:5.5%"><col style="width:7.5%"><col style="width:10.5%"></colgroup><thead><tr>
       <th>#</th><th>الدومين</th><th>الاسم</th><th>المدينة</th><th>المجال</th><th>الدولة</th><th>التليفون</th><th>الإيميل</th><th>درجة السيو</th><th>تاريخ الإضافة</th><th>الحالة</th>
