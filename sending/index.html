@@ -6,7 +6,7 @@
 <title>متابعة الإرسال — قناص الأفلييت</title>
 <style>
   :root{
-    --line:#2b3a52; --txt:#e8eef7; --muted:#93a3ba;
+    --line:#2b3a52; --txt:#f2f6fb; --muted:#a9b8cc;
     --ok:#2fbf71; --warn:#e8a33d; --bad:#e05a5a; --accent:#4aa8ff;
   }
   *{box-sizing:border-box}
@@ -26,10 +26,10 @@
         border-radius:16px;padding:12px 20px;font-weight:700;font-size:15px;text-align:center}
   .stem{width:2px;height:22px;background:var(--line)}
   .bus{height:2px;background:var(--line);width:min(100%,1060px)}
-  .map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:0}
+  .map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
   .acct{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;position:relative}
-  .acct::before{content:"";position:absolute;top:-14px;right:50%;width:2px;height:14px;background:var(--line)}
-  .acct h2{font-size:13.5px;margin:0 0 10px;word-break:break-all;color:#cfe0f5;font-weight:700}
+  .acct::before{content:"";position:absolute;top:-17px;right:50%;width:2px;height:17px;background:var(--line)}
+  .acct h2{font-size:13.5px;margin:0 0 10px;word-break:break-all;color:#ffffff;font-weight:700}
   .path{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center;
         background:var(--panel2);border:1px solid #24334a;border-radius:11px;padding:8px 10px;margin-bottom:7px}
   .path:last-child{margin-bottom:0}
@@ -67,7 +67,7 @@
     <div class="stat"><b id="t-cum">0</b><span>الإجمالي التراكمي</span></div>
     <div class="stat ok"><b id="t-ok">0</b><span>نجاح</span></div>
     <div class="stat bad"><b id="t-fail">0</b><span>فشل</span></div>
-    <div class="stat"><b id="t-verify">0</b><span>نسخ تحقق</span></div>
+    <div class="stat"><b id="t-replies">0</b><span>الردود</span></div>
   </section>
 
   <div class="rootwrap">
@@ -80,7 +80,7 @@
 
   <div class="legend">
     <span>● شغال</span><span>● قيد التجهيز</span><span>● موقوف (والسبب مكتوب)</span>
-    <span>الردود: <b id="t-replies" style="color:#e8eef7">0</b></span>
+    <span>نسخ تحقق: <b id="t-verify" style="color:#e8eef7">0</b></span>
   </div>
 
   <footer>
