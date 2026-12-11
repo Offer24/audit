@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=43';
+import { buildFurniture } from './furniture.js?v=44';
 
 const WALL_T = 0.16;
 
@@ -442,7 +442,7 @@ export function buildVilla(THREE, M, opts = {
   const trees = [];
   for (let i = 0; i < 62; i++) {
     const a = (i / 62) * Math.PI * 2 + (R2() - 0.5) * 0.06;
-    let rad = 21 + R2() * 12;
+    let rad = 24 + R2() * 12;
     if (Math.cos(a) > 0.2) rad += 11;        // keep the pool terrace clear
     trees.push({ a, rad, h: 4.2 + R2() * 4.6 });
   }
@@ -555,7 +555,7 @@ export function buildVilla(THREE, M, opts = {
   if (!mobile) {
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
-    const d = 15;
+    const d = 44;
     sun.shadow.camera.left = -d; sun.shadow.camera.right = d;
     sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d;
     sun.shadow.camera.near = 1; sun.shadow.camera.far = 80;
