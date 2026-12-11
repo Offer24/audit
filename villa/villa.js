@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=28';
+import { buildFurniture } from './furniture.js?v=29';
 
 const WALL_T = 0.16;
 
@@ -375,7 +375,9 @@ export function buildVilla(THREE, M, opts = {
 
   /* gallery decor */
   place(F.oliveTree, 4.6, -2.4, 0).scale.setScalar(0.68);
-  place(F.artwork, 0, -7.85, 0, 1.62).scale.setScalar(0.8);
+  place(F.artwork, 0, -7.85, 0, 1.62).scale.setScalar(1.5);
+  place(F.artwork, 2.0, -7.85, 0, 1.62).scale.setScalar(0.95);
+  place(F.artwork, -2.0, -7.85, 0, 1.62).scale.setScalar(0.72);
 
   /* ---------------- exterior landscape ---------------- */
   const lawnTex = (() => {

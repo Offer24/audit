@@ -248,15 +248,30 @@ function bed(THREE, M) {
   const g = new THREE.Group();
   g.add(mesh(THREE, new THREE.BoxGeometry(2.0, 0.32, 2.12), M.ivory, 0, 0.17, 0));
   g.add(mesh(THREE, rbox(THREE, 1.92, 0.26, 2.02, 0.06), M.linen, 0, 0.44, 0));
-  g.add(mesh(THREE, rbox(THREE, 2.06, 0.14, 1.62, 0.06), M.ivory, 0, 0.56, 0.3));
-  g.add(mesh(THREE, rbox(THREE, 2.02, 0.1, 0.42, 0.05), M.linen, 0, 0.64, 0.9));
-  g.add(mesh(THREE, rbox(THREE, 2.08, 0.06, 0.34, 0.03), M.fabricDeep, 0, 0.64, 0.42));
+  // duvet with a folded top edge and a soft overhang
+  g.add(mesh(THREE, rbox(THREE, 2.16, 0.2, 1.72, 0.08), M.linen, 0, 0.6, 0.22));
+  g.add(mesh(THREE, rbox(THREE, 2.18, 0.1, 0.46, 0.05), M.ivory, 0, 0.72, -0.42));
+  g.add(mesh(THREE, rbox(THREE, 2.1, 0.34, 0.12, 0.04), M.linen, 0, 0.44, 1.04));
+  g.add(mesh(THREE, rbox(THREE, 0.12, 0.36, 1.7, 0.04), M.linen, -1.02, 0.42, 0.24));
+  g.add(mesh(THREE, rbox(THREE, 0.12, 0.36, 1.7, 0.04), M.linen, 1.02, 0.42, 0.24));
+  g.add(mesh(THREE, rbox(THREE, 2.04, 0.08, 0.3, 0.03), M.fabricDeep, 0, 0.73, 0.12));
   for (const s of [-1, 1]) {
-    const p = mesh(THREE, rbox(THREE, 0.62, 0.17, 0.42, 0.07), M.ivory, s * 0.44, 0.6, -0.72);
+    const p = mesh(THREE, rbox(THREE, 0.62, 0.17, 0.42, 0.07), M.ivory, s * 0.44, 0.62, -0.78);
     p.rotation.x = 0.12;
     g.add(p);
   }
-  g.add(mesh(THREE, new THREE.BoxGeometry(2.12, 1.2, 0.1), M.walnut, 0, 0.78, -1.09));
+  // bolster across the foot of the pillows
+  const bol = mesh(THREE, new THREE.CylinderGeometry(0.13, 0.13, 1.5, 18), M.linen, 0, 0.73, -0.5);
+  bol.rotation.z = Math.PI / 2;
+  g.add(bol);
+  // headboard with horizontal grain
+  const hbMat = M.walnut.clone();
+  hbMat.map = M.walnut.map.clone();
+  hbMat.map.center.set(0.5, 0.5);
+  hbMat.map.rotation = Math.PI / 2;
+  hbMat.map.repeat.set(2.2, 1);
+  hbMat.map.needsUpdate = true;
+  g.add(mesh(THREE, new THREE.BoxGeometry(2.12, 1.24, 0.12), hbMat, 0, 0.8, -1.1));
   // side table
   g.add(mesh(THREE, new THREE.CylinderGeometry(0.24, 0.24, 0.04, 24), M.walnut, 1.32, 0.5, -0.72));
   g.add(mesh(THREE, new THREE.CylinderGeometry(0.03, 0.03, 0.5, 10), M.walnut, 1.32, 0.25, -0.72));
