@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=46';
+import { buildFurniture } from './furniture.js?v=47';
 
 const WALL_T = 0.16;
 
@@ -207,8 +207,8 @@ export function buildVilla(THREE, M, opts = {
   wallX(-10, -6, 1, { h: 4.62 });
 
   // door reveal trim
-  box(M.walnut, 0.1, 2.42, 0.22, -6, 1.21, 5.55);
-  box(M.walnut, 0.1, 2.42, 0.22, -6, 1.21, 6.1);
+  box(M.wall, 0.1, 2.42, 0.22, -6, 1.21, 5.55);
+  box(M.wall, 0.1, 2.42, 0.22, -6, 1.21, 6.1);
 
   /* bedroom door, hinged open so the bed is not visible from the living room */
   const bdDoor = new THREE.Group();
@@ -224,9 +224,9 @@ export function buildVilla(THREE, M, opts = {
   bdDoor.rotation.y = -0.14;
   add(bdDoor);
   // casing so the doorway reads as an opening, not a panel on the wall
-  box(M.walnut, 0.1, 2.56, 0.13, -5.9, 1.28, 4.94);
-  box(M.walnut, 0.1, 2.56, 0.13, -5.9, 1.28, 6.16);
-  box(M.walnut, 0.1, 0.12, 1.35, -5.9, 2.5, 5.55);
+  box(M.wall, 0.1, 2.56, 0.13, -5.9, 1.28, 4.94);
+  box(M.wall, 0.1, 2.56, 0.13, -5.9, 1.28, 6.16);
+  box(M.wall, 0.1, 0.12, 1.35, -5.9, 2.5, 5.55);
   // dark reveal behind the leaf so a shadow gap reads
   box(M.darkStone, 0.03, 2.4, 1.12, -5.99, 1.2, 5.55);
 
@@ -268,9 +268,17 @@ export function buildVilla(THREE, M, opts = {
   stair.add(landing);
   // railing: slim brass posts + a continuous handrail
   for (let i = 0; i < 9; i++) {
+    const st = Math.min(11, Math.round(i * 1.35));
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.95, 6), M.brass);
-    post.position.set(-1.45 - i * 0.47, 0.2 * (i * 1.45 + 1) + 0.47, -4.98);
+    post.position.set(-1.5 - st * 0.34, 0.2 * (st + 1) + 0.47, -4.98);
     stair.add(post);
+  }
+  // columns under the landing so the stair is carried, not floating
+  for (const sx of [-5.95, -4.65]) {
+    const col = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.18, 0.12), M.wall);
+    col.position.set(sx, 1.09, -5.6);
+    col.castShadow = true;
+    stair.add(col);
   }
   const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 4.6, 8), M.brass);
   rail.position.set(-3.35, 1.62, -4.98);
