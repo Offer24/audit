@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:06:23+02:00",
+ "updated": "2026-12-11T07:08:23+02:00",
  "today": "2026-12-11",
  "totals": {
   "today": 0,
@@ -8,7 +8,8 @@
   "cumulative": 0,
   "ok": 0,
   "fail": 0,
-  "replies": 0
+  "replies": 0,
+  "verify_copies": 0
  },
  "accounts": [
   {
@@ -23,7 +24,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "GetResponse",
@@ -34,7 +39,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "systeme.io",
@@ -45,7 +54,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "Gmail مباشر",
@@ -56,7 +69,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     }
    ]
   },
@@ -72,7 +89,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "GetResponse",
@@ -83,7 +104,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "systeme.io",
@@ -94,7 +119,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "Gmail مباشر",
@@ -105,7 +134,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     }
    ]
   },
@@ -121,7 +154,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "GetResponse",
@@ -132,7 +169,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "systeme.io",
@@ -143,7 +184,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "Gmail مباشر",
@@ -154,7 +199,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     }
    ]
   },
@@ -170,7 +219,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "GetResponse",
@@ -181,7 +234,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "systeme.io",
@@ -192,7 +249,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "Gmail مباشر",
@@ -203,7 +264,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     }
    ]
   },
@@ -219,7 +284,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "GetResponse",
@@ -230,7 +299,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "systeme.io",
@@ -241,7 +314,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "Gmail مباشر",
@@ -252,7 +329,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     }
    ]
   },
@@ -268,7 +349,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "GetResponse",
@@ -279,7 +364,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "systeme.io",
@@ -290,7 +379,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     },
     {
      "platform": "Gmail مباشر",
@@ -301,7 +394,11 @@
      "fail": 0,
      "today": 0,
      "today_ok": 0,
-     "today_fail": 0
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     }
    ]
   }
