@@ -9,9 +9,9 @@ let THREE = null, buildMaterials = null, buildVilla = null, sceneLoad = null;
 function loadScene() {
   if (!sceneLoad) {
     sceneLoad = Promise.all([
-      import('./three.module.min.js?v=26'),
-      import('./materials.js?v=26'),
-      import('./villa.js?v=26')
+      import('./three.module.min.js?v=27'),
+      import('./materials.js?v=27'),
+      import('./villa.js?v=27')
     ]).then(([t, m, v]) => {
       THREE = t; buildMaterials = m.buildMaterials; buildVilla = v.buildVilla;
       return true;
@@ -262,16 +262,17 @@ function makeDotTexture() {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  g.addColorStop(0, 'rgba(255,244,226,1)');
-  g.addColorStop(0.28, 'rgba(255,214,160,0.95)');
-  g.addColorStop(0.55, 'rgba(230,170,110,0.28)');
-  g.addColorStop(1, 'rgba(230,170,110,0)');
+  const g = ctx.createRadialGradient(64, 64, 30, 64, 64, 64);
+  g.addColorStop(0, 'rgba(255,240,220,0)');
+  g.addColorStop(0.42, 'rgba(255,240,214,0.08)');
+  g.addColorStop(0.62, 'rgba(255,242,218,0.8)');
+  g.addColorStop(0.78, 'rgba(255,214,160,0.14)');
+  g.addColorStop(1, 'rgba(255,214,160,0)');
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(64, 64, 64, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,240,214,0.85)';
-  ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.arc(64, 64, 46, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,246,228,0.9)';
+  ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.arc(64, 64, 47, 0, Math.PI * 2); ctx.stroke();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;

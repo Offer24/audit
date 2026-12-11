@@ -142,10 +142,9 @@ function floorLamp(THREE, M) {
     new THREE.Vector3(0.66, 2.02, 0.3)
   ]);
   g.add(mesh(THREE, new THREE.TubeGeometry(curve, 24, 0.02, 8, false), M.brass, 0, 0, 0));
-  const shade = mesh(THREE, new THREE.CylinderGeometry(0.17, 0.21, 0.24, 28, 1, true), M.emissiveSoft, 0.66, 1.92, 0.3);
+  const shade = mesh(THREE, new THREE.CylinderGeometry(0.17, 0.21, 0.24, 28, 1, false), M.emissiveSoft, 0.66, 1.92, 0.3);
   shade.material = M.emissiveSoft;
   g.add(shade);
-  g.add(mesh(THREE, new THREE.SphereGeometry(0.07, 14, 10), M.emissiveWarm, 0.66, 1.9, 0.3));
   return tag(g, 'lamp');
 }
 
