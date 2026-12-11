@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T08:26:12+02:00",
+ "updated": "2026-12-11T08:45:08+02:00",
  "today": "2026-12-11",
  "totals": {
   "today": 29,
@@ -18,8 +18,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "setup",
-     "note": "على المسار — مستني دوره",
+     "status": "suspended",
+     "note": "الحساب موقوف: «Your account has been suspended and will soon be terminated.»",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -48,8 +48,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "setup",
-     "note": "العنوان موثّق، والمنصة بتطلب توثيق دومين قبل إنشاء نشرة",
+     "status": "paused",
+     "note": "محتاج توثيق دومين قبل أي نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -75,6 +75,21 @@
      "verify_ok": 0,
      "verify_last": null,
      "verify_last_ok": null
+    },
+    {
+     "platform": "Kit",
+     "status": "suspended",
+     "note": "حساب Kit موقوف — مفيش إرسال",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0,
+     "verify_sent": 0,
+     "verify_ok": 0,
+     "verify_last": null,
+     "verify_last_ok": null
     }
    ]
   },
@@ -83,8 +98,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "active",
-     "note": "٢٩ في مراجعة المنصة: «On hold - Campaign in review» — نسخة التحقق وصلت",
+     "status": "suspended",
+     "note": "الحساب موقوف: «Your account has been suspended and will soon be terminated.» — الـ٢٩ ماوصلهمش",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -113,8 +128,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "setup",
-     "note": "العنوان موثّق، والمنصة بتطلب توثيق دومين قبل إنشاء نشرة",
+     "status": "paused",
+     "note": "محتاج توثيق دومين قبل أي نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -148,8 +163,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "setup",
-     "note": "على المسار — مستني دوره",
+     "status": "suspended",
+     "note": "الحساب موقوف: «Your account has been suspended and will soon be terminated.»",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -178,8 +193,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "setup",
-     "note": "العنوان موثّق، والمنصة بتطلب توثيق دومين قبل إنشاء نشرة",
+     "status": "paused",
+     "note": "محتاج توثيق دومين قبل أي نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -213,8 +228,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "setup",
-     "note": "على المسار — مستني دوره",
+     "status": "suspended",
+     "note": "الحساب موقوف: «Your account has been suspended and will soon be terminated.»",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -243,8 +258,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "setup",
-     "note": "العنوان موثّق، والمنصة بتطلب توثيق دومين قبل إنشاء نشرة",
+     "status": "paused",
+     "note": "محتاج توثيق دومين قبل أي نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -278,8 +293,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "setup",
-     "note": "على المسار — مستني دوره",
+     "status": "suspended",
+     "note": "الحساب موقوف: «Your account has been suspended and will soon be terminated.»",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -308,8 +323,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "setup",
-     "note": "العنوان موثّق، والمنصة بتطلب توثيق دومين قبل إنشاء نشرة",
+     "status": "paused",
+     "note": "محتاج توثيق دومين قبل أي نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -343,8 +358,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "setup",
-     "note": "على المسار — مستني دوره",
+     "status": "suspended",
+     "note": "الحساب موقوف: «Your account has been suspended and will soon be terminated.»",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -373,8 +388,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "setup",
-     "note": "العنوان موثّق، والمنصة بتطلب توثيق دومين قبل إنشاء نشرة",
+     "status": "paused",
+     "note": "محتاج توثيق دومين قبل أي نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -535,7 +550,7 @@
      }
     ],
     "count": 29,
-    "status": "موقوفة عند مراجعة MailerLite — «On hold - Campaign in review» (٢٩ ليد لسه ماوصلهمش)",
+    "status": "ماوصلتش — حساب MailerLite اتوقف: «Your account has been suspended and will soon be terminated.»",
     "note": "رسالة واحدة بنص واحد، والتخصيص الوحيد اسم المتجر من حقل store. المستلمون: مجموعة cold-2026-12-11 (٢٩). المنصة عرضت الحملة على المراجعة بعد الإرسال، ومفيش منها رفض."
    },
    {
