@@ -9,9 +9,9 @@ let THREE = null, buildMaterials = null, buildVilla = null, sceneLoad = null;
 function loadScene() {
   if (!sceneLoad) {
     sceneLoad = Promise.all([
-      import('./three.module.min.js?v=9'),
-      import('./materials.js?v=9'),
-      import('./villa.js?v=9')
+      import('./three.module.min.js?v=10'),
+      import('./materials.js?v=10'),
+      import('./villa.js?v=10')
     ]).then(([t, m, v]) => {
       THREE = t; buildMaterials = m.buildMaterials; buildVilla = v.buildVilla;
       return true;
@@ -244,7 +244,16 @@ async function initInterior() {
   window.__villa = {
     state,
     get fps() { return state.fps; },
-    dbg: () => ({ yaw: +yaw.toFixed(2), pitch: +pitch.toFixed(2), intro: intro.active, t: +intro.t.toFixed(2), pos: [+pos.x.toFixed(2), +pos.z.toFixed(2)] })
+    dbg: () => ({ yaw: +yaw.toFixed(2), pitch: +pitch.toFixed(2), intro: intro.active, t: +intro.t.toFixed(2), pos: [+pos.x.toFixed(2), +pos.z.toFixed(2)] }),
+    set: (x, z, y, p = 0) => {
+      intro.active = false; flight = null;
+      pos.set(x, 1.62, z);
+      yaw = targetYaw = y; pitch = targetPitch = p;
+      camera.position.set(x, 1.62, z);
+      camera.rotation.set(p, y, 0);
+    },
+    open: (id) => openCard(id),
+    close: () => closeCard()
   };
   animate();
 }
