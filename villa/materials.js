@@ -237,7 +237,7 @@ function limestoneCanvas({ size = 1024, seed = 71 } = {}) {
       const x = i * cw + off, y = r * rh;
       const tone = 189 + R() * 26;
       ctx.fillStyle = `rgb(${tone},${tone - 8},${tone - 22})`;
-      ctx.fillRect(x + 2.5, y + 2.5, cw - 5, rh - 5);
+      ctx.fillRect(x + 3.5, y + 3.5, cw - 7, rh - 7);
       // stone grain
       for (let g = 0; g < 60; g++) {
         ctx.globalAlpha = 0.03 + R() * 0.07;
@@ -247,7 +247,7 @@ function limestoneCanvas({ size = 1024, seed = 71 } = {}) {
       ctx.globalAlpha = 1;
     }
     // joint
-    ctx.fillStyle = 'rgba(88,80,70,0.62)';
+    ctx.fillStyle = 'rgba(74,67,58,0.8)';
     ctx.fillRect(0, r * rh, size, 2.2);
   }
   return c;
@@ -373,7 +373,7 @@ export function buildMaterials(quality = 'high') {
   const M = {
     floor: new THREE.MeshStandardMaterial({ map: floorMap, roughnessMap: floorRough, roughness: 0.86, metalness: 0.0, envMapIntensity: 0.22 }),
     wall: new THREE.MeshStandardMaterial({ map: plasterMap, bumpMap: plasterBump, bumpScale: 0.05, roughness: 0.96, metalness: 0, color: 0xdccfbb }),
-    limestone: new THREE.MeshStandardMaterial({ map: limestoneMap, bumpMap: limestoneMap, bumpScale: 0.05, roughness: 0.92, metalness: 0.01, envMapIntensity: 0.3, color: 0xe4d8c4 }),
+    limestone: new THREE.MeshStandardMaterial({ map: limestoneMap, bumpMap: limestoneMap, bumpScale: 0.09, roughness: 0.92, metalness: 0.01, envMapIntensity: 0.3, color: 0xe4d8c4 }),
     ceiling: new THREE.MeshStandardMaterial({ color: 0xe7e0d3, roughness: 0.98, metalness: 0 }),
     walnut: new THREE.MeshStandardMaterial({ map: walnutMap, roughness: 0.5, metalness: 0.03 }),
     oak: new THREE.MeshStandardMaterial({ map: oakMap, roughness: 0.78, metalness: 0.01 }),

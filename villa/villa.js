@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=35';
+import { buildFurniture } from './furniture.js?v=36';
 
 const WALL_T = 0.16;
 
@@ -293,9 +293,10 @@ export function buildVilla(THREE, M, opts = {
     b.getCenter(c);
     return new THREE.Vector3(c.x, b.max.y + yOff, c.z);
   }
-  function hotspot(id, group, yOff = 0.18, yOverride = null) {
+  function hotspot(id, group, yOff = 0.18, yOverride = null, xz = null) {
     const p = anchorOf(group, yOff);
     if (yOverride !== null) p.y = yOverride;
+    if (xz) { p.x = xz[0]; p.z = xz[1]; }
     hotspots.push({ id, pos: p, obj: group });
   }
 
@@ -331,7 +332,7 @@ export function buildVilla(THREE, M, opts = {
 
   /* dining room */
   const diningG = place(F.diningSet, 8, 4.6, Math.PI / 2);
-  hotspot('dining', diningG, 0, 0.92);
+  hotspot('dining', diningG, 0, 0.96, [7.45, 3.85]);
   const chand = place(F.chandelier, 8, 4.6, 0, 3.05);
   for (let i = -2; i <= 2; i++) glow(8 + i * 0.34, 2.89, 4.6, 1.1, 0.4);
   hotspot('chandelier', chand, 0.1);
@@ -343,7 +344,7 @@ export function buildVilla(THREE, M, opts = {
 
   /* kitchen */
   const islandG = place(F.kitchenIsland, 8, -3.2, 0);
-  hotspot('kitchen', islandG, 0, 1.02);
+  hotspot('kitchen', islandG, 0, 1.04, [7.25, -2.65]);
   // marble splashback
   box(M.marble, 4.0, 1.35, 0.05, 8, 1.62, -7.9);
   // back counter + tall units
