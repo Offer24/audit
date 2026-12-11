@@ -164,11 +164,11 @@ function diningSet(THREE, M) {
     c.add(mesh(THREE, rbox(THREE, 0.47, 0.07, 0.46, 0.03), M.linen, 0, 0.45, 0));
     c.add(mesh(THREE, new THREE.BoxGeometry(0.44, 0.03, 0.43), M.oak, 0, 0.41, 0));
     // backrest: separate panel with a gap, slight recline
-    const b = mesh(THREE, rbox(THREE, 0.42, 0.34, 0.055, 0.025), M.linen, 0, 0.70, -0.21);
+    const b = mesh(THREE, rbox(THREE, 0.42, 0.38, 0.055, 0.025), M.linen, 0, 0.655, -0.21);
     b.rotation.x = -0.10;
     c.add(b);
-    c.add(mesh(THREE, new THREE.BoxGeometry(0.05, 0.34, 0.05), M.oak, -0.19, 0.60, -0.19));
-    c.add(mesh(THREE, new THREE.BoxGeometry(0.05, 0.34, 0.05), M.oak, 0.19, 0.60, -0.19));
+    c.add(mesh(THREE, new THREE.BoxGeometry(0.045, 0.44, 0.045), M.oak, -0.19, 0.56, -0.19));
+    c.add(mesh(THREE, new THREE.BoxGeometry(0.045, 0.44, 0.045), M.oak, 0.19, 0.56, -0.19));
     const lg = new THREE.CylinderGeometry(0.017, 0.011, 0.43, 8);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
       const l = mesh(THREE, lg, M.oak, sx * 0.19, 0.215, sz * 0.19);
