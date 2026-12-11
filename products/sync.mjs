@@ -21,6 +21,7 @@
  * ممنوع الحذف: أي منتج مش موجود في اللقطة بيعلّم available=false وبيفضل في الصفحة.
  */
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -155,6 +156,22 @@ const normPrice = (p) => {
     return String(p).replace(/[^0-9.]/g, "");
 };
 
+function normalizeImage(file) {
+    // توجيه الصورة على كانفس موحّد 2:1 عشان كل الكروت تبان زي بعض (best effort)
+    try {
+        const tmp = resolve(HERE, ".incoming" + (file.path.split(".").pop() ? "." + file.path.split(".").pop() : ".jpg"));
+        writeFileSync(tmp, file.content);
+        const out = execFileSync("python3", [resolve(HERE, "normalize.py"), tmp], { encoding: "utf8" }).trim().split("\n").pop();
+        const outPath = out && out.startsWith("normalized ") ? out.slice("normalized ".length) : tmp;
+        const buf = readFileSync(outPath);
+        file.path = `${DIR}/img/${file.path.split("/").pop().replace(/\.[^.]+$/, "")}.jpg`;
+        file.content = buf;
+        try { if (outPath !== tmp) writeFileSync("/dev/null", ""); } catch {}
+    } catch (e) {
+        // لو مفيش PIL، بنرفع الصورة زي ما هي
+    }
+}
+
 async function downloadImage(url, id) {
     if (!url) return null;
     try {
@@ -233,7 +250,7 @@ async function main() {
                 const existing = byId.get(s.id);
                 if (!existing) {
                     const img = await downloadImage(s.image, s.id);
-                    if (img) changed.push(img);
+                    if (img) { normalizeImage(img); changed.push(img); }
                     else summary.imageFailures.push(s.id);
                     data.products.push({
                         id: s.id,
@@ -293,6 +310,7 @@ async function main() {
             { path: `${DIR}/index.html`, content: readFileSync(built.outPath) },
             { path: `${DIR}/build.mjs`, content: readFileSync(resolve(HERE, "build.mjs")) },
             { path: `${DIR}/sync.mjs`, content: readFileSync(resolve(HERE, "sync.mjs")) },
+            { path: `${DIR}/normalize.py`, content: readFileSync(resolve(HERE, "normalize.py")) },
         ];
         if (existsSync(resolve(HERE, "README.md"))) files.push({ path: `${DIR}/README.md`, content: readFileSync(resolve(HERE, "README.md")) });
         for (const f of readdirSync(resolve(HERE, "img"))) {
