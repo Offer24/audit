@@ -1,0 +1,312 @@
+{
+ "updated": "2026-12-11T07:06:23+02:00",
+ "today": "2026-12-11",
+ "totals": {
+  "today": 0,
+  "today_ok": 0,
+  "today_fail": 0,
+  "cumulative": 0,
+  "ok": 0,
+  "fail": 0,
+  "replies": 0
+ },
+ "accounts": [
+  {
+   "email": "ahmedashour406@gmail.com",
+   "paths": [
+    {
+     "platform": "MailerLite",
+     "status": "setup",
+     "note": "لم يُختبر بعد",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "GetResponse",
+     "status": "setup",
+     "note": "الدخول شغال بعد إعادة تعيين الباسورد — بنفحص حالة الإرسال",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "systeme.io",
+     "status": "paused",
+     "note": "محتاج توثيق عنوان مرسل",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "Gmail مباشر",
+     "status": "active",
+     "note": "الحد ٦ رسائل/يوم",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    }
+   ]
+  },
+  {
+   "email": "ahmedabdo3320@gmail.com",
+   "paths": [
+    {
+     "platform": "MailerLite",
+     "status": "active",
+     "note": "اختبار وصل للإنبوكس ١١ ديسمبر",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "GetResponse",
+     "status": "paused",
+     "note": "محتاج إعادة تعيين باسورد (الإيميل مش بيوصل)",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "systeme.io",
+     "status": "setup",
+     "note": "العنوان موثّق — مستني إرسال تجريبي",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "Gmail مباشر",
+     "status": "active",
+     "note": "الحد ٦ رسائل/يوم",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    }
+   ]
+  },
+  {
+   "email": "me2200888@gmail.com",
+   "paths": [
+    {
+     "platform": "MailerLite",
+     "status": "setup",
+     "note": "لم يُختبر بعد",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "GetResponse",
+     "status": "paused",
+     "note": "محتاج إعادة تعيين باسورد",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "systeme.io",
+     "status": "paused",
+     "note": "محتاج توثيق عنوان مرسل",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "Gmail مباشر",
+     "status": "active",
+     "note": "الحد ٦ رسائل/يوم",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    }
+   ]
+  },
+  {
+   "email": "reham.ash3020@gmail.com",
+   "paths": [
+    {
+     "platform": "MailerLite",
+     "status": "setup",
+     "note": "لم يُختبر بعد",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "GetResponse",
+     "status": "paused",
+     "note": "محتاج إعادة تعيين باسورد",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "systeme.io",
+     "status": "paused",
+     "note": "محتاج توثيق عنوان مرسل",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "Gmail مباشر",
+     "status": "active",
+     "note": "الحد ٦ رسائل/يوم",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    }
+   ]
+  },
+  {
+   "email": "se4alfgr1990@gmail.com",
+   "paths": [
+    {
+     "platform": "MailerLite",
+     "status": "setup",
+     "note": "لم يُختبر بعد",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "GetResponse",
+     "status": "paused",
+     "note": "محتاج إعادة تعيين باسورد",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "systeme.io",
+     "status": "paused",
+     "note": "محتاج توثيق عنوان مرسل",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "Gmail مباشر",
+     "status": "active",
+     "note": "الحد ٦ رسائل/يوم",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    }
+   ]
+  },
+  {
+   "email": "prayertimessaudi@gmail.com",
+   "paths": [
+    {
+     "platform": "MailerLite",
+     "status": "paused",
+     "note": "مفيش حساب مسجل",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "GetResponse",
+     "status": "paused",
+     "note": "مفيش حساب مسجل",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "systeme.io",
+     "status": "paused",
+     "note": "مفيش حساب مسجل",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    },
+    {
+     "platform": "Gmail مباشر",
+     "status": "active",
+     "note": "الحد ٦ رسائل/يوم",
+     "sent": 0,
+     "ok": 0,
+     "fail": 0,
+     "today": 0,
+     "today_ok": 0,
+     "today_fail": 0
+    }
+   ]
+  }
+ ],
+ "warnings": {
+  "duplicate_leads": []
+ }
+}
