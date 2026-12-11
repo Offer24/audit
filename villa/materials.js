@@ -235,7 +235,7 @@ function limestoneCanvas({ size = 1024, seed = 71 } = {}) {
     const off = (r % 2) * cw * 0.5;
     for (let i = -1; i <= cols; i++) {
       const x = i * cw + off, y = r * rh;
-      const tone = 189 + R() * 26;
+      const tone = 174 + R() * 46;
       ctx.fillStyle = `rgb(${tone},${tone - 8},${tone - 22})`;
       ctx.fillRect(x + 3.5, y + 3.5, cw - 7, rh - 7);
       // stone grain
@@ -244,7 +244,18 @@ function limestoneCanvas({ size = 1024, seed = 71 } = {}) {
         ctx.fillStyle = R() > 0.5 ? '#8d8172' : '#efe8dc';
         ctx.fillRect(x + R() * cw, y + R() * rh, 2 + R() * 26, 1 + R() * 3);
       }
+      // soft shadow under each block edge
+      const sh = ctx.createLinearGradient(0, y + rh - 14, 0, y + rh - 3);
+      sh.addColorStop(0, 'rgba(60,52,44,0)');
+      sh.addColorStop(1, 'rgba(52,45,38,0.45)');
       ctx.globalAlpha = 1;
+      ctx.fillStyle = sh;
+      ctx.fillRect(x + 3.5, y + rh - 14, cw - 7, 11);
+      const sh2 = ctx.createLinearGradient(x + cw - 10, 0, x + cw - 3, 0);
+      sh2.addColorStop(0, 'rgba(60,52,44,0)');
+      sh2.addColorStop(1, 'rgba(52,45,38,0.3)');
+      ctx.fillStyle = sh2;
+      ctx.fillRect(x + cw - 10, y + 3.5, 7, rh - 7);
     }
     // joint
     ctx.fillStyle = 'rgba(74,67,58,0.8)';
