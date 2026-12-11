@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-11T08:45:08+02:00",
+ "updated": "2026-12-11T09:25:43+02:00",
  "today": "2026-12-11",
  "totals": {
-  "today": 29,
-  "today_ok": 29,
+  "today": 57,
+  "today_ok": 57,
   "today_fail": 0,
-  "cumulative": 29,
-  "ok": 29,
+  "cumulative": 57,
+  "ok": 57,
   "fail": 0,
   "replies": 0,
-  "verify_copies": 2,
+  "verify_copies": 4,
   "held": 29
  },
  "accounts": [
@@ -33,18 +33,18 @@
     },
     {
      "platform": "GetResponse",
-     "status": "setup",
-     "note": "داخل الحساب — إرسال تجريبي لسه",
-     "sent": 0,
-     "ok": 0,
+     "status": "active",
+     "note": "٢٨ من ٢٩ اتبعتوا (Sent · Delivered 28 · فتح واحد 3.7%) — واحد مرفوض في الاستيراد: info@afanitaif.com. نسختي التحقق وصلوا في السبام في جيميل. الاستبدال متأكد: store=offer24 اترندر في HTML الواصل.",
+     "sent": 28,
+     "ok": 28,
      "fail": 0,
-     "today": 0,
-     "today_ok": 0,
+     "today": 28,
+     "today_ok": 28,
      "today_fail": 0,
-     "verify_sent": 0,
-     "verify_ok": 0,
-     "verify_last": null,
-     "verify_last_ok": null
+     "verify_sent": 2,
+     "verify_ok": 2,
+     "verify_last": "2026-12-11T09:16:42+02:00",
+     "verify_last_ok": true
     },
     {
      "platform": "systeme.io",
@@ -421,7 +421,36 @@
  ],
  "warnings": {
   "duplicate_leads": [
-   "ahmedashour406@gmail.com"
+   "ahmedashour406@gmail.com",
+   "aladwany@aladwanycenter.com",
+   "albawader2030@gmail.com",
+   "amanat@calm-aqua-dogfish-19.hostingersite.com",
+   "b2008608@gmail.com",
+   "ceo@zezopro.com",
+   "ehda.edv@gmail.com",
+   "emarketing@admpp.com",
+   "info@acwayco.com.sa",
+   "info@afanitaif.com",
+   "info@agco.com.sa",
+   "info@al-hazim.com.sa",
+   "info@albabtainlaw.sa",
+   "info@alhoutforseafood.com",
+   "info@alnaqel.sa",
+   "info@alsalemstar.sa",
+   "info@alzowaar.com",
+   "info@artistica.com.sa",
+   "info@carco.com.sa",
+   "info@conmix.sa",
+   "info@dhsahospital.com",
+   "info@digital4learn.com",
+   "info@dreen.com.sa",
+   "infocs@dsrent.com.sa",
+   "khozaim.vet@gmail.com",
+   "limunhltd@gmail.com",
+   "maalemy11@gmail.com",
+   "medicalexperts21@gmail.com",
+   "mishkal@mishkal.com.sa",
+   "wellyotb@gmail.com"
   ]
  },
  "messages": {
