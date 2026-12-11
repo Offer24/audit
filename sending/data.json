@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T09:25:43+02:00",
+ "updated": "2026-12-11T09:33:34+02:00",
  "today": "2026-12-11",
  "totals": {
   "today": 57,
@@ -420,39 +420,90 @@
   }
  ],
  "warnings": {
-  "duplicate_leads": [
-   "ahmedashour406@gmail.com",
-   "aladwany@aladwanycenter.com",
-   "albawader2030@gmail.com",
-   "amanat@calm-aqua-dogfish-19.hostingersite.com",
-   "b2008608@gmail.com",
-   "ceo@zezopro.com",
-   "ehda.edv@gmail.com",
-   "emarketing@admpp.com",
-   "info@acwayco.com.sa",
-   "info@afanitaif.com",
-   "info@agco.com.sa",
-   "info@al-hazim.com.sa",
-   "info@albabtainlaw.sa",
-   "info@alhoutforseafood.com",
-   "info@alnaqel.sa",
-   "info@alsalemstar.sa",
-   "info@alzowaar.com",
-   "info@artistica.com.sa",
-   "info@carco.com.sa",
-   "info@conmix.sa",
-   "info@dhsahospital.com",
-   "info@digital4learn.com",
-   "info@dreen.com.sa",
-   "infocs@dsrent.com.sa",
-   "khozaim.vet@gmail.com",
-   "limunhltd@gmail.com",
-   "maalemy11@gmail.com",
-   "medicalexperts21@gmail.com",
-   "mishkal@mishkal.com.sa",
-   "wellyotb@gmail.com"
-  ]
+  "duplicate_leads": []
  },
+ "channels": [
+  {
+   "platform": "GetResponse",
+   "days": [
+    {
+     "date": "2026-12-11",
+     "leads": [
+      "aladwany@aladwanycenter.com",
+      "albawader2030@gmail.com",
+      "amanat@calm-aqua-dogfish-19.hostingersite.com",
+      "b2008608@gmail.com",
+      "ceo@zezopro.com",
+      "ehda.edv@gmail.com",
+      "emarketing@admpp.com",
+      "info@acwayco.com.sa",
+      "info@agco.com.sa",
+      "info@al-hazim.com.sa",
+      "info@albabtainlaw.sa",
+      "info@alhoutforseafood.com",
+      "info@alnaqel.sa",
+      "info@alsalemstar.sa",
+      "info@alzowaar.com",
+      "info@artistica.com.sa",
+      "info@carco.com.sa",
+      "info@conmix.sa",
+      "info@dhsahospital.com",
+      "info@digital4learn.com",
+      "info@dreen.com.sa",
+      "infocs@dsrent.com.sa",
+      "khozaim.vet@gmail.com",
+      "limunhltd@gmail.com",
+      "maalemy11@gmail.com",
+      "medicalexperts21@gmail.com",
+      "mishkal@mishkal.com.sa",
+      "wellyotb@gmail.com"
+     ]
+    }
+   ],
+   "total": 28
+  },
+  {
+   "platform": "Gmail مباشر",
+   "days": [
+    {
+     "date": "2026-12-11",
+     "leads": [
+      "aircon.alawad@gmail.com",
+      "alawfiatoys@gmail.com",
+      "alicooling79@gmail.com",
+      "almohanad.ft@gmail.com",
+      "booking@domainame.com",
+      "care@aqar360.com.sa",
+      "care@bashawat.com.sa",
+      "ceo-office@rawahel.com.sa",
+      "contact@esnadline.sa",
+      "customercare@halfm.sa",
+      "dome@domeplast.net",
+      "info@adds.sa",
+      "info@al-eilm.com",
+      "info@al-fayez.sa",
+      "info@al-shelayl.com",
+      "info@aldiar.sa",
+      "info@alkhalifah.sa",
+      "info@almafkhara.com.sa",
+      "info@amlaaki.com",
+      "info@anc-log.sa",
+      "info@ask.com.sa",
+      "info@asterpharmacy.com",
+      "info@bamukrah.com",
+      "info@barqdigital.sa",
+      "info@caravanstourism.com.sa",
+      "sales@alaounfactory.com",
+      "sales@elitetours.com.sa",
+      "sb@jawadmotors.com",
+      "takwa@takwa.com.sa"
+     ]
+    }
+   ],
+   "total": 29
+  }
+ ],
+ "cooldown_violations": [],
  "messages": {
   "campaigns": [
    {
