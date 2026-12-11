@@ -1,9 +1,24 @@
 /* Villa Sukoon — engine, controls and interface */
 
-import * as THREE from './three.module.min.js';
 import { VILLA, PRODUCTS, CURRENCY } from './data.js';
-import { buildMaterials } from './materials.js';
-import { buildVilla } from './villa.js';
+
+/* three.js and the scene builders load lazily so the front of the villa paints
+   first; the 3D bundle is fetched in the background and is normally ready
+   before anyone reaches the door. */
+let THREE = null, buildMaterials = null, buildVilla = null, sceneLoad = null;
+function loadScene() {
+  if (!sceneLoad) {
+    sceneLoad = Promise.all([
+      import('./three.module.min.js'),
+      import('./materials.js'),
+      import('./villa.js')
+    ]).then(([t, m, v]) => {
+      THREE = t; buildMaterials = m.buildMaterials; buildVilla = v.buildVilla;
+      return true;
+    }).catch((err) => { sceneLoad = null; throw err; });
+  }
+  return sceneLoad;
+}
 
 const $ = (id) => document.getElementById(id);
 const WA_NUMBER = '201026638047';
@@ -114,9 +129,9 @@ function enterVilla() {
   const wrap = $('heroWrap');
   document.body.classList.add('zooming');
   $('flash').classList.add('on');
-  setTimeout(() => {
+  setTimeout(async () => {
     $('exterior').classList.add('gone');
-    startInterior();
+    await startInterior();
     requestAnimationFrame(() => {
       $('interior').classList.add('on');
       setTimeout(() => { $('flash').classList.remove('on'); }, 260);
@@ -132,8 +147,7 @@ function enterVilla() {
 /* ------------------------------------------------------------------ */
 let renderer, camera, villa, clock;
 let yaw = Math.PI, pitch = 0, targetYaw = Math.PI, targetPitch = 0;
-let pos = new THREE.Vector3(0, 1.62, 5.35);
-let vel = new THREE.Vector3();
+let pos = null, vel = null;
 let intro = { active: true, t: 0 };
 let pickables = [];
 let hovered = null;
@@ -151,8 +165,9 @@ const ROOMS = [
   { key: 'bedroom', ar: 'غرفة النوم', en: 'Bedroom', x: -7.4, z: 6.3, look: [-8, 5.0] }
 ];
 
-function initInterior() {
+async function initInterior() {
   const initStart = performance.now();
+  await loadScene();
   const mark = (m) => console.log('[t]', m, Math.round(performance.now() - initStart));
   mark('start');
   const canvas = $('scene');
@@ -183,6 +198,10 @@ function initInterior() {
 
   camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.06, 400);
   camera.rotation.order = 'YXZ';
+  pos = new THREE.Vector3(0, 1.62, 5.35);
+  vel = new THREE.Vector3();
+  raycaster = new THREE.Raycaster();
+  ndc = new THREE.Vector2();
   camera.position.copy(pos);
 
   clock = new THREE.Clock();
@@ -351,11 +370,11 @@ function skipIntro() {
 /* ------------------------------------------------------------------ */
 /* picking                                                             */
 /* ------------------------------------------------------------------ */
-const raycaster = new THREE.Raycaster();
-const ndc = new THREE.Vector2();
+let raycaster = null;
+let ndc = null;
 
 function pickAt(cx, cy) {
-  if (!camera) return;
+  if (!camera || !raycaster) return;
   ndc.x = (cx / window.innerWidth) * 2 - 1;
   ndc.y = -(cy / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(ndc, camera);
@@ -368,7 +387,7 @@ function pickAt(cx, cy) {
 }
 
 function hoverAt(cx, cy) {
-  if (!camera || intro.active) return;
+  if (!camera || !raycaster || intro.active) return;
   ndc.x = (cx / window.innerWidth) * 2 - 1;
   ndc.y = -(cy / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(ndc, camera);
@@ -593,15 +612,20 @@ function easeInOutCubic(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * 
 /* ------------------------------------------------------------------ */
 /* boot                                                                */
 /* ------------------------------------------------------------------ */
+let starting = null;
 function startInterior() {
-  if (renderer) return;
-  try {
-    initInterior();
-  } catch (err) {
+  if (renderer) return Promise.resolve();
+  if (starting) return starting;
+  $('prep').classList.add('on');
+  starting = initInterior().then(() => {
+    $('prep').classList.remove('on');
+  }).catch((err) => {
     console.error(err);
     window.__err = String((err && err.stack) || err);
+    $('prep').classList.remove('on');
     $('interior').classList.add('failed');
-  }
+  });
+  return starting;
 }
 
 function boot() {
@@ -622,7 +646,9 @@ function boot() {
     img.addEventListener('error', done);
     setTimeout(done, 6000);
   }
-  // the 3D scene is built on first entry, behind the transition flash
+  const warm = () => { loadScene().catch(() => {}); };
+  if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 2200 });
+  else setTimeout(warm, 1600);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -191,6 +191,20 @@ html[dir="rtl"] .cta svg { transform: scaleX(-1); }
 .door-hotspot:hover .door-label, .door-hotspot:focus-visible .door-label { opacity: 1; }
 html[lang="ar"] .door-label { letter-spacing: .1em; font-size: 14px; }
 
+#prep {
+  position: fixed; inset: 0; z-index: 55; display: grid; place-content: center; gap: 18px;
+  justify-items: center; pointer-events: none; opacity: 0; transition: opacity .45s ease;
+  background: radial-gradient(70% 60% at 50% 50%, rgba(12, 10, 8, .82), rgba(8, 7, 6, .95));
+  color: var(--cream-dim); font-size: 13px; letter-spacing: .1em;
+}
+#prep.on { opacity: 1; pointer-events: auto; }
+.prep-ring {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid rgba(200, 160, 90, .28); border-top-color: var(--gold);
+  animation: prepSpin 1s linear infinite;
+}
+@keyframes prepSpin { to { transform: rotate(360deg); } }
+
 #flash {
   position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0;
   background: radial-gradient(60% 60% at 50% 50%, rgba(255, 231, 196, .95), rgba(255, 214, 160, .55) 45%, rgba(20, 14, 8, .9) 100%);
