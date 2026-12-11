@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:26:21+02:00",
+ "updated": "2026-12-11T07:29:24+02:00",
  "today": "2026-12-11",
  "totals": {
   "today": 29,
@@ -17,8 +17,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "paused",
-     "note": "سياسة MailerLite تمنع الإرسال بلا موافقة (سكراب) — محتاجة قرار",
+     "status": "active",
+     "note": "على مسار الإرسال زي ما أحمد قرر",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -82,8 +82,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "paused",
-     "note": "سياسة MailerLite تمنع الإرسال بلا موافقة (سكراب) — محتاجة قرار",
+     "status": "active",
+     "note": "مسار الإرسال البارد — بادئ الدفعة الجاية (٣١ ليد)",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -147,8 +147,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "paused",
-     "note": "سياسة MailerLite تمنع الإرسال بلا موافقة (سكراب) — محتاجة قرار",
+     "status": "active",
+     "note": "على مسار الإرسال زي ما أحمد قرر",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -212,8 +212,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "paused",
-     "note": "سياسة MailerLite تمنع الإرسال بلا موافقة (سكراب) — محتاجة قرار",
+     "status": "active",
+     "note": "على مسار الإرسال زي ما أحمد قرر",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -277,8 +277,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "paused",
-     "note": "سياسة MailerLite تمنع الإرسال بلا موافقة (سكراب) — محتاجة قرار",
+     "status": "active",
+     "note": "على مسار الإرسال زي ما أحمد قرر",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -342,8 +342,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "paused",
-     "note": "سياسة MailerLite تمنع الإرسال بلا موافقة (سكراب) — محتاجة قرار",
+     "status": "active",
+     "note": "على مسار الإرسال زي ما أحمد قرر",
      "sent": 0,
      "ok": 0,
      "fail": 0,
