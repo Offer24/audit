@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=40';
+import { buildFurniture } from './furniture.js?v=41';
 
 const WALL_T = 0.16;
 
@@ -437,22 +437,51 @@ export function buildVilla(THREE, M, opts = {
   box(M.stone, 0.3, 0.12, 9.3, 6.15, 0.03, 15);
   box(M.stone, 0.3, 0.12, 9.3, -6.15, 0.03, 15);
 
-  // horizon: boundary fence, distant tree line, far warm lights
-  const fenceMat = new THREE.MeshStandardMaterial({ color: 0x27282c, roughness: 0.92 });
-  const fence = new THREE.Mesh(new THREE.BoxGeometry(64, 1.4, 0.3), fenceMat);
-  fence.position.set(0, 0.55, 44);
-  add(fence);
-  const silhouette = new THREE.MeshStandardMaterial({ color: 0x1b2217, roughness: 1, flatShading: true });
-  for (let i = 0; i < 15; i++) {
-    const t = place(F.oliveTree, -32 + i * 4.7 + (i % 2 ? 1.3 : 0), 34 + ((i * 7) % 9), 0, -0.02);
-    t.scale.setScalar(1.15 + ((i * 3) % 5) / 5);
-    t.traverse((o) => { if (o.isMesh) o.material = silhouette; });
+  // ---- depth layers outside every opening: near lawn -> mid treeline -> far horizon band
+  const R2 = (() => { let s = 4242; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })();
+  const blobGeo = new THREE.IcosahedronGeometry(1, 1);
+  const treelineMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.96, metalness: 0, flatShading: true });
+  const clusters = [];
+  for (let i = 0; i < 44; i++) {
+    const a = (i / 44) * Math.PI * 2 + (R2() - 0.5) * 0.07;
+    let rad = 18 + R2() * 12;
+    if (Math.cos(a) > 0.2) rad += 10;        // keep the pool terrace clear
+    clusters.push({ a, rad, h: 2.6 + R2() * 3.6, w: 2.1 + R2() * 2.3, tone: 0.75 + R2() * 0.45 });
   }
-  for (let i = 0; i < 14; i++) {
-    const a = (i / 14) * Math.PI * 2 + 0.3;
-    const rad = 34 + (i % 3) * 4;
-    const l = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), M.emissiveWarm);
-    l.position.set(Math.cos(a) * rad, 1.1, Math.sin(a) * rad);
+  for (let i = 0; i < 20; i++) {
+    const a = (i / 20) * Math.PI * 2 + (R2() - 0.5) * 0.15;
+    clusters.push({ a, rad: 42 + R2() * 14, h: 3.6 + R2() * 4.0, w: 2.8 + R2() * 3.0, tone: 0.55 + R2() * 0.3 });
+  }
+  const blobsPer = 3;
+  const tl = new THREE.InstancedMesh(blobGeo, treelineMat, clusters.length * blobsPer);
+  const dummy = new THREE.Object3D();
+  const tc = new THREE.Color();
+  let ti = 0;
+  for (const cl of clusters) {
+    const cx = Math.cos(cl.a) * cl.rad, cz = Math.sin(cl.a) * cl.rad;
+    for (let k = 0; k < blobsPer; k++) {
+      const sc = 0.62 + R2() * 0.5;
+      dummy.position.set(cx + (R2() - 0.5) * cl.w * 0.95, cl.h * (0.4 + R2() * 0.36), cz + (R2() - 0.5) * cl.w * 0.95);
+      dummy.scale.set(cl.w * sc, cl.h * (0.34 + R2() * 0.3), cl.w * sc);
+      dummy.rotation.set(0, R2() * Math.PI, 0);
+      dummy.updateMatrix();
+      tl.setMatrixAt(ti, dummy.matrix);
+      tc.setHSL(0.31, 0.16, 0.075 + 0.075 * cl.tone);
+      tl.setColorAt(ti, tc);
+      ti++;
+    }
+  }
+  tl.instanceMatrix.needsUpdate = true;
+  if (tl.instanceColor) tl.instanceColor.needsUpdate = true;
+  tl.frustumCulled = false;
+  add(tl);
+
+  // warm garden lights between the lawn and the treeline
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2 + 0.42;
+    const rad = 24 + (i % 4) * 4.5;
+    const l = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), M.emissiveWarm);
+    l.position.set(Math.cos(a) * rad, 1.0, Math.sin(a) * rad);
     add(l);
   }
 
@@ -468,22 +497,15 @@ export function buildVilla(THREE, M, opts = {
   sea.position.set(0, -0.35, 120);
   add(sea);
 
-  // night backdrop outside every opening, so the glass reads as glass
-  const nightBackdrop = (x, y, z, w, h, ry) => {
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), M.nightView);
-    p.position.set(x, y, z);
-    p.rotation.y = ry;
-    add(p);
-  };
-  nightBackdrop(0, 6, 46, 90, 26, Math.PI);
-  nightBackdrop(46, 6, 0, 90, 26, -Math.PI / 2);
-  nightBackdrop(-46, 6, 0, 90, 26, Math.PI / 2);
-  nightBackdrop(0, 6, -46, 90, 26, 0);
+  // far layer: horizon band with a jagged treeline, hazed into the sky
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(88, 88, 20, 96, 1, true), M.horizonBand);
+  band.position.set(0, 4.4, 0);
+  add(band);
 
   // sky dome
   const sky = new THREE.Mesh(
     new THREE.SphereGeometry(300, 32, 20),
-    new THREE.MeshBasicMaterial({ map: M.skyTexture, side: THREE.BackSide, depthWrite: false })
+    new THREE.MeshBasicMaterial({ map: M.skyTexture, side: THREE.BackSide, depthWrite: false, fog: false })
   );
   add(sky);
 

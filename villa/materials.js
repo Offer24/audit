@@ -315,6 +315,64 @@ function nightViewCanvas({ w = 1024, h = 512, seed = 91 } = {}) {
   return c;
 }
 
+/* ---------- far horizon band: jagged treeline silhouette hazed into the sky ---------- */
+function horizonCanvas({ w = 2048, h = 512 } = {}) {
+  const c = makeCanvas(w, h);
+  const ctx = c.getContext('2d');
+  const R = rnd(617);
+  const horizonY = h * 0.72;
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0.0, '#3c4558');
+  g.addColorStop(0.42, '#3a4254');
+  g.addColorStop(0.66, '#333b4c');
+  g.addColorStop(0.74, '#3f4757');
+  g.addColorStop(1.0, '#454e60');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  // distant town glow sitting on the horizon
+  const gx = w * 0.66, gy = horizonY - h * 0.02;
+  const gg = ctx.createRadialGradient(gx, gy, 0, gx, gy, w * 0.085);
+  gg.addColorStop(0, 'rgba(255,198,142,0.55)');
+  gg.addColorStop(0.35, 'rgba(255,176,116,0.22)');
+  gg.addColorStop(1, 'rgba(255,160,100,0)');
+  ctx.fillStyle = gg; ctx.fillRect(0, 0, w, h);
+  // two staggered rows of canopies, so the top edge is broken instead of a line
+  for (let pass = 0; pass < 2; pass++) {
+    const back = pass === 0;
+    const base = horizonY + (back ? -h * 0.012 : h * 0.012);
+    const scale = back ? 0.72 : 1;
+    ctx.fillStyle = back ? 'rgba(56,64,84,0.85)' : 'rgba(38,46,60,0.95)';
+    let x = -40;
+    while (x < w + 40) {
+      const tw = (30 + R() * 58) * scale;
+      const th = (26 + R() * 58) * scale;
+      const cx = x + tw * 0.5;
+      ctx.fillRect(cx - 1.6 * scale, base - th * 0.55, 3.2 * scale, th * 0.55 + h * 0.03);
+      for (let k = 0; k < 4; k++) {
+        ctx.beginPath();
+        ctx.ellipse(
+          cx + (R() - 0.5) * tw * 0.75,
+          base - th * (0.45 + R() * 0.55),
+          tw * (0.26 + R() * 0.28),
+          th * (0.2 + R() * 0.24),
+          0, 0, Math.PI * 2
+        );
+        ctx.fill();
+      }
+      x += tw * (0.45 + R() * 0.35);
+    }
+    ctx.fillRect(0, base, w, h - base);
+  }
+  // fade the very top of the band into the sky
+  ctx.globalCompositeOperation = 'destination-out';
+  const f = ctx.createLinearGradient(0, 0, 0, h * 0.3);
+  f.addColorStop(0, 'rgba(0,0,0,1)');
+  f.addColorStop(0.55, 'rgba(0,0,0,0.35)');
+  f.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = f; ctx.fillRect(0, 0, w, h * 0.3);
+  ctx.globalCompositeOperation = 'source-over';
+  return c;
+}
+
 /* ---------- sky (equirectangular) ---------- */
 function skyCanvas({ w = 1024, h = 512 } = {}) {
   const c = makeCanvas(w, h);
@@ -427,6 +485,10 @@ export function buildMaterials(quality = 'high') {
       ctx.fillStyle = rg; ctx.fillRect(0, 0, 512, 512);
       return tex(c, { repeat: [1, 1] });
     })(), roughness: 1, metalness: 0 }),
+    horizonBand: new THREE.MeshBasicMaterial({
+      map: tex(horizonCanvas(), { repeat: [1, 1] }),
+      transparent: true, depthWrite: false, fog: false, side: THREE.BackSide
+    }),
     foliage: new THREE.MeshStandardMaterial({ color: 0x3f5236, roughness: 0.9, flatShading: true }),
     foliageLight: new THREE.MeshStandardMaterial({ color: 0x59704a, roughness: 0.9, flatShading: true }),
     trunk: new THREE.MeshStandardMaterial({ color: 0x5a4633, roughness: 0.9 }),
