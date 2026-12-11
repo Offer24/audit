@@ -16,7 +16,7 @@
   .wrap{max-width:1180px;margin:0 auto;padding:20px 14px 48px}
   header h1{font-size:clamp(19px,4.4vw,27px);margin:0 0 4px}
   header p{margin:0;color:var(--muted);font-size:13px}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 8px}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 8px}
   .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
   .stat b{display:block;font-size:clamp(19px,5vw,26px);line-height:1.2}
   .stat span{color:var(--muted);font-size:12px}
@@ -47,6 +47,7 @@
   @media (max-width:620px){
     .map{grid-template-columns:1fr}
     .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:last-child{grid-column:1/-1}
     .bus{display:none}
     .acct::before{display:none}
     .stem{height:16px}
@@ -66,6 +67,7 @@
     <div class="stat"><b id="t-cum">0</b><span>الإجمالي التراكمي</span></div>
     <div class="stat ok"><b id="t-ok">0</b><span>نجاح</span></div>
     <div class="stat bad"><b id="t-fail">0</b><span>فشل</span></div>
+    <div class="stat"><b id="t-verify">0</b><span>نسخ تحقق</span></div>
   </section>
 
   <div class="rootwrap">
@@ -103,6 +105,7 @@ fetch("data.json?t=" + Date.now(), {cache:"no-store"})
     document.getElementById("t-cum").textContent = d.totals.cumulative;
     document.getElementById("t-ok").textContent = d.totals.ok;
     document.getElementById("t-fail").textContent = d.totals.fail;
+    document.getElementById("t-verify").textContent = d.totals.verify_copies || 0;
     document.getElementById("t-replies").textContent = d.totals.replies;
     const map = document.getElementById("map");
     map.innerHTML = d.accounts.map(a => `
@@ -118,6 +121,7 @@ fetch("data.json?t=" + Date.now(), {cache:"no-store"})
               <span>فشل <i>${p.fail}</i></span>
               <span>النهاردة <i>${p.today}</i></span>
             </span>
+            <span class="note">نسخ تحقق: ${p.verify_sent || 0}${p.verify_last ? " — آخرها " + (p.verify_last_ok ? "وصلت ✓" : "فشلت ✗") + " " + fmt(p.verify_last) : ""}</span>
             ${p.note ? `<span class="note">${esc(p.note)}</span>` : ""}
           </div>`).join("")}
       </article>`).join("");
