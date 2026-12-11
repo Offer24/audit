@@ -175,7 +175,8 @@
       url: SOURCES[p.source].watch(p.id),
       title: (raw.t || raw.title || '').trim(),
       author: (raw.a || raw.author || '').trim(),
-      cat: catId || raw.c || raw.cat || ''
+      cat: catId || raw.c || raw.cat || '',
+      vertical: !/watch\?v=|youtu\.be/.test(String(raw.u || raw.url || raw))
     };
   }
 
@@ -443,6 +444,7 @@
     const thumb = thumbOf(it);
     const cat = catOf(it.cat);
     const src = SOURCES[it.source] || { label: 'فيديو' };
+    if (it.vertical === false) s.classList.add('is-horizontal');
     s.innerHTML = `
       ${thumb ? `<div class="slide-bg" style="background-image:url('${thumb}')"></div>` : ''}
       <div class="stage">
@@ -530,6 +532,7 @@
     if (now - lastSaveT > 1200) { lastSaveT = now; savePos(); }
     slide.classList.remove('slide-paused');
     mountAndPlay(slide, it, i);
+    sizeFrames();
     // prefetch next poster
     const next = state.ctx.items[i + 1];
     if (next) { const im = new Image(); im.src = thumbOf(next); }
@@ -576,7 +579,28 @@
     ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     ifr.setAttribute('scrolling', 'no');
     host.appendChild(ifr);
-    setTimeout(() => slide.classList.add('is-playing'), 900);
+    setTimeout(() => { slide.classList.add('is-playing'); sizeFrames(); }, 900);
+    sizeFrames();
+  }
+
+  // ملء الشاشة بالمحتوى (cover) — الحساب بالبكسل على مقاس الـstage نفسه
+  function sizeFrames() {
+    $$('.slide', $('#feed')).forEach(slide => {
+      const f = $('.frame iframe', slide);
+      if (!f) return;
+      const W = slide.querySelector('.stage').clientWidth || slide.clientWidth;
+      const H = slide.querySelector('.stage').clientHeight || slide.clientHeight;
+      if (!W || !H) return;
+      const horiz = slide.classList.contains('is-horizontal');
+      let w, h;
+      if (horiz) { w = W; h = Math.round(W * 9 / 16); }
+      else {
+        const scale = Math.max(W / 9, H / 16) * 1.10;
+        w = Math.round(9 * scale); h = Math.round(16 * scale);
+      }
+      f.style.width = w + 'px';
+      f.style.height = h + 'px';
+    });
   }
 
   async function mountYT(slide, host, it, i) {
@@ -641,7 +665,8 @@
     ifr.setAttribute('allowfullscreen', '');
     ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     host.appendChild(ifr);
-    setTimeout(() => slide.classList.add('is-playing'), 1200);
+    sizeFrames();
+    setTimeout(() => { slide.classList.add('is-playing'); sizeFrames(); }, 1200);
   }
 
   function tryPlay(player, i) {
@@ -985,6 +1010,7 @@
       rt = setTimeout(() => {
         const slides = $$('.slide', $('#feed'));
         if (slides[state.activeIdx]) $('#feed').scrollTop = slides[state.activeIdx].offsetTop;
+        sizeFrames();
       }, 180);
     });
 
