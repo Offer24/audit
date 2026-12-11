@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=19';
+import { buildFurniture } from './furniture.js?v=20';
 
 const WALL_T = 0.16;
 
@@ -263,6 +263,7 @@ export function buildVilla(THREE, M, opts = {}) {
   hotspot('coffee-table', coffeeG);
 
   const lampG = place(F.floorLamp, -5.5, 5.4, 0.5);
+  glow(-5.5 + 0.62, 1.92, 5.4 + 0.3, 1.3, 0.45);
   hotspot('lamp', lampG, 0.35);
 
   const tvG = place(F.tvWall, -3.6, 0.22, 0);
@@ -283,6 +284,7 @@ export function buildVilla(THREE, M, opts = {}) {
   const diningG = place(F.diningSet, 8, 4.6, Math.PI / 2);
   hotspot('dining', diningG);
   const chand = place(F.chandelier, 8, 4.6, 0, 3.05);
+  for (let i = -2; i <= 2; i++) glow(8 + i * 0.34, 2.89, 4.6, 1.1, 0.4);
   hotspot('chandelier', chand, 0.35);
   place(F.artwork, 8.0, 7.74, Math.PI, 1.62).scale.setScalar(0.55);
 
@@ -311,6 +313,7 @@ export function buildVilla(THREE, M, opts = {}) {
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), M.emissiveWarm);
     bulb.position.set(x, 2.36, -3.2);
     add(bulb);
+    glow(x, 2.34, -3.2, 1.0, 0.42);
   }
   obstacles.push({ x1: 6.45, x2: 9.55, z1: -3.8, z2: -2.6 });
   obstacles.push({ x1: 6, x2: 10, z1: -8, z2: -7.2 });
@@ -421,12 +424,37 @@ export function buildVilla(THREE, M, opts = {}) {
   }
   add(sun);
 
+  // cheap bloom: additive glow sprites around each light source
+  const glowTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const g = c.getContext('2d');
+    const rg = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    rg.addColorStop(0, 'rgba(255,226,180,0.85)');
+    rg.addColorStop(0.35, 'rgba(255,190,120,0.32)');
+    rg.addColorStop(1, 'rgba(255,170,100,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
+  const glow = (x, y, z, s = 0.9, o = 0.5) => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, transparent: true, opacity: o, depthWrite: false,
+      blending: THREE.AdditiveBlending, toneMapped: false
+    }));
+    sp.position.set(x, y, z);
+    sp.scale.setScalar(s);
+    add(sp);
+  };
+
   // ceiling downlights (emissive discs) - cheap, they read as fixtures
   const downlight = (x, z, y) => {
     const d = new THREE.Mesh(new THREE.CircleGeometry(0.085, 14), M.emissiveWarm);
     d.rotation.x = Math.PI / 2;
     d.position.set(x, y - 0.012, z);
     add(d);
+    glow(x, y - 0.05, z, 0.75, 0.34);
   };
   for (const x of [-4.2, -1.4, 1.4, 4.2]) for (const z of [2.2, 6.0]) downlight(x, z, 4.6);
   for (const x of [7.0, 9.0]) for (const z of [1.6, 5.6]) downlight(x, z, 3.4);
