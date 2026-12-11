@@ -265,12 +265,12 @@ function bed(THREE, M) {
   bol.rotation.z = Math.PI / 2;
   g.add(bol);
   // headboard with horizontal grain
-  const hbMat = M.walnut.clone();
-  hbMat.map = M.walnut.map.clone();
-  hbMat.map.center.set(0.5, 0.5);
-  hbMat.map.rotation = Math.PI / 2;
-  hbMat.map.repeat.set(2.2, 1);
+  const hbMat = M.oak.clone();
+  hbMat.map = M.oak.map.clone();
+  hbMat.map.wrapS = hbMat.map.wrapT = THREE.RepeatWrapping;
+  hbMat.map.repeat.set(1.6, 1);
   hbMat.map.needsUpdate = true;
+  hbMat.color.setHex(0xa98a63);
   g.add(mesh(THREE, new THREE.BoxGeometry(2.12, 1.24, 0.12), hbMat, 0, 0.8, -1.1));
   // side table
   g.add(mesh(THREE, new THREE.CylinderGeometry(0.24, 0.24, 0.04, 24), M.walnut, 1.32, 0.5, -0.72));
