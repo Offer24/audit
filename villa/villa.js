@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=18';
+import { buildFurniture } from './furniture.js?v=19';
 
 const WALL_T = 0.16;
 
@@ -284,7 +284,7 @@ export function buildVilla(THREE, M, opts = {}) {
   hotspot('dining', diningG);
   const chand = place(F.chandelier, 8, 4.6, 0, 3.05);
   hotspot('chandelier', chand, 0.35);
-  place(F.artwork, 8.0, 7.79, 0, 1.62).scale.setScalar(0.55);
+  place(F.artwork, 8.0, 7.74, Math.PI, 1.62).scale.setScalar(0.55);
 
   // dining: oak slat feature wall on the north side
   box(M.oak, 4.6, 3.05, 0.08, 8.0, 1.52, 7.84);
@@ -398,7 +398,7 @@ export function buildVilla(THREE, M, opts = {}) {
   }
   place(F.oliveTree, -7.4, 10.2, 0, -0.02).scale.setScalar(1.7);
   place(F.oliveTree, 7.4, 10.2, 0, -0.02).scale.setScalar(1.7);
-  place(F.oliveTree, 9.5, 2.2, 0, -0.02).scale.setScalar(1.4);
+  place(F.oliveTree, 12.6, 2.6, 0, -0.02).scale.setScalar(1.5);
 
   /* ---------------- lighting ---------------- */
   const hemi = new THREE.HemisphereLight(0x93aecb, 0x2c2119, 0.5);
@@ -448,8 +448,8 @@ export function buildVilla(THREE, M, opts = {}) {
     l.position.set(x, y, z);
     return add(l);
   };
-  warm(-2.6, 4.2, 4.2, 22, 15);
-  warm(2.8, 4.2, 4.2, 18, 15);
+  warm(-2.6, 3.55, 4.2, 15, 14);
+  warm(2.8, 3.55, 4.2, 13, 14);
   warm(-5.5, 2.0, 5.4, 8, 7);
   warm(8, 2.85, 4.6, 20, 12);
   warm(8, 2.35, -3.2, 13, 9);
