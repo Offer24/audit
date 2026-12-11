@@ -140,6 +140,7 @@
 
   /* ---------------- YouTube API ---------------- */
   let ytApiPromise = null;
+  let ytApiBroken = false;
   function loadYT() {
     if (ytApiPromise) return ytApiPromise;
     ytApiPromise = new Promise(resolve => {
@@ -580,10 +581,11 @@
 
   async function mountYT(slide, host, it, i) {
     if (host.dataset.mounted === '1') { const p = ytPromises.get(i); if (p) tryPlay(p, i); return; }
+    if (ytApiBroken) { fallbackIframe(slide, host, it); return; }
     const prom = (async () => {
       const YT = await Promise.race([
         loadYT(),
-        new Promise((_, rej) => setTimeout(() => rej(new Error('yt-api-timeout')), 4500))
+        new Promise((_, rej) => setTimeout(() => rej(new Error('yt-api-timeout')), 3500))
       ]);
       if (!YT || !YT.Player) throw new Error('no YT');
       const mount = document.createElement('div');
@@ -622,7 +624,7 @@
     })();
     ytPromises.set(i, prom);
     try { const p = await prom; tryPlay(p, i); }
-    catch (e) { console.warn('yt mount failed', e); fallbackIframe(slide, host, it); }
+    catch (e) { console.warn('yt mount failed', e); ytApiBroken = true; fallbackIframe(slide, host, it); }
   }
 
   // لو YouTube IFrame API اتحجب أو ما حملش، نشغّل التضمين العادي بدل ما الشاشة تفضل سودة
