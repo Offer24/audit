@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=21';
+import { buildFurniture } from './furniture.js?v=22';
 
 const WALL_T = 0.16;
 
@@ -424,9 +424,9 @@ export function buildVilla(THREE, M, opts = {
     s.scale.set(1 + Math.abs(a), 0.8, 0.9);
     add(s);
   }
-  place(F.oliveTree, -7.4, 10.2, 0, -0.02).scale.setScalar(1.7);
-  place(F.oliveTree, 7.4, 10.2, 0, -0.02).scale.setScalar(1.7);
-  place(F.oliveTree, 12.6, 2.6, 0, -0.02).scale.setScalar(1.5);
+  place(F.oliveTree, -8.6, 12.4, 0, -0.02).scale.setScalar(1.3);
+  place(F.oliveTree, 8.6, 12.4, 0, -0.02).scale.setScalar(1.3);
+  place(F.oliveTree, 15.4, 3.0, 0, -0.02).scale.setScalar(0.85);
 
   /* ---------------- lighting ---------------- */
   const hemi = new THREE.HemisphereLight(0x93aecb, 0x2c2119, 0.5);
@@ -493,7 +493,7 @@ export function buildVilla(THREE, M, opts = {
   fill.position.set(6, 4, -6);
   add(fill);
 
-  scene.fog = new THREE.Fog(0x1a1b20, 45, 170);
+  scene.fog = new THREE.Fog(0x232c42, 17, 78);
 
   /* ---------------- dust motes ---------------- */
   const moteCount = mobile ? 90 : 220;
