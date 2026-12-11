@@ -1,0 +1,17 @@
+# أضف لينكات الفيديوهات هنا — سطر لكل فيديو
+#
+# الصيغة:   اسم-المجال | اللينك
+# مثال:
+#   cars | https://www.youtube.com/shorts/XXXXXXXXXXX
+#
+# لو كتبت اللينك لوحده من غير مجال، بيروح لمجال «متنوع».
+# المجالات المتاحة دلوقتي: cars, nature, travel, food, tech, design, animals, sports, gaming, fashion
+# أي مجال جديد تكتبه بيتعمل لوحده تلقائيًا.
+#
+# العناوين بتتجاب تلقائيًا من يوتيوب وقت التشغيل، فمش لازم تكتبها.
+# لو عايز عنوان مخصص أو مجال جديد باسم عربي ورمز، استخدم data/videos.json بدل الملف ده.
+#
+# أمثلة (شيل علامة # عشان تشتغل):
+# cars | https://www.youtube.com/shorts/F8uoEcGUR48
+# travel | https://www.tiktok.com/@user/video/7300000000000000000
+# nature | https://www.instagram.com/reel/XXXXXXXXXXX/
