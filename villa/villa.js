@@ -284,7 +284,7 @@ export function buildVilla(THREE, M, opts = {}) {
   hotspot('dining', diningG);
   const chand = place(F.chandelier, 8, 4.6, 0, 3.05);
   hotspot('chandelier', chand, 0.35);
-  place(F.artwork, 9.85, 4.6, -Math.PI / 2, 1.9).scale.setScalar(0.7);
+  place(F.artwork, 9.86, 4.6, -Math.PI / 2, 1.95).scale.setScalar(0.5);
 
   /* kitchen */
   const islandG = place(F.kitchenIsland, 8, -3.2, 0);
@@ -346,6 +346,12 @@ export function buildVilla(THREE, M, opts = {}) {
   box(M.stone, 12.6, 0.12, 0.3, 0, 0.03, 19.65);
   box(M.stone, 0.3, 0.12, 9.3, 6.15, 0.03, 15);
   box(M.stone, 0.3, 0.12, 9.3, -6.15, 0.03, 15);
+
+  // ground all around, so every window shows land and sky instead of a void
+  const groundFar = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), M.darkStone);
+  groundFar.rotation.x = -Math.PI / 2;
+  groundFar.position.set(0, -0.06, 0);
+  add(groundFar);
 
   // distant sea
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 200), M.water);
