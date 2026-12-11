@@ -635,7 +635,8 @@
     const ifr = document.createElement('iframe');
     ifr.src = 'https://www.youtube.com/embed/' + it.id +
       '?autoplay=1&mute=' + (state.muted ? 1 : 0) +
-      '&playsinline=1&rel=0&loop=1&playlist=' + it.id + '&controls=0&modestbranding=1';
+      '&playsinline=1&rel=0&loop=1&playlist=' + it.id +
+      '&controls=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0';
     ifr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
     ifr.setAttribute('allowfullscreen', '');
     ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
