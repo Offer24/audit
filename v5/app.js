@@ -822,17 +822,39 @@
   }
 
   /* ---------------- boot ---------------- */
+  function hideBoot() {
+    const b = $('#boot');
+    if (b) { b.classList.add('hide'); setTimeout(() => { b.style.display = 'none'; }, 350); }
+  }
+
   async function boot() {
     bind();
     skeletons(6);
     syncAudioUI();
     await loadData();
     renderHome();
-    setTimeout(() => $('#boot').classList.add('hide'), 200);
+    hideBoot();
+    setTimeout(hideBoot, 1500);
     const hash = (location.hash || '').replace(/^#\/?/, '');
     const m = hash.match(/^c=([\w-]+)/);
     if (m) openCategory(m[1], 0);
   }
+
+  // أداة فحص صغيرة (قراءة فقط) للتحقق من حالة الصوت والتخطيط
+  window.__reels = () => {
+    const p = ytPlayers.get(state.activeIdx);
+    let muted = null;
+    try { muted = p && p.isMuted ? p.isMuted() : null; } catch (e) { muted = 'err'; }
+    const ifr = document.querySelector('.slide.is-playing .frame iframe');
+    const fw = ifr ? Math.round(ifr.getBoundingClientRect().width) : null;
+    return {
+      audioOn: audioOn, active: state.activeIdx, muted: muted,
+      plain: !!(ifr && ifr.dataset.plain === '1'),
+      vw: window.innerWidth, vh: window.innerHeight,
+      frameW: fw, scrollW: document.documentElement.scrollWidth,
+      view: state.view
+    };
+  };
 
   boot();
 })();
