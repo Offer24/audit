@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=23';
+import { buildFurniture } from './furniture.js?v=24';
 
 const WALL_T = 0.16;
 
@@ -9,6 +9,7 @@ export function buildVilla(THREE, M, opts = {
 }) {
   let glowTex = null;
   const glow = (x, y, z, s = 0.9, o = 0.5) => {
+    if (true) return;
     if (!glowTex) {
       const c = document.createElement('canvas');
       c.width = c.height = 128;
@@ -297,9 +298,9 @@ export function buildVilla(THREE, M, opts = {
   // living art + plant
   const art1 = place(F.artwork, 5.86, 3.6, -Math.PI / 2, 1.62);
   art1.scale.setScalar(0.8);
-  place(F.oliveTree, 5.2, 6.9, 0, 0).scale.setScalar(1.15);
+  place(F.oliveTree, 5.2, 6.9, 0, 0).scale.setScalar(0.72);
   place(F.vase, 5.0, 0.9, 0).scale.setScalar(0.9);
-  place(F.oliveTree, -5.4, 0.7, 0, 0).scale.setScalar(0.9);
+  place(F.oliveTree, -5.4, 0.7, 0, 0).scale.setScalar(0.58);
   obstacles.push({ x1: -5.0, x2: -2.2, z1: 4.1, z2: 5.3 });
   const curt1 = F.curtain(THREE, M, 1.7, 3.9); curt1.position.set(-3.6, 0.15, 7.8); add(curt1);
   const curt2 = F.curtain(THREE, M, 1.7, 3.9); curt2.position.set(3.6, 0.15, 7.8); add(curt2);
@@ -359,11 +360,26 @@ export function buildVilla(THREE, M, opts = {
   obstacles.push({ x1: -9.3, x2: -6.7, z1: 7.2, z2: 8 });
 
   /* gallery decor */
-  place(F.oliveTree, 4.6, -2.4, 0).scale.setScalar(1.0);
+  place(F.oliveTree, 4.6, -2.4, 0).scale.setScalar(0.68);
   place(F.artwork, 0, -7.85, 0, 1.62).scale.setScalar(0.8);
 
   /* ---------------- exterior landscape ---------------- */
-  const nightDeck = new THREE.MeshStandardMaterial({ color: 0x4b4f58, roughness: 0.78, metalness: 0.03 });
+  const lawnTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g2 = c.getContext('2d');
+    g2.fillStyle = '#2b3826'; g2.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 9000; i++) {
+      const x = Math.random() * 256, y = Math.random() * 256;
+      g2.fillStyle = Math.random() > 0.62 ? 'rgba(104,128,74,0.42)' : 'rgba(20,27,18,0.55)';
+      g2.fillRect(x, y, 1.7, 1.7);
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(16, 8);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
+  const nightDeck = new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 1, metalness: 0 });
+  const poolStone = new THREE.MeshStandardMaterial({ color: 0x4f4a44, roughness: 0.82, metalness: 0.02 });
   const terrace = new THREE.Mesh(new THREE.PlaneGeometry(60, 26), nightDeck);
   terrace.rotation.x = -Math.PI / 2;
   terrace.position.set(0, -0.02, 21);
@@ -371,7 +387,7 @@ export function buildVilla(THREE, M, opts = {
   add(terrace);
 
   // pool
-  const poolDeck = new THREE.Mesh(new THREE.PlaneGeometry(14, 12), nightDeck);
+  const poolDeck = new THREE.Mesh(new THREE.PlaneGeometry(14, 12), poolStone);
   poolDeck.rotation.x = -Math.PI / 2;
   poolDeck.position.set(0, 0.01, 15);
   add(poolDeck);
@@ -384,6 +400,23 @@ export function buildVilla(THREE, M, opts = {
   box(M.stone, 12.6, 0.12, 0.3, 0, 0.03, 19.65);
   box(M.stone, 0.3, 0.12, 9.3, 6.15, 0.03, 15);
   box(M.stone, 0.3, 0.12, 9.3, -6.15, 0.03, 15);
+
+  // horizon: boundary fence, distant tree line, far warm lights
+  const fenceMat = new THREE.MeshStandardMaterial({ color: 0x27282c, roughness: 0.92 });
+  const fence = new THREE.Mesh(new THREE.BoxGeometry(64, 1.4, 0.3), fenceMat);
+  fence.position.set(0, 0.7, 34);
+  add(fence);
+  const silhouette = new THREE.MeshStandardMaterial({ color: 0x1b2217, roughness: 1, flatShading: true });
+  for (let i = 0; i < 15; i++) {
+    const t = place(F.oliveTree, -32 + i * 4.7 + (i % 2 ? 1.3 : 0), 37 + ((i * 7) % 10), 0, -0.02);
+    t.scale.setScalar(1.15 + ((i * 3) % 5) / 5);
+    t.traverse((o) => { if (o.isMesh) o.material = silhouette; });
+  }
+  for (let i = 0; i < 8; i++) {
+    const l = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), M.emissiveWarm);
+    l.position.set(-21 + i * 6, 1.15, 33.7);
+    add(l);
+  }
 
   // ground all around, so every window shows land and sky instead of a void
   const groundFar = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), M.darkStone);
@@ -497,7 +530,7 @@ export function buildVilla(THREE, M, opts = {
   scene.fog = new THREE.Fog(0x232c42, 17, 78);
 
   /* ---------------- dust motes ---------------- */
-  const moteCount = mobile ? 90 : 220;
+  const moteCount = 0;
   const moteGeo = new THREE.BufferGeometry();
   const pos = new Float32Array(moteCount * 3);
   const seeds = new Float32Array(moteCount);

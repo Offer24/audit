@@ -371,12 +371,12 @@ export function buildMaterials(quality = 'high') {
   skyTex.wrapS = THREE.RepeatWrapping;
 
   const M = {
-    floor: new THREE.MeshStandardMaterial({ map: floorMap, roughnessMap: floorRough, roughness: 0.62, metalness: 0.02, envMapIntensity: 0.5 }),
+    floor: new THREE.MeshStandardMaterial({ map: floorMap, roughnessMap: floorRough, roughness: 0.86, metalness: 0.0, envMapIntensity: 0.22 }),
     wall: new THREE.MeshStandardMaterial({ map: plasterMap, bumpMap: plasterBump, bumpScale: 0.05, roughness: 0.96, metalness: 0, color: 0xdccfbb }),
     limestone: new THREE.MeshStandardMaterial({ map: limestoneMap, roughness: 0.88, metalness: 0.02, envMapIntensity: 0.5 }),
     ceiling: new THREE.MeshStandardMaterial({ color: 0xe7e0d3, roughness: 0.98, metalness: 0 }),
     walnut: new THREE.MeshStandardMaterial({ map: walnutMap, roughness: 0.5, metalness: 0.03 }),
-    oak: new THREE.MeshStandardMaterial({ map: oakMap, roughness: 0.55, metalness: 0.02 }),
+    oak: new THREE.MeshStandardMaterial({ map: oakMap, roughness: 0.78, metalness: 0.01 }),
     marble: new THREE.MeshStandardMaterial({ map: marbleMap, roughness: 0.28, metalness: 0.02, envMapIntensity: 0.8 }),
     brass: new THREE.MeshStandardMaterial({ color: 0xc9a15b, roughness: 0.28, metalness: 1.0, envMapIntensity: 1.1 }),
     darkMetal: new THREE.MeshStandardMaterial({ color: 0x2a2724, roughness: 0.4, metalness: 0.8 }),
