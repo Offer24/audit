@@ -139,7 +139,7 @@ export function buildVilla(THREE, M, opts = {}) {
       { x1: 1.1, x2: 6, y0: 0.0, y1: 4.1 }
     ]
   });
-  wallX(6, 10, 8, { h: 3.42, holes: [{ x1: 7.2, x2: 9.4, y0: 0.9, y1: 2.7 }] });
+  wallX(6, 10, 8, { h: 3.42 });
   glassWallX(-6, -1.1, 8, 0, 4.1);
   glassWallX(1.1, 6, 8, 0, 4.1);
 
@@ -287,14 +287,14 @@ export function buildVilla(THREE, M, opts = {}) {
   place(F.artwork, 9.86, 4.6, -Math.PI / 2, 1.95).scale.setScalar(0.5);
 
   // dining: oak slat feature wall on the north side
-  box(M.oak, 4.6, 3.0, 0.07, 8.0, 1.5, 0.16);
-  for (let i = 0; i < 22; i++) box(M.darkStone, 0.03, 2.9, 0.02, 5.8 + i * 0.2, 1.5, 0.21);
+  box(M.oak, 4.6, 3.05, 0.08, 8.0, 1.52, 7.84);
+  for (let i = 0; i < 23; i++) box(M.darkStone, 0.035, 2.95, 0.02, 5.75 + i * 0.2, 1.52, 7.79);
 
   /* kitchen */
   const islandG = place(F.kitchenIsland, 8, -3.2, 0);
   hotspot('kitchen', islandG);
   // marble splashback
-  box(M.marble, 4.0, 1.35, 0.05, 8, 1.62, -7.42);
+  box(M.marble, 4.0, 1.35, 0.05, 8, 1.62, -7.9);
   // back counter + tall units
   box(M.walnut, 4, 0.9, 0.65, 8, 0.45, -7.55);
   box(M.marble, 4.05, 0.06, 0.68, 8, 0.93, -7.55);
@@ -317,8 +317,8 @@ export function buildVilla(THREE, M, opts = {}) {
 
   /* bedroom */
   // upholstered panel behind the bed
-  box(M.linen, 4.2, 2.6, 0.06, -8, 1.3, 0.16);
-  for (let i = 0; i < 7; i++) box(M.fabricDeep, 0.02, 2.5, 0.02, -9.8 + i * 0.6, 1.3, 0.2);
+  box(M.linen, 3.6, 2.55, 0.06, -8, 1.28, 4.02);
+  for (let i = 0; i < 7; i++) box(M.fabricDeep, 0.02, 2.45, 0.02, -9.6 + i * 0.55, 1.28, 4.06);
   const bedG = place(F.bed, -8, 5.2, 0);
   hotspot('bed', bedG);
   const wardG = place(F.wardrobe, -8, 7.6, Math.PI);
