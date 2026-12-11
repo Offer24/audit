@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=22';
+import { buildFurniture } from './furniture.js?v=23';
 
 const WALL_T = 0.16;
 
@@ -363,14 +363,15 @@ export function buildVilla(THREE, M, opts = {
   place(F.artwork, 0, -7.85, 0, 1.62).scale.setScalar(0.8);
 
   /* ---------------- exterior landscape ---------------- */
-  const terrace = new THREE.Mesh(new THREE.PlaneGeometry(60, 26), M.stone);
+  const nightDeck = new THREE.MeshStandardMaterial({ color: 0x4b4f58, roughness: 0.78, metalness: 0.03 });
+  const terrace = new THREE.Mesh(new THREE.PlaneGeometry(60, 26), nightDeck);
   terrace.rotation.x = -Math.PI / 2;
   terrace.position.set(0, -0.02, 21);
   terrace.receiveShadow = true;
   add(terrace);
 
   // pool
-  const poolDeck = new THREE.Mesh(new THREE.PlaneGeometry(14, 12), M.stone);
+  const poolDeck = new THREE.Mesh(new THREE.PlaneGeometry(14, 12), nightDeck);
   poolDeck.rotation.x = -Math.PI / 2;
   poolDeck.position.set(0, 0.01, 15);
   add(poolDeck);
