@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=48';
+import { buildFurniture } from './furniture.js?v=49';
 
 const WALL_T = 0.16;
 
@@ -152,11 +152,10 @@ export function buildVilla(THREE, M, opts = {
 
   // bulkhead face at the ceiling step (4.62 -> 3.42) so the drop is not a floating slab
   box(M.wall, 12.44, 1.24, 0.08, 0, 4.02, 0.2);
-  box(M.walnut, 12.44, 0.06, 0.12, 0, 3.42, 0.26);
 
   // ceiling beams in living room (warm walnut) for depth
   for (let i = 0; i < 4; i++) {
-    box(M.walnut, 12, 0.14, 0.16, 0, 4.55, 0.9 + i * 2.0);
+    box(M.walnut, 12, 0.075, 0.085, 0, 4.585, 0.9 + i * 2.0);
   }
 
   /* ---------------- exterior walls ---------------- */
