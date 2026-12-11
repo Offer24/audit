@@ -161,31 +161,28 @@ function bumpCanvas({ size = 256, seed = 5, coarse = 1 } = {}) {
 function rugCanvas({ size = 1024 } = {}) {
   const c = makeCanvas(size, size);
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#c9bba3'; ctx.fillRect(0, 0, size, size);
   const R = rnd(23);
-  ctx.strokeStyle = 'rgba(150,132,108,0.13)';
+  // warm wool base
+  const g = ctx.createLinearGradient(0, 0, size, size);
+  g.addColorStop(0, '#c9b89c'); g.addColorStop(0.5, '#c1b094'); g.addColorStop(1, '#b9a88c');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, size, size);
+  // soft diagonal weave
+  ctx.globalAlpha = 0.05;
+  ctx.strokeStyle = '#8d7d64';
   ctx.lineWidth = 2;
-  // border
-  ctx.strokeRect(size * 0.055, size * 0.055, size * 0.89, size * 0.89);
-  ctx.lineWidth = 1.1;
-  ctx.strokeRect(size * 0.09, size * 0.09, size * 0.82, size * 0.82);
-  // diamond field
-  ctx.lineWidth = 0.8;
-  const n = 7, step = size * 0.82 / n;
-  for (let i = -n; i <= n; i++) {
-    ctx.beginPath();
-    ctx.moveTo(size * 0.09 + i * step, size * 0.09);
-    ctx.lineTo(size * 0.09 + i * step + size * 0.82, size * 0.91);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(size * 0.09 + i * step, size * 0.91);
-    ctx.lineTo(size * 0.09 + i * step + size * 0.82, size * 0.09);
-    ctx.stroke();
+  for (let i = -size; i < size * 2; i += 26) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + size, size); ctx.stroke();
   }
-  // fibre noise
-  for (let i = 0; i < 9000; i++) {
-    ctx.fillStyle = `rgba(${180 + R() * 40},${168 + R() * 40},${146 + R() * 40},0.16)`;
-    ctx.fillRect(R() * size, R() * size, 2, 2);
+  ctx.globalAlpha = 1;
+  // faint border, like a hand-knotted edge
+  ctx.strokeStyle = 'rgba(120,104,82,0.30)';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(size * 0.07, size * 0.07, size * 0.86, size * 0.86);
+  // fibre
+  for (let i = 0; i < 26000; i++) {
+    const v = R();
+    ctx.fillStyle = v > 0.5 ? 'rgba(233,222,203,0.16)' : 'rgba(126,110,88,0.10)';
+    ctx.fillRect(R() * size, R() * size, 2, 3);
   }
   return c;
 }
@@ -336,7 +333,7 @@ export function buildMaterials(quality = 'high') {
     linen: new THREE.MeshStandardMaterial({ color: 0xdfd5c4, roughness: 0.94, bumpMap: fabricBump, bumpScale: 0.01 }),
     ivory: new THREE.MeshStandardMaterial({ color: 0xf0e9dc, roughness: 0.9 }),
     leather: new THREE.MeshStandardMaterial({ color: 0x4c5137, roughness: 0.55, metalness: 0.05 }),
-    rug: new THREE.MeshStandardMaterial({ map: rugMap, roughness: 0.95, metalness: 0 }),
+    rug: new THREE.MeshStandardMaterial({ map: rugMap, roughness: 1, metalness: 0, bumpMap: fabricBump, bumpScale: 0.02, color: 0xd8cbb4 }),
     art: new THREE.MeshStandardMaterial({ map: artMap, roughness: 0.8 }),
     glass: new THREE.MeshPhysicalMaterial({
       color: 0xdfeaf0, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.14,
