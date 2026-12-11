@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=45';
+import { buildFurniture } from './furniture.js?v=46';
 
 const WALL_T = 0.16;
 
@@ -611,8 +611,9 @@ export function buildVilla(THREE, M, opts = {
   warm(-8.6, 2.95, 7.6, 3.5, 6);
   warm(0, 3.0, -4.6, 12, 13);
   warm(0, 2.7, 0.9, 7, 7);
-  warm(-10.6, 3.5, 6.6, 8, 12);
-  warm(-10.6, 3.4, 1.8, 6, 10);
+  warm(-10.4, 3.05, 6.4, 7, 9);
+  warm(-10.4, 3.0, 2.2, 5.5, 8);
+  warm(-8.6, 3.05, 4.4, 4, 7);
 
   const bounce = new THREE.DirectionalLight(0x8fb6d8, 0.4);
   bounce.position.set(0, 3, 20);
