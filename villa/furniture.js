@@ -161,13 +161,20 @@ function diningSet(THREE, M) {
   }
   const chair = (x, z, rot) => {
     const c = new THREE.Group();
-    c.add(mesh(THREE, rbox(THREE, 0.48, 0.09, 0.48, 0.03), M.linen, 0, 0.45, 0));
-    const b = mesh(THREE, rbox(THREE, 0.46, 0.52, 0.08, 0.03), M.linen, 0, 0.73, -0.2);
-    b.rotation.x = -0.08;
+    // seat with a slim frame under it
+    c.add(mesh(THREE, rbox(THREE, 0.47, 0.07, 0.46, 0.03), M.linen, 0, 0.45, 0));
+    c.add(mesh(THREE, new THREE.BoxGeometry(0.44, 0.03, 0.43), M.oak, 0, 0.41, 0));
+    // backrest: separate panel with a gap, slight recline
+    const b = mesh(THREE, rbox(THREE, 0.42, 0.34, 0.055, 0.025), M.linen, 0, 0.70, -0.21);
+    b.rotation.x = -0.10;
     c.add(b);
-    const lg = new THREE.CylinderGeometry(0.02, 0.016, 0.45, 8);
+    c.add(mesh(THREE, new THREE.BoxGeometry(0.05, 0.34, 0.05), M.oak, -0.19, 0.60, -0.19));
+    c.add(mesh(THREE, new THREE.BoxGeometry(0.05, 0.34, 0.05), M.oak, 0.19, 0.60, -0.19));
+    const lg = new THREE.CylinderGeometry(0.017, 0.011, 0.43, 8);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      c.add(mesh(THREE, lg, M.oak, sx * 0.2, 0.22, sz * 0.2));
+      const l = mesh(THREE, lg, M.oak, sx * 0.19, 0.215, sz * 0.19);
+      l.rotation.z = sx * 0.05; l.rotation.x = sz * 0.04;
+      c.add(l);
     }
     c.position.set(x, 0, z);
     c.rotation.y = rot;
@@ -177,8 +184,15 @@ function diningSet(THREE, M) {
   g.add(chair(-0.62, -0.82, 0), chair(0.62, -0.82, 0));
   g.add(chair(-1.5, 0, Math.PI / 2), chair(1.5, 0, -Math.PI / 2));
   // table styling
-  g.add(mesh(THREE, new THREE.CylinderGeometry(0.16, 0.12, 0.24, 20), M.ceramic, 0, 0.87, 0));
-  g.add(mesh(THREE, new THREE.SphereGeometry(0.16, 16, 12), M.foliageLight, 0, 1.06, 0));
+  g.add(mesh(THREE, new THREE.CylinderGeometry(0.11, 0.075, 0.26, 20), M.ceramic, 0, 0.88, 0));
+  for (let i = 0; i < 5; i++) {
+    const st = mesh(THREE, new THREE.CylinderGeometry(0.006, 0.004, 0.42, 4), M.foliage, 0, 1.16, 0);
+    st.rotation.z = (i - 2) * 0.12; st.rotation.x = (i % 2 ? 1 : -1) * 0.08;
+    g.add(st);
+    const leaf = mesh(THREE, new THREE.SphereGeometry(0.035, 8, 6), M.foliageLight, (i - 2) * 0.05, 1.36 + (i % 3) * 0.03, (i % 2 ? 0.03 : -0.03));
+    leaf.scale.set(1, 1.6, 1);
+    g.add(leaf);
+  }
   return tag(g, 'dining');
 }
 
@@ -235,8 +249,9 @@ function bed(THREE, M) {
   const g = new THREE.Group();
   g.add(mesh(THREE, new THREE.BoxGeometry(2.0, 0.32, 2.12), M.ivory, 0, 0.17, 0));
   g.add(mesh(THREE, rbox(THREE, 1.92, 0.26, 2.02, 0.06), M.linen, 0, 0.44, 0));
-  g.add(mesh(THREE, rbox(THREE, 1.98, 0.1, 1.5, 0.05), M.ivory, 0, 0.58, 0.28));
-  g.add(mesh(THREE, rbox(THREE, 1.98, 0.08, 0.4, 0.04), M.linen, 0, 0.62, 0.86));
+  g.add(mesh(THREE, rbox(THREE, 2.06, 0.14, 1.62, 0.06), M.ivory, 0, 0.56, 0.3));
+  g.add(mesh(THREE, rbox(THREE, 2.02, 0.1, 0.42, 0.05), M.linen, 0, 0.64, 0.9));
+  g.add(mesh(THREE, rbox(THREE, 2.08, 0.06, 0.34, 0.03), M.fabricDeep, 0, 0.64, 0.42));
   for (const s of [-1, 1]) {
     const p = mesh(THREE, rbox(THREE, 0.62, 0.17, 0.42, 0.07), M.ivory, s * 0.44, 0.6, -0.72);
     p.rotation.x = 0.12;

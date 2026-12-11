@@ -269,8 +269,8 @@ export function buildVilla(THREE, M, opts = {}) {
   hotspot('tv', tvG);
 
   // living art + plant
-  const art1 = place(F.artwork, 5.86, 3.6, -Math.PI / 2, 2.1);
-  art1.scale.setScalar(0.95);
+  const art1 = place(F.artwork, 5.86, 3.6, -Math.PI / 2, 1.62);
+  art1.scale.setScalar(0.8);
   place(F.oliveTree, 5.2, 6.9, 0, 0).scale.setScalar(1.15);
   place(F.vase, 5.0, 0.9, 0).scale.setScalar(0.9);
   place(F.oliveTree, -5.4, 0.7, 0, 0).scale.setScalar(0.9);
@@ -284,7 +284,7 @@ export function buildVilla(THREE, M, opts = {}) {
   hotspot('dining', diningG);
   const chand = place(F.chandelier, 8, 4.6, 0, 3.05);
   hotspot('chandelier', chand, 0.35);
-  place(F.artwork, 9.86, 4.6, -Math.PI / 2, 1.95).scale.setScalar(0.5);
+  place(F.artwork, 8.0, 7.79, 0, 1.62).scale.setScalar(0.55);
 
   // dining: oak slat feature wall on the north side
   box(M.oak, 4.6, 3.05, 0.08, 8.0, 1.52, 7.84);
@@ -323,8 +323,8 @@ export function buildVilla(THREE, M, opts = {}) {
   hotspot('bed', bedG);
   const wardG = place(F.wardrobe, -8, 7.6, Math.PI);
   hotspot('wardrobe', wardG);
-  const art2 = place(F.artwork, -9.9, 3.2, Math.PI / 2, 1.85);
-  art2.scale.setScalar(0.75);
+  const art2 = place(F.artwork, -9.9, 3.2, Math.PI / 2, 1.6);
+  art2.scale.setScalar(0.62);
   place(F.rug, -8, 4.2).scale.set(0.85, 1, 0.8);
   place(F.vase, -6.6, 7.4, 0).scale.setScalar(0.8);
   obstacles.push({ x1: -9.1, x2: -6.9, z1: 4.1, z2: 6.3 });
@@ -332,7 +332,7 @@ export function buildVilla(THREE, M, opts = {}) {
 
   /* gallery decor */
   place(F.oliveTree, 4.6, -2.4, 0).scale.setScalar(1.0);
-  place(F.artwork, 0, -7.85, 0, 1.9).scale.setScalar(1.1);
+  place(F.artwork, 0, -7.85, 0, 1.62).scale.setScalar(0.8);
 
   /* ---------------- exterior landscape ---------------- */
   const terrace = new THREE.Mesh(new THREE.PlaneGeometry(60, 26), M.stone);
