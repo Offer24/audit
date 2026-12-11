@@ -319,11 +319,12 @@ function oliveTree(THREE, M, scale = 1) {
   trunk.rotation.z = 0.06;
   g.add(trunk);
   const R = (i) => Math.sin(i * 12.9898) * 0.5;
-  for (let i = 0; i < 7; i++) {
-    const r = 0.26 + Math.abs(R(i)) * 0.2;
-    const f = mesh(THREE, new THREE.IcosahedronGeometry(r, 0), i % 3 === 0 ? M.foliageLight : M.foliage,
-      R(i + 3) * 0.5, 1.35 + Math.abs(R(i + 1)) * 0.75, R(i + 5) * 0.4);
+  for (let i = 0; i < 16; i++) {
+    const r = 0.15 + Math.abs(R(i)) * 0.14;
+    const f = mesh(THREE, new THREE.IcosahedronGeometry(r, 1), i % 3 === 0 ? M.foliageLight : M.foliage,
+      R(i + 3) * 0.62, 1.22 + Math.abs(R(i + 1)) * 0.95, R(i + 5) * 0.52);
     f.rotation.set(i, i * 2, i * 0.6);
+    f.scale.set(1, 0.82, 1);
     g.add(f);
   }
   g.scale.setScalar(scale);
