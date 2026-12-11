@@ -161,16 +161,16 @@ function bumpCanvas({ size = 256, seed = 5, coarse = 1 } = {}) {
 function rugCanvas({ size = 1024 } = {}) {
   const c = makeCanvas(size, size);
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#d8ccb7'; ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = '#c9bba3'; ctx.fillRect(0, 0, size, size);
   const R = rnd(23);
-  ctx.strokeStyle = 'rgba(150,132,108,0.26)';
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(150,132,108,0.13)';
+  ctx.lineWidth = 2;
   // border
   ctx.strokeRect(size * 0.055, size * 0.055, size * 0.89, size * 0.89);
-  ctx.lineWidth = 1.6;
+  ctx.lineWidth = 1.1;
   ctx.strokeRect(size * 0.09, size * 0.09, size * 0.82, size * 0.82);
   // diamond field
-  ctx.lineWidth = 1.1;
+  ctx.lineWidth = 0.8;
   const n = 7, step = size * 0.82 / n;
   for (let i = -n; i <= n; i++) {
     ctx.beginPath();
