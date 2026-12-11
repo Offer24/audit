@@ -418,10 +418,12 @@ export function buildMaterials(quality = 'high') {
       const c = makeCanvas(512, 512);
       const ctx = c.getContext('2d');
       const rg = ctx.createRadialGradient(256, 256, 20, 256, 256, 256);
-      rg.addColorStop(0, '#161a14');
-      rg.addColorStop(0.45, '#20261d');
-      rg.addColorStop(0.78, '#2c3a33');
-      rg.addColorStop(1, '#43525f');
+      rg.addColorStop(0, '#1a1f18');
+      rg.addColorStop(0.05, '#232a20');
+      rg.addColorStop(0.12, '#35413a');
+      rg.addColorStop(0.2, '#4c5a5e');
+      rg.addColorStop(0.3, '#6a7482');
+      rg.addColorStop(1, '#77808c');
       ctx.fillStyle = rg; ctx.fillRect(0, 0, 512, 512);
       return tex(c, { repeat: [1, 1] });
     })(), roughness: 1, metalness: 0 }),

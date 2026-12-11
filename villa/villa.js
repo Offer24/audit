@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=39';
+import { buildFurniture } from './furniture.js?v=40';
 
 const WALL_T = 0.16;
 
@@ -448,9 +448,11 @@ export function buildVilla(THREE, M, opts = {
     t.scale.setScalar(1.15 + ((i * 3) % 5) / 5);
     t.traverse((o) => { if (o.isMesh) o.material = silhouette; });
   }
-  for (let i = 0; i < 8; i++) {
-    const l = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), M.emissiveWarm);
-    l.position.set(-21 + i * 6, 1.15, 36.5);
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2 + 0.3;
+    const rad = 34 + (i % 3) * 4;
+    const l = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), M.emissiveWarm);
+    l.position.set(Math.cos(a) * rad, 1.1, Math.sin(a) * rad);
     add(l);
   }
 
@@ -536,9 +538,20 @@ export function buildVilla(THREE, M, opts = {
 
   // cove lighting washing the tall living-room walls
   const cove = (x1, x2, z, y) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(x2 - x1, 0.02, 0.05), M.emissiveSoft);
-    m.position.set((x1 + x2) / 2, y, z);
-    add(m);
+    const fade = 0.55;
+    const n = 10;
+    for (let i = 0; i < n; i++) {
+      const a = x1 + ((x2 - x1) * i) / n;
+      const b = x1 + ((x2 - x1) * (i + 1)) / n;
+      const dEnd = Math.min(a - x1, x2 - b);
+      const k = Math.min(1, dEnd / fade);
+      const mat = M.emissiveSoft.clone();
+      mat.transparent = true;
+      mat.opacity = 0.12 + 0.88 * (k * k * (3 - 2 * k));
+      const m = new THREE.Mesh(new THREE.BoxGeometry(b - a, 0.02, 0.05), mat);
+      m.position.set((a + b) / 2, y, z);
+      add(m);
+    }
   };
   cove(-5.8, 5.8, 0.22, 4.36);
   cove(-5.8, 5.8, 7.78, 4.36);

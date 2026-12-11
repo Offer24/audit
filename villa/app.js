@@ -9,9 +9,9 @@ let THREE = null, buildMaterials = null, buildVilla = null, sceneLoad = null;
 function loadScene() {
   if (!sceneLoad) {
     sceneLoad = Promise.all([
-      import('./three.module.min.js?v=39'),
-      import('./materials.js?v=39'),
-      import('./villa.js?v=39')
+      import('./three.module.min.js?v=40'),
+      import('./materials.js?v=40'),
+      import('./villa.js?v=40')
     ]).then(([t, m, v]) => {
       THREE = t; buildMaterials = m.buildMaterials; buildVilla = v.buildVilla;
       return true;
