@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-11T07:38:25+02:00",
+ "updated": "2026-12-11T07:56:33+02:00",
  "today": "2026-12-11",
  "totals": {
-  "today": 29,
-  "today_ok": 29,
+  "today": 58,
+  "today_ok": 58,
   "today_fail": 0,
-  "cumulative": 29,
-  "ok": 29,
+  "cumulative": 58,
+  "ok": 58,
   "fail": 0,
   "replies": 0,
-  "verify_copies": 1
+  "verify_copies": 2
  },
  "accounts": [
   {
@@ -82,18 +82,18 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "setup",
-     "note": "٢٩ عنوان اتقبلوا في مجموعة cold-2026-12-11، و٢ مرفوضين (role-based). الحملة الواحدة = نص واحد لكل المستلمين، فمحتاج قرار طريقة الإرسال الفردي",
-     "sent": 0,
-     "ok": 0,
+     "status": "active",
+     "note": "حملة نص ثابت: ٢٩ ليد + نسخة تحقق (اسم المتجر من حقل store)",
+     "sent": 29,
+     "ok": 29,
      "fail": 0,
-     "today": 0,
-     "today_ok": 0,
+     "today": 29,
+     "today_ok": 29,
      "today_fail": 0,
-     "verify_sent": 0,
-     "verify_ok": 0,
-     "verify_last": null,
-     "verify_last_ok": null
+     "verify_sent": 1,
+     "verify_ok": 1,
+     "verify_last": "2026-12-11T07:56:00+02:00",
+     "verify_last_ok": true
     },
     {
      "platform": "GetResponse",
@@ -404,6 +404,8 @@
   }
  ],
  "warnings": {
-  "duplicate_leads": []
+  "duplicate_leads": [
+   "ahmedashour406@gmail.com"
+  ]
  }
 }
