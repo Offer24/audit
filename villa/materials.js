@@ -317,6 +317,14 @@ function skyCanvas({ w = 1024, h = 512 } = {}) {
   g.addColorStop(0.62, '#3a2f28');
   g.addColorStop(1.0, '#14110f');
   ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  // stars
+  for (let i = 0; i < 260; i++) {
+    const sx2 = Math.random() * w, sy2 = Math.random() * h * 0.34;
+    const a = 0.15 + Math.random() * 0.5;
+    ctx.fillStyle = `rgba(226,238,255,${a})`;
+    const r = Math.random() > 0.92 ? 1.6 : 0.9;
+    ctx.fillRect(sx2, sy2, r, r);
+  }
   // sun glow
   const sx = w * 0.22, sy = h * 0.5;
   const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, w * 0.16);
@@ -395,6 +403,17 @@ export function buildMaterials(quality = 'high') {
     water: new THREE.MeshStandardMaterial({ color: 0x16323a, roughness: 0.08, metalness: 0.55, envMapIntensity: 1.4 }),
     stone: new THREE.MeshStandardMaterial({ color: 0xbfb3a1, roughness: 0.85, metalness: 0 }),
     darkStone: new THREE.MeshStandardMaterial({ color: 0x4a443d, roughness: 0.9 }),
+    duskGround: new THREE.MeshStandardMaterial({ map: (() => {
+      const c = makeCanvas(512, 512);
+      const ctx = c.getContext('2d');
+      const rg = ctx.createRadialGradient(256, 256, 20, 256, 256, 256);
+      rg.addColorStop(0, '#161a14');
+      rg.addColorStop(0.45, '#20261d');
+      rg.addColorStop(0.78, '#2c3a33');
+      rg.addColorStop(1, '#43525f');
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, 512, 512);
+      return tex(c, { repeat: [1, 1] });
+    })(), roughness: 1, metalness: 0 }),
     foliage: new THREE.MeshStandardMaterial({ color: 0x3f5236, roughness: 0.9, flatShading: true }),
     foliageLight: new THREE.MeshStandardMaterial({ color: 0x59704a, roughness: 0.9, flatShading: true }),
     trunk: new THREE.MeshStandardMaterial({ color: 0x5a4633, roughness: 0.9 }),

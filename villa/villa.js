@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=36';
+import { buildFurniture } from './furniture.js?v=37';
 
 const WALL_T = 0.16;
 
@@ -213,7 +213,7 @@ export function buildVilla(THREE, M, opts = {
   /* bedroom door, hinged open so the bed is not visible from the living room */
   const bdDoor = new THREE.Group();
   bdDoor.position.set(-6, 0, 6.1);
-  const bdLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.34, 1.02), M.walnut);
+  const bdLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.34, 1.02), M.oak);
   bdLeaf.position.set(0, 1.19, -0.56);
   bdLeaf.castShadow = true;
   bdDoor.add(bdLeaf);
@@ -385,7 +385,7 @@ export function buildVilla(THREE, M, opts = {
 
   /* gallery decor */
   place(F.oliveTree, 4.6, -2.4, 0).scale.setScalar(0.68);
-  place(F.artwork, 0, -7.85, 0, 1.62).scale.setScalar(1.5);
+  place(F.artwork, 0, -7.85, 0, 1.62).scale.setScalar(1.05);
   place(F.artwork, 2.0, -7.85, 0, 1.62).scale.setScalar(0.95);
   place(F.artwork, -2.0, -7.85, 0, 1.62).scale.setScalar(0.72);
 
@@ -440,13 +440,25 @@ export function buildVilla(THREE, M, opts = {
   // horizon: boundary fence, distant tree line, far warm lights
   const fenceMat = new THREE.MeshStandardMaterial({ color: 0x27282c, roughness: 0.92 });
   const fence = new THREE.Mesh(new THREE.BoxGeometry(64, 1.4, 0.3), fenceMat);
-  fence.position.set(0, 0.7, 41);
+  fence.position.set(0, 0.55, 44);
   add(fence);
   const silhouette = new THREE.MeshStandardMaterial({ color: 0x1b2217, roughness: 1, flatShading: true });
   for (let i = 0; i < 15; i++) {
     const t = place(F.oliveTree, -32 + i * 4.7 + (i % 2 ? 1.3 : 0), 34 + ((i * 7) % 9), 0, -0.02);
     t.scale.setScalar(1.15 + ((i * 3) % 5) / 5);
     t.traverse((o) => { if (o.isMesh) o.material = silhouette; });
+  }
+  // far layer: dark hills and tree masses receding into the haze
+  const farMat = new THREE.MeshStandardMaterial({ color: 0x1f2a2c, roughness: 1, flatShading: true });
+  const farRing = [];
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * Math.PI * 2;
+    const rad = 52 + (i % 5) * 7;
+    const h = 5 + ((i * 7) % 9);
+    const hill = new THREE.Mesh(new THREE.IcosahedronGeometry(h, 0), farMat);
+    hill.position.set(Math.cos(a) * rad, h * 0.28, Math.sin(a) * rad);
+    hill.scale.set(1.6, 0.55, 1.6);
+    farRing.push(hill); add(hill);
   }
   for (let i = 0; i < 8; i++) {
     const l = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), M.emissiveWarm);
@@ -455,7 +467,7 @@ export function buildVilla(THREE, M, opts = {
   }
 
   // ground all around, so every window shows land and sky instead of a void
-  const groundFar = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), M.darkStone);
+  const groundFar = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), M.duskGround);
   groundFar.rotation.x = -Math.PI / 2;
   groundFar.position.set(0, -0.06, 0);
   add(groundFar);
