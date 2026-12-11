@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=32';
+import { buildFurniture } from './furniture.js?v=33';
 
 const WALL_T = 0.16;
 
@@ -399,7 +399,7 @@ export function buildVilla(THREE, M, opts = {
     return t;
   })();
   const nightDeck = new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 1, metalness: 0 });
-  const poolStone = new THREE.MeshStandardMaterial({ color: 0x4f4a44, roughness: 0.82, metalness: 0.02 });
+  const poolStone = new THREE.MeshStandardMaterial({ color: 0x3d3934, roughness: 0.86, metalness: 0.01 });
   const terrace = new THREE.Mesh(new THREE.PlaneGeometry(60, 26), nightDeck);
   terrace.rotation.x = -Math.PI / 2;
   terrace.position.set(0, -0.02, 21);
@@ -411,6 +411,16 @@ export function buildVilla(THREE, M, opts = {
   poolDeck.rotation.x = -Math.PI / 2;
   poolDeck.position.set(0, 0.01, 15);
   add(poolDeck);
+  // terrace coping edge so the deck reads as designed, not cut out of the lawn
+  const copingMat = new THREE.MeshStandardMaterial({ color: 0x5c564d, roughness: 0.8, metalness: 0.02 });
+  const cop = (w, d, x, z) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), copingMat);
+    m.position.set(x, 0.06, z); m.receiveShadow = true; add(m);
+  };
+  cop(14.4, 0.3, 0, 9.0);
+  cop(14.4, 0.3, 0, 21.0);
+  cop(0.3, 12.3, -7.05, 15);
+  cop(0.3, 12.3, 7.05, 15);
   const water = new THREE.Mesh(new THREE.PlaneGeometry(12, 9), M.water);
   water.rotation.x = -Math.PI / 2;
   water.position.set(0, -0.06, 15);
@@ -480,7 +490,7 @@ export function buildVilla(THREE, M, opts = {
   }
   place(F.oliveTree, -8.6, 12.4, 0, -0.02).scale.setScalar(1.3);
   place(F.oliveTree, 8.6, 12.4, 0, -0.02).scale.setScalar(1.3);
-  place(F.oliveTree, 15.4, 3.0, 0, -0.02).scale.setScalar(0.85);
+  place(F.oliveTree, 18.5, 0.5, 0, -0.02).scale.setScalar(0.7);
 
   /* ---------------- lighting ---------------- */
   const hemi = new THREE.HemisphereLight(0x9ab3cd, 0x4a3d31, 0.55);
