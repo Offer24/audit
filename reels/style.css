@@ -283,7 +283,9 @@ a{color:inherit;text-decoration:none}
   transition:opacity .35s ease;
 }
 .slide.is-playing .poster{opacity:0}
-.frame{position:absolute;inset:0;z-index:2}
+.frame{position:absolute;inset:0;z-index:2;overflow:hidden}
+/* نكبّر الإطار ١٢٪ ونقصّه، عشان كروم يوتيوب (العنوان فوق وMore videos تحت) يطلع برة الحاوية */
+.frame iframe{position:absolute;top:50%;left:50%;width:112%;height:112%;transform:translate(-50%,-50%);border:0}
 .frame iframe,.frame > div{position:absolute;inset:0;width:100%;height:100%;border:0}
 .frame iframe{background:#000}
 
