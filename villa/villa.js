@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=25';
+import { buildFurniture } from './furniture.js?v=26';
 
 const WALL_T = 0.16;
 
@@ -157,7 +157,7 @@ export function buildVilla(THREE, M, opts = {
 
   /* ---------------- exterior walls ---------------- */
   // south facade (z = 8)
-  wallX(-10, -6, 8, { h: 3.22, holes: [{ x1: -9.2, x2: -6.8, y0: 0.9, y1: 2.5 }] });
+  wallX(-10, -6, 8, { h: 4.62, holes: [{ x1: -9.2, x2: -6.8, y0: 0.9, y1: 2.5 }] });
   wallX(-6, 6, 8, {
     h: 4.62,
     holes: [
@@ -165,13 +165,13 @@ export function buildVilla(THREE, M, opts = {
       { x1: 1.1, x2: 6, y0: 0.0, y1: 4.1 }
     ]
   });
-  wallX(6, 10, 8, { h: 3.42 });
+  wallX(6, 10, 8, { h: 4.62 });
   glassWallX(-6, -1.1, 8, 0, 4.1);
   glassWallX(1.1, 6, 8, 0, 4.1);
 
   // east facade (x = 10)
   wallZ(-8, 8, 10, {
-    h: 3.42,
+    h: 4.62,
     holes: [
       { z1: 1.2, z2: 6.8, y0: 0.05, y1: 3.0 },
       { z1: -6.2, z2: -2.8, y0: 1.1, y1: 2.6 }
@@ -180,19 +180,19 @@ export function buildVilla(THREE, M, opts = {
   glassWallZ(1.2, 6.8, 10, 0.05, 3.0);
 
   // west facade (x = -10)
-  wallZ(1, 8, -10, { h: 3.22, holes: [{ z1: 3, z2: 6.6, y0: 0.5, y1: 2.7 }] });
-  wallZ(-8, 1, -10, { h: 3.42 });
+  wallZ(1, 8, -10, { h: 4.62, holes: [{ z1: 3, z2: 6.6, y0: 0.5, y1: 2.7 }] });
+  wallZ(-8, 1, -10, { h: 4.62 });
   glassWallZ(3, 6.6, -10, 0.5, 2.7);
 
   // north facade (z = -8)
   wallX(-10, 10, -8, {
-    h: 3.42,
+    h: 4.62,
     holes: [{ x1: 6.5, x2: 9, y0: 1.4, y1: 2.6 }]
   });
 
   /* ---------------- interior walls ---------------- */
   // living | dining-kitchen (x = 6)
-  wallZ(-8, 1.6, 6, { h: 3.42 });
+  wallZ(-8, 1.6, 6, { h: 4.62 });
   wallZ(1.6, 6.4, 6, { h: 4.62, holes: [{ z1: 1.6, z2: 6.4, y0: 0, y1: 3.05 }] });
   wallZ(6.4, 8, 6, { h: 4.62 });
 
@@ -202,9 +202,9 @@ export function buildVilla(THREE, M, opts = {
   // living | bedroom (x = -6)
   wallZ(1, 8, -6, { h: 4.62, holes: [{ z1: 5.0, z2: 6.1, y0: 0, y1: 2.4 }] });
   // gallery | utility (x = -6)
-  wallZ(-8, 1, -6, { h: 3.42 });
+  wallZ(-8, 1, -6, { h: 4.62 });
   // bedroom | utility (z = 1)
-  wallX(-10, -6, 1, { h: 3.22 });
+  wallX(-10, -6, 1, { h: 4.62 });
 
   // door reveal trim
   box(M.walnut, 0.1, 2.42, 0.22, -6, 1.21, 5.55);
