@@ -193,7 +193,7 @@ a{color:inherit;text-decoration:none}
 /* الحاوية اللي جواها الفيديو — عرضها = عرض الشاشة بالظبط */
 .stage{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden}
 .frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);overflow:hidden;background:#000}
-.frame iframe{display:block;width:100%;height:100%;border:0}
+.frame iframe{position:absolute;top:0;left:0;display:block;width:100%;height:100%;border:0}
 
 .poster{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);object-fit:cover;transition:opacity .3s ease}
 .slide.is-playing .poster{opacity:0}
