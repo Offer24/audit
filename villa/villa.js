@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=42';
+import { buildFurniture } from './furniture.js?v=43';
 
 const WALL_T = 0.16;
 
@@ -440,20 +440,20 @@ export function buildVilla(THREE, M, opts = {
   // ---- depth layers outside every opening: near lawn -> mid treeline -> far horizon band
   const R2 = (() => { let s = 4242; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })();
   const trees = [];
-  for (let i = 0; i < 46; i++) {
-    const a = (i / 46) * Math.PI * 2 + (R2() - 0.5) * 0.06;
+  for (let i = 0; i < 62; i++) {
+    const a = (i / 62) * Math.PI * 2 + (R2() - 0.5) * 0.06;
     let rad = 21 + R2() * 12;
     if (Math.cos(a) > 0.2) rad += 11;        // keep the pool terrace clear
     trees.push({ a, rad, h: 4.2 + R2() * 4.6 });
   }
-  for (let i = 0; i < 26; i++) {
-    const a = (i / 26) * Math.PI * 2 + (R2() - 0.5) * 0.12;
+  for (let i = 0; i < 32; i++) {
+    const a = (i / 32) * Math.PI * 2 + (R2() - 0.5) * 0.12;
     trees.push({ a, rad: 40 + R2() * 16, h: 5.0 + R2() * 5.0 });
   }
   const canopiesPer = 9;
   const canopyMesh = new THREE.InstancedMesh(
     new THREE.IcosahedronGeometry(1, 1),
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, metalness: 0, flatShading: true }),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.97, metalness: 0 }),
     trees.length * canopiesPer
   );
   const trunkMesh = new THREE.InstancedMesh(
@@ -466,7 +466,7 @@ export function buildVilla(THREE, M, opts = {
   let ci = 0, tri = 0;
   for (const t of trees) {
     const tx = Math.cos(t.a) * t.rad, tz = Math.sin(t.a) * t.rad;
-    const cr = t.h * (0.30 + R2() * 0.12);
+    const cr = t.h * (0.34 + R2() * 0.14);
     const cy = t.h * (0.60 + R2() * 0.08);
     d0.position.set(tx, t.h * 0.3, tz);
     d0.scale.set(0.16 + t.h * 0.012, t.h * 0.62, 0.16 + t.h * 0.012);
@@ -483,7 +483,7 @@ export function buildVilla(THREE, M, opts = {
       d0.rotation.set(R2(), R2() * 3, R2());
       d0.updateMatrix();
       canopyMesh.setMatrixAt(ci, d0.matrix);
-      cc.setHSL(0.26 + R2() * 0.04, 0.20, (0.085 + R2() * 0.05) * tone);
+      cc.setHSL(0.25 + R2() * 0.05, 0.17, (0.055 + R2() * 0.045) * tone);
       canopyMesh.setColorAt(ci, cc);
       ci++;
     }
