@@ -124,7 +124,6 @@ function render(d){
             ${p.note ? `<span class="note">${esc(p.note)}</span>` : ""}
           </div>`).join("")}
       </article>`).join("");
-  })
 }
 fetch("data.json?t=" + Date.now(), {cache:"no-store"})
   .then(r => r.json())
