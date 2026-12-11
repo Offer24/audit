@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:29:24+02:00",
+ "updated": "2026-12-11T07:37:43+02:00",
  "today": "2026-12-11",
  "totals": {
   "today": 29,
@@ -17,8 +17,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "active",
-     "note": "على مسار الإرسال زي ما أحمد قرر",
+     "status": "setup",
+     "note": "على المسار — مستني دوره",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -33,7 +33,7 @@
     {
      "platform": "GetResponse",
      "status": "setup",
-     "note": "داخل الحساب بعد إعادة تعيين الباسورد — مستني إرسال تجريبي",
+     "note": "داخل الحساب — إرسال تجريبي لسه",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -47,8 +47,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "paused",
-     "note": "محتاج توثيق دومين إرسال قبل إنشاء أي نشرة",
+     "status": "setup",
+     "note": "العنوان موثّق، والمنصة بتطلب توثيق دومين قبل إنشاء نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -82,8 +82,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "active",
-     "note": "مسار الإرسال البارد — بادئ الدفعة الجاية (٣١ ليد)",
+     "status": "setup",
+     "note": "٢٩ ليد اترفعوا في مجموعة cold-2026-12-11 — الحملة بتتبني",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -112,8 +112,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "paused",
-     "note": "محتاج توثيق دومين إرسال قبل إنشاء أي نشرة",
+     "status": "setup",
+     "note": "العنوان موثّق، والمنصة بتطلب توثيق دومين قبل إنشاء نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -147,8 +147,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "active",
-     "note": "على مسار الإرسال زي ما أحمد قرر",
+     "status": "setup",
+     "note": "على المسار — مستني دوره",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -177,8 +177,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "paused",
-     "note": "محتاج توثيق دومين إرسال قبل إنشاء أي نشرة",
+     "status": "setup",
+     "note": "العنوان موثّق، والمنصة بتطلب توثيق دومين قبل إنشاء نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -212,8 +212,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "active",
-     "note": "على مسار الإرسال زي ما أحمد قرر",
+     "status": "setup",
+     "note": "على المسار — مستني دوره",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -242,8 +242,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "paused",
-     "note": "محتاج توثيق دومين إرسال قبل إنشاء أي نشرة",
+     "status": "setup",
+     "note": "العنوان موثّق، والمنصة بتطلب توثيق دومين قبل إنشاء نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -277,8 +277,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "active",
-     "note": "على مسار الإرسال زي ما أحمد قرر",
+     "status": "setup",
+     "note": "على المسار — مستني دوره",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -307,8 +307,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "paused",
-     "note": "محتاج توثيق دومين إرسال قبل إنشاء أي نشرة",
+     "status": "setup",
+     "note": "العنوان موثّق، والمنصة بتطلب توثيق دومين قبل إنشاء نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -342,8 +342,8 @@
    "paths": [
     {
      "platform": "MailerLite",
-     "status": "active",
-     "note": "على مسار الإرسال زي ما أحمد قرر",
+     "status": "setup",
+     "note": "على المسار — مستني دوره",
      "sent": 0,
      "ok": 0,
      "fail": 0,
@@ -372,8 +372,8 @@
     },
     {
      "platform": "systeme.io",
-     "status": "paused",
-     "note": "محتاج توثيق دومين إرسال قبل إنشاء أي نشرة",
+     "status": "setup",
+     "note": "العنوان موثّق، والمنصة بتطلب توثيق دومين قبل إنشاء نشرة",
      "sent": 0,
      "ok": 0,
      "fail": 0,
