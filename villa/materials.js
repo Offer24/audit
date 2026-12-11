@@ -260,9 +260,9 @@ function nightViewCanvas({ w = 1024, h = 512, seed = 91 } = {}) {
   const R = rnd(seed);
   const g = ctx.createLinearGradient(0, 0, 0, h);
   g.addColorStop(0.0, '#0b1526');
-  g.addColorStop(0.42, '#22304a');
-  g.addColorStop(0.62, '#6b5a55');
-  g.addColorStop(0.70, '#c98d63');
+  g.addColorStop(0.42, '#2c3d5c');
+  g.addColorStop(0.62, '#8d7462');
+  g.addColorStop(0.70, '#e0a271');
   g.addColorStop(0.76, '#3a3129');
   g.addColorStop(1.0, '#15120f');
   ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
@@ -400,7 +400,7 @@ export function buildMaterials(quality = 'high') {
     trunk: new THREE.MeshStandardMaterial({ color: 0x5a4633, roughness: 0.9 }),
     ceramic: new THREE.MeshStandardMaterial({ color: 0xd8cbb6, roughness: 0.6 }),
     emissiveWarm: new THREE.MeshStandardMaterial({ color: 0xffeccd, emissive: 0xffb86b, emissiveIntensity: 0.75, roughness: 0.7 }),
-    emissiveSoft: new THREE.MeshStandardMaterial({ color: 0xf3e3c9, emissive: 0xffbe84, emissiveIntensity: 0.32, roughness: 0.95 }),
+    emissiveSoft: new THREE.MeshStandardMaterial({ color: 0xf3e3c9, emissive: 0xffbe84, emissiveIntensity: 0.18, roughness: 0.95 }),
     screen: new THREE.MeshStandardMaterial({ color: 0x08080a, roughness: 0.08, metalness: 0.4, envMapIntensity: 1.2 }),
     mirror: new THREE.MeshStandardMaterial({ color: 0xdfe6e8, roughness: 0.05, metalness: 0.9, envMapIntensity: 1.2 })
   };
