@@ -169,6 +169,8 @@
   const resolveSaved = key => state.byKey.get(key) || (snaps[key] ? normItem(snaps[key], snaps[key].c) : null);
   function snapshot(it) { snaps[keyOf(it)] = { u: it.url, t: it.title, a: it.author, c: it.cat }; saveSnaps(); }
   const thumbOf = it => (SOURCES[it.source] && SOURCES[it.source].thumb) ? SOURCES[it.source].thumb(it.id) : '';
+  // غلاف القسم: صورة يوتيوب العادية (متوفرة لكل فيديو) مش القصّة العمودية
+  const coverOf = it => it.source === 'youtube' ? 'https://i.ytimg.com/vi/' + it.id + '/hqdefault.jpg' : thumbOf(it);
 
   /* ---------------- views ---------------- */
   function showView(name) {
@@ -197,7 +199,10 @@
       const n = itemsOf(c.id).length;
       const card = mk('button', 'cat-card');
       card.style.setProperty('--h', String(c.hue == null ? 268 : c.hue));
-      card.innerHTML = iconFor(c) + '<span><span class="cat-name">' + esc(c.name) + '</span><span class="cat-meta">' + (n ? n + ' فيديو' : 'لسه فاضي') + '</span></span>';
+      const cover = n ? coverOf(itemsOf(c.id)[0]) : '';
+      card.innerHTML = (cover ? '<span class="cover" style="background-image:url(\'' + cover + '\')"></span>' : '') +
+        '<span class="cat-head">' + iconFor(c) + '<span class="cat-name">' + esc(c.name) + '</span></span>' +
+        '<span class="cat-meta">' + (n ? n + ' فيديو' : 'لسه فاضي') + '</span>';
       card.addEventListener('click', () => openCategory(c.id));
       grid.appendChild(card);
     });
@@ -248,7 +253,10 @@
     catHits.forEach(c => {
       const card = mk('button', 'cat-card');
       card.style.setProperty('--h', String(c.hue == null ? 268 : c.hue));
-      card.innerHTML = iconFor(c) + '<span><span class="cat-name">' + esc(c.name) + '</span><span class="cat-meta">' + itemsOf(c.id).length + ' فيديو</span></span>';
+      const cit = itemsOf(c.id), ccover = cit.length ? coverOf(cit[0]) : '';
+      card.innerHTML = (ccover ? '<span class="cover" style="background-image:url(\'' + ccover + '\')"></span>' : '') +
+        '<span class="cat-head">' + iconFor(c) + '<span class="cat-name">' + esc(c.name) + '</span></span>' +
+        '<span class="cat-meta">' + cit.length + ' فيديو</span>';
       card.addEventListener('click', () => openCategory(c.id));
       g.appendChild(card);
     });
