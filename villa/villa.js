@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=47';
+import { buildFurniture } from './furniture.js?v=48';
 
 const WALL_T = 0.16;
 
@@ -149,6 +149,10 @@ export function buildVilla(THREE, M, opts = {
   ceiling(-6.2, 6, -8.2, 0.2, 3.42);
   ceiling(-10.2, -6, 0.9, 8.2, 3.22);
   ceiling(-10.2, -6, -8.2, 1.1, 3.42);
+
+  // bulkhead face at the ceiling step (4.62 -> 3.42) so the drop is not a floating slab
+  box(M.wall, 12.44, 1.24, 0.08, 0, 4.02, 0.2);
+  box(M.walnut, 12.44, 0.06, 0.12, 0, 3.42, 0.26);
 
   // ceiling beams in living room (warm walnut) for depth
   for (let i = 0; i < 4; i++) {
@@ -503,12 +507,12 @@ export function buildVilla(THREE, M, opts = {
   add(canopyMesh);
   add(trunkMesh);
 
-  // warm garden lights between the lawn and the treeline
-  for (let i = 0; i < 16; i++) {
-    const a = (i / 16) * Math.PI * 2 + 0.42;
-    const rad = 24 + (i % 4) * 4.5;
-    const l = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), M.emissiveWarm);
-    l.position.set(Math.cos(a) * rad, 1.0, Math.sin(a) * rad);
+  // warm garden lights: low, scattered, tucked between the trees so they do not sit on the horizon line
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2 + 0.42;
+    const rad = 13 + (i % 3) * 5.5;
+    const l = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), M.emissiveWarm);
+    l.position.set(Math.cos(a) * rad, 0.62 + (i % 4) * 0.16, Math.sin(a) * rad);
     add(l);
   }
 
