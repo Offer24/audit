@@ -1,0 +1,32 @@
+{
+  "updated": "2026-12-12",
+  "source": "https://beacons.ai/creatives",
+  "platform": "Beacons",
+  "currency": "USD",
+  "categories": [
+    { "id": "planners", "label": "بلانرز" },
+    { "id": "workbooks", "label": "دفاتر عمل" },
+    { "id": "journals", "label": "جورنالز" },
+    { "id": "kids", "label": "أنشطة أطفال" },
+    { "id": "colouring", "label": "تلوين" },
+    { "id": "services", "label": "خدمات" },
+    { "id": "other", "label": "منتجات أخرى" }
+  ],
+  "products": [
+    { "id": "d53ed898-6a3e-457d-b096-769f3d3b8988", "name": "The One-Page Brief - 24-page project brief template (English + Arabic)", "category": "workbooks", "price": "5", "url": "https://shop.beacons.ai/creatives/d53ed898-6a3e-457d-b096-769f3d3b8988", "image": "img/d53ed898-6a3e-457d-b096-769f3d3b8988.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "d4387ce9-39c7-4233-8133-187cefe90edf", "name": "Count the Winter Market - 34-page counting workbook (English + Arabic)", "category": "kids", "price": "5", "url": "https://shop.beacons.ai/creatives/d4387ce9-39c7-4233-8133-187cefe90edf", "image": "img/d4387ce9-39c7-4233-8133-187cefe90edf.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "bc70a968-1cdc-4a3c-9b7e-a90b3e73249a", "name": "Quiet Corners - 24-page pattern colouring book (English + Arabic)", "category": "colouring", "price": "5", "url": "https://shop.beacons.ai/creatives/bc70a968-1cdc-4a3c-9b7e-a90b3e73249a", "image": "img/bc70a968-1cdc-4a3c-9b7e-a90b3e73249a.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "f300263b-f8d3-4f4b-aaab-d1e9cecfddc5", "name": "The First Fifteen Minutes - 44-page daily habit workbook (English + Arabic)", "category": "workbooks", "price": "5", "url": "https://shop.beacons.ai/creatives/f300263b-f8d3-4f4b-aaab-d1e9cecfddc5", "image": "img/f300263b-f8d3-4f4b-aaab-d1e9cecfddc5.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "c7c6625d-d5a1-42be-901e-df4184e881a2", "name": "The Two-Hour Morning - 24-page morning planner (English + Arabic)", "category": "planners", "price": "5", "url": "https://shop.beacons.ai/creatives/c7c6625d-d5a1-42be-901e-df4184e881a2", "image": "img/c7c6625d-d5a1-42be-901e-df4184e881a2.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "814ca19c-5974-4125-9dcf-ad4dc6bb5535", "name": "6 printable business systems, English + Arabic · 254 pages per language", "category": "workbooks", "price": "24", "url": "https://shop.beacons.ai/creatives/814ca19c-5974-4125-9dcf-ad4dc6bb5535", "image": "img/814ca19c-5974-4125-9dcf-ad4dc6bb5535.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "d0b51801-f6ff-4470-b076-1fa7170a6a38", "name": "90-day goal ladder workbook, one rung a week · 46 printable pages, English + Arabic", "category": "planners", "price": "5", "url": "https://shop.beacons.ai/creatives/d0b51801-f6ff-4470-b076-1fa7170a6a38", "image": "img/d0b51801-f6ff-4470-b076-1fa7170a6a38.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "f4bf0216-5982-49c5-8dc1-f65e3bce8db4", "name": "Small-business process binder: write it once and hand it over · 46 printable pages, English + Arabic", "category": "workbooks", "price": "5", "url": "https://shop.beacons.ai/creatives/f4bf0216-5982-49c5-8dc1-f65e3bce8db4", "image": "img/f4bf0216-5982-49c5-8dc1-f65e3bce8db4.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "f280c01e-06a3-465d-a956-b3c882d0184f", "name": "2 printable kitchen planners, English + Arabic · 54 pages per language", "category": "planners", "price": "5", "url": "https://shop.beacons.ai/creatives/f280c01e-06a3-465d-a956-b3c882d0184f", "image": "img/f280c01e-06a3-465d-a956-b3c882d0184f.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "e31a3c73-881d-469d-9714-3580e8ee280a", "name": "2 printable thank-you books, English + Arabic · 88 pages per language", "category": "journals", "price": "10", "url": "https://shop.beacons.ai/creatives/e31a3c73-881d-469d-9714-3580e8ee280a", "image": "img/e31a3c73-881d-469d-9714-3580e8ee280a.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "6c64cfe1-8b69-42c6-95d1-2a368c93fad0", "name": "6 printable habit systems, English + Arabic · 180 pages per language", "category": "workbooks", "price": "19", "url": "https://shop.beacons.ai/creatives/6c64cfe1-8b69-42c6-95d1-2a368c93fad0", "image": "img/6c64cfe1-8b69-42c6-95d1-2a368c93fad0.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "3ae74ee7-29ee-4204-aee4-8ba134601f97", "name": "Arabic letter tracing, 28 letters, one letter a page · 42 printable pages, English + Arabic", "category": "kids", "price": "5", "url": "https://shop.beacons.ai/creatives/3ae74ee7-29ee-4204-aee4-8ba134601f97", "image": "img/3ae74ee7-29ee-4204-aee4-8ba134601f97.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "3618104c-aac9-4d33-bb2b-64cbac00a06a", "name": "Winter colouring book, one drawing a page, colour key on every page · 32 printable pages, English + Arabic", "category": "colouring", "price": "5", "url": "https://shop.beacons.ai/creatives/3618104c-aac9-4d33-bb2b-64cbac00a06a", "image": "img/3618104c-aac9-4d33-bb2b-64cbac00a06a.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "b1ed076a-9811-4168-8eb5-f0a986f9d0f7", "name": "SEO audit and on-page fixes: technical, keywords, content plan, authority · Starter $247", "category": "services", "price": "247", "url": "https://shop.beacons.ai/creatives/b1ed076a-9811-4168-8eb5-f0a986f9d0f7", "image": "img/b1ed076a-9811-4168-8eb5-f0a986f9d0f7.jpg", "available": true, "added": "2026-12-12" },
+    { "id": "7aa13688-8f1c-41aa-bb43-763ccc8d6d63", "name": "5 printable first-skills workbooks, English + Arabic · 156 pages per language", "category": "kids", "price": "11.99", "url": "https://shop.beacons.ai/creatives/7aa13688-8f1c-41aa-bb43-763ccc8d6d63", "image": "img/7aa13688-8f1c-41aa-bb43-763ccc8d6d63.jpg", "available": true, "added": "2026-12-12" }
+  ]
+}
