@@ -110,12 +110,10 @@ a{color:inherit;text-decoration:none}
 }
 .cat-card::before{
   content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-2;
-  background:
-    radial-gradient(120% 90% at 85% 8%, hsl(var(--h) 90% 58% / .26), transparent 62%),
-    linear-gradient(160deg,rgba(10,11,14,.18),rgba(10,11,14,.52));
+  background:radial-gradient(130% 80% at 85% 0%, hsl(var(--h) 90% 58% / .15), transparent 60%);
 }
 .cat-card::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.88))}
+  background:linear-gradient(180deg,transparent 0%,transparent 55%,rgba(0,0,0,.45) 72%,rgba(0,0,0,.85) 100%)}
 .cat-card:active{transform:scale(.98)}
 .cat-card .cover{position:absolute;top:0;right:0;bottom:0;left:0;z-index:-3;background-size:cover;background-position:center}
 .cat-head{display:flex;align-items:center;gap:6px;min-width:0}
