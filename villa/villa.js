@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=27';
+import { buildFurniture } from './furniture.js?v=28';
 
 const WALL_T = 0.16;
 
@@ -213,11 +213,14 @@ export function buildVilla(THREE, M, opts = {
   /* bedroom door, hinged open so the bed is not visible from the living room */
   const bdDoor = new THREE.Group();
   bdDoor.position.set(-6, 0, 6.1);
-  const bdLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.36, 1.04), M.walnut);
-  bdLeaf.position.set(0, 1.19, -0.52);
+  const bdLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.36, 1.12), M.walnut);
+  bdLeaf.position.set(0, 1.19, -0.56);
   bdLeaf.castShadow = true;
   bdDoor.add(bdLeaf);
-  bdDoor.rotation.y = -0.95;
+  const bdHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.5, 10), M.brass);
+  bdHandle.position.set(-0.05, 1.15, -0.95);
+  bdDoor.add(bdHandle);
+  bdDoor.rotation.y = -0.14;
   add(bdDoor);
 
   /* ---------------- pivot front door ---------------- */
@@ -290,20 +293,21 @@ export function buildVilla(THREE, M, opts = {
   const rugG = place(F.rug, -3.6, 3.1);
   const sofaG = place(F.sofa, -3.6, 4.7, Math.PI);
   hotspot('rug', rugG, 0.05);
-  hotspot('sofa', sofaG);
+  hotspot('sofa', sofaG, -0.22);
+  sofaG.traverse((o) => { if (o.isMesh) o.receiveShadow = false; });
 
   const armG = place(F.armchair, -0.7, 3.2, Math.PI / 2 + 0.15);
-  hotspot('armchair', armG);
+  hotspot('armchair', armG, 0.0);
 
   const coffeeG = place(F.coffeeTable, -3.6, 3.0);
-  hotspot('coffee-table', coffeeG);
+  hotspot('coffee-table', coffeeG, 0.06);
 
   const lampG = place(F.floorLamp, -5.5, 5.4, 0.5);
   glow(-5.5 + 0.62, 1.92, 5.4 + 0.3, 1.3, 0.45);
-  hotspot('lamp', lampG, 0.35);
+  hotspot('lamp', lampG, -0.06);
 
   const tvG = place(F.tvWall, -3.6, 0.22, 0);
-  hotspot('tv', tvG);
+  hotspot('tv', tvG, -2.85);
 
   // living art + plant
   const art1 = place(F.artwork, 5.86, 3.6, -Math.PI / 2, 1.62);
@@ -321,7 +325,7 @@ export function buildVilla(THREE, M, opts = {
   hotspot('dining', diningG);
   const chand = place(F.chandelier, 8, 4.6, 0, 3.05);
   for (let i = -2; i <= 2; i++) glow(8 + i * 0.34, 2.89, 4.6, 1.1, 0.4);
-  hotspot('chandelier', chand, 0.35);
+  hotspot('chandelier', chand, 0.1);
   place(F.artwork, 8.0, 7.74, Math.PI, 1.62).scale.setScalar(0.55);
 
   // dining: oak slat feature wall on the north side
@@ -361,7 +365,7 @@ export function buildVilla(THREE, M, opts = {
   const bedG = place(F.bed, -8, 5.2, 0);
   hotspot('bed', bedG);
   const wardG = place(F.wardrobe, -8, 7.6, Math.PI);
-  hotspot('wardrobe', wardG);
+  hotspot('wardrobe', wardG, -0.5);
   const art2 = place(F.artwork, -9.9, 3.2, Math.PI / 2, 1.6);
   art2.scale.setScalar(0.62);
   place(F.rug, -8, 4.2).scale.set(0.85, 1, 0.8);
@@ -523,7 +527,7 @@ export function buildVilla(THREE, M, opts = {
   };
   warm(-2.6, 3.55, 4.2, 15, 14);
   warm(2.8, 3.55, 4.2, 13, 14);
-  warm(-5.5, 2.0, 5.4, 8, 7);
+  warm(-5.5, 1.86, 5.4, 6.5, 7);
   warm(8, 2.85, 4.6, 20, 12);
   warm(8, 2.35, -3.2, 13, 9);
   warm(-8, 2.55, 5.2, 6, 9);
