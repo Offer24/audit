@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-11T07:16:22+02:00",
+ "updated": "2026-12-11T07:17:02+02:00",
  "today": "2026-12-11",
  "totals": {
-  "today": 24,
-  "today_ok": 24,
+  "today": 29,
+  "today_ok": 29,
   "today_fail": 0,
-  "cumulative": 24,
-  "ok": 24,
+  "cumulative": 29,
+  "ok": 29,
   "fail": 0,
   "replies": 0,
-  "verify_copies": 0
+  "verify_copies": 1
  },
  "accounts": [
   {
@@ -324,16 +324,16 @@
      "platform": "Gmail مباشر",
      "status": "active",
      "note": "الحد ٦ رسائل/يوم",
-     "sent": 0,
-     "ok": 0,
+     "sent": 5,
+     "ok": 5,
      "fail": 0,
-     "today": 0,
-     "today_ok": 0,
+     "today": 5,
+     "today_ok": 5,
      "today_fail": 0,
-     "verify_sent": 0,
-     "verify_ok": 0,
-     "verify_last": null,
-     "verify_last_ok": null
+     "verify_sent": 1,
+     "verify_ok": 1,
+     "verify_last": "2026-12-11T07:16:59+02:00",
+     "verify_last_ok": true
     }
    ]
   },
