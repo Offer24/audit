@@ -203,7 +203,7 @@ function render(d){
           </div>`).join("")}
       </article>`).join("");
 }
-fetch("data.json?t=" + Date.now(), {cache:"no-store"})
+fetch("d-7c41f9ab3e6d5a82.json?t=" + Date.now(), {cache:"no-store"})
   .then(r => r.json())
   .then(d => render(d))
   .catch(() => { if (EMBEDDED) render(EMBEDDED); else document.getElementById("updated").textContent = "تعذّر تحميل البيانات"; });
