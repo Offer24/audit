@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=24';
+import { buildFurniture } from './furniture.js?v=25';
 
 const WALL_T = 0.16;
 
@@ -209,6 +209,16 @@ export function buildVilla(THREE, M, opts = {
   // door reveal trim
   box(M.walnut, 0.1, 2.42, 0.22, -6, 1.21, 5.55);
   box(M.walnut, 0.1, 2.42, 0.22, -6, 1.21, 6.1);
+
+  /* bedroom door, hinged open so the bed is not visible from the living room */
+  const bdDoor = new THREE.Group();
+  bdDoor.position.set(-6, 0, 6.1);
+  const bdLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.36, 1.04), M.walnut);
+  bdLeaf.position.set(0, 1.19, -0.52);
+  bdLeaf.castShadow = true;
+  bdDoor.add(bdLeaf);
+  bdDoor.rotation.y = -0.95;
+  add(bdDoor);
 
   /* ---------------- pivot front door ---------------- */
   const door = new THREE.Group();

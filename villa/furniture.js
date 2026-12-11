@@ -116,7 +116,7 @@ function rug(THREE, M) {
 function tvWall(THREE, M) {
   const g = new THREE.Group();
   // stone feature wall behind the screen
-  g.add(mesh(THREE, new THREE.BoxGeometry(4.7, 4.55, 0.07), M.limestone, 0, 2.28, -0.02));
+  g.add(mesh(THREE, new THREE.BoxGeometry(4.7, 4.62, 0.07), M.limestone, 0, 2.31, -0.02));
   // low console
   g.add(mesh(THREE, new THREE.BoxGeometry(2.8, 0.42, 0.44), M.walnut, 0, 0.21, 0.12));
   g.add(mesh(THREE, new THREE.BoxGeometry(2.84, 0.03, 0.46), M.marble, 0, 0.43, 0.12));
