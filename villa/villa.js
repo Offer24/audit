@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=31';
+import { buildFurniture } from './furniture.js?v=32';
 
 const WALL_T = 0.16;
 
@@ -222,6 +222,10 @@ export function buildVilla(THREE, M, opts = {
   bdDoor.add(bdHandle);
   bdDoor.rotation.y = -0.14;
   add(bdDoor);
+  // casing so the doorway reads as an opening, not a panel on the wall
+  box(M.walnut, 0.06, 2.52, 0.09, -5.93, 1.26, 4.96);
+  box(M.walnut, 0.06, 2.52, 0.09, -5.93, 1.26, 6.14);
+  box(M.walnut, 0.06, 0.09, 1.27, -5.93, 2.48, 5.55);
 
   /* ---------------- pivot front door ---------------- */
   const door = new THREE.Group();
@@ -479,8 +483,9 @@ export function buildVilla(THREE, M, opts = {
   place(F.oliveTree, 15.4, 3.0, 0, -0.02).scale.setScalar(0.85);
 
   /* ---------------- lighting ---------------- */
-  const hemi = new THREE.HemisphereLight(0x93aecb, 0x2c2119, 0.5);
+  const hemi = new THREE.HemisphereLight(0x9ab3cd, 0x4a3d31, 0.55);
   add(hemi);
+  add(new THREE.AmbientLight(0x6b5c4c, 0.16));
 
   // low dusk sun raking in through the front glass
   const sun = new THREE.DirectionalLight(0xffb877, 1.6);
