@@ -161,10 +161,7 @@ export function buildVilla(THREE, M, opts = {}) {
   // north facade (z = -8)
   wallX(-10, 10, -8, {
     h: 3.42,
-    holes: [
-      { x1: -5, x2: 4, y0: 2.15, y1: 3.0 },
-      { x1: 6.5, x2: 9, y0: 1.4, y1: 2.6 }
-    ]
+    holes: [{ x1: 6.5, x2: 9, y0: 1.4, y1: 2.6 }]
   });
 
   /* ---------------- interior walls ---------------- */
@@ -255,7 +252,7 @@ export function buildVilla(THREE, M, opts = {}) {
   hotspot('rug', rugG, 0.05);
   hotspot('sofa', sofaG);
 
-  const armG = place(F.armchair, -0.9, 3.3, -Math.PI / 2 - 0.2);
+  const armG = place(F.armchair, -0.7, 3.2, Math.PI / 2 + 0.15);
   hotspot('armchair', armG);
 
   const coffeeG = place(F.coffeeTable, -3.6, 3.0);
@@ -264,7 +261,7 @@ export function buildVilla(THREE, M, opts = {}) {
   const lampG = place(F.floorLamp, -5.5, 5.4, 0.5);
   hotspot('lamp', lampG, 0.35);
 
-  const tvG = place(F.tvWall, -3.6, 0.14, 0);
+  const tvG = place(F.tvWall, -3.6, 0.22, 0);
   hotspot('tv', tvG);
 
   // living art + plant
@@ -373,11 +370,11 @@ export function buildVilla(THREE, M, opts = {}) {
   place(F.oliveTree, 9.5, 2.2, 0, -0.02).scale.setScalar(1.4);
 
   /* ---------------- lighting ---------------- */
-  const hemi = new THREE.HemisphereLight(0x93aecb, 0x2c2119, 0.72);
+  const hemi = new THREE.HemisphereLight(0x93aecb, 0x2c2119, 0.5);
   add(hemi);
 
   // low dusk sun raking in through the front glass
-  const sun = new THREE.DirectionalLight(0xffb877, 1.75);
+  const sun = new THREE.DirectionalLight(0xffb877, 1.6);
   sun.position.set(-19, 6.5, 31);
   sun.target.position.set(0, 1.4, 2);
   add(sun.target);
@@ -426,7 +423,8 @@ export function buildVilla(THREE, M, opts = {}) {
   warm(8, 2.85, 4.6, 20, 12);
   warm(8, 2.35, -3.2, 13, 9);
   warm(-8, 2.55, 5.2, 11, 9);
-  warm(0, 3.0, -4.6, 9, 11);
+  warm(0, 3.0, -4.6, 12, 13);
+  warm(0, 2.7, 0.9, 7, 7);
 
   const bounce = new THREE.DirectionalLight(0x8fb6d8, 0.4);
   bounce.position.set(0, 3, 20);

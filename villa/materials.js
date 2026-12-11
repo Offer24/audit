@@ -161,9 +161,9 @@ function bumpCanvas({ size = 256, seed = 5, coarse = 1 } = {}) {
 function rugCanvas({ size = 1024 } = {}) {
   const c = makeCanvas(size, size);
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#e6ddcc'; ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = '#d8ccb7'; ctx.fillRect(0, 0, size, size);
   const R = rnd(23);
-  ctx.strokeStyle = 'rgba(150,132,108,0.55)';
+  ctx.strokeStyle = 'rgba(150,132,108,0.26)';
   ctx.lineWidth = 3;
   // border
   ctx.strokeRect(size * 0.055, size * 0.055, size * 0.89, size * 0.89);
@@ -323,7 +323,7 @@ export function buildMaterials(quality = 'high') {
 
   const M = {
     floor: new THREE.MeshStandardMaterial({ map: floorMap, roughnessMap: floorRough, roughness: 0.62, metalness: 0.02, envMapIntensity: 0.5 }),
-    wall: new THREE.MeshStandardMaterial({ map: plasterMap, bumpMap: plasterBump, bumpScale: 0.045, roughness: 0.95, metalness: 0, color: 0xf2e9da }),
+    wall: new THREE.MeshStandardMaterial({ map: plasterMap, bumpMap: plasterBump, bumpScale: 0.05, roughness: 0.96, metalness: 0, color: 0xdccfbb }),
     limestone: new THREE.MeshStandardMaterial({ map: limestoneMap, roughness: 0.88, metalness: 0.02, envMapIntensity: 0.5 }),
     ceiling: new THREE.MeshStandardMaterial({ color: 0xe7e0d3, roughness: 0.98, metalness: 0 }),
     walnut: new THREE.MeshStandardMaterial({ map: walnutMap, roughness: 0.5, metalness: 0.03 }),
