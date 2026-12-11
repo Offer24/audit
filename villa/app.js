@@ -9,9 +9,9 @@ let THREE = null, buildMaterials = null, buildVilla = null, sceneLoad = null;
 function loadScene() {
   if (!sceneLoad) {
     sceneLoad = Promise.all([
-      import('./three.module.min.js?v=33'),
-      import('./materials.js?v=33'),
-      import('./villa.js?v=33')
+      import('./three.module.min.js?v=34'),
+      import('./materials.js?v=34'),
+      import('./villa.js?v=34')
     ]).then(([t, m, v]) => {
       THREE = t; buildMaterials = m.buildMaterials; buildVilla = v.buildVilla;
       return true;
@@ -563,11 +563,14 @@ function animate() {
   camera.rotation.set(pitch, yaw, 0);
 
   // hotspots
+  const vh = renderer.domElement.clientHeight || window.innerHeight || 800;
+  const worldPerPx = (2 * Math.tan((camera.fov * Math.PI) / 360)) / vh;
   for (const sp of hotspots) {
     const d = camera.position.distanceTo(sp.position);
-    const s = sp.userData.base * (0.85 + Math.sin(t * 2.1 + sp.position.x) * 0.12);
-    sp.scale.setScalar(d > 16 ? 0 : s);
-    sp.material.opacity = d > 16 ? 0 : clamp(1 - (d - 12) / 4, 0.15, 0.95);
+    const px = d < 2.5 ? 15 : 13;            // constant on screen, a touch larger up close
+    sp.scale.setScalar(worldPerPx * d * px);
+    const pulse = 0.9 + Math.sin(t * 1.7 + sp.position.x) * 0.1;
+    sp.material.opacity = d > 18 || d < 0.5 ? 0 : 0.6 * pulse * (d < 6 ? 1 : 0.85);
   }
 
   if (villa.animated) for (const fn of villa.animated) fn(t);

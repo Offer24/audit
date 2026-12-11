@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=33';
+import { buildFurniture } from './furniture.js?v=34';
 
 const WALL_T = 0.16;
 
@@ -213,19 +213,22 @@ export function buildVilla(THREE, M, opts = {
   /* bedroom door, hinged open so the bed is not visible from the living room */
   const bdDoor = new THREE.Group();
   bdDoor.position.set(-6, 0, 6.1);
-  const bdLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.36, 1.12), M.walnut);
+  const bdLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.34, 1.02), M.walnut);
   bdLeaf.position.set(0, 1.19, -0.56);
   bdLeaf.castShadow = true;
   bdDoor.add(bdLeaf);
-  const bdHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.5, 10), M.brass);
-  bdHandle.position.set(-0.05, 1.15, -0.95);
+  const bdHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.16, 12), M.brass);
+  bdHandle.position.set(-0.06, 1.1, -0.42);
+  bdHandle.rotation.z = Math.PI / 2;
   bdDoor.add(bdHandle);
   bdDoor.rotation.y = -0.14;
   add(bdDoor);
   // casing so the doorway reads as an opening, not a panel on the wall
-  box(M.walnut, 0.06, 2.52, 0.09, -5.93, 1.26, 4.96);
-  box(M.walnut, 0.06, 2.52, 0.09, -5.93, 1.26, 6.14);
-  box(M.walnut, 0.06, 0.09, 1.27, -5.93, 2.48, 5.55);
+  box(M.walnut, 0.1, 2.56, 0.13, -5.9, 1.28, 4.94);
+  box(M.walnut, 0.1, 2.56, 0.13, -5.9, 1.28, 6.16);
+  box(M.walnut, 0.1, 0.12, 1.35, -5.9, 2.5, 5.55);
+  // dark reveal behind the leaf so a shadow gap reads
+  box(M.darkStone, 0.03, 2.4, 1.12, -5.99, 1.2, 5.55);
 
   /* ---------------- pivot front door ---------------- */
   const door = new THREE.Group();
@@ -290,8 +293,10 @@ export function buildVilla(THREE, M, opts = {
     b.getCenter(c);
     return new THREE.Vector3(c.x, b.max.y + yOff, c.z);
   }
-  function hotspot(id, group, yOff = 0.18) {
-    hotspots.push({ id, pos: anchorOf(group, yOff), obj: group });
+  function hotspot(id, group, yOff = 0.18, yOverride = null) {
+    const p = anchorOf(group, yOff);
+    if (yOverride !== null) p.y = yOverride;
+    hotspots.push({ id, pos: p, obj: group });
   }
 
   const rugG = place(F.rug, -3.6, 3.1);
@@ -311,7 +316,7 @@ export function buildVilla(THREE, M, opts = {
   hotspot('lamp', lampG, -0.06);
 
   const tvG = place(F.tvWall, -3.6, 0.22, 0);
-  hotspot('tv', tvG, -2.85);
+  hotspot('tv', tvG, 0, 1.72);
 
   // living art + plant
   const art1 = place(F.artwork, 5.86, 3.6, -Math.PI / 2, 1.62);
@@ -326,7 +331,7 @@ export function buildVilla(THREE, M, opts = {
 
   /* dining room */
   const diningG = place(F.diningSet, 8, 4.6, Math.PI / 2);
-  hotspot('dining', diningG);
+  hotspot('dining', diningG, 0, 0.92);
   const chand = place(F.chandelier, 8, 4.6, 0, 3.05);
   for (let i = -2; i <= 2; i++) glow(8 + i * 0.34, 2.89, 4.6, 1.1, 0.4);
   hotspot('chandelier', chand, 0.1);
@@ -338,7 +343,7 @@ export function buildVilla(THREE, M, opts = {
 
   /* kitchen */
   const islandG = place(F.kitchenIsland, 8, -3.2, 0);
-  hotspot('kitchen', islandG);
+  hotspot('kitchen', islandG, 0, 1.02);
   // marble splashback
   box(M.marble, 4.0, 1.35, 0.05, 8, 1.62, -7.9);
   // back counter + tall units
@@ -367,9 +372,9 @@ export function buildVilla(THREE, M, opts = {
   box(M.linen, 3.6, 2.55, 0.06, -8, 1.28, 4.02);
   for (let i = 0; i < 7; i++) box(M.fabricDeep, 0.02, 2.45, 0.02, -9.6 + i * 0.55, 1.28, 4.06);
   const bedG = place(F.bed, -8, 5.2, 0);
-  hotspot('bed', bedG);
+  hotspot('bed', bedG, 0, 0.98);
   const wardG = place(F.wardrobe, -8, 7.6, Math.PI);
-  hotspot('wardrobe', wardG, -0.5);
+  hotspot('wardrobe', wardG, 0, 2.15);
   const art2 = place(F.artwork, -9.9, 3.2, Math.PI / 2, 1.6);
   art2.scale.setScalar(0.62);
   place(F.rug, -8, 4.2).scale.set(0.85, 1, 0.8);
@@ -434,17 +439,17 @@ export function buildVilla(THREE, M, opts = {
   // horizon: boundary fence, distant tree line, far warm lights
   const fenceMat = new THREE.MeshStandardMaterial({ color: 0x27282c, roughness: 0.92 });
   const fence = new THREE.Mesh(new THREE.BoxGeometry(64, 1.4, 0.3), fenceMat);
-  fence.position.set(0, 0.7, 34);
+  fence.position.set(0, 0.7, 41);
   add(fence);
   const silhouette = new THREE.MeshStandardMaterial({ color: 0x1b2217, roughness: 1, flatShading: true });
   for (let i = 0; i < 15; i++) {
-    const t = place(F.oliveTree, -32 + i * 4.7 + (i % 2 ? 1.3 : 0), 37 + ((i * 7) % 10), 0, -0.02);
+    const t = place(F.oliveTree, -32 + i * 4.7 + (i % 2 ? 1.3 : 0), 34 + ((i * 7) % 9), 0, -0.02);
     t.scale.setScalar(1.15 + ((i * 3) % 5) / 5);
     t.traverse((o) => { if (o.isMesh) o.material = silhouette; });
   }
   for (let i = 0; i < 8; i++) {
     const l = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), M.emissiveWarm);
-    l.position.set(-21 + i * 6, 1.15, 33.7);
+    l.position.set(-21 + i * 6, 1.15, 36.5);
     add(l);
   }
 

@@ -373,7 +373,7 @@ export function buildMaterials(quality = 'high') {
   const M = {
     floor: new THREE.MeshStandardMaterial({ map: floorMap, roughnessMap: floorRough, roughness: 0.86, metalness: 0.0, envMapIntensity: 0.22 }),
     wall: new THREE.MeshStandardMaterial({ map: plasterMap, bumpMap: plasterBump, bumpScale: 0.05, roughness: 0.96, metalness: 0, color: 0xdccfbb }),
-    limestone: new THREE.MeshStandardMaterial({ map: limestoneMap, roughness: 0.92, metalness: 0.01, envMapIntensity: 0.3, color: 0xe8ddcb }),
+    limestone: new THREE.MeshStandardMaterial({ map: limestoneMap, bumpMap: limestoneMap, bumpScale: 0.05, roughness: 0.92, metalness: 0.01, envMapIntensity: 0.3, color: 0xe4d8c4 }),
     ceiling: new THREE.MeshStandardMaterial({ color: 0xe7e0d3, roughness: 0.98, metalness: 0 }),
     walnut: new THREE.MeshStandardMaterial({ map: walnutMap, roughness: 0.5, metalness: 0.03 }),
     oak: new THREE.MeshStandardMaterial({ map: oakMap, roughness: 0.78, metalness: 0.01 }),
