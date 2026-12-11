@@ -58,6 +58,13 @@ function sofa(THREE, M) {
   for (const x of [-1, 1]) for (const z of [-1, 1]) {
     g.add(mesh(THREE, legGeo, M.walnut, x * (L / 2 - 0.16), 0.1, z * (D / 2 - 0.14)));
   }
+  // throw cushions + a folded throw
+  const p1 = mesh(THREE, rbox(THREE, 0.42, 0.42, 0.14, 0.07), M.fabricDeep, -0.62, 0.75, -0.2);
+  p1.rotation.set(0.25, 0.2, 0.18); g.add(p1);
+  const p2 = mesh(THREE, rbox(THREE, 0.4, 0.4, 0.14, 0.07), M.linen, 0.68, 0.74, -0.18);
+  p2.rotation.set(0.22, -0.25, -0.14); g.add(p2);
+  const throwB = mesh(THREE, rbox(THREE, 0.5, 0.1, 0.9, 0.05), M.fabricDeep, 1.05, 0.7, 0.02);
+  throwB.rotation.z = 0.03; g.add(throwB);
   return tag(g, 'sofa');
 }
 
@@ -108,6 +115,8 @@ function rug(THREE, M) {
 
 function tvWall(THREE, M) {
   const g = new THREE.Group();
+  // stone feature wall behind the screen
+  g.add(mesh(THREE, new THREE.BoxGeometry(4.4, 4.5, 0.07), M.limestone, 0, 2.3, -0.06));
   // low console
   g.add(mesh(THREE, new THREE.BoxGeometry(2.8, 0.42, 0.44), M.walnut, 0, 0.21, 0.12));
   g.add(mesh(THREE, new THREE.BoxGeometry(2.84, 0.03, 0.46), M.marble, 0, 0.43, 0.12));
@@ -117,6 +126,8 @@ function tvWall(THREE, M) {
   g.add(mesh(THREE, new THREE.BoxGeometry(1.9, 1.08, 0.012), M.screen, 0, 1.72, 0.035));
   // decorative vase
   g.add(mesh(THREE, new THREE.CylinderGeometry(0.09, 0.13, 0.3, 18), M.ceramic, 1.0, 0.6, 0.12));
+  g.add(mesh(THREE, new THREE.BoxGeometry(0.42, 0.06, 0.3), M.fabricDeep, -0.9, 0.47, 0.12));
+  g.add(mesh(THREE, new THREE.BoxGeometry(0.36, 0.05, 0.26), M.ivory, -0.9, 0.52, 0.12));
   return tag(g, 'tv');
 }
 

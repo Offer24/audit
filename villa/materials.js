@@ -225,6 +225,37 @@ function artCanvas({ w = 900, h = 600 } = {}) {
   return c;
 }
 
+/* ---------- limestone cladding ---------- */
+function limestoneCanvas({ size = 1024, seed = 71 } = {}) {
+  const c = makeCanvas(size, size);
+  const ctx = c.getContext('2d');
+  const R = rnd(seed);
+  ctx.fillStyle = '#cbbfae'; ctx.fillRect(0, 0, size, size);
+  const rows = 7, rh = size / rows;
+  for (let r = 0; r < rows; r++) {
+    const cols = 3 + Math.floor(R() * 2);
+    const cw = size / cols;
+    const off = (r % 2) * cw * 0.5;
+    for (let i = -1; i <= cols; i++) {
+      const x = i * cw + off, y = r * rh;
+      const tone = 200 + R() * 34;
+      ctx.fillStyle = `rgb(${tone},${tone - 8},${tone - 22})`;
+      ctx.fillRect(x + 1.5, y + 1.5, cw - 3, rh - 3);
+      // stone grain
+      for (let g = 0; g < 60; g++) {
+        ctx.globalAlpha = 0.03 + R() * 0.07;
+        ctx.fillStyle = R() > 0.5 ? '#8d8172' : '#efe8dc';
+        ctx.fillRect(x + R() * cw, y + R() * rh, 2 + R() * 26, 1 + R() * 3);
+      }
+      ctx.globalAlpha = 1;
+    }
+    // joint
+    ctx.fillStyle = 'rgba(120,110,98,0.55)';
+    ctx.fillRect(0, r * rh, size, 2.2);
+  }
+  return c;
+}
+
 /* ---------- sky (equirectangular) ---------- */
 function skyCanvas({ w = 1024, h = 512 } = {}) {
   const c = makeCanvas(w, h);
@@ -285,13 +316,15 @@ export function buildMaterials(quality = 'high') {
   const fabricBump = tex(bumpCanvas({ size: 256, seed: 29, coarse: 0.8 }), { repeat: [6, 6], srgb: false });
   const rugMap = tex(rugCanvas({ size: 512 }), { repeat: [1, 1] });
   const artMap = tex(artCanvas(), { repeat: [1, 1] });
+  const limestoneMap = tex(limestoneCanvas({ size: S }), { repeat: [2, 1] });
   const skyTex = tex(skyCanvas(), { repeat: [1, 1] });
   skyTex.mapping = THREE.EquirectangularReflectionMapping;
   skyTex.wrapS = THREE.RepeatWrapping;
 
   const M = {
     floor: new THREE.MeshStandardMaterial({ map: floorMap, roughnessMap: floorRough, roughness: 0.62, metalness: 0.02, envMapIntensity: 0.5 }),
-    wall: new THREE.MeshStandardMaterial({ map: plasterMap, bumpMap: plasterBump, bumpScale: 0.02, roughness: 0.95, metalness: 0, color: 0xffffff }),
+    wall: new THREE.MeshStandardMaterial({ map: plasterMap, bumpMap: plasterBump, bumpScale: 0.045, roughness: 0.95, metalness: 0, color: 0xf2e9da }),
+    limestone: new THREE.MeshStandardMaterial({ map: limestoneMap, roughness: 0.88, metalness: 0.02, envMapIntensity: 0.5 }),
     ceiling: new THREE.MeshStandardMaterial({ color: 0xe7e0d3, roughness: 0.98, metalness: 0 }),
     walnut: new THREE.MeshStandardMaterial({ map: walnutMap, roughness: 0.5, metalness: 0.03 }),
     oak: new THREE.MeshStandardMaterial({ map: oakMap, roughness: 0.55, metalness: 0.02 }),

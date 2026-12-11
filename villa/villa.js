@@ -373,12 +373,13 @@ export function buildVilla(THREE, M, opts = {}) {
   place(F.oliveTree, 9.5, 2.2, 0, -0.02).scale.setScalar(1.4);
 
   /* ---------------- lighting ---------------- */
-  const hemi = new THREE.HemisphereLight(0xa8c0e0, 0x30251c, 0.85);
+  const hemi = new THREE.HemisphereLight(0x93aecb, 0x2c2119, 0.72);
   add(hemi);
 
-  const sun = new THREE.DirectionalLight(0xffcf9e, 2.05);
-  sun.position.set(-16, 8.5, 34);
-  sun.target.position.set(0, 1.2, 2);
+  // low dusk sun raking in through the front glass
+  const sun = new THREE.DirectionalLight(0xffb877, 1.75);
+  sun.position.set(-19, 6.5, 31);
+  sun.target.position.set(0, 1.4, 2);
   add(sun.target);
   if (!mobile) {
     sun.castShadow = true;
@@ -387,29 +388,50 @@ export function buildVilla(THREE, M, opts = {}) {
     sun.shadow.camera.left = -d; sun.shadow.camera.right = d;
     sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d;
     sun.shadow.camera.near = 1; sun.shadow.camera.far = 80;
-    sun.shadow.bias = -0.0009;
-    sun.shadow.normalBias = 0.02;
+    sun.shadow.bias = -0.0006;
+    sun.shadow.normalBias = 0.03;
   }
   add(sun);
 
-  // warm interior points
+  // ceiling downlights (emissive discs) - cheap, they read as fixtures
+  const downlight = (x, z, y) => {
+    const d = new THREE.Mesh(new THREE.CircleGeometry(0.085, 14), M.emissiveWarm);
+    d.rotation.x = Math.PI / 2;
+    d.position.set(x, y - 0.012, z);
+    add(d);
+  };
+  for (const x of [-4.2, -1.4, 1.4, 4.2]) for (const z of [2.2, 6.0]) downlight(x, z, 4.6);
+  for (const x of [7.0, 9.0]) for (const z of [1.6, 5.6]) downlight(x, z, 3.4);
+  for (const x of [7.0, 9.0]) for (const z of [-5.4, -1.4]) downlight(x, z, 3.4);
+  for (const x of [-4.6, -1.2]) for (const z of [-2.4, -5.6]) downlight(x, z, 3.4);
+  for (const x of [-8.6, -7.0]) downlight(x, 3.4, 3.2);
+
+  // cove lighting washing the tall living-room walls
+  const cove = (x1, x2, z, y) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(x2 - x1, 0.04, 0.06), M.emissiveSoft);
+    m.position.set((x1 + x2) / 2, y, z);
+    add(m);
+  };
+  cove(-5.8, 5.8, 0.22, 4.44);
+  cove(-5.8, 5.8, 7.78, 4.44);
+
   const warm = (x, y, z, intensity, dist) => {
-    const l = new THREE.PointLight(0xffb974, intensity, dist, 2);
+    const l = new THREE.PointLight(0xffbe84, intensity, dist, 2);
     l.position.set(x, y, z);
     return add(l);
   };
-  warm(0.4, 4.1, 4.0, 26, 16);      // living
-  warm(0.66 - 2.7, 1.9, 0.3 + 6.6, 9, 7); // floor lamp
-  warm(8, 2.9, 4.6, 22, 13);        // dining chandelier
-  warm(8, 2.4, -3.2, 14, 9);        // kitchen
-  warm(-8, 2.6, 5.2, 12, 9);        // bedroom
-  warm(0, 3.2, -5.0, 10, 11);       // gallery
+  warm(-2.6, 4.2, 4.2, 22, 15);
+  warm(2.8, 4.2, 4.2, 18, 15);
+  warm(-5.5, 2.0, 5.4, 8, 7);
+  warm(8, 2.85, 4.6, 20, 12);
+  warm(8, 2.35, -3.2, 13, 9);
+  warm(-8, 2.55, 5.2, 11, 9);
+  warm(0, 3.0, -4.6, 9, 11);
 
-  // ambient bounce from the glass wall
-  const bounce = new THREE.DirectionalLight(0x8fb6d8, 0.55);
+  const bounce = new THREE.DirectionalLight(0x8fb6d8, 0.4);
   bounce.position.set(0, 3, 20);
   add(bounce);
-  const fill = new THREE.DirectionalLight(0xffe3c4, 0.35);
+  const fill = new THREE.DirectionalLight(0xffe0bd, 0.3);
   fill.position.set(6, 4, -6);
   add(fill);
 

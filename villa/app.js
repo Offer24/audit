@@ -211,7 +211,7 @@ async function initInterior() {
   const dotTex = makeDotTexture();
   villa.hotspots.forEach((h) => {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: dotTex, transparent: true, depthWrite: false, depthTest: false,
+      map: dotTex, transparent: true, depthWrite: false, depthTest: true,
       blending: THREE.AdditiveBlending, opacity: 0.95
     }));
     sp.position.copy(h.pos);
