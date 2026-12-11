@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=41';
+import { buildFurniture } from './furniture.js?v=42';
 
 const WALL_T = 0.16;
 
@@ -439,42 +439,62 @@ export function buildVilla(THREE, M, opts = {
 
   // ---- depth layers outside every opening: near lawn -> mid treeline -> far horizon band
   const R2 = (() => { let s = 4242; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })();
-  const blobGeo = new THREE.IcosahedronGeometry(1, 1);
-  const treelineMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.96, metalness: 0, flatShading: true });
-  const clusters = [];
-  for (let i = 0; i < 44; i++) {
-    const a = (i / 44) * Math.PI * 2 + (R2() - 0.5) * 0.07;
-    let rad = 18 + R2() * 12;
-    if (Math.cos(a) > 0.2) rad += 10;        // keep the pool terrace clear
-    clusters.push({ a, rad, h: 2.6 + R2() * 3.6, w: 2.1 + R2() * 2.3, tone: 0.75 + R2() * 0.45 });
+  const trees = [];
+  for (let i = 0; i < 46; i++) {
+    const a = (i / 46) * Math.PI * 2 + (R2() - 0.5) * 0.06;
+    let rad = 21 + R2() * 12;
+    if (Math.cos(a) > 0.2) rad += 11;        // keep the pool terrace clear
+    trees.push({ a, rad, h: 4.2 + R2() * 4.6 });
   }
-  for (let i = 0; i < 20; i++) {
-    const a = (i / 20) * Math.PI * 2 + (R2() - 0.5) * 0.15;
-    clusters.push({ a, rad: 42 + R2() * 14, h: 3.6 + R2() * 4.0, w: 2.8 + R2() * 3.0, tone: 0.55 + R2() * 0.3 });
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * Math.PI * 2 + (R2() - 0.5) * 0.12;
+    trees.push({ a, rad: 40 + R2() * 16, h: 5.0 + R2() * 5.0 });
   }
-  const blobsPer = 3;
-  const tl = new THREE.InstancedMesh(blobGeo, treelineMat, clusters.length * blobsPer);
-  const dummy = new THREE.Object3D();
-  const tc = new THREE.Color();
-  let ti = 0;
-  for (const cl of clusters) {
-    const cx = Math.cos(cl.a) * cl.rad, cz = Math.sin(cl.a) * cl.rad;
-    for (let k = 0; k < blobsPer; k++) {
-      const sc = 0.62 + R2() * 0.5;
-      dummy.position.set(cx + (R2() - 0.5) * cl.w * 0.95, cl.h * (0.4 + R2() * 0.36), cz + (R2() - 0.5) * cl.w * 0.95);
-      dummy.scale.set(cl.w * sc, cl.h * (0.34 + R2() * 0.3), cl.w * sc);
-      dummy.rotation.set(0, R2() * Math.PI, 0);
-      dummy.updateMatrix();
-      tl.setMatrixAt(ti, dummy.matrix);
-      tc.setHSL(0.31, 0.16, 0.075 + 0.075 * cl.tone);
-      tl.setColorAt(ti, tc);
-      ti++;
+  const canopiesPer = 9;
+  const canopyMesh = new THREE.InstancedMesh(
+    new THREE.IcosahedronGeometry(1, 1),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, metalness: 0, flatShading: true }),
+    trees.length * canopiesPer
+  );
+  const trunkMesh = new THREE.InstancedMesh(
+    new THREE.CylinderGeometry(0.7, 1, 1, 6),
+    new THREE.MeshStandardMaterial({ color: 0x3a3128, roughness: 0.95 }),
+    trees.length
+  );
+  const d0 = new THREE.Object3D();
+  const cc = new THREE.Color();
+  let ci = 0, tri = 0;
+  for (const t of trees) {
+    const tx = Math.cos(t.a) * t.rad, tz = Math.sin(t.a) * t.rad;
+    const cr = t.h * (0.30 + R2() * 0.12);
+    const cy = t.h * (0.60 + R2() * 0.08);
+    d0.position.set(tx, t.h * 0.3, tz);
+    d0.scale.set(0.16 + t.h * 0.012, t.h * 0.62, 0.16 + t.h * 0.012);
+    d0.rotation.set(0, R2() * 3, 0);
+    d0.updateMatrix();
+    trunkMesh.setMatrixAt(tri++, d0.matrix);
+    const tone = 0.8 + R2() * 0.5;
+    for (let k = 0; k < canopiesPer; k++) {
+      const ang = (k / canopiesPer) * Math.PI * 2 + R2() * 0.6;
+      const rr = cr * (0.18 + R2() * 0.72);
+      const br = cr * (0.40 + R2() * 0.32);
+      d0.position.set(tx + Math.cos(ang) * rr, cy + (R2() - 0.45) * cr * 0.9, tz + Math.sin(ang) * rr);
+      d0.scale.set(br, br * (0.78 + R2() * 0.3), br);
+      d0.rotation.set(R2(), R2() * 3, R2());
+      d0.updateMatrix();
+      canopyMesh.setMatrixAt(ci, d0.matrix);
+      cc.setHSL(0.26 + R2() * 0.04, 0.20, (0.085 + R2() * 0.05) * tone);
+      canopyMesh.setColorAt(ci, cc);
+      ci++;
     }
   }
-  tl.instanceMatrix.needsUpdate = true;
-  if (tl.instanceColor) tl.instanceColor.needsUpdate = true;
-  tl.frustumCulled = false;
-  add(tl);
+  canopyMesh.instanceMatrix.needsUpdate = true;
+  if (canopyMesh.instanceColor) canopyMesh.instanceColor.needsUpdate = true;
+  trunkMesh.instanceMatrix.needsUpdate = true;
+  canopyMesh.frustumCulled = false;
+  trunkMesh.frustumCulled = false;
+  add(canopyMesh);
+  add(trunkMesh);
 
   // warm garden lights between the lawn and the treeline
   for (let i = 0; i < 16; i++) {
@@ -601,7 +621,7 @@ export function buildVilla(THREE, M, opts = {
   fill.position.set(6, 4, -6);
   add(fill);
 
-  scene.fog = new THREE.Fog(0x2b3446, 22, 120);
+  scene.fog = new THREE.Fog(0x38414f, 26, 130);
 
   /* ---------------- dust motes ---------------- */
   const moteCount = 0;

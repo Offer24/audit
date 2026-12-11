@@ -323,10 +323,10 @@ function horizonCanvas({ w = 2048, h = 512 } = {}) {
   const horizonY = h * 0.72;
   const g = ctx.createLinearGradient(0, 0, 0, h);
   g.addColorStop(0.0, '#3c4558');
-  g.addColorStop(0.42, '#3a4254');
-  g.addColorStop(0.66, '#333b4c');
-  g.addColorStop(0.74, '#3f4757');
-  g.addColorStop(1.0, '#454e60');
+  g.addColorStop(0.42, '#404a5c');
+  g.addColorStop(0.66, '#3a4356');
+  g.addColorStop(0.74, '#485263');
+  g.addColorStop(1.0, '#535d6b');
   ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   // distant town glow sitting on the horizon
   const gx = w * 0.66, gy = horizonY - h * 0.02;
@@ -476,13 +476,25 @@ export function buildMaterials(quality = 'high') {
       const c = makeCanvas(512, 512);
       const ctx = c.getContext('2d');
       const rg = ctx.createRadialGradient(256, 256, 20, 256, 256, 256);
-      rg.addColorStop(0, '#1a1f18');
-      rg.addColorStop(0.05, '#232a20');
-      rg.addColorStop(0.12, '#35413a');
-      rg.addColorStop(0.2, '#4c5a5e');
-      rg.addColorStop(0.3, '#6a7482');
-      rg.addColorStop(1, '#77808c');
+      rg.addColorStop(0, '#242b20');
+      rg.addColorStop(0.05, '#2f382a');
+      rg.addColorStop(0.12, '#455245');
+      rg.addColorStop(0.2, '#5c6a63');
+      rg.addColorStop(0.3, '#73808a');
+      rg.addColorStop(1, '#8b95a0');
       ctx.fillStyle = rg; ctx.fillRect(0, 0, 512, 512);
+      // mottle so the ground is not one flat tone
+      const R = rnd(33);
+      for (let i = 0; i < 1400; i++) {
+        const x = R() * 512, y = R() * 512;
+        const d = Math.hypot(x - 256, y - 256) / 256;
+        ctx.globalAlpha = 0.05 + R() * 0.07;
+        ctx.fillStyle = R() > 0.5 ? '#6d7a6a' : '#3d4738';
+        ctx.beginPath();
+        ctx.ellipse(x, y, 2 + R() * (6 + d * 22), 1.5 + R() * (4 + d * 16), R() * 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
       return tex(c, { repeat: [1, 1] });
     })(), roughness: 1, metalness: 0 }),
     horizonBand: new THREE.MeshBasicMaterial({
