@@ -479,6 +479,9 @@
       ifr.src = 'https://www.youtube.com/embed/' + it.id +
         '?autoplay=1&mute=' + (audioOn ? 0 : 1) + '&playsinline=1&rel=0&loop=1&playlist=' + it.id +
         '&controls=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    } else if (it.source === 'tiktok') {
+      ifr.src = 'https://www.tiktok.com/player/v1/' + it.id +
+        '?autoplay=1&muted=' + (audioOn ? 0 : 1) + '&loop=1&music_info=0&description=0&rel=0';
     } else {
       ifr.src = src.embed ? src.embed(it.id) : it.url;
     }
