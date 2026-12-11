@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=44';
+import { buildFurniture } from './furniture.js?v=45';
 
 const WALL_T = 0.16;
 
@@ -334,7 +334,6 @@ export function buildVilla(THREE, M, opts = {
   const diningG = place(F.diningSet, 8, 4.6, Math.PI / 2);
   hotspot('dining', diningG, 0, 0.96, [7.45, 3.85]);
   const chand = place(F.chandelier, 8, 4.6, 0, 3.05);
-  for (let i = -2; i <= 2; i++) glow(8 + i * 0.34, 2.89, 4.6, 1.1, 0.4);
   hotspot('chandelier', chand, 0.1);
   place(F.artwork, 8.0, 7.74, Math.PI, 1.62).scale.setScalar(0.55);
 
@@ -457,7 +456,7 @@ export function buildVilla(THREE, M, opts = {
     trees.length * canopiesPer
   );
   const trunkMesh = new THREE.InstancedMesh(
-    new THREE.CylinderGeometry(0.7, 1, 1, 6),
+    new THREE.CylinderGeometry(0.34, 1, 1, 7),
     new THREE.MeshStandardMaterial({ color: 0x3a3128, roughness: 0.95 }),
     trees.length
   );
@@ -467,7 +466,7 @@ export function buildVilla(THREE, M, opts = {
   for (const t of trees) {
     const tx = Math.cos(t.a) * t.rad, tz = Math.sin(t.a) * t.rad;
     const cr = t.h * (0.34 + R2() * 0.14);
-    const cy = t.h * (0.60 + R2() * 0.08);
+    const cy = t.h * (0.50 + R2() * 0.07);
     d0.position.set(tx, t.h * 0.3, tz);
     d0.scale.set(0.16 + t.h * 0.012, t.h * 0.62, 0.16 + t.h * 0.012);
     d0.rotation.set(0, R2() * 3, 0);
@@ -570,7 +569,6 @@ export function buildVilla(THREE, M, opts = {
     d.rotation.x = Math.PI / 2;
     d.position.set(x, y - 0.012, z);
     add(d);
-    glow(x, y - 0.05, z, 0.75, 0.34);
   };
   for (const x of [-4.2, -1.4, 1.4, 4.2]) for (const z of [2.2, 6.0]) downlight(x, z, 4.6);
   for (const x of [7.0, 9.0]) for (const z of [1.6, 5.6]) downlight(x, z, 3.4);
@@ -613,6 +611,8 @@ export function buildVilla(THREE, M, opts = {
   warm(-8.6, 2.95, 7.6, 3.5, 6);
   warm(0, 3.0, -4.6, 12, 13);
   warm(0, 2.7, 0.9, 7, 7);
+  warm(-10.6, 3.5, 6.6, 8, 12);
+  warm(-10.6, 3.4, 1.8, 6, 10);
 
   const bounce = new THREE.DirectionalLight(0x8fb6d8, 0.4);
   bounce.position.set(0, 3, 20);
@@ -621,7 +621,7 @@ export function buildVilla(THREE, M, opts = {
   fill.position.set(6, 4, -6);
   add(fill);
 
-  scene.fog = new THREE.Fog(0x38414f, 26, 130);
+  scene.fog = new THREE.Fog(0x6a7186, 18, 90);
 
   /* ---------------- dust motes ---------------- */
   const moteCount = 0;

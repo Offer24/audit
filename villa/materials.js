@@ -322,11 +322,11 @@ function horizonCanvas({ w = 2048, h = 512 } = {}) {
   const R = rnd(617);
   const horizonY = h * 0.72;
   const g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0.0, '#3c4558');
-  g.addColorStop(0.42, '#404a5c');
-  g.addColorStop(0.66, '#3a4356');
-  g.addColorStop(0.74, '#485263');
-  g.addColorStop(1.0, '#535d6b');
+  g.addColorStop(0.0, '#4a5266');
+  g.addColorStop(0.42, '#575f74');
+  g.addColorStop(0.66, '#606880');
+  g.addColorStop(0.74, '#6a7186');
+  g.addColorStop(1.0, '#6a7186');
   ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   // distant town glow sitting on the horizon
   const gx = w * 0.66, gy = horizonY - h * 0.02;
@@ -337,16 +337,16 @@ function horizonCanvas({ w = 2048, h = 512 } = {}) {
   ctx.fillStyle = gg; ctx.fillRect(0, 0, w, h);
   // bright haze strip sitting right on the horizon, so the silhouettes stand against it
   const hz = ctx.createLinearGradient(0, horizonY - h * 0.1, 0, horizonY + h * 0.02);
-  hz.addColorStop(0, 'rgba(120,132,156,0)');
-  hz.addColorStop(0.6, 'rgba(150,162,186,0.5)');
-  hz.addColorStop(1, 'rgba(150,162,186,0.35)');
+  hz.addColorStop(0, 'rgba(150,160,182,0)');
+  hz.addColorStop(0.6, 'rgba(170,180,200,0.45)');
+  hz.addColorStop(1, 'rgba(166,176,196,0.3)');
   ctx.fillStyle = hz; ctx.fillRect(0, horizonY - h * 0.1, w, h * 0.12);
   // two staggered rows of canopies, so the top edge is broken instead of a line
   for (let pass = 0; pass < 2; pass++) {
     const back = pass === 0;
     const base = horizonY + (back ? -h * 0.012 : h * 0.012);
     const scale = back ? 0.72 : 1;
-    ctx.fillStyle = back ? 'rgba(58,68,88,0.9)' : 'rgba(26,33,47,0.97)';
+    ctx.fillStyle = back ? 'rgba(88,96,116,0.92)' : 'rgba(52,60,78,0.97)';
     let x = -40;
     while (x < w + 40) {
       const tw = (30 + R() * 58) * scale;
