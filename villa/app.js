@@ -145,7 +145,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
 const ROOMS = [
   { key: 'hall', ar: 'المدخل', en: 'Entrance', x: 0, z: 6.5, look: [0, 3.4] },
-  { key: 'living', ar: 'المعيشة', en: 'Living', x: 0.2, z: 3.0, look: [0.4, 1.0] },
+  { key: 'living', ar: 'المعيشة', en: 'Living', x: 1.4, z: 6.0, look: [-3.6, 2.2] },
   { key: 'dining', ar: 'السفرة', en: 'Dining', x: 7.0, z: 2.2, look: [8, 4.6] },
   { key: 'kitchen', ar: 'المطبخ', en: 'Kitchen', x: 7.6, z: -0.6, look: [8, -3.2] },
   { key: 'bedroom', ar: 'غرفة النوم', en: 'Bedroom', x: -7.4, z: 6.3, look: [-8, 5.0] }
@@ -163,7 +163,7 @@ function initInterior() {
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMappingExposure = 0.98;
   renderer.shadowMap.enabled = !isMobile && !forceLow;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -222,7 +222,11 @@ function initInterior() {
   state.ready = true;
   state.loadMs = Math.round(performance.now() - loadStart);
   state.initMs = Math.round(performance.now() - initStart);
-  window.__villa = { state, get fps() { return state.fps; } };
+  window.__villa = {
+    state,
+    get fps() { return state.fps; },
+    dbg: () => ({ yaw: +yaw.toFixed(2), pitch: +pitch.toFixed(2), intro: intro.active, t: +intro.t.toFixed(2), pos: [+pos.x.toFixed(2), +pos.z.toFixed(2)] })
+  };
   animate();
 }
 

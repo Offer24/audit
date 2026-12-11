@@ -250,28 +250,30 @@ export function buildVilla(THREE, M, opts = {}) {
     hotspots.push({ id, pos: anchorOf(group, yOff), obj: group });
   }
 
-  const rugG = place(F.rug, 0.4, 3.4);
-  const sofaG = place(F.sofa, 0.4, 5.1, Math.PI);
+  const rugG = place(F.rug, -3.6, 3.1);
+  const sofaG = place(F.sofa, -3.6, 4.7, Math.PI);
   hotspot('rug', rugG, 0.05);
   hotspot('sofa', sofaG);
 
-  const armG = place(F.armchair, -3.1, 3.4, Math.PI / 2 + 0.25);
+  const armG = place(F.armchair, -0.9, 3.3, -Math.PI / 2 - 0.2);
   hotspot('armchair', armG);
 
-  const coffeeG = place(F.coffeeTable, 0.4, 3.3);
+  const coffeeG = place(F.coffeeTable, -3.6, 3.0);
   hotspot('coffee-table', coffeeG);
 
-  const lampG = place(F.floorLamp, -2.7, 6.6, -0.4);
+  const lampG = place(F.floorLamp, -5.5, 5.4, 0.5);
   hotspot('lamp', lampG, 0.35);
 
-  const tvG = place(F.tvWall, 0.4, 0.12, 0);
+  const tvG = place(F.tvWall, -3.6, 0.14, 0);
   hotspot('tv', tvG);
 
   // living art + plant
-  const art1 = place(F.artwork, -5.9, 3.9, Math.PI / 2, 2.05);
-  art1.scale.setScalar(0.85);
+  const art1 = place(F.artwork, 5.86, 3.6, -Math.PI / 2, 2.1);
+  art1.scale.setScalar(0.95);
   place(F.oliveTree, 5.2, 6.9, 0, 0).scale.setScalar(1.15);
   place(F.vase, 5.0, 0.9, 0).scale.setScalar(0.9);
+  place(F.oliveTree, -5.4, 0.7, 0, 0).scale.setScalar(0.9);
+  obstacles.push({ x1: -5.0, x2: -2.2, z1: 4.1, z2: 5.3 });
   const curt1 = F.curtain(THREE, M, 1.7, 3.9); curt1.position.set(-3.6, 0.15, 7.8); add(curt1);
   const curt2 = F.curtain(THREE, M, 1.7, 3.9); curt2.position.set(3.6, 0.15, 7.8); add(curt2);
   const curt3 = F.curtain(THREE, M, 1.4, 3.0); curt3.position.set(9.8, 0.05, 7.8); curt3.rotation.y = Math.PI / 2; add(curt3);
@@ -371,16 +373,16 @@ export function buildVilla(THREE, M, opts = {}) {
   place(F.oliveTree, 9.5, 2.2, 0, -0.02).scale.setScalar(1.4);
 
   /* ---------------- lighting ---------------- */
-  const hemi = new THREE.HemisphereLight(0xa8c0e0, 0x30251c, 0.55);
+  const hemi = new THREE.HemisphereLight(0xa8c0e0, 0x30251c, 0.85);
   add(hemi);
 
-  const sun = new THREE.DirectionalLight(0xffcf9e, 3.1);
+  const sun = new THREE.DirectionalLight(0xffcf9e, 2.05);
   sun.position.set(-16, 8.5, 34);
   sun.target.position.set(0, 1.2, 2);
   add(sun.target);
   if (!mobile) {
     sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.mapSize.set(2048, 2048);
     const d = 15;
     sun.shadow.camera.left = -d; sun.shadow.camera.right = d;
     sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d;
@@ -404,9 +406,12 @@ export function buildVilla(THREE, M, opts = {}) {
   warm(0, 3.2, -5.0, 10, 11);       // gallery
 
   // ambient bounce from the glass wall
-  const bounce = new THREE.DirectionalLight(0x8fb6d8, 0.5);
+  const bounce = new THREE.DirectionalLight(0x8fb6d8, 0.55);
   bounce.position.set(0, 3, 20);
   add(bounce);
+  const fill = new THREE.DirectionalLight(0xffe3c4, 0.35);
+  fill.position.set(6, 4, -6);
+  add(fill);
 
   scene.fog = new THREE.Fog(0x1a1b20, 45, 170);
 
@@ -422,8 +427,21 @@ export function buildVilla(THREE, M, opts = {}) {
     seeds[i] = Math.random() * Math.PI * 2;
   }
   moteGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const moteTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const g = c.getContext('2d');
+    const rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    rg.addColorStop(0, 'rgba(255,236,206,1)');
+    rg.addColorStop(0.45, 'rgba(255,214,160,0.45)');
+    rg.addColorStop(1, 'rgba(255,214,160,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 64, 64);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
   const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({
-    color: 0xffd9a8, size: 0.022, transparent: true, opacity: 0.5,
+    map: moteTex, color: 0xffd9a8, size: 0.055, transparent: true, opacity: 0.32,
     depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
   }));
   add(motes);
