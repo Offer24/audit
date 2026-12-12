@@ -688,6 +688,7 @@
     $('.stage', slide).appendChild(box);
   }
 
+  var playWatch = null;
   function tryPlay(player, i) {
     if (!player || !player.playVideo) return;
     if (state.activeIdx !== i || state.paused) return;
@@ -696,6 +697,17 @@
     state.playing = true;
     syncPlayUI();
     startProgress();
+    // لو المتصفح منع التشغيل بالصوت: نكمّل مكتوم ونعرض زر «شغّل الصوت»
+    clearTimeout(playWatch);
+    playWatch = setTimeout(() => {
+      let st = -1;
+      try { st = player.getPlayerState(); } catch (e) {}
+      if (st === 1 || state.activeIdx !== i || state.paused) return;
+      audioOn = false;
+      store.set(LS.audio, false);
+      try { player.mute(); player.playVideo(); } catch (e) {}
+      syncAudioUI();
+    }, 1600);
   }
 
   function startProgress() {
