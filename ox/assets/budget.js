@@ -6,7 +6,7 @@
 
   const el = {
     amount: $("#amount"), cur: $("#cur"), country: $("#country"), category: $("#category"),
-    minQ: $("#minq"), maxPrice: $("#maxprice"), days: $("#days"), par: $("#par"),
+    minQ: $("#minq"), maxPrice: $("#maxprice"), minTraffic: $("#mintraffic"), days: $("#days"), par: $("#par"),
     go: $("#go"), out: $("#combos"), planOut: $("#planOut"), sumLine: $("#sumLine"),
     planBox: $("#planBox"), months: $("#months")
   };
@@ -20,11 +20,13 @@
   function basePool() {
     const minQ = Number(el.minQ.value) || 0;
     const mp = el.maxPrice.value === "" ? null : Number(el.maxPrice.value);
+    const mt = el.minTraffic && el.minTraffic.value !== "" ? Number(el.minTraffic.value) : null;
     return SITES.filter(s =>
       s.price !== null && s.price > 0 && s.strength >= minQ &&
       (!el.country.value || s.country === el.country.value) &&
       (!el.category.value || s.category === el.category.value) &&
-      (mp === null || s.price <= mp)
+      (mp === null || s.price <= mp) &&
+      (mt === null || s.traffic >= mt)
     );
   }
   const valueOf = (s) => Math.pow(Math.max(1, s.strength), 1.35) / s.price * 1000;
@@ -47,8 +49,10 @@
     const countries = Array.from(new Set(picked.map(s => s.country)));
     const cats = Array.from(new Set(picked.map(s => s.category)));
     const avgGcc = Math.round(picked.reduce((a, s) => a + s.gccPct, 0) / picked.length);
+    const minT = Math.min(...picked.map(s => s.traffic));
+    const avgT = Math.round(picked.reduce((a, s) => a + s.traffic, 0) / picked.length);
     const val = Math.round((picked.reduce((a, s) => a + s.strength, 0)) / (cost / 1000));
-    return { title, sub, tag, picked, cost, avgS, avgGcc, countries, cats, val };
+    return { title, sub, tag, picked, cost, avgS, avgGcc, minT, avgT, countries, cats, val };
   }
 
   function pickBest(cands, budget, count, filter) {
@@ -233,6 +237,8 @@
       '<div class="metric"><span class="k">متوسط نسبة الخليج</span><span class="v num">' + c.avgGcc + '%</span></div>' +
       '<div class="metric"><span class="k">الدول</span><span class="v" style="font-size:12px">' + c.countries.join(" · ") + '</span></div>' +
       '<div class="metric"><span class="k">التخصصات</span><span class="v" style="font-size:12px">' + c.cats.join(" · ") + '</span></div>' +
+      '<div class="metric"><span class="k">متوسط الترافيك</span><span class="v num">' + fmt(c.avgT) + '</span></div>' +
+      '<div class="metric"><span class="k">أقل ترافيك في التشكيلة</span><span class="v num">' + fmt(c.minT) + '</span></div>' +
       '<div class="metric"><span class="k">استخدام الميزانية</span><span class="v num">' + Math.round((c.cost / budget) * 100) + '%</span></div>' +
       '<div class="metric"><span class="k">مدة تقديرية</span><span class="v num">' + durationDays(c.picked.length) + ' يوم</span></div>' +
       '</div>' +
@@ -270,7 +276,8 @@
     el.out.innerHTML = sortCombos(combos, sortMode).map(c => comboHTML(c, budget)).join("");
     const inBudget = combos.filter(c => c.cost <= budget).length;
     el.sumLine.innerHTML = 'الميزانية: <b>' + fmt(budget) + ' ج.م</b> (≈ $' + (Math.round(budget / rate * 10) / 10).toFixed(1) + ') — ' +
-      'عدد المواقع المؤهلة: <b>' + fmt(pool.length) + '</b> — التشكيلات المقترحة: <b>' + combos.length + '</b>';
+      'عدد المواقع المؤهلة: <b>' + fmt(pool.length) + '</b> — التشكيلات المقترحة: <b>' + combos.length + '</b>' +
+      ' — أقل ترافيك: <b>' + (el.minTraffic && el.minTraffic.value !== "" ? fmt(Number(el.minTraffic.value)) + '+' : "بدون حد") + '</b>';
     el.planBox.style.display = "";
     buildPlan(budget, pool);
   }
@@ -354,7 +361,7 @@
     const btn = $("#planCopy");
     if (btn) btn.onclick = () => copyText(planText("\n"), "تم نسخ الخطة الشهرية بالتفاصيل");
     const dl = $("#planDl");
-    if (dl) dl.onclick = () => { download("g8-monthly-plan.txt", planText("\r\n")); };
+    if (dl) dl.onclick = () => { download("ox-monthly-plan.txt", planText("\r\n")); };
   }
 
   /* أحداث */
@@ -364,6 +371,7 @@
   el.amount.addEventListener("keydown", e => { if (e.key === "Enter") run(); });
   el.months.addEventListener("change", () => { if (LAST.budget) buildPlan(LAST.budget, LAST.pool); });
   [el.days, el.par].forEach(n => n.addEventListener("change", () => { if (LAST.budget) run(); }));
+  if (el.minTraffic) el.minTraffic.addEventListener("change", () => { if (Number(el.amount.value)) run(); });
   document.addEventListener("click", e => {
     const b = e.target.closest(".js-copycombo, .js-usecombo");
     if (!b) return;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""يعيد بناء data/sites.json و assets/data.js من كتالوج g8-guestposts (Supabase REST).
+"""يعيد بناء data/sites.json و assets/data.js لمشروع OX من الكتالوج المرجعي (Supabase REST).
 
 الاستخدام:
     python3 build_data.py            # يسحب البيانات الحالية من المصدر
@@ -59,7 +59,7 @@ def main():
     for r in rows:
         s = strength(r)
         out.append({
-            "id": r["external_id"],
+            "id": r["external_id"].replace("G8-", "OX-"),
             "name": r.get("name") or "",
             "domain": r["domain"],
             "category": r.get("category") or "غير مصنف",
@@ -79,6 +79,7 @@ def main():
     data = {
         "meta": {
             "brand": "أحمد عاشور",
+            "project": "OX",
             "tagline": "خبير السيو وتنمية المواقع والتسويق الإلكتروني",
             "source": "https://g8-guestposts.pages.dev/",
             "generated": "2026-12-12",
@@ -100,7 +101,7 @@ def main():
     with open(os.path.join(HERE, "data", "sites.json"), "w", encoding="utf8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(HERE, "assets", "data.js"), "w", encoding="utf8") as f:
-        f.write("window.G8_DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+        f.write("window.OX_DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
     print("total", len(out), "| priced", len(priced), "| on-request", data["meta"]["onRequest"])
 

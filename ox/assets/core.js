@@ -11,7 +11,7 @@ window.CONFIG = {
 };
 
 (function () {
-  const D = window.G8_DATA;
+  const D = window.OX_DATA;
   const SITES = D.sites;
   const META = D.meta;
 
@@ -65,7 +65,7 @@ window.CONFIG = {
   }
 
   /* ===== المحفوظات ===== */
-  const LS_KEY = "g8ah_saved_v1";
+  const LS_KEY = "ox_saved_v1";
   const saved = {
     ids() { try { return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch (e) { return []; } },
     _save(a) { try { localStorage.setItem(LS_KEY, JSON.stringify(a)); } catch (e) {} document.dispatchEvent(new CustomEvent("saved:change")); },
@@ -82,7 +82,7 @@ window.CONFIG = {
   };
 
   /* ===== التحديد المتعدد (مشترك بين الصفحات) ===== */
-  const SEL_KEY = "g8ah_sel_v1";
+  const SEL_KEY = "ox_sel_v1";
   const sel = {
     ids() { try { return JSON.parse(localStorage.getItem(SEL_KEY) || "[]"); } catch (e) { return []; } },
     _save(a) { try { localStorage.setItem(SEL_KEY, JSON.stringify(a)); } catch (e) {} document.dispatchEvent(new CustomEvent("sel:change")); },
@@ -182,7 +182,7 @@ window.CONFIG = {
     const groupLabel = { category: "حسب التخصص", country: "حسب الدولة", price: "حسب الشريط السعري", tier: "حسب شريحة القوة" }[group] || "قائمة واحدة";
     const head = [
       line,
-      (o.title || "دليل مواقع الجيست بوست") + " — " + CONFIG.brand,
+      (o.title || "OX — دليل مواقع الجيست بوست") + " — " + CONFIG.brand,
       CONFIG.tagline,
       "تصدير بتاريخ " + new Date().toLocaleDateString("en-GB") + " — عدد المواقع: " + fmt(items.length),
       "التجميع: " + groupLabel,
@@ -337,8 +337,8 @@ window.CONFIG = {
       if (!list.length) return;
       if (act === "domains") copyText(list.map(s => s.domain).join("\n"), "تم نسخ " + list.length + " دومين");
       else if (act === "codes") copyText(list.map(s => s.id + "  " + s.domain).join("\n"), "تم نسخ " + list.length + " كود");
-      else if (act === "txt") download("g8-selected-" + new Date().toISOString().slice(0, 10) + ".txt", buildTxt(list, { group: "category", title: "المواقع المحددة" }), "text/plain");
-      else if (act === "csv") download("g8-selected-" + new Date().toISOString().slice(0, 10) + ".csv", buildCsv(list), "text/csv");
+      else if (act === "txt") download("ox-selected-" + new Date().toISOString().slice(0, 10) + ".txt", buildTxt(list, { group: "category", title: "المواقع المحددة" }), "text/plain");
+      else if (act === "csv") download("ox-selected-" + new Date().toISOString().slice(0, 10) + ".csv", buildCsv(list), "text/csv");
       else if (act === "fav") { saved.addMany(list.map(s => s.id)); toast("اتحفظوا في المفضلة (" + list.length + ")"); }
       else if (act === "clear") { sel.clear(); toast("اتمسح التحديد"); }
     }
