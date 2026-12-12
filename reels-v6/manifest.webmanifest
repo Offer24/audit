@@ -1,0 +1,21 @@
+{
+  "name": "ريلز — فييد فيديوهات عمودي",
+  "short_name": "ريلز",
+  "description": "فييد فيديوهات عمودي مقسّم مجالات، مع مفضلة ومجلدات محفوظة على جهازك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0d11",
+  "theme_color": "#0d0d11",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
