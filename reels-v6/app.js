@@ -705,7 +705,16 @@
                   const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
                 }
                 if (ev.data === 2) state.playing = false;
-                if (ev.data === 0) { state.playing = false; try { ev.target.seekTo(0); ev.target.playVideo(); } catch {} }
+                if (ev.data === 0) {
+                  state.playing = false;
+                  slide.classList.remove('is-ready');   // الغلاف يرجع مع لفة الإعادة
+                  try { ev.target.seekTo(0); ev.target.playVideo(); } catch {}
+                }
+                if (ev.data === 3) {
+                  let tt = 0;
+                  try { tt = ev.target.getCurrentTime(); } catch (e) {}
+                  if (tt < 0.6) slide.classList.remove('is-ready');
+                }
                 syncPlayUI();
               },
               onError: () => showError(slide, it)
