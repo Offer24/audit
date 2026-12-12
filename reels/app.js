@@ -100,17 +100,47 @@
 
   /* ---------------- YouTube API ---------------- */
   let ytApiPromise = null;
-  function loadYT() {
-    if (ytApiPromise) return ytApiPromise;
-    ytApiPromise = new Promise(resolve => {
+  const qs = new URLSearchParams(location.search);
+  let failApi = Math.max(0, parseInt(qs.get('failapi') || '0', 10) || 0);   // فحص فقط: عدد مرات فشل الـAPI المصطنع
+  const FAIL_PLAIN = qs.get('failplain') === '1';
+  const NO_WARM = qs.get('warm') === '0';        // فحص: قارن من غير pre-warm
+  if (FAIL_PLAIN) failApi = 99;                            // فحص فقط: تعطيل الإطار المباشر كمان
+
+  function injectApi() {
+    return new Promise((resolve, reject) => {
       if (window.YT && window.YT.Player) return resolve(window.YT);
+      if (failApi > 0) { failApi--; return setTimeout(() => reject(new Error('api fail (simulated)')), 250); }
+      let done = false;
       const prev = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = () => { if (typeof prev === 'function') prev(); resolve(window.YT); };
-      const s = document.createElement('script');
-      s.src = 'https://www.youtube.com/iframe_api';
-      s.async = true;
-      document.head.appendChild(s);
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof prev === 'function') { try { prev(); } catch (e) {} }
+        if (done) return;
+        done = true;
+        if (window.YT && window.YT.Player) resolve(window.YT);
+        else reject(new Error('api ready without YT.Player'));
+      };
+      const sc = document.createElement('script');
+      sc.src = 'https://www.youtube.com/iframe_api?cb=' + Date.now();   // كل محاولة بطلب جديد، مش نسخة كاش فاشلة
+      sc.async = true;
+      sc.onerror = () => { if (done) return; done = true; reject(new Error('api script error')); };
+      document.head.appendChild(sc);
+      setTimeout(() => {
+        if (done) return;
+        if (window.YT && window.YT.Player) { done = true; return resolve(window.YT); }
+        done = true;
+        try { sc.remove(); } catch (e) {}
+        reject(new Error('api script timeout'));
+      }, 5000);
     });
+  }
+
+  // الـpromise مبيتخزّنش غير لما ينجح: أي فشل بيتمسح عشان المحاولة الجاية تحمّل من جديد
+  function loadYT() {
+    if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+    if (ytApiPromise) return ytApiPromise;
+    ytApiPromise = injectApi()
+      .then(YT => { if (!YT || !YT.Player) throw new Error('no api'); return YT; })
+      .catch(err => { ytApiPromise = null; throw err; });
     return ytApiPromise;
   }
 
@@ -516,6 +546,27 @@
     activate(target);
   }
 
+  // تحميل مشغّل العنصر اللي بعده في الخلفية (مكسوت وواقف) عشان أول إطار يبقى أسرع
+  function warmAhead(i) {
+    if (NO_WARM) return;
+    const items = state.ctx && state.ctx.items;
+    if (!items) return;
+    const slides = $$('.slide', $('#feed'));
+    for (let k = 1; k <= 2; k++) {
+      const j = i + k, it = items[j], sl = slides[j];
+      if (!it || !sl) break;
+      const src = SOURCES[it.source];
+      if (!src || !src.api) continue;
+      const host = $('.frame', sl);
+      if (!host || host.dataset.mounted === '1') continue;
+      mountYT(sl, host, it, j, 'https://www.youtube.com').then(p => {
+        ytPlayers.set(j, p);
+        layout(sl);
+        try { p.mute(); } catch (e) {}
+      }).catch(() => {});
+    }
+  }
+
   function activate(i) {
     const slides = $$('.slide', $('#feed'));
     if (state.activeIdx >= 0 && slides[state.activeIdx]) deactivate(state.activeIdx);
@@ -529,6 +580,7 @@
     if (now - lastSaveT > 1200) { lastSaveT = now; savePos(); }
     layout(slide);
     mount(slide, it, i);
+    warmAhead(i);
     const next = state.ctx.items[i + 1];
     if (next) { const im = new Image(); im.src = thumbOf(next); }
     if (!it.title && it.source === 'youtube') enrich(it, slide);
@@ -580,6 +632,21 @@
       ifr.style.pointerEvents = 'none';
     });
     const poster = $('.poster', slide);
+    // طبقة البافر: بتفضل فوق المشغّل طول ما الحالة مش 1 (unstarted / buffering / cued)
+    let veil = $('.bufveil', slide);
+    if (!veil) {
+      veil = document.createElement('div');
+      veil.className = 'bufveil';
+      veil.setAttribute('aria-hidden', 'true');
+      veil.innerHTML = '<span class="bufspin"></span>';
+      const stg = $('.stage', slide) || slide;
+      stg.appendChild(veil);
+      const pv = $('.poster', slide);
+      let bg = '';
+      if (pv) bg = pv.currentSrc || pv.getAttribute('src') || '';
+      if (!bg && pv) bg = (getComputedStyle(pv).backgroundImage || '').replace(/^url\(["']?|["']?\)$/g, '');
+      if (bg && bg !== 'none') veil.style.backgroundImage = 'url("' + bg + '")';
+    }
     if (poster) { poster.style.width = w + 'px'; poster.style.height = h + 'px'; }
   }
   function layoutAll() { $$('.slide', $('#feed')).forEach(layout); }
@@ -603,9 +670,10 @@
     if (host.dataset.mounted === '1') { const p = ytPlayers.get(i); if (p) tryPlay(p, i); return; }
     const src = SOURCES[it.source];
     if (src && src.api) {
+      const HOSTS = ['https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://www.youtube.com'];
       for (let attempt = 1; attempt <= 3; attempt++) {
         try {
-          const player = await mountYT(slide, host, it, i);
+          const player = await mountYT(slide, host, it, i, HOSTS[attempt - 1]);
           ytPlayers.set(i, player);
           layout(slide);
           tryPlay(player, i);
@@ -613,33 +681,44 @@
         } catch (e) {
           console.warn('YT mount attempt ' + attempt + ' failed', e);
           resetHost(host, i);
+          ytApiPromise = null;                 // المحاولة الجاية تحمّل الـAPI من جديد
           if (attempt < 3) await wait(1500);
         }
       }
-      showRetry(slide, it, i);
+      // الثلاث محاولات خلصت: الزائر مش هيضغط retry، فبنركّب الإطار المباشر
+      // (نفس سلوك ما قبل v30) عشان الفيديو يشتغل حتى لو الـAPI ما اشتغلتش
+      console.warn('YT api unavailable after 3 attempts -> plain embed');
+      plainMount(slide, host, it, i, 4500);
       return;
     }
-    plainMount(slide, host, it);
+    plainMount(slide, host, it, i);
   }
 
   function showRetry(slide, it, i) {
-    slide.classList.remove('is-playing');
+    // الغلاف لازم يرجع تحت الرسالة، وإلا الزائر يشوف شاشة سودة
+    slide.classList.remove('is-playing', 'is-ready', 'is-buffering');
     const old = $('.slide-retry', slide);
     if (old) old.remove();
+    const watch = (SOURCES[it.source] && SOURCES[it.source].watch) ? SOURCES[it.source].watch(it.id) : it.url;
     const box = mk('div', 'slide-retry',
       '<p>المشغّل ماردّش. الغلاف تحت، جرّب تاني.</p>' +
-      '<button type="button" class="retry-btn">إعادة المحاولة</button>');
+      '<div class="retry-actions">' +
+        '<button type="button" class="retry-btn">إعادة المحاولة</button>' +
+        '<a class="retry-btn go-src" href="' + watch + '" target="_blank" rel="noopener">شغّل على يوتيوب</a>' +
+      '</div>');
     $('.stage', slide).appendChild(box);
     $('.retry-btn', box).addEventListener('click', () => {
       box.remove();
       const host = $('.frame', slide);
-      resetHost(host, i);
+      resetHost(host, i);          // يمسح الـiframe والمشغّل القديم بالكامل
+      ytApiPromise = null;         // وتحميل API جديد من الصفر
       mount(slide, it, i);
     });
   }
 
-  function plainMount(slide, host, it) {
+  function plainMount(slide, host, it, i, holdMs) {
     if (host.dataset.mounted === '1') return;
+    if (FAIL_PLAIN) { showRetry(slide, it, i); return; }
     host.dataset.mounted = '1';
     host.innerHTML = '';
     const src = SOURCES[it.source] || {};
@@ -660,82 +739,103 @@
     ifr.dataset.plain = '1';
     host.appendChild(ifr);
     layout(slide);
-    let readyOnce = false;
+    const hold = holdMs || (it.source === 'youtube' ? 1100 : 500);
+    let readyOnce = false, loaded = false;
     const markReady = () => { if (readyOnce) return; readyOnce = true; slide.classList.add('is-ready'); };
-    ifr.addEventListener('load', () => setTimeout(markReady, it.source === 'youtube' ? 1100 : 500));
+    ifr.addEventListener('load', () => { loaded = true; setTimeout(markReady, hold); });
     setTimeout(() => {
       slide.classList.add('is-playing');
       const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
       if (audioOn) { post(ifr, 'unMute'); post(ifr, 'setVolume', [100]); }
     }, 1400);
+    if (it.source === 'youtube') {
+      holdMs = 1e9;                             // الغلاف يفضل لحد ما نشوف playerState=1
+      setBuf(slide, true);
+      const onMsg = ev => {
+        if (!ev.source || ev.source !== ifr.contentWindow) return;
+        let d = ev.data;
+        try { d = typeof d === 'string' ? JSON.parse(d) : d; } catch (e) { return; }
+        if (!d || d.event !== 'infoDelivery' || !d.info) return;
+        const st = d.info.playerState;
+        if (st === 1) { setBuf(slide, false); markReady(); }
+        else if (st === 3 || st === 0 || st === 5 || st === -1) { if (!state.paused) setBuf(slide, true); }
+      };
+      window.addEventListener('message', onMsg);
+      const ping = setInterval(() => {
+        try { ifr.contentWindow.postMessage('{"event":"listening","channel":"widget"}', '*'); } catch (e) {}
+      }, 700);
+      setTimeout(() => { clearInterval(ping); window.removeEventListener('message', onMsg); setBuf(slide, false); markReady(); }, 14000);
+    }
+    setTimeout(() => { if (!loaded) { resetHost(host, i); showRetry(slide, it, i); } }, 8000);
   }
 
-  function mountYT(slide, host, it, i) {
-    return Promise.race([
-      new Promise((resolve, reject) => {
-        loadYT().then(YT => {
-          if (!YT || !YT.Player) return reject(new Error('no api'));
-          const mountEl = document.createElement('div');
-          host.appendChild(mountEl);
-          host.dataset.mounted = '1';
-          host.dataset.api = '1';
-          const player = new YT.Player(mountEl, {
-            videoId: it.id,
-            host: 'https://www.youtube-nocookie.com',
-            playerVars: {
-              autoplay: 0, mute: audioOn ? 0 : 1, controls: 0, rel: 0, playsinline: 1,
-              modestbranding: 1, loop: 1, playlist: it.id, disablekb: 1, fs: 0,
-              iv_load_policy: 3, cc_load_policy: 0, origin: location.origin
+  function setBuf(slide, on) { if (slide) slide.classList.toggle('is-buffering', !!on); }
+
+  function mountYT(slide, host, it, i, ytHost) {
+    let created = null;
+    const boot = new Promise((resolve, reject) => {
+      loadYT().then(YT => {
+        if (!YT || !YT.Player) return reject(new Error('no api'));
+        const mountEl = document.createElement('div');
+        host.appendChild(mountEl);
+        host.dataset.mounted = '1';
+        host.dataset.api = '1';
+        const player = new YT.Player(mountEl, {
+          videoId: it.id,
+          host: ytHost || 'https://www.youtube.com',
+          playerVars: {
+            autoplay: 0, mute: audioOn ? 0 : 1, controls: 0, rel: 0, playsinline: 1,
+            modestbranding: 1, loop: 1, playlist: it.id, disablekb: 1, fs: 0,
+            iv_load_policy: 3, cc_load_policy: 0, origin: location.origin
+          },
+          events: {
+            onReady: ev => {
+              try { ev.target.setVolume(100); } catch {}
+              layout(slide);
+              syncPlayUI();
+              if (audioOn) { try { ev.target.unMute(); } catch {} } else { try { ev.target.mute(); } catch {} }
+              if (state.activeIdx === i && !state.paused) tryPlay(ev.target, i);
+              resolve(ev.target);
             },
-            events: {
-              onReady: ev => {
-                try { ev.target.setVolume(100); } catch {}
+            onStateChange: ev => {
+              if (ev.data === 1) {
+                state.playing = true;
                 layout(slide);
-                syncPlayUI();
-                if (audioOn) { try { ev.target.unMute(); } catch {} } else { try { ev.target.mute(); } catch {} }
-                if (state.activeIdx === i && !state.paused) tryPlay(ev.target, i);
-                resolve(ev.target);
-              },
-              onStateChange: ev => {
-                if (ev.data === 1) {
-                  state.playing = true;
-                  layout(slide);
-                  slide.classList.add('is-playing');
-                  markPlaying(slide, ev.target);
-                  const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
-                }
-                if (ev.data === 2) state.playing = false;
-                if (ev.data === 0) {
-                  state.playing = false;
-                  slide.classList.remove('is-ready');   // الغلاف يرجع مع لفة الإعادة
-                  try { ev.target.seekTo(0); ev.target.playVideo(); } catch {}
-                }
-                if (ev.data === 3) {
-                  let tt = 0;
-                  try { tt = ev.target.getCurrentTime(); } catch (e) {}
-                  if (tt < 0.6) slide.classList.remove('is-ready');
-                }
-                syncPlayUI();
-              },
-              onError: () => showError(slide, it)
-            }
-          });
-          // المشغّل بيعمل الـiframe فورًا: نطبّق القص عليه من غير ما نستنى onReady
-          setTimeout(() => layout(slide), 60);
-        }).catch(reject);
-      }),
-      new Promise((_, reject) => setTimeout(() => reject(new Error('yt-api-timeout')), 9000))
-    ]);
-  }
-
-  function showError(slide, it) {
-    const host = $('.frame', slide);
-    if (host) { host.innerHTML = ''; host.dataset.mounted = ''; }
-    slide.classList.remove('is-playing');
-    const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
-    if ($('.slide-error', slide)) return;
-    const box = mk('div', 'slide-error', '<p>الفيديو ده مش متاح للتشغيل المضمّن.</p><a href="' + it.url + '" target="_blank" rel="noopener">افتح على ' + (SOURCES[it.source] || { label: 'المصدر' }).label + '</a>');
-    $('.stage', slide).appendChild(box);
+                slide.classList.add('is-playing');
+                setBuf(slide, false);
+                markPlaying(slide, ev.target);
+                const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
+              }
+              if (ev.data === 2) { state.playing = false; setBuf(slide, false); }
+              if (ev.data === 3 || ev.data === 0 || ev.data === 5 || ev.data === -1) {
+                if (!state.paused) setBuf(slide, true);
+              }
+              if (ev.data === 0) {
+                state.playing = false;
+                slide.classList.remove('is-ready');   // الغلاف يرجع مع لفة الإعادة
+                try { ev.target.seekTo(0); ev.target.playVideo(); } catch {}
+              }
+              if (ev.data === 3) {
+                let tt = 0;
+                try { tt = ev.target.getCurrentTime(); } catch (e) {}
+                if (tt < 0.6) slide.classList.remove('is-ready');
+              }
+              syncPlayUI();
+            },
+            onError: () => showError(slide, it)
+          }
+        });
+        created = player;
+        // المشغّل بيعمل الـiframe فورًا: نطبّق القص عليه من غير ما نستنى onReady
+        setTimeout(() => layout(slide), 60);
+      }).catch(reject);
+    });
+    // لو الـAPI اتأخرت والمشغّل اتعمل خلاص، منقفلوش: نكمّل بيه بدل ما نعيد البناء
+    const guard = new Promise((resolve, reject) => setTimeout(() => {
+      if (created) return resolve(created);
+      reject(new Error('yt-api-timeout'));
+    }, 9000));
+    return Promise.race([boot, guard]);
   }
 
   var playWatch = null;
@@ -1119,5 +1219,6 @@
     };
   };
 
+  try { loadYT().catch(() => {}); } catch (e) {}
   boot();
 })();
