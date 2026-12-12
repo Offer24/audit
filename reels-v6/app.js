@@ -287,7 +287,7 @@
       const sub = it.author ? it.author : catOf(it.cat).name;
       b.innerHTML = (t ? '<span class="nc-img" style="background-image:url(\'' + t + '\')"></span>' : '') +
         (isNew(it) ? '<span class="badge-new sm">جديد</span>' : '') +
-        '<span class="nc-txt"><strong dir="auto">' + esc(it.title || sub) + '</strong>' +
+        '<span class="nc-txt"><strong dir="auto">' + esc(ttl(it.title) || sub) + '</strong>' +
         '<small>' + esc(sub) + '</small></span>';
       attachPreview(b, it);
       b.addEventListener('click', () => {
@@ -548,8 +548,10 @@
   }
 
   // تحميل مشغّل العنصر اللي بعده في الخلفية (مكسوت وواقف) عشان أول إطار يبقى أسرع
+  const CONN = navigator.connection || navigator.mozConnection || {};
+  const SAVE_DATA = !!CONN.saveData || /(^|-)2g$/.test(String(CONN.effectiveType || ''));
   function warmAhead(i) {
-    if (NO_WARM) return;
+    if (NO_WARM || SAVE_DATA) return;
     const items = state.ctx && state.ctx.items;
     if (!items) return;
     const slides = $$('.slide', $('#feed'));
@@ -870,6 +872,11 @@
     if (!player || !player.playVideo) return;
     if (state.activeIdx !== i || state.paused) return;
     if (audioOn) { try { player.unMute(); player.setVolume(100); } catch {} } else { try { player.mute(); } catch {} }
+    // لو المشغّل كان مسخّن في الخلفية ووصل لنص الفيديو، نرجّعه للبداية قبل ما نكمّل
+    try {
+      const ct = player.getCurrentTime ? player.getCurrentTime() : 0;
+      if (ct > 0.3 && player.seekTo) player.seekTo(0);
+    } catch (e) {}
     try { player.playVideo(); } catch {}
     state.playing = true;
     syncPlayUI();
@@ -1122,6 +1129,11 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
+  // عناوين يوتيوب بتوصل بفواصل معلّقة في الآخر زي " |" — بنشيلها قبل العرض
+  function ttl(t) {
+    return String(t || '').replace(/[\s\-–—|·•]+$/u, '').trim();
+  }
+
   /* ---------------- events ---------------- */
   function bind() {
     $('#btn-library').addEventListener('click', () => { state.folderOpen = null; showView('library'); });
@@ -1194,6 +1206,7 @@
 
   /* ---------------- boot ---------------- */
   function hideBoot() {
+    if (window.__bootMs == null) window.__bootMs = Math.round(performance.now());
     const b = $('#boot');
     if (b) { b.classList.add('hide'); setTimeout(() => { b.style.display = 'none'; }, 350); }
   }
@@ -1202,10 +1215,11 @@
     bind();
     skeletons(6);
     syncAudioUI();
+    // الشاشة السودة تتشال أول ما الهياكل ترسم، مش بعد ما الداتا توصل
+    requestAnimationFrame(() => requestAnimationFrame(hideBoot));
     await loadData();
     renderHome();
     hideBoot();
-    setTimeout(hideBoot, 1500);
     const hash = (location.hash || '').replace(/^#\/?/, '');
     const m = hash.match(/^c=([\w-]+)/);
     if (m) openCategory(m[1], 0);
