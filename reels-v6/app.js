@@ -594,7 +594,12 @@
         return;
       } catch (e) {
         console.warn('YT API mount failed, fallback', e);
-        ytApiBroken = true;
+        try { host.innerHTML = ''; } catch (x) {}
+        host.dataset.mounted = '';
+        host.dataset.api = '';
+        const mp = ytPlayers.get(i);
+        if (mp && mp.destroy) { try { mp.destroy(); } catch (x) {} }
+        ytPlayers.delete(i);
       }
     }
     plainMount(slide, host, it);
@@ -674,7 +679,7 @@
           });
         }).catch(reject);
       }),
-      new Promise((_, reject) => setTimeout(() => reject(new Error('yt-api-timeout')), 4000))
+      new Promise((_, reject) => setTimeout(() => reject(new Error('yt-api-timeout')), 9000))
     ]);
   }
 
