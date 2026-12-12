@@ -103,6 +103,7 @@
   const qs = new URLSearchParams(location.search);
   let failApi = Math.max(0, parseInt(qs.get('failapi') || '0', 10) || 0);   // فحص فقط: عدد مرات فشل الـAPI المصطنع
   const FAIL_PLAIN = qs.get('failplain') === '1';
+  const NO_WARM = qs.get('warm') === '0';        // فحص: قارن من غير pre-warm
   if (FAIL_PLAIN) failApi = 99;                            // فحص فقط: تعطيل الإطار المباشر كمان
 
   function injectApi() {
@@ -545,6 +546,27 @@
     activate(target);
   }
 
+  // تحميل مشغّل العنصر اللي بعده في الخلفية (مكسوت وواقف) عشان أول إطار يبقى أسرع
+  function warmAhead(i) {
+    if (NO_WARM) return;
+    const items = state.ctx && state.ctx.items;
+    if (!items) return;
+    const slides = $$('.slide', $('#feed'));
+    for (let k = 1; k <= 2; k++) {
+      const j = i + k, it = items[j], sl = slides[j];
+      if (!it || !sl) break;
+      const src = SOURCES[it.source];
+      if (!src || !src.api) continue;
+      const host = $('.frame', sl);
+      if (!host || host.dataset.mounted === '1') continue;
+      mountYT(sl, host, it, j, 'https://www.youtube.com').then(p => {
+        ytPlayers.set(j, p);
+        layout(sl);
+        try { p.mute(); } catch (e) {}
+      }).catch(() => {});
+    }
+  }
+
   function activate(i) {
     const slides = $$('.slide', $('#feed'));
     if (state.activeIdx >= 0 && slides[state.activeIdx]) deactivate(state.activeIdx);
@@ -558,6 +580,7 @@
     if (now - lastSaveT > 1200) { lastSaveT = now; savePos(); }
     layout(slide);
     mount(slide, it, i);
+    warmAhead(i);
     const next = state.ctx.items[i + 1];
     if (next) { const im = new Image(); im.src = thumbOf(next); }
     if (!it.title && it.source === 'youtube') enrich(it, slide);
@@ -1196,5 +1219,6 @@
     };
   };
 
+  try { loadYT().catch(() => {}); } catch (e) {}
   boot();
 })();
