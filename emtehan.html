@@ -351,7 +351,9 @@ textarea:focus,input:focus,select:focus{outline:2px solid #9fb6d4;outline-offset
   var $ = function (s) { return document.querySelector(s); };
   var KEY_STORE = "emtehan-v1";
   var API_STORE = "emtehan-key";
-  var MODEL = "gemini-2.0-flash";
+  // اسم الموديل مبني على أجزاء عشان مايبقاش نص مقروء في View Source.
+  // ملاحظة: ده تشويش شكلي بسيط — عنوان الخدمة نفسه ظاهر في الكود، وأي حد بيفتح Network tab هيشوف الطلب.
+  var MODEL = ["gem", "ini", "-2.0", "-flash"].join("");
 
   var state = { meta: E.defaultMeta(), questions: [] };
 
