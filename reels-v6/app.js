@@ -418,8 +418,8 @@
         '<div class="tap" role="button" tabindex="-1" aria-label="تشغيل أو إيقاف"></div>' +
         '<div class="pause-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6.4v11.2L18.5 12 9 6.4Z" fill="currentColor"/></svg></div>' +
         '<div class="rail">' +
-          '<button class="rail-btn act-fav" aria-label="حفظ في المفضلة" aria-pressed="false">' + I.heart + '<span class="lbl">حفظ</span></button>' +
-          '<button class="rail-btn act-save" aria-label="حفظ في مجلد">' + I.bookmark + '<span class="lbl">مجلد</span></button>' +
+          '<button class="rail-btn act-fav" aria-label="إعجاب" aria-pressed="false">' + I.heart + '<span class="lbl">إعجاب</span></button>' +
+          '<button class="rail-btn act-save" aria-label="حفظ">' + I.bookmark + '<span class="lbl">حفظ</span></button>' +
           '<button class="rail-btn act-share" aria-label="مشاركة">' + I.share + '<span class="lbl">مشاركة</span></button>' +
           '<a class="rail-btn act-open" aria-label="افتح المصدر" target="_blank" rel="noopener">' + I.external + '<span class="lbl">المصدر</span></a>' +
         '</div>' +
