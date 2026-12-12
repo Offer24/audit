@@ -671,7 +671,8 @@
   }
 
   function showRetry(slide, it, i) {
-    slide.classList.remove('is-playing');
+    // الغلاف لازم يرجع تحت الرسالة، وإلا الزائر يشوف شاشة سودة
+    slide.classList.remove('is-playing', 'is-ready', 'is-buffering');
     const old = $('.slide-retry', slide);
     if (old) old.remove();
     const box = mk('div', 'slide-retry',
@@ -720,6 +721,7 @@
       if (audioOn) { post(ifr, 'unMute'); post(ifr, 'setVolume', [100]); }
     }, 1400);
     if (it.source === 'youtube') {
+      holdMs = 1e9;                             // الغلاف يفضل لحد ما نشوف playerState=1
       setBuf(slide, true);
       const onMsg = ev => {
         if (!ev.source || ev.source !== ifr.contentWindow) return;
