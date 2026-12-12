@@ -52,6 +52,7 @@
       case "country_desc": a.sort((x, y) => y.countryPct - x.countryPct); break;
       case "gcc_desc": a.sort((x, y) => y.gccPct - x.gccPct || y.traffic - x.traffic); break;
       case "strength_desc": a.sort((x, y) => y.strength - x.strength || (x.price ?? 1e12) - (y.price ?? 1e12)); break;
+      case "value_asc": a.sort((x, y) => (x.price === null ? 1e12 : x.price / Math.max(1, x.traffic)) - (y.price === null ? 1e12 : y.price / Math.max(1, y.traffic))); break;
       default: a.sort((x, y) => y.strength - x.strength || (x.price ?? 1e12) - (y.price ?? 1e12));
     }
     return a;

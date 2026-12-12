@@ -345,6 +345,7 @@ try {
       '</div>' +
       '<div class="card-foot"><div class="price">' + egp(s.price) + ' <small class="num">' + usd(s.price) + '</small></div><div class="spacer"></div>' +
       '<div class="card-actions">' +
+      '<a class="btn btn-ghost btn-sm" href="site.html?code=' + s.id + '">التفاصيل</a>' +
       '<button class="btn btn-ghost btn-sm js-save" data-id="' + s.id + '">' + (isSaved ? "♥ محفوظ" : "♡ حفظ") + '</button>' +
       '<button class="btn btn-primary btn-sm js-order" data-id="' + s.id + '">اطلب</button>' +
       '</div></div></article>';
@@ -362,7 +363,8 @@ try {
       '<td data-label="القوة" class="nowrap">' + strengthBar(s) + '</td>' +
       manualCells(s) +
       '<td data-label="السعر" class="nowrap"><b>' + egp(s.price) + '</b></td>' +
-      '<td data-label="إجراء" class="nowrap"><button class="btn btn-ghost btn-sm js-save" data-id="' + s.id + '">' + (saved.has(s.id) ? "♥" : "♡") + '</button> ' +
+      '<td data-label="إجراء" class="nowrap"><a class="btn btn-ghost btn-sm" href="site.html?code=' + s.id + '">التفاصيل</a> ' +
+      '<button class="btn btn-ghost btn-sm js-save" data-id="' + s.id + '">' + (saved.has(s.id) ? "♥" : "♡") + '</button> ' +
       '<button class="btn btn-primary btn-sm js-order" data-id="' + s.id + '">اطلب</button></td>' +
       '</tr>';
   }

@@ -46,6 +46,7 @@
       case "country_asc": a.sort((x, y) => x.country.localeCompare(y.country, "ar")); break;
       case "cat_asc": a.sort((x, y) => x.category.localeCompare(y.category, "ar")); break;
       case "id_asc": a.sort((x, y) => x.id.localeCompare(y.id)); break;
+      case "value_asc": a.sort((x, y) => (x.price === null ? 1e12 : x.price / Math.max(1, x.traffic)) - (y.price === null ? 1e12 : y.price / Math.max(1, y.traffic))); break;
       default: a.sort((x, y) => y.strength - x.strength || (x.price ?? 1e12) - (y.price ?? 1e12));
     }
     return a;
@@ -66,7 +67,8 @@
       window.APP.manualCells(s) +
       '<td data-label="السعر" class="nowrap"><b>' + (s.price === null ? "عند الطلب" : fmt(s.price) + " ج.م") + '</b></td>' +
       '<td data-label="الكود" class="nowrap num" style="font-size:11.5px;color:#64748b">' + s.id + '</td>' +
-      '<td data-label="" class="nowrap"><button class="btn btn-ghost btn-sm js-copyone" data-id="' + s.id + '">نسخ</button></td>' +
+      '<td data-label="" class="nowrap"><a class="btn btn-ghost btn-sm" href="site.html?code=' + s.id + '">التفاصيل</a> ' +
+      '<button class="btn btn-ghost btn-sm js-copyone" data-id="' + s.id + '">نسخ</button></td>' +
       '</tr>';
   }
 

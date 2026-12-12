@@ -438,3 +438,33 @@ body.m-modal-open{overflow:hidden}
   thead th:first-child{padding:10px 6px}
   thead input[type=checkbox]{width:24px;height:24px}
 }
+
+/* ===== صفحة تفاصيل الموقع ===== */
+.detail-card{padding:16px}
+.detail-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.detail-dom{font-size:20px;font-weight:800}
+.detail-name{font-size:13px;color:#64748b;margin-top:2px}
+.detail-price{margin:12px 0;font-size:22px;font-weight:800;color:var(--brand-dark)}
+.detail-price small{font-size:13px;color:#64748b;font-weight:700}
+.detail-note{display:block;font-size:11.5px;color:#94a3b8;font-weight:600;margin-top:2px}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px}
+.detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.detail-actions .btn{flex:1 1 150px}
+.detail-foot{font-size:11.5px;color:#94a3b8;margin-top:10px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.rel-card{display:flex;flex-direction:column;gap:2px;padding:11px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.rel-card b{font-size:13.5px}
+.rel-card span{font-size:11.5px;color:#64748b}
+.rel-card em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--brand)}
+@media (max-width:640px){ .detail-dom{font-size:18px} .detail-actions .btn{flex:1 1 100%} }
+
+/* ===== إخفاء رابط التخطي لحد ما ياخد فوكس + منع لفّ القايمة على الموبايل ===== */
+.skip{position:absolute;inset-inline-start:-9999px;top:0;background:#fff;color:var(--brand-dark);padding:10px 14px;
+  border-radius:0 0 10px 10px;font-weight:800;font-size:13px;z-index:200}
+.skip:focus{inset-inline-start:8px;outline:2px solid var(--brand)}
+@media (max-width:640px){
+  .nav{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .head-in{flex-wrap:nowrap}
+}
