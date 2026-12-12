@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ريلز — فييد فيديوهات عمودي</title>
+<meta name="description" content="ريلز: فييد فيديوهات عمودي زي تيك توك، مقسّم مجالات، تشغيل مباشر وتقليب بالسحب، وحفظ في المفضلة ومجلدات على جهازك.">
+<meta name="theme-color" content="#0d0d11">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ريلز">
+<meta property="og:title" content="ريلز — فييد فيديوهات عمودي">
+<meta property="og:description" content="اختر المجال، قلّب الفيديوهات، واحفظ اللي يعجبك في مفضلة ومجلدات.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=18">
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<section id="view-home" class="view is-active" aria-label="المجالات">
+  <header class="app-bar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <h1>ريلز</h1>
+    </div>
+    <button id="btn-library" class="ghost-btn" aria-label="مكتبتي">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4h11a1 1 0 0 1 1 1v15l-6.5-3.8L5.5 20V5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <div class="home-scroll">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="دوّر على مجال أو فيديو" autocomplete="off" aria-label="بحث">
+      <button id="search-clear" class="search-x" hidden aria-label="مسح">
+        <svg viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div id="resume-slot"></div>
+
+    <section id="new-sec" class="new-sec" hidden>
+      <div class="row-head">
+        <h2>وصل حديثًا</h2>
+        <span id="new-count" class="dim"></span>
+      </div>
+      <div id="new-rail" class="rail-h"></div>
+    </section>
+
+    <div class="row-head" id="cats-head">
+      <h2>المجالات</h2>
+      <span id="cat-count" class="dim"></span>
+    </div>
+    <div id="cat-grid" class="cat-grid"></div>
+
+    <div id="search-results" hidden>
+      <div class="row-head"><h2>النتايج</h2><span id="sr-count" class="dim"></span></div>
+      <div id="sr-grid" class="tile-grid"></div>
+      <p id="sr-empty" class="empty" hidden>مفيش نتايج. جرّب كلمة تانية.</p>
+    </div>
+
+    <footer class="foot">
+      <p>الفيديوهات بتشتغل من المصدر مباشرة. المفضلة والمجلدات محفوظة على جهازك.</p>
+      <p class="dim" id="data-stamp"></p>
+    </footer>
+  </div>
+</section>
+
+<!-- ================= FEED ================= -->
+<section id="view-feed" class="view" aria-label="الفيديو">
+  <div id="feed" class="feed"></div>
+
+  <div class="feed-top">
+    <button id="feed-back" class="ghost-btn" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="feed-title"><strong id="feed-name">—</strong><span id="feed-pos" class="dim" dir="ltr">—</span></div>
+    <div class="feed-tools">
+      <button id="btn-shuffle" class="ghost-btn sm" aria-label="خلط">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M17 4h4v4M21 4l-6.5 6.5M7 20H3v-4M3 20l6.5-6.5M17 20h4v-4M21 20l-6-6M7 4H3v4M3 4l6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <button id="btn-sound" class="sound-btn" aria-label="الصوت" aria-pressed="false">
+    <svg class="i-muted" viewBox="0 0 24 24" fill="none"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m16.5 9.5 4 5M20.5 9.5l-4 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <svg class="i-sound" viewBox="0 0 24 24" fill="none" hidden><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.6 9.2a4.6 4.6 0 0 1 0 5.6M18.2 6.8a8 8 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+
+  <button id="sound-hint" class="sound-hint" hidden>
+    <svg viewBox="0 0 24 24" fill="none"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m16.5 9.5 4 5M20.5 9.5l-4 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>شغّل الصوت</span>
+  </button>
+
+  <div class="feed-progress" aria-hidden="true"><i id="prog"></i></div>
+</section>
+
+<!-- ================= LIBRARY ================= -->
+<section id="view-library" class="view" aria-label="مكتبتي">
+  <header class="app-bar">
+    <button id="lib-back" class="ghost-btn" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="brand"><h1 id="lib-title">مكتبتي</h1></div>
+    <button id="btn-new-folder" class="ghost-btn" aria-label="مجلد جديد">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 5.5v13M5.5 12h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <div class="home-scroll">
+    <div class="tabs">
+      <button class="tab is-active" data-tab="favs">المفضلة <b id="favs-n">0</b></button>
+      <button class="tab" data-tab="folders">المجلدات <b id="folders-n">0</b></button>
+    </div>
+    <div id="lib-body"></div>
+  </div>
+</section>
+
+<!-- ================= SAVE SHEET ================= -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <h2 id="sheet-title">حفظ في</h2>
+      <button class="ghost-btn sm" data-close aria-label="قفل">
+        <svg viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="sheet-body" class="sheet-body"></div>
+    <div class="sheet-new">
+      <input id="new-folder" type="text" placeholder="اسم مجلد جديد" maxlength="40" aria-label="اسم مجلد جديد">
+      <button id="new-folder-add" class="btn primary">إنشاء</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<div id="boot" class="boot"><span class="boot-dot"></span></div>
+
+<script src="app.js?v=18"></script>
+</body>
+</html>
