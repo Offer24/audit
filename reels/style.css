@@ -198,10 +198,10 @@ a{color:inherit;text-decoration:none}
 .slide.is-playing .poster{opacity:0}
 
 /* تدرّج غامق تحت النص بس + خط خفيف فوق للشريط */
-.scrim-b{position:absolute;right:0;bottom:0;left:0;height:38%;pointer-events:none;
-  background:linear-gradient(180deg,transparent,rgba(0,0,0,.55) 55%,rgba(0,0,0,.86))}
-.scrim-t{position:absolute;top:0;right:0;left:0;height:76px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(0,0,0,.7),transparent)}
+.scrim-b{position:absolute;right:0;bottom:0;left:0;height:42%;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.55) 40%,rgba(0,0,0,.95) 66%,rgba(0,0,0,.98))}
+.scrim-t{position:absolute;top:0;right:0;left:0;height:104px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.8) 46%,rgba(0,0,0,.35) 72%,transparent)}
 
 .tap{position:absolute;top:0;right:0;bottom:0;left:0;z-index:3}
 
@@ -451,3 +451,45 @@ a{color:inherit;text-decoration:none}
   -webkit-line-clamp:none;
 }
 .newcard{contain:paint}
+
+/* ===== بوستر إجباري: مفيش شاشة سودة وقت التحميل ===== */
+.slide .frame{opacity:0;transition:opacity .5s ease}
+.slide.is-ready .frame{opacity:1}
+.slide .poster{opacity:1;transition:opacity .5s ease}
+.slide.is-ready .poster{opacity:0;pointer-events:none}
+.slide.is-ready .slide-loading{display:none}
+.slide-loading{opacity:.85}
+.slide-bg{filter:blur(18px) saturate(1.15)}
+
+/* ===== انتقال السحب الأفقي ===== */
+@keyframes swipeNext{from{transform:translateX(34px);opacity:.55}to{transform:none;opacity:1}}
+@keyframes swipePrev{from{transform:translateX(-34px);opacity:.55}to{transform:none;opacity:1}}
+.slide.swipe-next{animation:swipeNext .42s cubic-bezier(.2,.85,.25,1)}
+.slide.swipe-prev{animation:swipePrev .42s cubic-bezier(.2,.85,.25,1)}
+
+/* انتقال بين الشاشات */
+.view.is-active{animation:viewIn .34s cubic-bezier(.2,.85,.25,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+
+/* زر التشغيل/الإيقاف */
+#btn-play{color:var(--accent)}
+#btn-play svg{width:22px;height:22px;display:block}
+#btn-play .i-play{display:none}
+#btn-play.paused .i-play{display:block}
+#btn-play.paused .i-pause{display:none}
+
+/* رمز التشغيل لما الفيديو يوقف (بيغطي حالة الإيقاف بتاعة المشغّل) */
+.pause-glyph{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);width:74px;height:74px;
+  display:grid;place-items:center;border-radius:50%;color:#fff;z-index:4;pointer-events:none;
+  background:rgba(10,10,14,.55);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(6px);
+  opacity:0;transition:opacity .25s ease,transform .25s ease}
+.pause-glyph svg{width:30px;height:30px;margin-inline-start:3px}
+.slide:not(.is-playing) .pause-glyph{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* لو المشغّل فشل: الغلاف + زر إعادة المحاولة بدل iframe مكشوف */
+.slide-retry{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;gap:12px;
+  align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(0,0,0,.45)}
+.slide-retry p{font-size:14px;font-weight:700;color:rgba(255,255,255,.9);margin:0;max-width:260px}
+.retry-btn{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(20,20,26,.8);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.retry-btn:active{transform:scale(.96)}
