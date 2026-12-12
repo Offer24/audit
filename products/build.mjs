@@ -20,6 +20,7 @@ export function renderHtml(data) {
     const catLabel = (id) => (cats.find((c) => c.id === id) || { label: "منتجات أخرى" }).label;
     const usableCats = cats.filter((c) => products.some((p) => p.category === c.id));
     const liveCount = products.filter((p) => p.available !== false).length;
+    const external = (data.external || []).filter((x) => x && x.url && x.name);
 
     const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -134,6 +135,21 @@ h2{margin:0 0 10px}
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>مفيش منتج بالاسم ده في النوع المختار. جرّب كلمة تانية أو اختار «كل المنتجات».</p>
   </section>
+  ${external.length ? `<section id="tees">
+    <h2>تيشيرتات</h2>
+    ${external.map((x) => `<p class="count">${esc(x.note || "")}</p>`).join("")}
+    <div class="grid">
+      ${external.map((x) => `<article class="card">
+        <div class="frame"><img src="${esc(x.image || "")}" alt="${esc(x.name)}" loading="lazy" width="720" height="540"></div>
+        <div class="body">
+          <p class="type">${esc(x.kind || "تيشيرتات")}</p>
+          <h3 class="name">${esc(x.name)}</h3>
+          <p class="meta"><span class="price">${esc(x.price || "")}</span><span class="platform">${esc(x.store || "")}</span></p>
+          <a class="open" href="${esc(x.url)}" target="_blank" rel="noopener">افتح المتجر</a>
+        </div>
+      </article>`).join("")}
+    </div>
+  </section>` : ""}
   <div class="sheet-bg" id="sbg" hidden></div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" hidden>
     <div class="sheet-h"><h2 id="sh">الفلاتر</h2><button type="button" class="sheet-x" id="sx">إغلاق</button></div>
