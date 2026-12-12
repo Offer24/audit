@@ -183,6 +183,56 @@
       "image": "img/7aa13688-8f1c-41aa-bb43-763ccc8d6d63.jpg",
       "available": true,
       "added": "2026-12-12"
+    },
+    {
+      "id": "204f6fb7-351b-4336-aa8a-c14d60850160",
+      "name": "The Handover File - 24-page handover workbook (English + Arabic)",
+      "category": "workbooks",
+      "price": "5",
+      "url": "https://shop.beacons.ai/creatives/204f6fb7-351b-4336-aa8a-c14d60850160",
+      "image": "img/204f6fb7-351b-4336-aa8a-c14d60850160.jpg",
+      "available": true,
+      "added": "2026-12-12"
+    },
+    {
+      "id": "6abc5fc1-28b4-4de3-9341-1e58ced34030",
+      "name": "The Weeknight Soup Plan - 24-page five-week dinner plan (English + Arabic)",
+      "category": "planners",
+      "price": "5",
+      "url": "https://shop.beacons.ai/creatives/6abc5fc1-28b4-4de3-9341-1e58ced34030",
+      "image": "img/6abc5fc1-28b4-4de3-9341-1e58ced34030.jpg",
+      "available": true,
+      "added": "2026-12-12"
+    },
+    {
+      "id": "12966f51-d301-4722-92d0-56d01b78948d",
+      "name": "Thanks Said Out Loud - 24-page gratitude journal (English + Arabic)",
+      "category": "journals",
+      "price": "5",
+      "url": "https://shop.beacons.ai/creatives/12966f51-d301-4722-92d0-56d01b78948d",
+      "image": "img/12966f51-d301-4722-92d0-56d01b78948d.jpg",
+      "available": true,
+      "added": "2026-12-12"
+    },
+    {
+      "id": "237e8b61-9185-48a1-aeeb-17e9e43f7cc6",
+      "name": "The Calendar Audit - 24-page meeting audit workbook (English + Arabic)",
+      "category": "workbooks",
+      "price": "5",
+      "url": "https://shop.beacons.ai/creatives/237e8b61-9185-48a1-aeeb-17e9e43f7cc6",
+      "image": "img/237e8b61-9185-48a1-aeeb-17e9e43f7cc6.jpg",
+      "available": true,
+      "added": "2026-12-12"
+    },
+    {
+      "id": "5b2bb3ea-306c-457b-820f-9c98e303ff60",
+      "name": "The No-Phone Hour - 24-page evening practice (English + Arabic)",
+      "category": "journals",
+      "price": "5",
+      "url": "https://shop.beacons.ai/creatives/5b2bb3ea-306c-457b-820f-9c98e303ff60",
+      "image": "img/5b2bb3ea-306c-457b-820f-9c98e303ff60.jpg",
+      "available": true,
+      "added": "2026-12-12"
     }
   ],
   "external": [
