@@ -18,7 +18,7 @@
       }
     });
     if(count) count.textContent=shown;
-    if(perf) perf.textContent=(performance.now()-t0).toFixed(1)+' ms';
+    if(perf) perf.textContent=(performance.now()-t0).toFixed(1);
     if(empty) empty.style.display=(shown===0&&term)?'':'none';
     if(near&&close.length){ near.innerHTML=''; close.forEach(function(c){ near.appendChild(c.cloneNode(true)); }); }
   }
