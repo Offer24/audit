@@ -456,7 +456,7 @@ a{color:inherit;text-decoration:none}
 .slide.is-ready .frame{opacity:1}
 .slide .poster{opacity:1;transition:opacity .5s ease}
 .slide.is-ready .poster{opacity:0;pointer-events:none}
-.slide .poster{z-index:2}
+.slide .poster{z-index:4}
 .slide.is-ready .slide-loading{display:none}
 .slide-loading{opacity:.85}
 .slide-bg{filter:blur(18px) saturate(1.15)}
@@ -493,3 +493,14 @@ a{color:inherit;text-decoration:none}
 .retry-btn{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
   background:rgba(20,20,26,.8);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .retry-btn:active{transform:scale(.96)}
+
+/* طبقة البافر: تغطي المشغّل طول ما يوتيوب مش في حالة تشغيل (buffering/unstarted/cued)
+   عشان أزرار يوتيوب ما تلمعش في النص لو النت بطيء */
+.bufveil{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  filter:blur(2px) brightness(.72);transition:opacity .16s ease}
+.slide.is-buffering .bufveil{opacity:1}
+.bufspin{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;
+  border-radius:50%;border:3px solid rgba(255,255,255,.28);border-top-color:#fff;
+  animation:bufrot .9s linear infinite}
+@keyframes bufrot{to{transform:rotate(360deg)}}
