@@ -96,7 +96,6 @@
   const ytPlayers = new Map();
   const ytMounts = new Map();
   let ytApiBroken = false;
-  let apiAttempts = 0;
   let feedObs = null, progressTimer = null, lastSaveT = 0;
 
   /* ---------------- YouTube API ---------------- */
@@ -122,8 +121,7 @@
         else reject(new Error('api ready without YT.Player'));
       };
       const sc = document.createElement('script');
-      // أول محاولة من غير كاسر كاش عشان المتصفح يخزّن السكربت؛ المحاولات اللي بعدها بطلب جديد
-      sc.src = 'https://www.youtube.com/iframe_api' + (apiAttempts++ ? '?cb=' + Date.now() : '');
+      sc.src = 'https://www.youtube.com/iframe_api?cb=' + Date.now();   // كل محاولة بطلب جديد، مش نسخة كاش فاشلة
       sc.async = true;
       sc.onerror = () => { if (done) return; done = true; reject(new Error('api script error')); };
       document.head.appendChild(sc);
@@ -170,8 +168,9 @@
   async function loadData() {
     let json = null;
     try {
-      // الطلب بيبدأ من الهيد (window.__vp) عشان ينزل بالتوازي مع app.js نفسه
-      json = window.__vp ? await window.__vp : await (await fetch('videos.json')).json();
+      const res = await fetch('videos.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      json = await res.json();
     } catch (e) { console.warn('videos.json', e); }
     const cats = Array.isArray(json && json.categories) ? json.categories.slice() : [];
     const items = [], seen = new Set();
@@ -182,7 +181,7 @@
     };
     if (json && Array.isArray(json.items)) json.items.forEach(r => push(r, r.c));
     try {
-      const res = await fetch('links.txt');
+      const res = await fetch('links.txt', { cache: 'no-store' });
       if (res.ok) {
         (await res.text()).split(/\r?\n/).forEach(line => {
           const s = line.trim(); if (!s || s.startsWith('#')) return;
@@ -223,8 +222,6 @@
   const thumbOf = it => (SOURCES[it.source] && SOURCES[it.source].thumb) ? SOURCES[it.source].thumb(it.id) : '';
   // غلاف القسم: صورة يوتيوب العادية (متوفرة لكل فيديو) مش القصّة العمودية
   const coverOf = it => it.source === 'youtube' ? 'https://i.ytimg.com/vi/' + it.id + '/hqdefault.jpg' : thumbOf(it);
-  // مصغّرات صغيرة للريل: oar2.jpg بتطلع ١٠٨٠×١٩٢٠ (~٢٧٠KB) للصورة، والكارت صغير فأكبر من اللازم
-  const railThumbOf = it => it.source === 'youtube' ? 'https://i.ytimg.com/vi/' + it.id + '/mqdefault.jpg' : thumbOf(it);
 
   /* ---------------- views ---------------- */
   function showView(name) {
@@ -286,7 +283,7 @@
     list.forEach((it, i) => {
       const b = mk('button', 'newcard');
       b.style.setProperty('--i', String(i));
-      const t = railThumbOf(it) || coverOf(it);
+      const t = thumbOf(it) || coverOf(it);
       const sub = it.author ? it.author : catOf(it.cat).name;
       b.innerHTML = (t ? '<span class="nc-img" style="background-image:url(\'' + t + '\')"></span>' : '') +
         (isNew(it) ? '<span class="badge-new sm">جديد</span>' : '') +
@@ -398,7 +395,6 @@
   }
 
   function openCollection(key, name, items, startIdx, catId) {
-    try { loadYT().catch(() => {}); } catch (e) {}   // نحمّل الـAPI بدري بالتوازي مع بناء الفيد
     state.ctx = { key, name, items: items.slice(), catId: catId || null };
     state.activeIdx = -1; state.paused = false;
     buildFeed();
@@ -763,7 +759,7 @@
     const markReady = () => { if (readyOnce) return; readyOnce = true; slide.classList.add('is-ready'); slide.classList.remove('is-waiting'); };
     ifr.addEventListener('load', () => { loaded = true; setTimeout(markReady, hold); });
     setTimeout(() => {
-      if (it.source !== 'youtube') slide.classList.add('is-playing');   // يوتيوب: الحالة بتيجي من المشغّل نفسه
+      slide.classList.add('is-playing');
       const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
       if (audioOn) { post(ifr, 'unMute'); post(ifr, 'setVolume', [100]); }
     }, 1400);
@@ -776,8 +772,7 @@
         try { d = typeof d === 'string' ? JSON.parse(d) : d; } catch (e) { return; }
         if (!d || d.event !== 'infoDelivery' || !d.info) return;
         const st = d.info.playerState;
-        if (st === 1) { setBuf(slide, false); slide.classList.add('is-playing'); markReady(); }
-        else if (st === 2) { slide.classList.remove('is-playing'); setBuf(slide, false); }
+        if (st === 1) { setBuf(slide, false); markReady(); }
         else if (st === 3 || st === 0 || st === 5 || st === -1) { if (!state.paused) setBuf(slide, true); }
       };
       window.addEventListener('message', onMsg);
@@ -826,7 +821,7 @@
                 markPlaying(slide, ev.target);
                 const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
               }
-              if (ev.data === 2) { state.playing = false; setBuf(slide, false); slide.classList.remove('is-playing'); }
+              if (ev.data === 2) { state.playing = false; setBuf(slide, false); }
               if (ev.data === 3 || ev.data === 0 || ev.data === 5 || ev.data === -1) {
                 if (!state.paused) setBuf(slide, true);
               }
@@ -859,8 +854,8 @@
   }
 
   var playWatch = null;
-  // الغلاف بيتشالش بسرعة بعد ما التشغيل يبدأ فعلاً (0.6ث) بدل 4.2ث كان الفيديو بيشتغل مخفي ورا البوستر
-  const REVEAL_AT = 0.6;
+  // الغلاف مبيتشالش غير لما الفيديو يبقى شغال فعلاً وشرايط يوتيوب تكون اختفت
+  const REVEAL_AT = 4.2;
   function markPlaying(slide, player) {
     let n = 0;
     const tick = () => {
@@ -1261,5 +1256,6 @@
     };
   };
 
+  try { loadYT().catch(() => {}); } catch (e) {}
   boot();
 })();

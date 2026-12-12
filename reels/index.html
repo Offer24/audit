@@ -17,14 +17,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<script>/* نبدأ تحميل الكتالوج من أول لحظة، بالتوازي مع تنزيل app.js */
-window.__vp = fetch('videos.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- الخط بيتحمّل بشكل غير حاجب للرندر: النص يظهر فورًا بخط النظام وبعدها يتبدّل -->
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="style.css?v=48">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=47">
 <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
 <link rel="dns-prefetch" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.youtube.com">
@@ -166,6 +162,6 @@ window.__vp = fetch('videos.json').then(function(r){ return r.ok ? r.json() : nu
 <div id="toast" class="toast" hidden></div>
 <div id="boot" class="boot"><span class="boot-dot"></span></div>
 
-<script src="app.js?v=48" async></script>
+<script src="app.js?v=47"></script>
 </body>
 </html>
