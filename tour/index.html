@@ -63,15 +63,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
   "use strict";
   var LQ = {"01":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASogAAsAPsFQpEqnpKOhsAgA8BgJZACdMoR7KH25nxLkonEYcqIA/vsgMr/1wE4PLOcf61nUkpsSkRL+pSFyH3+lJXCse7BnRX/HGkJy84jjLRUXMFPkTvboT/vPVs+G4pru1LAAAAA=","02":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASogAAsAPsFQoksnpKMhsAgA8BgJQBOmUABK/YsBAuogOWYcAP7xbrHAd3qcl41e9dkfhSPKWW+tNkmS2P0619d2Wjatp+BFwz7E03FSd06OFa2ly8WbhVf9spHFgdjMWATIYhspAAA=","03":"data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASogAAsALpFgsFgip6enh4CQSzAE6ZQjwMKjsV4K6ucaD2AA/s9pwxlAZf38O8pJBnJHJBchTrzEdGxUgPh+Loej+LTJRWi5EK8yVMVLOv6//vKsNpM7KZ2vWfW8m/ysE0MlBAAA","04":"data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASogAAsAPsFOoUqnpCMhsAgA8BgJQBYjagA1ov6NtDEv9lxAAPuj7Asx/1T1HS5k+cvbJNNKTo9eyn6qyoUhG75vcjReGQOiJrzyT7zPHXHxaW4VQyhU6PEL2AlAAA==","05":"data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASogAAsAPsFQoUsnpKMhsAgA8BgJQBOl6gA0cjG2rMDtnKHUuEAAAP549uJNI2DbutkkriTccvwNF9eCRmCbg/QBAQEr0bg8C1PzdpPY5pDdspVk3ydy7mKlcRvWecVN7TJqywAA","06":"data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBACdASogAAsAPsFQpEsnpKOhsAgA8BgJZACdMoR4GCZhZsfD68NjuwAA/szRWmskuIBYvBkQ+6q1w6zUI+b+NjUR10+GktKOum4c9oelEyWW8dFfO6fGBI6qr4x86Gp3yMmvIAA=","07":"data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASogAAsAPsE0rFInoiUjmADwGAlkAJ0ygAJknv6oveI/w67CAAD+OpWWagEc03Z2GKg/XjjXXjh1pKrVo/xsXjh9l1m84GuKY1sgFBXfsDnkiGp8L9ctoci4iw2z9zpLNOSTJFcKAwAAAA==","08":"data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASogAAsALpFgsFgip6enh4CQSxAE6ZQANGnmW0KKQljAwlcAAP70XPtCZgYlAZRaeyfEGS/dHL03U1ZMYDFhW3V8/pj1QFDty2SEwWzUYiOVGkIrdKa/dq7o4iCkW8AA","09":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwBACdASogAAsAPsFQoUqnpKMhsAgA8BgJZACdMoJYAAzP7/Le8XSh/bdGgAD+5Fh/Zx8W9i6y2/hkfwb8WOL37wfUxFnakB7Z7Acq16N+TM3kyaFItrZ7yY2p/OzhS+GY8jm/hdRJY0zZ4AA="};
   var SCENES = [
-    {id:"01", name:"المدخل"},
-    {id:"02", name:"الردهة"},
-    {id:"03", name:"الصالة"},
-    {id:"04", name:"غرفة الطعام"},
-    {id:"05", name:"المطبخ"},
-    {id:"06", name:"غرفة النوم الرئيسية"},
-    {id:"07", name:"الحمام الرئيسي"},
-    {id:"08", name:"الحديقة"},
-    {id:"09", name:"المسبح"}
+    {id:"01", f:0.5, name:"المدخل"},
+    {id:"02", f:0.38, name:"الردهة"},
+    {id:"03", f:0.45, name:"الصالة"},
+    {id:"04", f:0.5, name:"غرفة الطعام"},
+    {id:"05", f:0.5, name:"المطبخ"},
+    {id:"06", f:0.45, name:"غرفة النوم الرئيسية"},
+    {id:"07", f:0.5, name:"الحمام الرئيسي"},
+    {id:"08", f:0.5, name:"الحديقة"},
+    {id:"09", f:0.22, name:"المسبح"}
   ];
   var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
   function ar(n){ return String(n).split("").map(function(c){return AR[+c];}).join(""); }
@@ -103,7 +103,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
     d.appendChild(im);
     stage.appendChild(d);
     layers.push(d);
-    pan.push({x:0, y:0, vx:0, vy:0, frac:0.5});
+    pan.push({x:0, y:0, vx:0, vy:0, frac:s.f || 0.5});
     loaded.push(0);
     var bar = document.createElement("i");
     elBars.appendChild(bar);
