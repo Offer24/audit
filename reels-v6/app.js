@@ -585,27 +585,57 @@
   function layoutAll() { $$('.slide', $('#feed')).forEach(layout); }
 
   /* ---------------- mounting ---------------- */
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  function resetHost(host, i) {
+    if (!host) return;
+    const p = ytPlayers.get(i);
+    if (p && p.destroy) { try { p.destroy(); } catch (e) {} }
+    ytPlayers.delete(i);
+    try { host.innerHTML = ''; } catch (e) {}
+    host.dataset.mounted = '';
+    host.dataset.api = '';
+  }
+
   async function mount(slide, it, i) {
     const host = $('.frame', slide);
-    if (!host || host.dataset.mounted === '1') { const p = ytPlayers.get(i); if (p) tryPlay(p, i); return; }
+    if (!host) return;
+    if (host.dataset.mounted === '1') { const p = ytPlayers.get(i); if (p) tryPlay(p, i); return; }
     const src = SOURCES[it.source];
-    if (src && src.api && !ytApiBroken) {
-      try {
-        const player = await mountYT(slide, host, it, i);
-        ytPlayers.set(i, player);
-        tryPlay(player, i);
-        return;
-      } catch (e) {
-        console.warn('YT API mount failed, fallback', e);
-        try { host.innerHTML = ''; } catch (x) {}
-        host.dataset.mounted = '';
-        host.dataset.api = '';
-        const mp = ytPlayers.get(i);
-        if (mp && mp.destroy) { try { mp.destroy(); } catch (x) {} }
-        ytPlayers.delete(i);
+    if (src && src.api) {
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          const player = await mountYT(slide, host, it, i);
+          ytPlayers.set(i, player);
+          layout(slide);
+          tryPlay(player, i);
+          return;
+        } catch (e) {
+          console.warn('YT mount attempt ' + attempt + ' failed', e);
+          resetHost(host, i);
+          if (attempt < 3) await wait(1500);
+        }
       }
+      showRetry(slide, it, i);
+      return;
     }
     plainMount(slide, host, it);
+  }
+
+  function showRetry(slide, it, i) {
+    slide.classList.remove('is-playing');
+    const old = $('.slide-retry', slide);
+    if (old) old.remove();
+    const box = mk('div', 'slide-retry',
+      '<p>المشغّل ماردّش. الغلاف تحت، جرّب تاني.</p>' +
+      '<button type="button" class="retry-btn">إعادة المحاولة</button>');
+    $('.stage', slide).appendChild(box);
+    $('.retry-btn', box).addEventListener('click', () => {
+      box.remove();
+      const host = $('.frame', slide);
+      resetHost(host, i);
+      mount(slide, it, i);
+    });
   }
 
   function plainMount(slide, host, it) {
@@ -670,7 +700,8 @@
                 if (ev.data === 1) {
                   state.playing = true;
                   layout(slide);
-                  slide.classList.add('is-playing', 'is-ready');
+                  slide.classList.add('is-playing');
+                  markPlaying(slide, ev.target);
                   const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
                 }
                 if (ev.data === 2) state.playing = false;
@@ -699,6 +730,18 @@
   }
 
   var playWatch = null;
+  // الغلاف مبيتشالش غير لما الفيديو يعرض إطار حقيقي (currentTime > 0)
+  function markPlaying(slide, player) {
+    let n = 0;
+    const tick = () => {
+      let t = 0;
+      try { t = player.getCurrentTime(); } catch (e) {}
+      if (t > 0) { slide.classList.add('is-ready'); return; }
+      if (n++ < 40) setTimeout(tick, 100);
+    };
+    tick();
+  }
+
   function tryPlay(player, i) {
     if (!player || !player.playVideo) return;
     if (state.activeIdx !== i || state.paused) return;
