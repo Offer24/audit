@@ -564,7 +564,13 @@
         ytPlayers.set(j, p);
         layout(sl);
         try { p.mute(); } catch (e) {}
-        if (CUE_NEXT) { try { p.cueVideoById(it.id); } catch (e) {} }   // تحميل مسبق حقيقي، واقف مش شغال
+        if (CUE_NEXT) {
+          // تحميل مسبق حقيقي: نشغّله مكسوت لجزء من الثانية ووقف، فيبقى الفيديو متحمّل ومفكوك
+          try {
+            p.mute(); p.playVideo();
+            setTimeout(() => { try { p.pauseVideo(); } catch (e) {} }, 900);
+          } catch (e) {}
+        }
       }).catch(() => {});
     }
   }
