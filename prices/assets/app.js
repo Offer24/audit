@@ -46,6 +46,16 @@
     }
     return s;
   }
+  var STORE={EG:[['أمازون مصر','https://www.amazon.eg/s?k='],['نون مصر','https://www.noon.com/egypt-ar/search/?q='],['جوميا مصر','https://www.jumia.com.eg/catalog/?q=']],
+    SA:[['أمازون السعودية','https://www.amazon.sa/s?k='],['نون السعودية','https://www.noon.com/saudi-ar/search/?q=']],
+    AE:[['أمازون الإمارات','https://www.amazon.ae/s?k='],['نون الإمارات','https://www.noon.com/uae-ar/search/?q=']]};
+  function fillStores(term){
+    var box=document.getElementById('stores'); if(!box) return;
+    var list=STORE[market]||STORE.EG, enc=encodeURIComponent(term||'');
+    box.innerHTML=list.map(function(s,i){
+      return '<a class="'+(i?'alt':'')+'" href="'+s[1]+enc+'" target="_blank" rel="noopener">ابحث على '+s[0]+' ↗</a>';
+    }).join('');
+  }
   function apply(){
     var t0=performance.now(), term=(q.value||'').trim(), toks=expand(term), shown=0, close=[];
     cards.forEach(function(c){
@@ -64,7 +74,18 @@
     if(count) count.textContent=shown;
     if(perf) perf.textContent=(performance.now()-t0).toFixed(1);
     if(empty) empty.style.display=(shown===0&&toks.length)?'':'none';
-    if(near){ near.innerHTML=''; close.slice(0,4).forEach(function(x){ near.appendChild(x[0].cloneNode(true)); }); }
+    if(empty && shown===0 && toks.length){ fillStores(term); }
+    if(near){
+      near.innerHTML='';
+      var lead=toks[0]||'', good=close.filter(function(x){
+        var c=x[0];
+        return x[1]>=2 || (c.dataset.nn||'').indexOf(lead)>-1 || (c.dataset.na||'').indexOf(lead)>-1 || (c.dataset.nb||'').indexOf(lead)>-1;
+      });
+      good.slice(0,4).forEach(function(x){ near.appendChild(x[0].cloneNode(true)); });
+      var lbl=document.getElementById('nearlbl');
+      if(lbl) lbl.style.display=good.length?'':'none';
+      if(!good.length) near.innerHTML='<p style="font-size:13px;color:#4a5a52;margin:0">مفيش بدائل قريبة فعلًا في الفهرس للبحث ده.</p>';
+    }
   }
   tabs.forEach(function(b){ b.addEventListener('click',function(){ tabs.forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); market=b.dataset.market; apply(); }); });
   chips.forEach(function(b){ b.addEventListener('click',function(){ chips.forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); cat=b.dataset.cat; apply(); }); });
