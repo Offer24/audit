@@ -601,7 +601,9 @@
     warmAhead(i);
     setTimeout(() => { if (!slide.classList.contains('is-ready')) slide.classList.add('is-waiting'); }, 300);
     const next = state.ctx.items[i + 1];
-    if (next) { const im = new Image(); im.src = thumbOf(next); }
+    // تسخين الفيديو اللي بعده بصورة صغيرة: oar2.jpg بتطلع ~270KB وبتاكل من عرض النت
+    // وقت تشغيل الفيديو الحالي. الغلاف الكبير بيتحمّل وقت ما الشريحة تتفعّل.
+    if (next) { const im = new Image(); im.src = railThumbOf(next); try { im.fetchPriority = 'low'; } catch (e) {} }
     if (!it.title && it.source === 'youtube') enrich(it, slide);
     syncAudioUI();
     syncPlayUI();
