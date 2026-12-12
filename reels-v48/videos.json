@@ -1,0 +1,1040 @@
+{
+ "updated": "2026-12-12",
+ "note": "زود لينكات فيديوهات في data/links.txt أو هنا. أي لينك يوتيوب شورتس / تيك توك / انستجرام ريلز / بينتريست بينفع.",
+ "categories": [
+  {
+   "id": "cars",
+   "name": "عربيات فاخرة",
+   "emoji": "🏎️",
+   "hue": 265,
+   "icon": "car"
+  },
+  {
+   "id": "nature",
+   "name": "طبيعة",
+   "emoji": "🌿",
+   "hue": 150,
+   "icon": "leaf"
+  },
+  {
+   "id": "travel",
+   "name": "سفر وشواطئ",
+   "emoji": "✈️",
+   "hue": 195,
+   "icon": "plane"
+  },
+  {
+   "id": "food",
+   "name": "أكل وطبخ",
+   "emoji": "🍜",
+   "hue": 25,
+   "icon": "bowl"
+  },
+  {
+   "id": "tech",
+   "name": "تقنية وجادجتس",
+   "emoji": "⚡",
+   "hue": 220,
+   "icon": "bolt"
+  },
+  {
+   "id": "design",
+   "name": "ديكور وتصميم",
+   "emoji": "🛋️",
+   "hue": 285,
+   "icon": "sofa"
+  },
+  {
+   "id": "animals",
+   "name": "حيوانات",
+   "emoji": "🐾",
+   "hue": 40,
+   "icon": "paw"
+  },
+  {
+   "id": "sports",
+   "name": "رياضة",
+   "emoji": "⚽",
+   "hue": 100,
+   "icon": "ball"
+  },
+  {
+   "id": "gaming",
+   "name": "ألعاب",
+   "emoji": "🎮",
+   "hue": 320,
+   "icon": "gamepad"
+  },
+  {
+   "id": "fashion",
+   "name": "موضة وأزياء",
+   "emoji": "👕",
+   "hue": 340,
+   "icon": "shirt"
+  }
+ ],
+ "items": [
+  {
+   "u": "https://www.youtube.com/shorts/gP_mXHKj8EM",
+   "t": "Crazy trick skills 🤯",
+   "a": "Epic7xxx",
+   "c": "sports",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/VybRIm48QG0",
+   "t": "When under stress the immortal jellyfish biologically resets itself reverting to its juvenile form",
+   "a": "Natural Habitat Shorts",
+   "c": "nature",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/Q12QM1FvFPQ",
+   "t": "Rolls-Royce Luxury 👑 | Supercars 🔥 | Billionaire Lifestyle 💎 | Luxury Car Shorts",
+   "a": "Rolls-Royce",
+   "c": "cars",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/ED9dqelDiHU",
+   "t": "Players Signature Skills💀",
+   "a": "Finesse Edits",
+   "c": "sports",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/QmEgQNa0IyE",
+   "t": "iPhone 18Pro | Video Highlights",
+   "a": "AK Tech Shorts",
+   "c": "tech",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/a8L2-_3PXUE",
+   "t": "Ranking Cutest Animal Moments",
+   "a": " DuckRanks",
+   "c": "animals",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/a5tT1usqFOM",
+   "t": "This car is MIND blowing 🤯",
+   "a": "Supercar Blondie",
+   "c": "cars",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/t9eqXWRmtcw",
+   "t": "IWaata - Beach Shorts (Official Music Video)",
+   "a": "IWaataVEVO",
+   "c": "travel",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/lSv1HxuXelc",
+   "t": "Airport travel tote essentials…are we liking the asmr???✈️🧳🌴",
+   "a": "Makayla Marie ",
+   "c": "travel",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/EFSqmrZMA1E",
+   "t": "World's best waterfall paper. Niagara jalprapat waterfall ll the best waterfall ever in the world",
+   "a": "Nature Lover Sajeeb",
+   "c": "nature",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/sOxloXyOAKA",
+   "t": "Nature View Cristal beach Beuti of nature 4k View shorts video 📸😍",
+   "a": "Love The Nature ",
+   "c": "nature",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/GM_C352tvZs",
+   "t": "Funny Baby Moments with Cute Animals 🐐🦢🐓👶 | Baby Laughing & Giggles | Funny Animal Videos",
+   "a": "Tiny Fun",
+   "c": "animals",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/z3LEUo1VS74",
+   "t": "Apartment Decor Ideas for Your New Home!",
+   "a": "Evette Renee",
+   "c": "design",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/yYhVn0vcCU0",
+   "t": "How Different Game Characters Climb Up ⬆️",
+   "a": "Matt Larose",
+   "c": "gaming",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/_JqTNHMOk8U",
+   "t": "High- End HOME DECOR items you can get from the Dollar Tree!",
+   "a": "Emma Villaneda",
+   "c": "design",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/YRaQor2ZZ3E",
+   "t": "I can’t stop making these High Protein Spinach Cottage Cheese Flagels #shorts ￼",
+   "a": "HungryHappens",
+   "c": "food",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/LHE-NKsy1Ms",
+   "t": "This is Next Level Genius 🧠",
+   "a": "Awesome Tech HD",
+   "c": "tech",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/mxSoyvyyof8",
+   "t": "Ranking Cutest Animal Moments",
+   "a": "Croc Tells",
+   "c": "animals",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/x0gZ4lqQzKk",
+   "t": "Supercars Vs Hypercars 🔥",
+   "a": "Car HubFr",
+   "c": "cars",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/dMKE6Cz6WcE",
+   "t": "A chef taught me the recipe for these delicious chicken thighs.",
+   "a": "YumMakers",
+   "c": "food",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/YTu7ReQ9TT8",
+   "t": "100 YRS OF WOMENS SHORTS! (30s 50s & 80s are my fav 🙌)",
+   "a": "Gabi Jones",
+   "c": "fashion",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/p5Km4SIafcM",
+   "t": "Beach field guide no. 2: the floater | Tampa Hint of Mint swim shorts",
+   "a": "Sanwin Beachwear",
+   "c": "travel",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/mfxit90vWSs",
+   "t": "Little baked POTATO with cheese sauce,steak and soda in bag😎❤️🥔🧀| Street food be like | CHEFKOUDY",
+   "a": "chefkoudy",
+   "c": "food",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/r9WRn1bgW5c",
+   "t": "Touchline Skills in Football🤯🔥",
+   "a": "Best Football Shorts",
+   "c": "sports",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/mkcgVN90zl0",
+   "t": "This Gadget BRICKS Your Phone!",
+   "a": "Mrwhosetheboss",
+   "c": "tech",
+   "d": "2026-12-12"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/YyEfqsfyI-s",
+   "c": "cars",
+   "t": "👑 Rolls Royce 🖤 The King of Luxury Cars 🔥 | Dream Car #Shorts",
+   "a": "Rolls-Royce"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/It-xEdNJ4u0",
+   "c": "cars",
+   "t": "Five Luxury Cars with Features Only Billionaires Would Ever Use",
+   "a": "OtoDrift"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/iJ8W8sOLnV8",
+   "c": "cars",
+   "t": "Top 10 Most Popular Luxury Cars in the World 2026 🚗🔥 #Shorts",
+   "a": "HeLaL Quest"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/KabfX2svFI0",
+   "c": "cars",
+   "t": "👑 Rolls Royce 🖤 The King of Luxury Cars 🔥 | Dream Car #Shorts",
+   "a": "Rolls-Royce"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/okdLa26pT1A",
+   "c": "cars",
+   "t": "The $1.9 Million Koenigsegg Gemera “Hybrid” Supercar Gets A Key Fob Concept That Puts A Stylish",
+   "a": "8K Car TV"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/O8PiMW2HlsQ",
+   "c": "cars",
+   "t": "This $64,000 car will blow your mind! 😮",
+   "a": "Forrest's Auto Reviews"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/9xV7_pxLy0Q",
+   "c": "cars",
+   "t": "All New 2027 Changan Huawei Avatr T09 FirstLook #luxurycars #luxury",
+   "a": "Mobile Motors"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/F8uoEcGUR48",
+   "c": "cars",
+   "t": "$200K S680 Maybach V12 is secretly a 2 Bedroom Suite #maybach #mercedes #v12",
+   "a": "Karsabi"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/V3c14Iw4QAE",
+   "c": "cars",
+   "t": "Rolls-Royce Cullinan 2020 😱🔥 | Ultimate Luxury SUV Experience 🚘💎 #shorts #rollsroyce #showofar",
+   "a": "SHOW OF A.R"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/fNg8Qmxyac4",
+   "c": "cars",
+   "t": "China's Futuristic $100k HiPhi X🤖 #car #luxury #tech",
+   "a": "Sergi"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/IUPQK95w_ZA",
+   "c": "cars",
+   "t": "China's Most Luxurious Car that's BANNED in the US ❌ The $100K Maextro S800 #car #tech #luxury",
+   "a": "Sergi"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/f2ieLqHF79g",
+   "c": "cars",
+   "t": "Queen’s Favorites 🤎 #bts #dubai #fypシ #luxury #rollsroyce #automobile",
+   "a": "Queen of Supercars"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/yIUg-dFiYZQ",
+   "c": "nature",
+   "t": "Easy Nature Cinematic Shots Ideas | iPhone 13 Pro",
+   "a": "Pixels"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/kH-E_knxCJw",
+   "c": "nature",
+   "t": "The Magical Beauty of a Lotus Blooming 🌸✨ | 4K Nature Cinematic | AI video",
+   "a": "See's vlog"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/N7eqVG3aqzY",
+   "c": "nature",
+   "t": "Nature Cinematic View 🌿 | Beautiful Green Landscape 4K",
+   "a": "THE ANIL PIXEL"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/Lfa3fE7lG0I",
+   "c": "nature",
+   "t": "Peaceful Mornings in the Forest Relaxing Nature Sounds & Scenic Beauty | 4K Nature Video",
+   "a": "Eklavya Travels"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/CpTlGRAUAhM",
+   "c": "nature",
+   "t": "4k Ultra HD | Beautiful Nature's Cinematic video| #nature",
+   "a": "GAYATRI MARNDI"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/jZM-rg53wDQ",
+   "c": "nature",
+   "t": "Nature Beauty 🌿 | Amazing Natural Views & Peaceful Scenery | Relaxing Nature Video",
+   "a": "NATURE BEAUTY"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/xz_sdk1VkQ4",
+   "c": "nature",
+   "t": "Lost in the Beauty of Autumn 🍁 | A Cinematic Nature Escape",
+   "a": "NATURÉA"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/9ArQAqPOtNk",
+   "c": "nature",
+   "t": "🌍 A Cinematic Journey Through Earth's Landscapes",
+   "a": "Fardin Islam Sakib Sakib"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/2_n9IYpuuQo",
+   "c": "nature",
+   "t": "The Endless Emerald Fields 🌧️ | Dark Monsoon Nature Cinematic 4K #Shorts",
+   "a": "Chandrika Health Hub"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/WmEKZyuj4n0",
+   "c": "nature",
+   "t": "A Moment With Myself | Cinematic Nature Film | Finding Inner Peace",
+   "a": "Ankush Kumar"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/WkKAX4LdVuw",
+   "c": "nature",
+   "t": "Rowa Wildlife Sanctuary Cinematic Video 🌿 | Nature's Nook Tripura | Pocket Pixel",
+   "a": "Pocket Pixel"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/OXIimbCvE8w",
+   "c": "nature",
+   "t": "Beautiful nature cinematic video 🍁🍁#cenematic #creativity #videography",
+   "a": "Alik Halder"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/m4EBMT0dHNc",
+   "c": "travel",
+   "t": "Nobody would believe how big this got #shorts",
+   "a": "30 Seconds Away"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/y0fGV34NMlI",
+   "c": "travel",
+   "t": "Wait Until You See This Australian Beach! 😍🇦🇺 | Hamelin Bay",
+   "a": "MoochManJB"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/-m5FmQ-f8os",
+   "c": "travel",
+   "t": "Travel to the Desert That Looks Like a Sea!✈️ #shorts",
+   "a": "Nitro Facts"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/6Gvio3dAFvs",
+   "c": "travel",
+   "t": "Honestly one of the best random moments of this trip",
+   "a": "Taz and Alessia"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/MAIfwZAjjVE",
+   "c": "travel",
+   "t": "Lagoon Channels and Sand Bars · Maldives Drone 4K",
+   "a": "Quiet Skies 4K"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/0s857IGgFuA",
+   "c": "travel",
+   "t": "Male city drone view beautiful 😍 #viral",
+   "a": "HEAVEN LOPE"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/PobWxxoXufo",
+   "c": "travel",
+   "t": "Maldives 4K Drone Tour | Unreal Blue Water, Luxury Resorts & Tropical Paradise",
+   "a": "Luna Aqualis"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/w40LbNKrSWY",
+   "c": "travel",
+   "t": "Maldives Sunset Aerial 4K | Floating Mountains Drone View | Quran Recitation ☪️🌅",
+   "a": "Islam_Zindabad"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/qxYXddj4698",
+   "c": "travel",
+   "t": "Intercontinental Maldives Maamunagau Drone Flying #antigravitya1 #insta360",
+   "a": "喬納生活旅記"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/phe0Nt7sxCk",
+   "c": "travel",
+   "t": "Maldives From Above 🌴🌊 | A Breathtaking Aerial View #Shorts",
+   "a": "SkyVista World"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/35ZSzny8mQE",
+   "c": "travel",
+   "t": "This Is What Paradise Looks Like 🇲🇻| Maldives Drone View #Shorts",
+   "a": "Alice & Jan | Luxury Travel"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/DxEfDhxylps",
+   "c": "travel",
+   "t": "Top Things To Do In Santorini (Greece Series Part 4)",
+   "a": "Classless Wanderers"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/lSAms4L_7EA",
+   "c": "food",
+   "t": "Eating Viral Indian Street Food",
+   "a": "Joshua Weissman"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/l5licRK8wrg",
+   "c": "food",
+   "t": "New York Street Food #shorts",
+   "a": "Cian"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/zF2wnJsvBLg",
+   "c": "food",
+   "t": "I Ate EVERY Italian Street Food",
+   "a": "Nick DiGiovanni"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/VFdRb0D6gSY",
+   "c": "food",
+   "t": "The KING of Filipino Street Food (Sisig) 🇵🇭",
+   "a": "Mark Wiens"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/kPUNUb5HUUQ",
+   "c": "food",
+   "t": "When you grew up in LA eating Mexican street food",
+   "a": "POV Husband"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/TujyZshzgYk",
+   "c": "food",
+   "t": "Amazing Crispy Potato Pancakes - Singapore Street Food",
+   "a": "푸딩 FOODING"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/q5hGyIjKkVs",
+   "c": "food",
+   "t": "Ludhiana’s Famous Pizza Kulcha😍🔥|| Indian Street Food",
+   "a": "bhukkad dilli ke"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/UTNkEJmgumo",
+   "c": "food",
+   "t": "Lahore’s Cheapest Desi Chicken Breakfast | Authentic Pakistani Street Food! 🔥",
+   "a": "Food Hunter Pk"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/mkp9yJMkNJU",
+   "c": "food",
+   "t": "Korean Kimchi Ramen 🍜 Old Rajender Nagar Delhi Street Food 🇰🇷🔥",
+   "a": "Ajay Mehara"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/uF_QkR1Qud4",
+   "c": "food",
+   "t": "Winter Special Manchow Soup On Surat Streets #youtubeshortsindia #streetfood #tasteofindia",
+   "a": "Bhukkadnumber1"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/l6EQktngoRY",
+   "c": "food",
+   "t": "Gym walo k liy Protein Salad #shorts #youtubeshorts #viral | Indian Street Food",
+   "a": "Atrangisouls"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/6hoMalg7Uvk",
+   "c": "food",
+   "t": "Rating Indian street food in Mumbai 🇮🇳⚠️ #travel #streetfood #mumbai #shorts",
+   "a": "Bearded Travels"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/c2gT6kCnLmc",
+   "c": "tech",
+   "t": "The Most BADASS Gadget Of 2026🔥",
+   "a": "Sillycorns"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/1iVKaHLTZoU",
+   "c": "tech",
+   "t": "This Tiny Device Can Do Something INSANE! 😱🔥 | Smart Tech Gadget",
+   "a": "TechCore"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/HNX8HdqKQ2s",
+   "c": "tech",
+   "t": "The 8 Best Tech Purchases I've Made Recently",
+   "a": "Switch and Click"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/vW0Cr9QJ25A",
+   "c": "tech",
+   "t": "20 Cool Tech Gadgets on Amazon That Feel Like the Future",
+   "a": "TrendBoxy"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/Dm0yPi0FeEM",
+   "c": "tech",
+   "t": "My Favorite Tech Essentials of 2026!!",
+   "a": "Bram D Media"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/Lb4FScsL1Tw",
+   "c": "tech",
+   "t": "5 Coolest MINI Gadgets You Must See! 👀",
+   "a": "AuthenTech - Ben Schmanke"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/LXw-N-3hMs0",
+   "c": "tech",
+   "t": "Top 3 Future Gadgets You Won't Believe Exist! 🤯🔥",
+   "a": "Gabar Gadgets"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/VyZA6G6XFFk",
+   "c": "tech",
+   "t": "10 Tech Products Worth Every Cent 🔥",
+   "a": "GG_Sheed"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/2mm1Npp8JTQ",
+   "c": "tech",
+   "t": "Cool Gadgets Every Man Will Love!",
+   "a": "YouFact Tech"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/jUZ9qccWMD4",
+   "c": "tech",
+   "t": "Top 5 Best AI Gadgets 2026 That Will Blow Your Mind",
+   "a": "Pro Tech Rank"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/8hMUcbPLvR8",
+   "c": "tech",
+   "t": "30+ Travel Tech Gadgets YOU NEED! #shorts",
+   "a": "Created By Today-Hey"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/KvNGqnAW5uU",
+   "c": "tech",
+   "t": "New Tech Gadgets to Add to Your Wish List",
+   "a": "Kyle Krueger"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/K-QmxP3-ZnE",
+   "c": "design",
+   "t": "Transforming My Builder-Grade Dining Nook Into a Moody 80s Dream ✨",
+   "a": "Kayla Sue"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/410AHxl6Vnk",
+   "c": "design",
+   "t": "3 Design Mistakes I Would Never Make At Home ❌ #interiordesign #home",
+   "a": "Unity Interiors by Ekta"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/1xWiwqhABz0",
+   "c": "design",
+   "t": "Interior designer Aldous Bertram shares coffee table books are essential for decor.",
+   "a": "Homeworthy"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/io13ST410Zk",
+   "c": "design",
+   "t": "These 5 Interior Design Mistakes are Making You Feel Depressed",
+   "a": "Design Daddy"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/42heSC7KPOI",
+   "c": "design",
+   "t": "Interior Design | Inside the Most Exquisite Mega Mansion Reveal | Ultimate Modern Home",
+   "a": "Fine Urban Real Estate Construction and Interiors"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/DYFuAONs7vE",
+   "c": "design",
+   "t": "Interior Design That Looks Good Online But Not in Real Life (Avoid These Trends)",
+   "a": "Design Daddy"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/Umf1-Epd6R0",
+   "c": "design",
+   "t": "6 INSTANT HOME UPGRADES THAT LOOK LUXURIOUS # #interiordesign",
+   "a": "Kiva Brent"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/3yU9DjerVfI",
+   "c": "design",
+   "t": "Common Interior Design Mistakes (And How to Fix Them)",
+   "a": "Design Daddy"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/m96hyae2D0o",
+   "c": "design",
+   "t": "actually, it’s my home 😌 #interiordesign #diy #homedecor",
+   "a": "Reserve Home — Mallory Rhoads"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/x4LAPZx8G3U",
+   "c": "design",
+   "t": "top 5 essentials for your bedroom #homedecor #bedroomdecor #interiordesign",
+   "a": "Eric Wang"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/C5a-CX1nMvQ",
+   "c": "design",
+   "t": "You will fall in love with these incredible designs right away #interior #interiordesign #furniture",
+   "a": "Katz Handy"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/wUwer5TPBUU",
+   "c": "design",
+   "t": "Nigerian style! a local interior design project. #NsukkaInteriorDesign #EnuguDesigners #nigeriadecor",
+   "a": "Bright Star Interiors Ltd"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/FxdAerbSdqw",
+   "c": "animals",
+   "t": "Ranking the CUTEST Baby Animals Ever 🥹🐾",
+   "a": "Ranked AniMania"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/SXMAYetfdpA",
+   "c": "animals",
+   "t": "Ranking the Cutest Animal Moments!",
+   "a": "RobertRanks"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/LimOeC_WnVU",
+   "c": "animals",
+   "t": "Cutest Baby Animals Compilation 🐾",
+   "a": "Wild Bites"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/AH2S3pGZhjI",
+   "c": "animals",
+   "t": "Cutest Animal Babies Ever!😍",
+   "a": "AuraZoo"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/3jXMuergMpA",
+   "c": "animals",
+   "t": "5 Cutest Animals That Will Instantly Melt Your Heart! 🥹",
+   "a": "Crep Flicks"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/FR5lIhF1Edw",
+   "c": "animals",
+   "t": "TOP 5 CUTEST BABY ANIMALS EVER! 🥹❤️ #shorts #cute",
+   "a": "RANKED!"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/Ob2qN28CNIc",
+   "c": "animals",
+   "t": "Ranking Best of Animal Petting Moments",
+   "a": "Sunsolotl"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/KOh9BpmaP5c",
+   "c": "animals",
+   "t": "Ranking The Cutest Baby Animals 🥹 (#1 Will Melt Your Heart) #shorts",
+   "a": "Mario Ranking"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/y8pGG1zZKa4",
+   "c": "animals",
+   "t": "CUTE baby animal transformation 🤯",
+   "a": "Gamaio"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/VdvPvMZztto",
+   "c": "animals",
+   "t": "Amazing & Rare Animals in the World! 🐾😍 | Cute Baby Animals #shorts",
+   "a": "PRINS KUMAR"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/ScJ6oAYs8ck",
+   "c": "animals",
+   "t": "Cute Animals Growing Up - From Tiny to Majestic! 🦁✨ #animalgrowth #cute #funny",
+   "a": "Chronovate"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/IZMbqcn2wR8",
+   "c": "animals",
+   "t": "Cute Rabbit Videos That Will MELT Your Heart! | #cute #rabbit #pets #animals",
+   "a": "BeetaFun"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/Gcgdin4hqdU",
+   "c": "sports",
+   "t": "🔥 Insane Football Skills & Amazing Dribbling! ⚽🔥|#football",
+   "a": "MAGIC FOOTBAL"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/oOvGbOZ31_g",
+   "c": "sports",
+   "t": "Football Skills That COOK Everyone 💀🔥",
+   "a": "OffsideKing"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/-tJvZNXs7Tg",
+   "c": "sports",
+   "t": "INSANE FOOTBALL SKILLS! 🤯 Knuckleball & Rabona Tricks ⚽🔥",
+   "a": "Md Azim"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/38f3vbkoXdw",
+   "c": "sports",
+   "t": "Football Skill Trap 🪤 Tutorial 🥶. #football #skills ⚽️",
+   "a": "ARYAN PASHA 🇩🇪"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/B_ecdHv3aUo",
+   "c": "sports",
+   "t": "🔥 Crazy Football Skills & Match Moments ⚽ | Football Skill Practice #shorts",
+   "a": "Skills Practice 07"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/5_Ijb9ylLSM",
+   "c": "sports",
+   "t": "Lamine yamal skill is everywhere. 💀🪄",
+   "a": "R3SOCCER⚽"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/pLfZ9Dw-4U8",
+   "c": "sports",
+   "t": "🔥 Crazy Football Skills Practice 🤯 | Neymar Style Dribbling Tutorial ⚽",
+   "a": "Skills Practice 07"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/i4AFQdrotrQ",
+   "c": "sports",
+   "t": "Wait For The Last Football Skill 😱🔥 #football #shorts",
+   "a": "Recaptain Clips"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/n-k-88ArExQ",
+   "c": "sports",
+   "t": "Football Skills So Disrespectful FIFA Had to Step In And BAN THEM",
+   "a": "Three Points"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/ZAIL_H0ooCM",
+   "c": "sports",
+   "t": "Last grandpa got serious football skills 💀",
+   "a": "WhyMan"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/d_RHrr79jvw",
+   "c": "sports",
+   "t": "Stop scrolling & learn this viral rainbow flick 🔥 #football #footballtricks #skills",
+   "a": "JOE-BALLER"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/5oeyAR1a8Pk",
+   "c": "sports",
+   "t": "Oversteps trap 🪤 skill tutorial 💯🔥.. #football​ #skills​ #footballskills​ #fyp​ #shorts​",
+   "a": "CAPTAIN_X"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/VWIOJjj9ij4",
+   "c": "gaming",
+   "t": "\"You know who this is right?\" Donk doing donk things that the BLAST Bounty 🔫",
+   "a": "BLAST Premier"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/25Xkxo7be-Y",
+   "c": "gaming",
+   "t": "Gaming gameplay highlights solo showdown #shorts #brawlstars",
+   "a": "KALASH"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/dPFZYg5xVtg",
+   "c": "gaming",
+   "t": "They thought I was cheating... 💀 #cs2 #gaming #shorts",
+   "a": "fpsclipshub"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/mVCqKdBg6xQ",
+   "c": "gaming",
+   "t": "Donk's INSANE 1v4 Clutch Leaves Everyone Shocked! (PGL Astana) #cs2 #gaming #donk",
+   "a": "MacMate"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/tV_Nxmw32Dg",
+   "c": "gaming",
+   "t": "HIGHLIGHTS 🏆 #freefire #ff #tournament",
+   "a": "U1X LIVE"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/Htg4uh_Obko",
+   "c": "gaming",
+   "t": "Epic Monster Fight in Count Masters 🔥 Who Will Win? #gaming #highlights #gameplay",
+   "a": "Count Maanster"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/-yaKq5jAx5Q",
+   "c": "gaming",
+   "t": "TOP 5 FUNNIEST SMii7Y SUPPER BATTLE GOLF MOMENTS! #funny #gaming #smii7y #trolling",
+   "a": "Smii7y Moments"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/35FmGFRU14w",
+   "c": "gaming",
+   "t": "THIS ISN’T LEGAL! m0NESY'S FILTHY DOUBLE WITH A WALLBANG NOSCOPE! #esl #cs #кс #csgo",
+   "a": "ESL Counter-Strike Highlights"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/MZzWrBhU-UQ",
+   "c": "gaming",
+   "t": "#Highlights in the Game#Arcade Kids#Spider-Man ArrivesGot it#gaming #gameplay",
+   "a": "Pavu gaming 01"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/RwgZo8ot9l4",
+   "c": "gaming",
+   "t": "Crazy action! 😎 #sfk0791 #sfc07 #ScarFall #Gaming #Highlights",
+   "a": "GenXGaming"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/s9e4TSviI8E",
+   "c": "gaming",
+   "t": "So Close😂😂 #gaminghighlights #robrun #gaming #roleplay #theburntpeanut #shorts",
+   "a": "Gaming Highlights HD"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/stTp45lnfuE",
+   "c": "gaming",
+   "t": "Jordan love Meatballsubs‼️#football #gaming #highlights #clips #fyp #fypシ #viral",
+   "a": "Salute the Veteran"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/5ghs-emjzd4",
+   "c": "fashion",
+   "t": "the only outfit tier list you need 💅 #outfit #fashion",
+   "a": "Mackenzie"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/Mef2WKoyenk",
+   "c": "fashion",
+   "t": "Doomsday Outfit 🖤 | Dark Aesthetic Meets Streetwear Vibes!#shorts",
+   "a": "Style with Tayyab"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/wP1Zt0SpOB0",
+   "c": "fashion",
+   "t": "Cristiano Ronaldo Outfit Look 🔥⚽ Jersey, Shorts & Boots",
+   "a": "Asib outfit short"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/01PAJlFwN9A",
+   "c": "fashion",
+   "t": "Styling a Classic Fall Outfit",
+   "a": "Braylon Hanson"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/m8dthLz6EC4",
+   "c": "fashion",
+   "t": "Autumn Men’s Outfit Inspo",
+   "a": "Tristan"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/XUpEkI5H_QY",
+   "c": "fashion",
+   "t": "6 Stylish Outfit Ideas for Men 2026 🔥 | Streetwear, Casual & Traditional Looks #shorts",
+   "a": "The Gentleman Edit"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/F59EPhDTLLQ",
+   "c": "fashion",
+   "t": "15 KOREAN OUTFITS EVERY GUY NEEDS IN 2026 🥶 | Men's Fashion #shorts",
+   "a": "UR DEV"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/5PIEiXlDNnI",
+   "c": "fashion",
+   "t": "Gen-Z & old money outfit 👔 combo collection ✅ comment kro ( Link ) 🖇️ #clothing #outfit",
+   "a": "Stylishravi44"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/m6DOqGWTgv0",
+   "c": "fashion",
+   "t": "30 Day men’s classic capsule with only 15 items of clothing - Day 1",
+   "a": "Sergio Ines"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/XOFPv7VIyog",
+   "c": "fashion",
+   "t": "Black T-Shirt & Olive Cargo Pants Outfit 🔥 | Men’s Casual Street Style 2026 | affilinks_1",
+   "a": "Affilinks_1"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/UCfajUATj8k",
+   "c": "fashion",
+   "t": "🔥 6 Stylish Men's Outfit Ideas 2027 | Casual & Smart Fashion for Men",
+   "a": "The Styleoraex"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/dcDOej46E8o",
+   "c": "fashion",
+   "t": "5 Christmas Party Outfit Ideas (Festive Dinner Jackets)",
+   "a": "He Spoke Style"
+  },
+  {
+   "u": "https://www.tiktok.com/@nytcooking/video/7520040572300709150",
+   "c": "food",
+   "t": "",
+   "a": "nytcooking"
+  },
+  {
+   "u": "https://www.tiktok.com/@recipetineats/video/7504630042773818631",
+   "c": "food",
+   "t": "",
+   "a": "recipetineats"
+  },
+  {
+   "u": "https://www.tiktok.com/@epicurious/video/7346669134177930539",
+   "c": "food",
+   "t": "",
+   "a": "epicurious"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/3mjlomXYpb0",
+   "c": "travel",
+   "a": "MoochManJB",
+   "d": "2026-12-11",
+   "t": "Wild Stingrays Right at Our Feet! 😳🇦🇺 | Hamelin Bay"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/LAJJhfsOlLU",
+   "c": "travel",
+   "a": "MoochManJB",
+   "d": "2026-12-11",
+   "t": "Is This the BEST Beach in Western Australia’s South West? 😍🇦🇺"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/plWApU23Xqo",
+   "c": "food",
+   "a": "Bhukkadnumber1",
+   "d": "2026-12-11",
+   "t": "Hardworking Uncles Sells Ghugra On Bike In Surat  #youtubeshortsindia   #streetfood  #tasteofindia"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/MpaRoVi0460",
+   "c": "food",
+   "a": "Atrangisouls",
+   "d": "2026-12-11",
+   "t": "Sabse Sasta Combo Offer #shorts #youtubeshorts #viral | Indian Street Food"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/Swxz-lylTCE",
+   "c": "food",
+   "a": "Bhukkadnumber1",
+   "d": "2026-12-10",
+   "t": "Classic Black Sports Shoes Making In Factory  #youtubeshortsindia #ytshortsindia #shortsvideos"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/5Y0sGMWXov0",
+   "c": "food",
+   "a": "Atrangisouls",
+   "d": "2026-12-09",
+   "t": "Rice paper Pizza #shorts  #viral #youtubeshorts | Indian Street Food"
+  },
+  {
+   "u": "https://www.youtube.com/shorts/0TyTfQWNbjY",
+   "c": "cars",
+   "a": "Rolls-Royce",
+   "d": "2026-11-13",
+   "t": "세븐일레븐에서 파는 요즘 최애 간식"
+  }
+ ]
+}
