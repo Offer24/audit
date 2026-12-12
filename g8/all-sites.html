@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الجدول الشامل لمواقع الجيست بوست — أحمد عاشور</title>
+<meta name="description" content="جدول شامل لكل مواقع الجيست بوست: فلتر حسب الدولة والتخصص والسعر والترافيك، بحث فوري، وتصدير ملف TXT منسق بالأقسام.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="all-sites">
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">أ.ع</span>
+      <span class="brand-txt">
+        <span class="brand-name">أحمد عاشور</span>
+        <span class="brand-sub">خبير السيو وتنمية المواقع والتسويق الإلكتروني</span>
+      </span>
+    </a>
+    <nav class="head-nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="all-sites.html" aria-current="page">الجدول الشامل</a>
+      <a href="budget.html">الميزانية</a>
+      <a href="index.html#guide">دليل الطلب</a>
+    </nav>
+  </div>
+  <nav class="mobile-nav">
+    <a class="nav-pill" href="index.html">الرئيسية</a>
+    <a class="nav-pill" href="all-sites.html" aria-current="page">الجدول الشامل</a>
+    <a class="nav-pill" href="budget.html">الميزانية</a>
+    <a class="nav-pill" href="index.html#guide">دليل الطلب</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" style="padding:20px 0 18px">
+    <div class="wrap">
+      <h1>الجدول الشامل لكل المواقع</h1>
+      <p>كل المواقع في جدول واحد: فلتر، ابحث، رتّب، وصدّر الملف كامل بصيغة TXT منسّقة بالأقسام — جاهز للنسخ أو الطباعة أو المشاركة.</p>
+      <div class="hero-stats" id="stats"></div>
+    </div>
+  </section>
+
+  <section class="section" id="tblTop">
+    <div class="wrap">
+      <div class="panel filters">
+        <div class="filter-grid">
+          <div class="field">
+            <label for="q">بحث</label>
+            <input id="q" type="search" placeholder="اسم الموقع / الدومين / الكود / التخصص" autocomplete="off">
+          </div>
+          <div class="field"><label for="country">الدولة</label><select id="country"></select></div>
+          <div class="field"><label for="category">التخصص</label><select id="category"></select></div>
+          <div class="field"><label for="qmin">الحد الأدنى لمؤشر القوة</label>
+            <select id="qmin">
+              <option value="0">بدون حد</option>
+              <option value="25">25+</option>
+              <option value="45">45+</option>
+              <option value="70">70+ (قوي)</option>
+            </select>
+          </div>
+          <div class="field"><label for="gcc">نسبة الخليج</label>
+            <select id="gcc">
+              <option value="0">كل النسب</option>
+              <option value="30">30% وأكثر</option>
+              <option value="50">50% وأكثر</option>
+              <option value="70">70% وأكثر</option>
+              <option value="90">90% وأكثر</option>
+            </select>
+          </div>
+          <div class="field"><label for="pmin">السعر (ج.م)</label>
+            <div class="pair"><input id="pmin" type="number" min="0" placeholder="من" inputmode="numeric"><input id="pmax" type="number" min="0" placeholder="إلى" inputmode="numeric"></div>
+          </div>
+          <div class="field"><label for="tmin">أقل ترافيك</label><input id="tmin" type="number" min="0" placeholder="مثال: 1000" inputmode="numeric"></div>
+          <div class="field"><label for="sort">ترتيب حسب</label>
+            <select id="sort">
+              <option value="strength_desc">مؤشر القوة: الأعلى أولًا</option>
+              <option value="traffic_desc">الترافيك: الأعلى أولًا</option>
+              <option value="price_asc">السعر: الأرخص أولًا</option>
+              <option value="price_desc">السعر: الأغلى أولًا</option>
+              <option value="gcc_desc">نسبة الخليج: الأعلى أولًا</option>
+              <option value="country_asc">الدولة (أبجديًا)</option>
+              <option value="cat_asc">التخصص (أبجديًا)</option>
+              <option value="id_asc">الكود</option>
+            </select>
+          </div>
+          <div class="field"><label for="size">عدد الصفوف</label>
+            <select id="size">
+              <option value="50">50</option>
+              <option value="100" selected>100</option>
+              <option value="250">250</option>
+              <option value="3000">كل المواقع</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <label class="check"><input type="checkbox" id="showreq"> إظهار المواقع اللي سعرها عند الطلب</label>
+          <button class="btn btn-ghost btn-sm" type="button" id="clear">مسح الفلاتر</button>
+          <span class="sel-tools">
+            <span class="sel-chip">محدد: <b data-selcount>0</b></span>
+            <button class="btn btn-ghost btn-sm" type="button" id="selPage">تحديد الصفحة</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="selFiltered">تحديد نتائج الفلتر</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="selAll">تحديد الكل</button>
+          </span>
+          <span class="results-count" id="count" style="margin-inline-start:auto"></span>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:12px">
+        <div class="table-scroll">
+          <table class="rt">
+            <thead>
+              <tr>
+                <th>تحديد</th><th>#</th><th>الموقع</th><th>التخصص</th><th>الدولة</th><th>نسبة الدولة</th>
+                <th>الخليج</th><th>الترافيك</th><th>القوة</th><th>السعر</th><th>الكود</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="panel" style="padding:14px">
+        <div class="section-head"><h2>تصدير ملف TXT شامل</h2><span class="hint" id="sum"></span></div>
+        <div class="filter-grid">
+          <div class="field"><label for="group">تقسيم الملف</label>
+            <select id="group">
+              <option value="category">حسب التخصص</option>
+              <option value="country">حسب الدولة</option>
+              <option value="price">حسب الشريط السعري</option>
+              <option value="tier">حسب شريحة القوة</option>
+              <option value="none">قائمة واحدة</option>
+            </select>
+          </div>
+          <div class="field"><label for="scope">نطاق التصدير</label>
+            <select id="scope">
+              <option value="filtered">كل النتائج المفلترة</option>
+              <option value="saved">المواقع المحفوظة فقط</option>
+              <option value="selected">المواقع المحددة فقط</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px">
+          <button class="btn btn-primary" type="button" id="dl">تنزيل ملف TXT</button>
+          <button class="btn btn-ghost" type="button" id="cp">نسخ كل النص</button>
+        </div>
+        <label style="font-size:12px;font-weight:800;color:#1e293b">معاينة أول الملف</label>
+        <pre id="preview" style="margin:6px 0 0;background:#0f172a;color:#d7e6ea;border-radius:10px;padding:12px;font-size:11.5px;line-height:1.6;overflow:auto;max-height:260px;direction:rtl"></pre>
+        <p style="font-size:12px;color:#64748b;margin-top:8px">الملف بيتصدّر بترميز UTF-8 وبفواصل أسطر مناسبة لويندوز، وكل موقع بسطرين منظمين + الكود المرجعي.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>أحمد عاشور</h3>
+        <p style="font-size:13px">خبير السيو وتنمية المواقع والتسويق الإلكتروني — دليل مواقع الجيست بوست العربي.</p>
+      </div>
+      <div>
+        <h3>روابط سريعة</h3>
+        <div class="contact-list">
+          <a href="index.html">الرئيسية</a>
+          <a href="all-sites.html">الجدول الشامل</a>
+          <a href="budget.html">الميزانية</a>
+        </div>
+      </div>
+      <div>
+        <h3>تواصل</h3>
+        <div class="contact-list">
+          <div>واتساب: <a href="https://wa.me/201026638047" target="_blank" rel="noopener" dir="ltr" style="display:inline-block">+20 102 663 8047</a></div>
+          <div>إيميل: <a href="mailto:ahmedashour406@gmail.com" dir="ltr" style="display:inline-block">ahmedashour406@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-note">الأرقام تقديرية من قائمة المصدر، ومؤشر القوة محسوب منها وليس DR/DA. الأسعار قابلة للتغيير وتتأكد قبل الطلب.</div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/all-sites.js"></script>
+</body>
+</html>
