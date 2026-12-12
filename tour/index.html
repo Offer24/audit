@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0908">
+<title>فيلا — جولة المشاهد</title>
+<meta name="description" content="جولة بصرية في الفيلا: تسعة مشاهد واسعة، اسحب داخل كل مشهد للانتقال على امتداده.">
+<style>
+:root{--ink:#0a0908;--gold:#d8b183;--line:rgba(255,255,255,.22)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;background:var(--ink);overflow:hidden;overscroll-behavior:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#0a0908}
+#stage.dragging{cursor:grabbing}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0;transform:scale(1.045);transition:opacity .52s cubic-bezier(.22,.61,.36,1),transform .52s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
+.scene.on{opacity:1;transform:scale(1)}
+.scene img{position:absolute;left:0;top:0;max-width:none;max-height:none;display:block;opacity:0;transition:opacity .45s ease;will-change:transform,opacity;-webkit-user-drag:none;user-select:none}
+.scene img.on{opacity:1}
+.lq{position:absolute;inset:-48px;background-size:cover;background-position:center;filter:blur(24px) saturate(1.05);transform:scale(1.06)}
+#veil{position:fixed;inset:0;pointer-events:none;z-index:4;background:linear-gradient(180deg,rgba(6,5,4,.62) 0,rgba(6,5,4,.10) 16%,rgba(6,5,4,0) 42%,rgba(6,5,4,.12) 66%,rgba(6,5,4,.68) 100%)}
+#top{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+#name{font-size:14px;letter-spacing:.02em;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.6);opacity:0;transform:translateY(-4px);transition:opacity .4s ease,transform .4s ease}
+#name.on{opacity:1;transform:none}
+#count{font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:rgba(255,255,255,.86);border:1px solid var(--line);background:rgba(10,9,8,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:5px 10px;border-radius:999px;white-space:nowrap}
+#bars{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:5px;justify-content:center;padding:0 16px}
+#bars i{display:block;height:2px;width:26px;max-width:7vw;border-radius:2px;background:rgba(255,255,255,.26);transition:background .3s ease,transform .3s ease}
+#bars i.on{background:var(--gold);transform:scaleY(1.6)}
+.nav{position:fixed;top:50%;margin-top:-23px;z-index:6;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(10,9,8,.36);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:opacity .35s ease,transform .12s ease,background .2s ease}
+.nav:active{transform:scale(.93)}
+.nav[hidden]{display:flex;opacity:0;pointer-events:none}
+.nav svg{width:19px;height:19px;display:block}
+#next{right:14px}
+#prev{left:14px}
+#hint{position:fixed;left:50%;bottom:calc(44px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;font-size:12px;color:rgba(255,255,255,.8);white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.7);opacity:0;transition:opacity .6s ease;pointer-events:none}
+#hint.on{opacity:1}
+@media (max-width:520px){.nav{width:42px;height:42px;margin-top:-21px}#next{right:10px}#prev{left:10px}#name{font-size:13px}}
+@media (min-width:900px){#top{padding:22px 26px}#name{font-size:16px}#count{font-size:13px}#bars i{width:34px}.nav{width:52px;height:52px;margin-top:-26px}}
+@media (prefers-reduced-motion:reduce){.scene{transition:opacity .3s ease;transform:none!important}.scene img{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="veil"></div>
+
+<div id="top">
+  <div id="name"></div>
+  <div id="count"></div>
+</div>
+
+<button id="prev" class="nav" aria-label="المشهد السابق">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+</button>
+<button id="next" class="nav" aria-label="المشهد التالي">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+
+<div id="hint">اسحب داخل المشهد لاستكشافه</div>
+<div id="bars"></div>
+
+<script>
+(function(){
+  "use strict";
+  var LQ = {"01":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASogAAsAPsFQpEqnpKOhsAgA8BgJZACdMoR7KH25nxLkonEYcqIA/vsgMr/1wE4PLOcf61nUkpsSkRL+pSFyH3+lJXCse7BnRX/HGkJy84jjLRUXMFPkTvboT/vPVs+G4pru1LAAAAA=","02":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASogAAsAPsFQoksnpKMhsAgA8BgJQBOmUABK/YsBAuogOWYcAP7xbrHAd3qcl41e9dkfhSPKWW+tNkmS2P0619d2Wjatp+BFwz7E03FSd06OFa2ly8WbhVf9spHFgdjMWATIYhspAAA=","03":"data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASogAAsALpFgsFgip6enh4CQSzAE6ZQjwMKjsV4K6ucaD2AA/s9pwxlAZf38O8pJBnJHJBchTrzEdGxUgPh+Loej+LTJRWi5EK8yVMVLOv6//vKsNpM7KZ2vWfW8m/ysE0MlBAAA","04":"data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASogAAsAPsFOoUqnpCMhsAgA8BgJQBYjagA1ov6NtDEv9lxAAPuj7Asx/1T1HS5k+cvbJNNKTo9eyn6qyoUhG75vcjReGQOiJrzyT7zPHXHxaW4VQyhU6PEL2AlAAA==","05":"data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASogAAsAPsFQoUsnpKMhsAgA8BgJQBOl6gA0cjG2rMDtnKHUuEAAAP549uJNI2DbutkkriTccvwNF9eCRmCbg/QBAQEr0bg8C1PzdpPY5pDdspVk3ydy7mKlcRvWecVN7TJqywAA","06":"data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBACdASogAAsAPsFQpEsnpKOhsAgA8BgJZACdMoR4GCZhZsfD68NjuwAA/szRWmskuIBYvBkQ+6q1w6zUI+b+NjUR10+GktKOum4c9oelEyWW8dFfO6fGBI6qr4x86Gp3yMmvIAA=","07":"data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASogAAsAPsE0rFInoiUjmADwGAlkAJ0ygAJknv6oveI/w67CAAD+OpWWagEc03Z2GKg/XjjXXjh1pKrVo/xsXjh9l1m84GuKY1sgFBXfsDnkiGp8L9ctoci4iw2z9zpLNOSTJFcKAwAAAA==","08":"data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASogAAsALpFgsFgip6enh4CQSxAE6ZQANGnmW0KKQljAwlcAAP70XPtCZgYlAZRaeyfEGS/dHL03U1ZMYDFhW3V8/pj1QFDty2SEwWzUYiOVGkIrdKa/dq7o4iCkW8AA","09":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwBACdASogAAsAPsFQoUqnpKMhsAgA8BgJZACdMoJYAAzP7/Le8XSh/bdGgAD+5Fh/Zx8W9i6y2/hkfwb8WOL37wfUxFnakB7Z7Acq16N+TM3kyaFItrZ7yY2p/OzhS+GY8jm/hdRJY0zZ4AA="};
+  var SCENES = [
+    {id:"01", name:"المدخل"},
+    {id:"02", name:"الردهة"},
+    {id:"03", name:"الصالة"},
+    {id:"04", name:"غرفة الطعام"},
+    {id:"05", name:"المطبخ"},
+    {id:"06", name:"غرفة النوم الرئيسية"},
+    {id:"07", name:"الحمام الرئيسي"},
+    {id:"08", name:"الحديقة"},
+    {id:"09", name:"المسبح"}
+  ];
+  var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){ return String(n).split("").map(function(c){return AR[+c];}).join(""); }
+
+  var stage = document.getElementById("stage");
+  var elName = document.getElementById("name");
+  var elCount = document.getElementById("count");
+  var elBars = document.getElementById("bars");
+  var elHint = document.getElementById("hint");
+  var btnPrev = document.getElementById("prev");
+  var btnNext = document.getElementById("next");
+
+  var layers = [], pan = [], loaded = [], idx = 0, W = 0, H = 0, imgW = 0, imgH = 0, zTop = 2, raf = 0, hinted = false;
+
+  SCENES.forEach(function(s, i){
+    var d = document.createElement("div");
+    d.className = "scene";
+    d.setAttribute("data-i", i);
+    if (LQ[s.id]) {
+      var lq = document.createElement("div");
+      lq.className = "lq";
+      lq.style.backgroundImage = "url(" + LQ[s.id] + ")";
+      d.appendChild(lq);
+    }
+    var im = document.createElement("img");
+    im.alt = s.name;
+    im.decoding = "async";
+    im.draggable = false;
+    d.appendChild(im);
+    stage.appendChild(d);
+    layers.push(d);
+    pan.push({x:0, y:0, vx:0, vy:0, frac:0.5});
+    loaded.push(0);
+    var bar = document.createElement("i");
+    elBars.appendChild(bar);
+  });
+
+  function metrics(){
+    W = stage.clientWidth; H = stage.clientHeight;
+    imgW = Math.max(W, H * 3);
+    imgH = imgW / 3;
+    layers.forEach(function(l){
+      var im = l.querySelector("img");
+      im.style.width = imgW + "px";
+      im.style.height = imgH + "px";
+    });
+    pan.forEach(function(p){ setPanFrac(p, p.frac); });
+  }
+  function maxX(){ return Math.max(0, imgW - W); }
+  function maxY(){ return Math.max(0, imgH - H); }
+  function setPanFrac(p, f){ p.frac = f; p.x = -maxX() * f; p.y = -maxY() * 0.5; }
+  function clamp(p){
+    var cx = p.x, cy = p.y;
+    p.x = Math.min(0, Math.max(-maxX(), p.x));
+    p.y = Math.min(0, Math.max(-maxY(), p.y));
+    if (p.x !== cx) p.vx = 0;
+    if (p.y !== cy) p.vy = 0;
+    if (maxX() > 0) p.frac = -p.x / maxX();
+  }
+  function apply(i){
+    var p = pan[i], im = layers[i].querySelector("img");
+    im.style.transform = "translate3d(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px,0)";
+  }
+
+  function url(id){ return "img/s" + id + ".webp"; }
+
+  function ensure(i, cb){
+    var im = layers[i].querySelector("img");
+    if (loaded[i] === 2) { if (cb) cb(); return; }
+    if (loaded[i] === 1) { im.addEventListener("load", function h(){ im.removeEventListener("load", h); if (cb) cb(); }); return; }
+    loaded[i] = 1;
+    im.addEventListener("load", function(){
+      loaded[i] = 2;
+      im.classList.add("on");
+      if (cb) cb();
+    });
+    im.addEventListener("error", function(){
+      loaded[i] = 0;
+      if (cb) cb();
+    });
+    im.src = url(SCENES[i].id);
+  }
+
+  function preload(i){
+    if (i < 0 || i >= SCENES.length || loaded[i]) return;
+    loaded[i] = 1;
+    var g = new Image();
+    g.onload = function(){
+      loaded[i] = 2;
+      var im = layers[i].querySelector("img");
+      im.classList.add("on");
+      if (im.getAttribute("src") !== g.src) im.src = g.src;
+    };
+    g.onerror = function(){ loaded[i] = 0; };
+    g.src = url(SCENES[i].id);
+  }
+
+  function ui(){
+    elName.textContent = SCENES[idx].name;
+    elName.classList.add("on");
+    elCount.textContent = ar(idx + 1) + " من " + ar(SCENES.length);
+    Array.prototype.forEach.call(elBars.children, function(b, i){ b.classList.toggle("on", i === idx); });
+    btnPrev.hidden = idx === 0;
+    btnNext.hidden = idx === SCENES.length - 1;
+    document.title = SCENES[idx].name + " — فيلا";
+  }
+
+  function go(n){
+    if (n < 0 || n >= SCENES.length || n === idx) return;
+    var cur = layers[idx], nxt = layers[n];
+    var swap = function(){
+      if (!loaded[n]) ensure(n);
+      setPanFrac(pan[n], pan[n].frac);
+      apply(n);
+      zTop++;
+      nxt.style.zIndex = zTop;
+      cur.style.zIndex = zTop - 1;
+      nxt.classList.add("on");
+      cur.classList.remove("on");
+      idx = n;
+      ui();
+      apply(idx);
+      preload(idx + 1); preload(idx - 1);
+    };
+    if (loaded[n] === 2) swap();
+    else { ensure(n, swap); }
+  }
+
+  /* ---- drag + inertia ---- */
+  var drag = null;
+  function pt(e){ return e.touches ? e.touches[0] : e; }
+
+  stage.addEventListener("pointerdown", function(e){
+    if (e.target.closest && e.target.closest(".nav")) return;
+    drag = {x:e.clientX, y:e.clientY, t:performance.now(), moved:false};
+    pan[idx].vx = 0; pan[idx].vy = 0;
+    cancelAnimationFrame(raf);
+    stage.classList.add("dragging");
+    stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
+    hideHint();
+  });
+
+  stage.addEventListener("pointermove", function(e){
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    var now = performance.now(), dt = Math.max(1, now - drag.t);
+    if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+    var p = pan[idx];
+    p.x += dx; p.y += dy;
+    p.vx = dx / dt * 14; p.vy = dy / dt * 14;
+    drag.x = e.clientX; drag.y = e.clientY; drag.t = now;
+    clamp(p);
+    apply(idx);
+  }, {passive:true});
+
+  function endDrag(){
+    if (!drag) return;
+    drag = null;
+    stage.classList.remove("dragging");
+    inertia();
+  }
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+
+  function inertia(){
+    var p = pan[idx];
+    cancelAnimationFrame(raf);
+    var step = function(){
+      p.vx *= 0.93; p.vy *= 0.93;
+      if (Math.abs(p.vx) < 0.12 && Math.abs(p.vy) < 0.12) { p.vx = 0; p.vy = 0; return; }
+      p.x += p.vx; p.y += p.vy;
+      clamp(p);
+      apply(idx);
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  btnNext.addEventListener("click", function(){ go(idx + 1); });
+  btnPrev.addEventListener("click", function(){ go(idx - 1); });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " ") { e.preventDefault(); go(idx + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); go(idx - 1); }
+  });
+
+  window.addEventListener("resize", function(){ metrics(); apply(idx); });
+  window.addEventListener("orientationchange", function(){ setTimeout(function(){ metrics(); apply(idx); }, 220); });
+
+  function hideHint(){ if (!hinted) { hinted = true; elHint.classList.remove("on"); } }
+  setTimeout(function(){ if (!hinted) elHint.classList.add("on"); }, 900);
+  setTimeout(hideHint, 6000);
+
+  /* ---- boot: scene 1 at 1200 wide first, then full size ---- */
+  metrics();
+  layers[0].classList.add("on");
+  layers[0].style.zIndex = 2;
+  ui();
+  var im0 = layers[0].querySelector("img");
+  var stage1 = new Image();
+  stage1.onload = function(){
+    if (loaded[0] === 2) return;
+    im0.src = stage1.src;
+    im0.classList.add("on");
+    loaded[0] = 1;
+    var full = new Image();
+    full.onload = function(){
+      loaded[0] = 2;
+      im0.src = full.src;
+      preload(1);
+    };
+    full.src = url(SCENES[0].id);
+  };
+  stage1.src = "img/s" + SCENES[0].id + "-1200.webp";
+  apply(0);
+})();
+</script>
+</body>
+</html>
