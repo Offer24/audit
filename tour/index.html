@@ -37,6 +37,54 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
 @media (max-width:520px){.nav{width:42px;height:42px;margin-top:-21px}#next{right:10px}#prev{left:10px}#name{font-size:13px}}
 @media (min-width:900px){#top{padding:22px 26px}#name{font-size:16px}#count{font-size:13px}#bars i{width:34px}.nav{width:52px;height:52px;margin-top:-26px}}
 @media (prefers-reduced-motion:reduce){.scene{transition:opacity .3s ease;transform:none!important}.scene img{transition:none}}
+
+#demo{font-size:10px;opacity:.55;margin-top:3px;letter-spacing:.02em;white-space:nowrap}
+.spots{position:absolute;left:0;top:0;will-change:transform}
+.scene:not(.on) .spots{pointer-events:none}
+.spot{position:absolute;width:44px;height:44px;margin:0;padding:0;border:0;background:none;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.spot i{width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(216,177,131,.95),0 2px 10px rgba(0,0,0,.55);transition:transform .18s ease,background .18s ease}
+.spot::after{content:"";position:absolute;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.45);animation:pulse 2.6s ease-out infinite}
+.spot.active i{background:var(--gold);transform:scale(1.35)}
+.spot.active::after{border-color:var(--gold);animation:none;opacity:.9}
+@keyframes pulse{0%{transform:scale(.55);opacity:.9}70%{transform:scale(1.15);opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.spot::after{animation:none;opacity:.5}}
+
+#cardWrap{position:fixed;inset:0;z-index:20;pointer-events:none}
+#cardWrap.open{pointer-events:auto}
+#cardWrap .backdrop{position:absolute;inset:0;background:rgba(6,5,4,.45);opacity:0;transition:opacity .3s ease}
+#cardWrap.open .backdrop{opacity:1}
+#card{position:absolute;left:0;right:0;bottom:0;background:#141210;border-top:1px solid rgba(216,177,131,.22);border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(102%);transition:transform .34s cubic-bezier(.22,.61,.36,1);max-height:84vh;overflow-y:auto}
+#cardWrap.open #card{transform:translateY(0)}
+#crop{width:100%;height:auto;border-radius:12px;background-repeat:no-repeat;background-color:#0d0c0b;margin-bottom:12px}
+.crow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#cname{margin:0;font-size:17px;font-weight:700}
+#ctype{display:inline-block;margin-top:6px;font-size:11px;color:var(--gold);border:1px solid rgba(216,177,131,.4);border-radius:999px;padding:2px 9px}
+#cspec{margin:10px 0 0;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.82)}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+#cfav{border:1px solid rgba(216,177,131,.5);background:rgba(216,177,131,.10);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;cursor:pointer;min-height:44px}
+#cfav.on{background:var(--gold);color:#141210;border-color:var(--gold);font-weight:700}
+#cprice{font-size:14px;color:var(--gold);font-weight:700}
+#cclose,#favClose{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer;flex:0 0 auto}
+.demo{margin-top:12px;font-size:10.5px;line-height:1.6;color:rgba(255,255,255,.45)}
+#favBtn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:7;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(10,9,8,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#favBtn.has{border-color:rgba(216,177,131,.75);color:var(--gold)}
+#favCount{position:absolute;top:-3px;right:-3px;background:var(--gold);color:#141210;font-size:10px;font-weight:700;border-radius:999px;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+#favPanel{position:fixed;inset:0;z-index:21;background:rgba(10,9,8,.97);transform:translateY(100%);transition:transform .32s cubic-bezier(.22,.61,.36,1);display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+#favPanel.open{transform:translateY(0)}
+#favHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#favHead h2{margin:0;font-size:16px}
+#favList{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.favrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}
+.favthumb{width:64px;height:auto;border-radius:8px;background-repeat:no-repeat;background-color:#0d0c0b;flex:0 0 auto}
+.favtext{flex:1;display:flex;flex-direction:column;gap:3px;font-size:13.5px}
+.favtext span{font-size:11px;color:rgba(255,255,255,.5)}
+.favrm{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:rgba(255,255,255,.7);font-size:16px;cursor:pointer;flex:0 0 auto}
+#favEmpty{color:rgba(255,255,255,.5);font-size:13px;text-align:center;padding:40px 10px}
+@media (min-width:900px){
+  #card{left:auto;right:22px;bottom:22px;width:380px;border-radius:16px;border:1px solid rgba(216,177,131,.22);transform:translateY(20px);opacity:0;transition:transform .3s ease,opacity .3s ease}
+  #cardWrap.open #card{transform:translateY(0);opacity:1}
+  #favBtn{left:22px;bottom:22px;width:52px;height:52px}
+}
 </style>
 </head>
 <body>
@@ -44,7 +92,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
 <div id="veil"></div>
 
 <div id="top">
-  <div id="name"></div>
+  <div>
+    <div id="name"></div>
+    <div id="demo">عرض ديمو — مش مخزن حقيقي</div>
+  </div>
   <div id="count"></div>
 </div>
 
@@ -55,13 +106,41 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
 </button>
 
-<div id="hint">اسحب داخل المشهد لاستكشافه</div>
+<div id="hint">اسحب داخل المشهد لاستكشافه · دوس على أي نقطة للتفاصيل</div>
 <div id="bars"></div>
+
+<button id="favBtn" aria-label="المفضلة"><span id="favIcon">♡</span><span id="favCount"></span></button>
+
+<div id="cardWrap" aria-hidden="true">
+  <div class="backdrop" id="backdrop"></div>
+  <div id="card" role="dialog" aria-modal="true" aria-labelledby="cname">
+    <div id="crop"></div>
+    <div class="crow">
+      <div><h2 id="cname"></h2><div id="ctype"></div></div>
+      <button id="cclose" aria-label="قفل">×</button>
+    </div>
+    <p id="cspec"></p>
+    <div class="cfoot">
+      <button id="cfav">♡ حفظ في المفضلة</button>
+      <div id="cprice" hidden></div>
+    </div>
+    <div class="demo">قطع ديمو للعرض — المواصفات والأسعار تقديرية، ومفيش مخزن حقيقي ورا الصفحة دي.</div>
+  </div>
+</div>
+
+<div id="favPanel" aria-hidden="true">
+  <div id="favHead"><h2>المفضلة</h2><button id="favClose" aria-label="قفل">×</button></div>
+  <div id="favList"></div>
+  <div id="favEmpty">لسه مفيش قطع محفوظة. دوس على أي نقطة في المشهد واختار «حفظ في المفضلة».</div>
+  <div class="demo">قطع ديمو للعرض — مفيش مخزن حقيقي ورا الصفحة دي.</div>
+</div>
 
 <script>
 (function(){
   "use strict";
   var LQ = {"01":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASogAAsAPsFQpEqnpKOhsAgA8BgJZACdMoR7KH25nxLkonEYcqIA/vsgMr/1wE4PLOcf61nUkpsSkRL+pSFyH3+lJXCse7BnRX/HGkJy84jjLRUXMFPkTvboT/vPVs+G4pru1LAAAAA=","02":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASogAAsAPsFQoksnpKMhsAgA8BgJQBOmUABK/YsBAuogOWYcAP7xbrHAd3qcl41e9dkfhSPKWW+tNkmS2P0619d2Wjatp+BFwz7E03FSd06OFa2ly8WbhVf9spHFgdjMWATIYhspAAA=","03":"data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASogAAsALpFgsFgip6enh4CQSzAE6ZQjwMKjsV4K6ucaD2AA/s9pwxlAZf38O8pJBnJHJBchTrzEdGxUgPh+Loej+LTJRWi5EK8yVMVLOv6//vKsNpM7KZ2vWfW8m/ysE0MlBAAA","04":"data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASogAAsAPsFOoUqnpCMhsAgA8BgJQBYjagA1ov6NtDEv9lxAAPuj7Asx/1T1HS5k+cvbJNNKTo9eyn6qyoUhG75vcjReGQOiJrzyT7zPHXHxaW4VQyhU6PEL2AlAAA==","05":"data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASogAAsAPsFQoUsnpKMhsAgA8BgJQBOl6gA0cjG2rMDtnKHUuEAAAP549uJNI2DbutkkriTccvwNF9eCRmCbg/QBAQEr0bg8C1PzdpPY5pDdspVk3ydy7mKlcRvWecVN7TJqywAA","06":"data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBACdASogAAsAPsFQpEsnpKOhsAgA8BgJZACdMoR4GCZhZsfD68NjuwAA/szRWmskuIBYvBkQ+6q1w6zUI+b+NjUR10+GktKOum4c9oelEyWW8dFfO6fGBI6qr4x86Gp3yMmvIAA=","07":"data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASogAAsAPsE0rFInoiUjmADwGAlkAJ0ygAJknv6oveI/w67CAAD+OpWWagEc03Z2GKg/XjjXXjh1pKrVo/xsXjh9l1m84GuKY1sgFBXfsDnkiGp8L9ctoci4iw2z9zpLNOSTJFcKAwAAAA==","08":"data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASogAAsALpFgsFgip6enh4CQSxAE6ZQANGnmW0KKQljAwlcAAP70XPtCZgYlAZRaeyfEGS/dHL03U1ZMYDFhW3V8/pj1QFDty2SEwWzUYiOVGkIrdKa/dq7o4iCkW8AA","09":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwBACdASogAAsAPsFQoUqnpKMhsAgA8BgJZACdMoJYAAzP7/Le8XSh/bdGgAD+5Fh/Zx8W9i6y2/hkfwb8WOL37wfUxFnakB7Z7Acq16N+TM3kyaFItrZ7yY2p/OzhS+GY8jm/hdRJY0zZ4AA="};
+  var ITEMS = {"01":[{"id":"door","x":52,"y":47,"c":[40,24,24,52],"n":"الباب الرئيسي المحوري","t":"باب محوري","s":"خشب جوز طبيعي بعرض ٢٫٢ م وارتفاع ٤٫٢ م، مفصلة محورية مخفية ويد طويلة من البرونز المصقول.","p":"420,000 ج.م"},{"id":"pool","x":45,"y":78,"c":[28,60,34,40],"n":"المسبح الانعكاسي","t":"مسبح","s":"حوض انعكاسي بعمق ٤٠ سم، تشطيب حجر رملي فاتح، إضاءة غاطسة ٣٠٠٠ كلفن تحت سطح الماء.","p":"1,850,000 ج.م"},{"id":"palms","x":60,"y":25,"c":[52,4,24,48],"n":"نخيل المدخل","t":"نخيل واشنطونيا","s":"مجموعة نخيل بارتفاع ٦ إلى ٨ أمتار، جذوع مضاءة من الأسفل لإبراز الملمس.","p":"18,000 ج.م للشجرة"},{"id":"stone","x":33,"y":42,"c":[24,22,22,45],"n":"كسوة الواجهة","t":"حجر جيري","s":"ألواح حجر جيري روماني بسماكة ٣ سم ومقاسات كبيرة، تشطيب مطفي يقلل الانعكاس.","p":"1,200 ج.م/م²"},{"id":"path","x":20,"y":70,"c":[8,52,26,40],"n":"إنارة الممر","t":"إنارة مسار","s":"أعمدة إنارة منخفضة على حافة الممر، جسم ألومنيوم مصبوغ وإضاءة موجهة لأسفل.","p":"6,500 ج.م للعمود"}],"02":[{"id":"console","x":20,"y":57,"c":[8,44,26,38],"n":"كونسول المدخل","t":"كونسول خشبي","s":"كونسول من خشب البلوط بثلاثة أدراج، سطح من الحجر الطبيعي وأرجل نحاسية.","p":"48,000 ج.م"},{"id":"vase","x":17,"y":47,"c":[9,32,18,32],"n":"مزهرية خزفية","t":"مزهرية","s":"مزهرية خزفية مصنوعة يدويًا بلمسة مطفية وارتفاع ٤٥ سم، مع أغصان زيتون مجففة.","p":"7,800 ج.م"},{"id":"pendant","x":29,"y":44,"c":[22,32,18,26],"n":"الإضاءة المعلقة","t":"نجفة نحاسية","s":"قرص نحاسي معلق بقطر ٦٠ سم، إضاءة دافئة موجهة لأسفل عبر عدسة مخفية.","p":"22,000 ج.م"},{"id":"slats","x":5,"y":40,"c":[0,14,15,62],"n":"حائط الشرائح الخشبية","t":"كسوة خشبية","s":"شرائح خشب جوز رأسية بعرض ٤ سم وفراغ ٢ سم، مثبتة على قاعدة عازلة للصوت.","p":"2,400 ج.م/م²"},{"id":"rug","x":45,"y":84,"c":[26,68,38,30],"n":"سجادة الردهة","t":"سجادة صوف","s":"سجادة صوف منسوجة يدويًا ٣×٤ م بلون بيج رملي وحواف مطفية.","p":"34,000 ج.م"},{"id":"innerdoor","x":48,"y":38,"c":[38,16,22,52],"n":"الباب من الداخل","t":"باب محوري","s":"نفس الباب المحوري بإطار خشبي كامل الارتفاع ومفصلة تعمل على محور واحد.","p":"420,000 ج.م"}],"03":[{"id":"sofa","x":23,"y":75,"c":[6,56,32,40],"n":"الكنبة المودولار","t":"كنبة","s":"ثلاث وحدات بكسوة كتان طبيعي وحشوة إسفنج كثافة عالية، عمق جلوس ٩٥ سم.","p":"165,000 ج.م"},{"id":"tv","x":41,"y":57,"c":[33,44,18,30],"n":"التلفاز","t":"شاشة ٧٥ بوصة","s":"شاشة OLED ٧٥ بوصة داخل تجويف خشبي، الصوت عبر سماعات مخفية في الجدار.","p":"180,000 ج.م"},{"id":"coffee","x":37,"y":80,"c":[28,68,20,26],"n":"طاولة القهوة","t":"طاولة حجرية","s":"طاولة دائرية من الحجر المصبوب بقطر ١٢٠ سم وسطح مطفي مقاوم للبقع.","p":"28,000 ج.م"},{"id":"walld","x":45,"y":45,"c":[34,24,24,46],"n":"جدار التلفاز","t":"كسوة جوز","s":"ألواح جوز بعرض ٢٠ سم مع أرفف مدمجة وإضاءة LED مخفية أعلى الوحدات.","p":"3,100 ج.م/م²"},{"id":"rug3","x":30,"y":90,"c":[14,76,38,24],"n":"سجادة الصالة","t":"سجادة صوف","s":"سجادة ٤×٥ م بلمسة حريرية خفيفة تمنح انعكاسًا هادئًا للضوء.","p":"56,000 ج.م"},{"id":"plant","x":6,"y":45,"c":[0,18,15,62],"n":"نخلة داخلية","t":"نبات داخلي","s":"نخلة داخلية بارتفاع ٢٫٤ م في أصيص حجري، تحتاج ضوءًا غير مباشر.","p":"9,500 ج.م"}],"04":[{"id":"table","x":50,"y":62,"c":[30,48,38,28],"n":"طاولة الطعام","t":"طاولة خشب","s":"خشب بلوط صلب بطول ٣٫٢ م وسطح بسماكة ٦ سم، تتسع لـ١٢ شخصًا.","p":"120,000 ج.م"},{"id":"chairs","x":30,"y":70,"c":[22,54,18,36],"n":"كراسي الطعام","t":"كراسي منجدة","s":"قماش بوكليه بلون كريمي وأرجل خشبية، ارتفاع مقعد ٤٧ سم.","p":"9,800 ج.م للكرسي"},{"id":"globes","x":48,"y":27,"c":[34,14,30,24],"n":"الإضاءة المعلقة","t":"٧ كرات زجاجية","s":"سبع كرات زجاجية منفوخة يدويًا على قضيب نحاسي، إضاءة ٢٧٠٠ كلفن.","p":"46,000 ج.م"},{"id":"velvet","x":45,"y":18,"c":[28,2,36,34],"n":"الحائط الخلفي","t":"كسوة خشبية مقوسة","s":"شرائح خشب مقوسة بلون الجوز الداكن مع إضاءة خلفية خفية أعلى الحائط.","p":"3,600 ج.م/م²"},{"id":"art4","x":78,"y":30,"c":[70,14,18,32],"n":"اللوحة","t":"عمل فني","s":"لوحة تجريدية بألوان ترابية ١٤٠×١٠٠ سم في إطار خشبي رفيع.","p":"32,000 ج.م"},{"id":"rug4","x":50,"y":88,"c":[28,76,38,24],"n":"سجادة الطعام","t":"سجادة صوف","s":"سجادة صوف بلون رمادي فاتح ٣×٤ م تحدد منطقة الطعام.","p":"38,000 ج.م"}],"05":[{"id":"island","x":48,"y":70,"c":[28,56,40,32],"n":"جزيرة المطبخ","t":"جزيرة","s":"جزيرة بطول ٣٫٦ م، سطح كوارتز بسماكة ٤ سم وواجهة خشب جوز بفتحات مخفية.","p":"210,000 ج.م"},{"id":"stools","x":40,"y":72,"c":[30,60,24,28],"n":"مقاعد البار","t":"٤ مقاعد بار","s":"مقعد منجّد بلون بيج وأرجل معدنية سوداء، ارتفاع ٧٥ سم.","p":"8,400 ج.م للمقعد"},{"id":"linear","x":50,"y":22,"c":[34,10,30,20],"n":"الإضاءة الخطية","t":"نجفة خطية","s":"بروفايل إضاءة خطي بطول ٢٫٤ م معلق فوق الجزيرة، إضاءة غير مباشرة.","p":"19,000 ج.م"},{"id":"win5","x":55,"y":33,"c":[40,16,32,32],"n":"النافذة البانورامية","t":"شباك","s":"إطار ألومنيوم رفيع بزجاج مزدوج، يطل مباشرة على المسبح والأفق.","p":"4,800 ج.م/م²"},{"id":"cabinets","x":76,"y":45,"c":[64,18,24,52],"n":"الخزائن المدمجة","t":"خزائن","s":"خزائن مدمجة بارتفاع السقف بواجهات مطفية بلا مقابض ونظام فتح بالدفع.","p":"3,900 ج.م/م²"},{"id":"oven","x":28,"y":42,"c":[22,30,14,30],"n":"الفرن المدمج","t":"فرن ٦٠ سم","s":"فرن مدمج داخل عمود خشبي مع ميكروويف في نفس الوحدة.","p":"42,000 ج.م"}],"06":[{"id":"bed","x":37,"y":62,"c":[20,44,32,38],"n":"السرير","t":"سرير كينج","s":"قاعدة خشبية ولوح رأس منجّد بارتفاع ١٫٤ م، مرتبة بنوابض جيبية.","p":"95,000 ج.م"},{"id":"bench","x":40,"y":78,"c":[28,66,26,28],"n":"مقعد نهاية السرير","t":"مقعد منجّد","s":"مقعد بطول ١٫٦ م بقماش كتان وبطانية صوف مطوية فوقه.","p":"14,500 ج.م"},{"id":"headwall","x":35,"y":28,"c":[18,8,36,42],"n":"جدار لوح الرأس","t":"كسوة خشبية","s":"شرائح خشب رأسية بلون الجوز مع إضاءة مخفية أعلى اللوح تعمل كإضاءة ليلية.","p":"3,200 ج.م/م²"},{"id":"nightstand","x":55,"y":55,"c":[47,40,16,30],"n":"الكومودينو والإضاءة","t":"أباجورة","s":"كومودينو خشبي وأباجورة نحاسية بقاعدة رخام، إضاءة دافئة ٢٧٠٠ كلفن.","p":"11,000 ج.م"},{"id":"armchair","x":67,"y":65,"c":[58,50,18,32],"n":"الكرسي","t":"كرسي بذراعين","s":"كرسي بقماش بوكليه وأرجل خشبية، مناسب لزاوية القراءة.","p":"21,000 ج.م"},{"id":"closet","x":12,"y":45,"c":[0,18,20,62],"n":"غرفة الملابس","t":"دولاب مفتوح","s":"دولاب مفتوح بإضاءة داخلية وأرفف خشبية وقضبان معدنية.","p":"3,400 ج.م/م²"}],"07":[{"id":"tub","x":47,"y":60,"c":[32,44,30,38],"n":"حوض الاستحمام","t":"حوض مستقل","s":"حوض من الحجر المصبوب بطول ١٫٧ م، سطح مطفي يمنع الانزلاق وحافة مريحة للاستناد.","p":"78,000 ج.م"},{"id":"shower","x":14,"y":50,"c":[0,14,26,72],"n":"الدش","t":"دش ووك إن","s":"دش مفتوح بزجاج مضلع ومقعد حجري، رأس دش مطري ٣٠ سم.","p":"56,000 ج.م"},{"id":"marble","x":35,"y":30,"c":[22,8,20,54],"n":"الرخام","t":"رخام طبيعي","s":"رخام كريمي بلمعة مطفية على الحوائط والأرضية مع تمديدات غير مرئية.","p":"1,900 ج.م/م²"},{"id":"vanity","x":80,"y":60,"c":[64,38,28,38],"n":"وحدة المغسلة","t":"رخام وخشب","s":"وحدة بطول ٢٫٢ م من الرخام والخشب وحنفية مثبتة في الحائط بلمسة نحاسية.","p":"88,000 ج.م"},{"id":"mirror","x":85,"y":30,"c":[72,10,24,38],"n":"المرآة","t":"مرآة بإضاءة","s":"مرآة بإضاءة خلفية دافئة وإطار مخفي، مقاومة للبخار.","p":"16,000 ج.م"},{"id":"stool","x":32,"y":68,"c":[26,56,15,26],"n":"الطاولة الحجرية","t":"طاولة جانبية","s":"طاولة من الحجر المصبوب بقطر ٤٠ سم، تحمل زجاجات العناية.","p":"9,200 ج.م"}],"08":[{"id":"walk","x":42,"y":80,"c":[24,66,38,32],"n":"الممر","t":"ممر حجري","s":"بلاط حجر جيري بمقاسات كبيرة مع إضاءة أرضية غاطسة على الجانبين.","p":"980 ج.م/م²"},{"id":"olive","x":20,"y":45,"c":[4,24,28,52],"n":"أشجار الزيتون","t":"زيتون معمّر","s":"أشجار زيتون قديمة بإضاءة من الأسفل على الجذع لإبراز شكل اللحاء.","p":"26,000 ج.م للشجرة"},{"id":"palms8","x":55,"y":30,"c":[44,10,24,42],"n":"النخيل","t":"نخيل","s":"نخيل بارتفاع ٧ أمتار على جانبي المدخل، يحدد محور الرؤية نحو الباب.","p":"18,000 ج.م للشجرة"},{"id":"facade","x":45,"y":45,"c":[36,28,22,38],"n":"المدخل","t":"واجهة حجرية","s":"واجهة من الحجر الفاتح بفتحة المدخل المحوري وإضاءة خطية أسفل الكوبينج.","p":"—"},{"id":"wall8","x":80,"y":60,"c":[66,44,26,32],"n":"السور","t":"حائط حجري","s":"حائط حجري بإضاءة غاطسة أعلى الكوبينج يفصل الحديقة عن إطلالة البحر.","p":"1,400 ج.م/م²"}],"09":[{"id":"infinity","x":55,"y":80,"c":[36,60,40,38],"n":"المسبح","t":"مسبح إنفينيتي","s":"مسبح بطول ١٤ م وحافة إنفينيتي من الحجر الفاتح، تسخين وإضاءة غاطسة.","p":"2,400,000 ج.م"},{"id":"loungers","x":10,"y":75,"c":[0,58,22,38],"n":"كراسي الاستلقاء","t":"٢ كرسي استلقاء","s":"خشب وحبال مع وسائد كتان، قابلة للتعديل على خمس وضعيات.","p":"32,000 ج.م للكرسي"},{"id":"sidetable","x":13,"y":68,"c":[5,56,14,26],"n":"الطاولة الجانبية","t":"طاولة وفانوس","s":"طاولة خشبية صغيرة وفانوس أرضي محمول للاستخدام الليلي.","p":"6,800 ج.م"},{"id":"sliders","x":38,"y":45,"c":[28,28,22,42],"n":"الواجهة الزجاجية","t":"أبواب منزلقة","s":"أبواب منزلقة بارتفاع ٣٫٦ م تفتح التراس على غرفة المعيشة بالكامل.","p":"5,600 ج.م/م²"},{"id":"palm9","x":60,"y":28,"c":[48,8,24,42],"n":"النخيل","t":"نخيل","s":"نخيل شاهق يظلل حافة المسبح، إضاءة من الأسفل على الجذع.","p":"18,000 ج.م للشجرة"},{"id":"terrace","x":8,"y":50,"c":[0,36,18,38],"n":"التراس","t":"تراس خارجي","s":"تراس متصل بغرفة الطعام عبر الواجهة الزجاجية، أرضية حجرية مقاومة للانزلاق.","p":"1,100 ج.م/م²"}]};
+  var SHOW_PRICE = false;
   var SCENES = [
     {id:"01", f:0.5, name:"المدخل"},
     {id:"02", f:0.38, name:"الردهة"},
@@ -101,6 +180,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
     im.decoding = "async";
     im.draggable = false;
     d.appendChild(im);
+    var sp = document.createElement("div");
+    sp.className = "spots";
+    (ITEMS[s.id] || []).forEach(function(it){
+      var b = document.createElement("button");
+      b.className = "spot";
+      b.type = "button";
+      b.setAttribute("data-id", it.id);
+      b.setAttribute("aria-label", it.n);
+      b.style.left = it.x + "%";
+      b.style.top = it.y + "%";
+      b.innerHTML = "<i></i>";
+      b.addEventListener("click", function(e){ if (e.detail === 0) openItem(i, it.id); });
+      sp.appendChild(b);
+    });
+    d.appendChild(sp);
     stage.appendChild(d);
     layers.push(d);
     pan.push({x:0, y:0, vx:0, vy:0, frac:s.f || 0.5});
@@ -117,6 +211,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
       var im = l.querySelector("img");
       im.style.width = imgW + "px";
       im.style.height = imgH + "px";
+      var sp = l.querySelector(".spots");
+      if (sp) { sp.style.width = imgW + "px"; sp.style.height = imgH + "px"; }
     });
     pan.forEach(function(p){ setPanFrac(p, p.frac); });
   }
@@ -133,7 +229,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
   }
   function apply(i){
     var p = pan[i], im = layers[i].querySelector("img");
-    im.style.transform = "translate3d(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px,0)";
+    var t = "translate3d(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px,0)";
+    im.style.transform = t;
+    var sp = layers[i].querySelector(".spots");
+    if (sp) sp.style.transform = t;
   }
 
   function url(id){ return "img/s" + id + ".webp"; }
@@ -201,12 +300,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
   }
 
   /* ---- drag + inertia ---- */
-  var drag = null;
+  var drag = null, downSpot = null, dragMoved = false;
   function pt(e){ return e.touches ? e.touches[0] : e; }
 
   stage.addEventListener("pointerdown", function(e){
-    if (e.target.closest && e.target.closest(".nav")) return;
-    drag = {x:e.clientX, y:e.clientY, t:performance.now(), moved:false};
+    if (e.target.closest && (e.target.closest(".nav") || e.target.closest("#favBtn"))) return;
+    dragMoved = false;
+    downSpot = (e.target.closest && e.target.closest(".spot")) || null;
+    drag = {x:e.clientX, y:e.clientY, t:performance.now(), moved:false, ox:e.clientX, oy:e.clientY};
     pan[idx].vx = 0; pan[idx].vy = 0;
     cancelAnimationFrame(raf);
     stage.classList.add("dragging");
@@ -219,6 +320,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     var now = performance.now(), dt = Math.max(1, now - drag.t);
     if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+    if (!dragMoved && (Math.abs(e.clientX - drag.ox) + Math.abs(e.clientY - drag.oy)) > 8) dragMoved = true;
     var p = pan[idx];
     p.x += dx; p.y += dy;
     p.vx = dx / dt * 14; p.vy = dy / dt * 14;
@@ -231,6 +333,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
     if (!drag) return;
     drag = null;
     stage.classList.remove("dragging");
+    if (!dragMoved && downSpot) {
+      var sid = downSpot.getAttribute("data-id");
+      var si = +layers[idx].getAttribute("data-i");
+      openItem(si, sid);
+    }
+    downSpot = null;
     inertia();
   }
   stage.addEventListener("pointerup", endDrag);
@@ -254,6 +362,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
   btnPrev.addEventListener("click", function(){ go(idx - 1); });
 
   document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") { closeCard(); elFavPanel.classList.remove("open"); return; }
+    if (cardWrap.classList.contains("open") || elFavPanel.classList.contains("open")) return;
     if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " ") { e.preventDefault(); go(idx + 1); }
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); go(idx - 1); }
   });
@@ -264,6 +374,114 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
   function hideHint(){ if (!hinted) { hinted = true; elHint.classList.remove("on"); } }
   setTimeout(function(){ if (!hinted) elHint.classList.add("on"); }, 900);
   setTimeout(hideHint, 6000);
+
+  /* ---- items, card, favourites ---- */
+  var cardWrap = document.getElementById("cardWrap");
+  var elCrop = document.getElementById("crop");
+  var elCName = document.getElementById("cname");
+  var elCType = document.getElementById("ctype");
+  var elCSpec = document.getElementById("cspec");
+  var elCPrice = document.getElementById("cprice");
+  var btnFav = document.getElementById("cfav");
+  var elFavBtn = document.getElementById("favBtn");
+  var elFavCount = document.getElementById("favCount");
+  var elFavPanel = document.getElementById("favPanel");
+  var elFavList = document.getElementById("favList");
+  var elFavEmpty = document.getElementById("favEmpty");
+  var FAV_KEY = "tour-favs-v1";
+  var favs = [];
+  try { var rawFav = localStorage.getItem(FAV_KEY); if (rawFav) favs = JSON.parse(rawFav) || []; } catch(e){ favs = []; }
+  if (!Array.isArray(favs)) favs = [];
+  var openKey = null, activeSpot = null;
+
+  function findItem(si, id){
+    var a = ITEMS[SCENES[si].id] || [];
+    for (var k = 0; k < a.length; k++) if (a[k].id === id) return a[k];
+    return null;
+  }
+  function keyOf(si, id){ return SCENES[si].id + ":" + id; }
+
+  function setCrop(el, si, it){
+    var c = it.c;
+    el.style.backgroundImage = "url(img/s" + SCENES[si].id + ".webp)";
+    el.style.backgroundSize = (10000 / c[2]) + "% " + (10000 / c[3]) + "%";
+    el.style.backgroundPosition = (c[0] / (100 - c[2]) * 100) + "% " + (c[1] / (100 - c[3]) * 100) + "%";
+    el.style.aspectRatio = (c[2] * 3 / c[3]).toFixed(3);
+  }
+
+  function markSpot(si, id){
+    if (activeSpot) activeSpot.classList.remove("active");
+    activeSpot = null;
+    if (id == null || si < 0) return;
+    var sp = layers[si].querySelectorAll(".spot");
+    for (var k = 0; k < sp.length; k++) {
+      if (sp[k].getAttribute("data-id") === id) { sp[k].classList.add("active"); activeSpot = sp[k]; }
+    }
+  }
+
+  function openItem(si, id){
+    var it = findItem(si, id); if (!it) return;
+    openKey = keyOf(si, id);
+    elCName.textContent = it.n;
+    elCType.textContent = it.t;
+    elCSpec.textContent = it.s;
+    setCrop(elCrop, si, it);
+    if (SHOW_PRICE && it.p) { elCPrice.hidden = false; elCPrice.textContent = "السعر التقديري: " + it.p; }
+    else { elCPrice.hidden = true; elCPrice.textContent = ""; }
+    syncFav();
+    cardWrap.classList.add("open");
+    cardWrap.setAttribute("aria-hidden", "false");
+    markSpot(si, id);
+  }
+  function closeCard(){
+    cardWrap.classList.remove("open");
+    cardWrap.setAttribute("aria-hidden", "true");
+    openKey = null;
+    markSpot(-1, null);
+  }
+  function isFav(k){ return favs.indexOf(k) >= 0; }
+  function syncFav(){
+    if (!openKey) return;
+    var on = isFav(openKey);
+    btnFav.classList.toggle("on", on);
+    btnFav.textContent = on ? "♥ في المفضلة" : "♡ حفظ في المفضلة";
+  }
+  function saveFavs(){ try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch(e){} }
+  function toggleFav(k){
+    var i = favs.indexOf(k);
+    if (i >= 0) favs.splice(i, 1); else favs.push(k);
+    saveFavs(); syncFav(); renderFavs();
+  }
+  function renderFavs(){
+    elFavCount.textContent = favs.length ? String(favs.length) : "";
+    elFavBtn.classList.toggle("has", favs.length > 0);
+    elFavList.innerHTML = "";
+    elFavEmpty.hidden = favs.length > 0;
+    favs.forEach(function(k){
+      var parts = k.split(":"), si = -1, j;
+      for (j = 0; j < SCENES.length; j++) if (SCENES[j].id === parts[0]) si = j;
+      if (si < 0) return;
+      var it = findItem(si, parts[1]); if (!it) return;
+      var row = document.createElement("div"); row.className = "favrow";
+      var th = document.createElement("div"); th.className = "favthumb"; setCrop(th, si, it);
+      var tx = document.createElement("div"); tx.className = "favtext";
+      var b = document.createElement("b"); b.textContent = it.n;
+      var s2 = document.createElement("span"); s2.textContent = SCENES[si].name;
+      tx.appendChild(b); tx.appendChild(s2);
+      var rm = document.createElement("button"); rm.className = "favrm"; rm.textContent = "×"; rm.setAttribute("aria-label", "إزالة من المفضلة");
+      rm.addEventListener("click", function(ev){ ev.stopPropagation(); toggleFav(k); });
+      row.appendChild(th); row.appendChild(tx); row.appendChild(rm);
+      row.addEventListener("click", function(){ elFavPanel.classList.remove("open"); go(si); openItem(si, it.id); });
+      elFavList.appendChild(row);
+    });
+  }
+
+  btnFav.addEventListener("click", function(){ if (openKey) toggleFav(openKey); });
+  document.getElementById("cclose").addEventListener("click", closeCard);
+  document.getElementById("backdrop").addEventListener("click", closeCard);
+  document.getElementById("favClose").addEventListener("click", function(){ elFavPanel.classList.remove("open"); });
+  elFavBtn.addEventListener("click", function(){ renderFavs(); elFavPanel.classList.add("open"); });
+  renderFavs();
 
   /* ---- boot: scene 1 at 1200 wide first, then full size ---- */
   metrics();
