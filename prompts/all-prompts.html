@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f4f0">
+<title>الفهرس الشامل — مكتبة برومبتات أحمد عاشور</title>
+<meta name="description" content="جدول شامل لكل البرومبتات، بفلتر وبحث وتصدير ملف نصي منسّق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Rubik:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f4f0; --surface:#ffffff; --ink:#11151a; --muted:#5d6672; --line:#e4e1da;
+  --brand:#d9480f; --brand-soft:#fdeee7; --teal:#0f766e; --teal-soft:#e6f3f1;
+  --radius:16px; --shadow:0 1px 2px rgba(17,21,26,.04), 0 8px 24px rgba(17,21,26,.06);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Rubik","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:"Alexandria","Rubik","Segoe UI",Tahoma,sans-serif;line-height:1.3;margin:0;font-weight:700}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding-inline:16px}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(245,244,240,.9);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--ink);color:#fff;font-family:"Alexandria",sans-serif;font-size:13px;font-weight:700;flex:none}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-txt strong{font-family:"Alexandria",sans-serif;font-size:15px;font-weight:600;white-space:nowrap}
+.brand-txt small{color:var(--muted);font-size:11px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:4px;font-size:13px}
+.nav a{padding:7px 10px;border-radius:999px;color:var(--muted);white-space:nowrap}
+.nav a:hover{background:#eceae4;color:var(--ink)}
+.nav a.on{background:var(--ink);color:#fff}
+.nav .hide-sm{display:none}
+@media(min-width:700px){.nav .hide-sm{display:inline-flex}}
+
+/* page head */
+.phead{padding:26px 0 6px}
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--brand)}
+.phead h1{font-size:clamp(24px,5vw,40px);letter-spacing:-.3px}
+.phead p{color:var(--muted);font-size:14.5px;max-width:70ch;margin-top:8px}
+.pstats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12.5px;color:var(--muted)}
+.stat b{color:var(--ink);font-weight:600;font-size:14px}
+
+/* toolbar */
+.toolbar{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.tb-row{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:620px){.tb-row{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.tb-row{grid-template-columns:2fr 1fr 1fr 1fr 1fr}}
+.searchbox{position:relative;min-width:0}
+.searchbox input{width:100%;padding:12px 42px 12px 12px;border-radius:11px;border:1px solid var(--line);background:#fbfaf7;font:inherit;font-size:14px;outline:none}
+.searchbox input:focus{border-color:#c9c3b8;background:#fff;box-shadow:0 0 0 3px rgba(217,72,15,.08)}
+.searchbox .sicon{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:#9aa2ad}
+select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#fbfaf7;font-size:13.5px;outline:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235d6672' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:left 12px center;padding-inline-start:34px}
+select:focus{border-color:#c9c3b8;background-color:#fff}
+.tb-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #f0eee8}
+.tb-count{font-size:13px;color:var(--muted)}
+.tb-count b{color:var(--ink)}
+.tb-actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border-radius:11px;font-size:13.5px;font-weight:500;border:1px solid transparent;transition:.15s;white-space:nowrap}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:#b93c0b}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#000}
+.btn.ghost{background:#fff;border-color:var(--line);color:#414855}
+.btn.ghost:hover{border-color:#c9c3b8;background:#faf9f6}
+.btn.sm{padding:6px 9px;font-size:12px;border-radius:8px}
+
+/* table */
+.tablewrap{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{background:#faf9f6;text-align:start;font-weight:600;font-size:12px;color:#6b7280;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:11px 12px;border-bottom:1px solid #f2f0ea;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbfaf7}
+td.num{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:#9aa2ad;white-space:nowrap}
+td.title{min-width:180px}
+td.title a{font-weight:600;font-size:13.5px;color:var(--ink)}
+td.title a:hover{color:var(--brand)}
+td.title .sub{display:block;color:#8b929c;font-size:11.5px;font-weight:400;margin-top:2px;line-height:1.5}
+.cat{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;background:#f0eee8;color:#4a5260;white-space:nowrap}
+.cat.seo{background:#fdeee7;color:#a63a0c}
+.cat.marketing{background:#e8f0fb;color:#1d4f9c}
+.cat.content{background:#efeafb;color:#5a3aa8}
+.cat.design{background:#fdeef4;color:#a83a68}
+.cat.store{background:#e9f4ea;color:#2f6b35}
+.cat.ai-video{background:#e6f3f1;color:#0f6a63}
+.cat.dev{background:#f2efe6;color:#6b5a2a}
+.lang-badge{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.5px;border:1px solid var(--line);border-radius:5px;padding:1px 4px;color:#6b7280;white-space:nowrap}
+td.acts{white-space:nowrap;text-align:end}
+.empty{padding:44px 16px;text-align:center;color:var(--muted)}
+.empty h3{color:var(--ink);font-size:16px;margin-bottom:6px}
+
+@media(max-width:820px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tbody tr{border-bottom:1px solid var(--line);padding:12px 14px}
+  tbody tr:last-child{border-bottom:0}
+  tbody td{border:0;padding:2px 0}
+  td.num{font-size:11px;color:#a6a093}
+  td.cat-cell,td.lang-cell,td.tool-cell,td.level-cell{display:inline-block;width:auto;margin-inline-end:6px}
+  td.acts{margin-top:8px;text-align:start}
+  td.desc-cell{color:var(--muted);font-size:12.5px;margin-top:4px}
+}
+
+/* export card */
+.exportnote{margin-top:16px;background:var(--teal-soft);border:1px solid #cfe6e2;border-radius:16px;padding:14px 16px;font-size:13px;color:#0d5f58}
+.exportnote b{font-weight:600}
+.preview{margin-top:16px;background:#11151a;border-radius:16px;padding:0;overflow:hidden}
+.preview .ptop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08);color:#cfd4db;font-size:12px}
+.preview pre{margin:0;padding:14px;max-height:320px;overflow:auto;color:#e7e9ec;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;direction:rtl;text-align:start}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 30px;color:var(--muted);font-size:12.5px}
+.foot-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.22);opacity:0;transform:translateY(12px);transition:.22s;pointer-events:none;z-index:80}
+.toast.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="مكتبة البرومبتات">
+      <span class="brand-mark">ع.أ</span>
+      <span class="brand-txt"><strong>أحمد عاشور</strong><small>مكتبة البرومبتات</small></span>
+    </a>
+    <nav class="nav" aria-label="روابط">
+      <a class="hide-sm" href="index.html">المكتبة</a>
+      <a class="on" href="all-prompts.html">الفهرس الشامل</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="phead">
+    <div class="crumb"><a href="index.html">المكتبة</a> ← الفهرس الشامل</div>
+    <h1>الفهرس الشامل</h1>
+    <p>كل البرومبتات في جدول واحد. فلتر بالتصنيف أو اللغة أو الأداة، ابحث بكلمة، وصدّر اللي ظاهر في ملف نصي منسّق جاهز للطباعة أو الحفظ.</p>
+    <div class="pstats">
+      <span class="stat"><b id="sTotal">0</b> برومبت</span>
+      <span class="stat"><b id="sCats">0</b> تصنيفات</span>
+      <span class="stat"><b id="sAr">0</b> عربي · <b id="sEn">0</b> إنجليزي</span>
+      <span class="stat"><b id="sFields">0</b> خانة قابلة للتعديل</span>
+    </div>
+  </section>
+
+  <section class="toolbar">
+    <div class="tb-row">
+      <div class="searchbox">
+        <span class="sicon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg></span>
+        <input id="q" type="search" placeholder="ابحث في العنوان أو الوصف أو جوه البرومبت…" aria-label="بحث">
+      </div>
+      <select id="fCat" aria-label="التصنيف"><option value="all">كل التصنيفات</option></select>
+      <select id="fLang" aria-label="اللغة">
+        <option value="all">كل اللغات</option>
+        <option value="ar">عربي</option>
+        <option value="en">إنجليزي</option>
+      </select>
+      <select id="fTool" aria-label="الأداة"><option value="all">كل الأدوات</option></select>
+      <select id="fLevel" aria-label="المستوى"><option value="all">كل المستويات</option></select>
+    </div>
+    <div class="tb-foot">
+      <span class="tb-count">بيظهر <b id="cShow">0</b> من <b id="cTotal">0</b> برومبت</span>
+      <div class="tb-actions">
+        <button class="btn ghost" id="reset" type="button">إلغاء الفلاتر</button>
+        <button class="btn ghost" id="copyAll" type="button">انسخ الظاهر</button>
+        <button class="btn primary" id="export" type="button">تصدير TXT</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="exportnote" id="exportNote">
+    <b>التصدير بياخد اللي ظاهر في الجدول بس</b> — يعني لو فلترت على «السيو» هينزل ملف فيه برومبتات السيو بس، مقسّم بأقسام، وكل برومبت بعنوانه ووسومه ونصه كامل.
+  </div>
+
+  <section class="tablewrap">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th style="width:44px">#</th>
+          <th>العنوان</th>
+          <th>التصنيف</th>
+          <th>اللغة</th>
+          <th>الأداة</th>
+          <th>المستوى</th>
+          <th style="text-align:end">إجراء</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden><h3>مفيش نتايج</h3><p>جرّب كلمة تانية أو شيل الفلاتر.</p></div>
+  </section>
+
+  <section class="preview">
+    <div class="ptop"><span>معاينة ملف التصدير (أول ٤٠ سطر)</span><button class="btn sm ghost" id="dlAgain" style="background:rgba(255,255,255,.08);border:0;color:#e7e9ec">نزّل الملف</button></div>
+    <pre id="prev"></pre>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>مكتبة البرومبتات — أحمد عاشور</span>
+    <span><a href="https://wa.me/201026638047" target="_blank" rel="noopener" style="color:var(--brand)">واتساب +20 102 663 8047</a> · <a href="mailto:ahmedashour406@gmail.com">ahmedashour406@gmail.com</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var D = window.LIBRARY, P = D.prompts, CATS = D.categories;
+  var toastEl = document.getElementById('toast'), toastTimer;
+  var state = { q:'', cat:'all', lang:'all', tool:'all', level:'all' };
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function norm(s){ return String(s||'').replace(/[\u064B-\u0652\u0670]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ـ]/g,'').replace(/\s+/g,' ').trim().toLowerCase(); }
+  function catName(id){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i].name; return id; }
+  function toast(m){ toastEl.textContent=m; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200); }
+
+  // populate selects
+  var catSel = document.getElementById('fCat'), toolSel = document.getElementById('fTool'), lvlSel = document.getElementById('fLevel');
+  CATS.forEach(function(c){ var o=document.createElement('option'); o.value=c.id; o.textContent=c.name; catSel.appendChild(o); });
+  var tools = [], levels = [];
+  P.forEach(function(p){ if(tools.indexOf(p.tool)<0) tools.push(p.tool); if(levels.indexOf(p.level)<0) levels.push(p.level); });
+  tools.sort().forEach(function(t){ var o=document.createElement('option'); o.value=t; o.textContent=t; toolSel.appendChild(o); });
+  levels.forEach(function(l){ var o=document.createElement('option'); o.value=l; o.textContent=l; lvlSel.appendChild(o); });
+
+  document.getElementById('sTotal').textContent = P.length;
+  document.getElementById('sCats').textContent = CATS.length;
+  document.getElementById('sAr').textContent = P.filter(function(p){return p.lang==='ar';}).length;
+  document.getElementById('sEn').textContent = P.filter(function(p){return p.lang==='en';}).length;
+  document.getElementById('sFields').textContent = P.reduce(function(a,p){ return a+(p.fields||[]).length; },0);
+  document.getElementById('cTotal').textContent = P.length;
+
+  function filtered(){
+    var q = norm(state.q);
+    return P.filter(function(p){
+      if(state.cat!=='all' && p.cat!==state.cat) return false;
+      if(state.lang!=='all' && p.lang!==state.lang) return false;
+      if(state.tool!=='all' && p.tool!==state.tool) return false;
+      if(state.level!=='all' && p.level!==state.level) return false;
+      if(!q) return true;
+      var hay = norm([p.title,p.desc,p.longDesc,(p.tags||[]).join(' '),p.body,p.template].join(' '));
+      return q.split(' ').every(function(w){ return hay.indexOf(w)>-1; });
+    });
+  }
+
+  function render(){
+    var list = filtered();
+    document.getElementById('cShow').textContent = list.length;
+    var rows = document.getElementById('rows');
+    if(!list.length){
+      rows.innerHTML=''; document.getElementById('empty').hidden=false;
+    } else {
+      document.getElementById('empty').hidden=true;
+      rows.innerHTML = list.map(function(p){
+        return '<tr>'+
+          '<td class="num">'+p.num+'</td>'+
+          '<td class="title"><a href="index.html#/p/'+p.slug+'">'+esc(p.title)+'</a>'+
+            '<span class="sub">'+esc(p.desc)+'</span></td>'+
+          '<td class="cat-cell"><span class="cat '+p.cat+'">'+esc(catName(p.cat))+'</span></td>'+
+          '<td class="lang-cell"><span class="lang-badge">'+(p.lang==='en'?'EN':'AR')+'</span></td>'+
+          '<td class="tool-cell" style="font-size:12.5px;color:#5d6672">'+esc(p.tool)+'</td>'+
+          '<td class="level-cell" style="font-size:12.5px;color:#5d6672">'+esc(p.level)+'</td>'+
+          '<td class="acts"><button class="btn ghost sm" data-copy="'+p.slug+'">نسخ</button> '+
+            '<a class="btn dark sm" href="index.html#/p/'+p.slug+'">افتح</a></td>'+
+        '</tr>';
+      }).join('');
+    }
+    document.getElementById('prev').textContent = buildText(list).split('\n').slice(0,40).join('\n');
+  }
+
+  function today(){
+    try{ return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(new Date()); }
+    catch(e){ return new Date().toISOString().slice(0,10); }
+  }
+  var LANG = {ar:'عربي', en:'إنجليزي'};
+  function buildText(list){
+    var bar = '==================================================';
+    var sub = '--------------------------------------------------';
+    var out = [];
+    out.push('مكتبة البرومبتات — أحمد عاشور');
+    out.push(D.meta.role);
+    out.push('تاريخ التصدير: ' + today());
+    out.push('عدد البرومبتات: ' + list.length + ' من ' + P.length);
+    var f = [];
+    if(state.cat!=='all') f.push('التصنيف: '+catName(state.cat));
+    if(state.lang!=='all') f.push('اللغة: '+LANG[state.lang]);
+    if(state.tool!=='all') f.push('الأداة: '+state.tool);
+    if(state.level!=='all') f.push('المستوى: '+state.level);
+    if(state.q) f.push('بحث: '+state.q);
+    out.push('الفلاتر: ' + (f.length?f.join(' · '):'كل البرومبتات'));
+    out.push(bar);
+    out.push('');
+    var groups = {};
+    list.forEach(function(p){ (groups[p.cat] = groups[p.cat] || []).push(p); });
+    CATS.forEach(function(c){
+      var g = groups[c.id];
+      if(!g || !g.length) return;
+      out.push('■ ' + c.name + '  (' + g.length + ' برومبت)');
+      out.push(sub);
+      out.push('');
+      g.forEach(function(p){
+        out.push('[' + p.num + '] ' + p.title);
+        out.push('المستوى: ' + p.level + ' | الوقت: ' + p.time + ' | اللغة: ' + LANG[p.lang] + ' | الأداة: ' + p.tool);
+        if(p.tags && p.tags.length) out.push('الوسوم: ' + p.tags.join('، '));
+        out.push('الوصف: ' + p.desc);
+        out.push('');
+        out.push('البرومبت:');
+        out.push(sub);
+        out.push(p.template);
+        out.push(sub);
+        if(p.extras && p.extras.length){
+          p.extras.forEach(function(g2){
+            out.push('تفاصيل إضافية — ' + g2.title + ':');
+            g2.items.forEach(function(it){ out.push('- ' + it.name + ': ' + it.description); });
+            out.push('');
+          });
+        }
+        out.push(bar);
+        out.push('');
+      });
+    });
+    out.push('نهاية الملف — ' + list.length + ' برومبت.');
+    return out.join('\n');
+  }
+
+  function copyText(t){
+    return new Promise(function(res){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){res(true);}, function(){res(fb(t));});
+      } else res(fb(t));
+    });
+    function fb(txt){
+      try{ var ta=document.createElement('textarea'); ta.value=txt; ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,ta.value.length);
+        var ok=document.execCommand('copy'); document.body.removeChild(ta); return ok; }catch(e){ return false; }
+    }
+  }
+  function download(name, text){
+    var blob = new Blob(['\ufeff'+text], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  }
+  function exportName(){
+    var parts = ['prompts'];
+    if(state.cat!=='all') parts.push(state.cat);
+    if(state.lang!=='all') parts.push(state.lang);
+    if(state.q) parts.push('search');
+    return parts.join('-') + '-' + new Date().toISOString().slice(0,10) + '.txt';
+  }
+
+  document.getElementById('q').addEventListener('input', function(){ state.q=this.value; render(); });
+  catSel.addEventListener('change', function(){ state.cat=this.value; render(); });
+  document.getElementById('fLang').addEventListener('change', function(){ state.lang=this.value; render(); });
+  toolSel.addEventListener('change', function(){ state.tool=this.value; render(); });
+  lvlSel.addEventListener('change', function(){ state.level=this.value; render(); });
+  document.getElementById('reset').addEventListener('click', function(){
+    state={q:'',cat:'all',lang:'all',tool:'all',level:'all'};
+    document.getElementById('q').value=''; catSel.value='all'; document.getElementById('fLang').value='all'; toolSel.value='all'; lvlSel.value='all';
+    render(); toast('الفلاتر اتشالت');
+  });
+  document.getElementById('export').addEventListener('click', function(){
+    var list = filtered();
+    if(!list.length){ toast('مفيش حاجة تتصدّر'); return; }
+    download(exportName(), buildText(list));
+    toast('نزل ملف فيه ' + list.length + ' برومبت');
+  });
+  document.getElementById('dlAgain').addEventListener('click', function(){
+    var list = filtered();
+    if(!list.length){ toast('مفيش حاجة تتصدّر'); return; }
+    download(exportName(), buildText(list));
+  });
+  document.getElementById('copyAll').addEventListener('click', function(){
+    var list = filtered();
+    if(!list.length){ toast('مفيش حاجة تنسخ'); return; }
+    copyText(buildText(list)).then(function(ok){ toast(ok?'اتنسخ '+list.length+' برومبت':'النسخ مش متاح، استخدم تصدير TXT'); });
+  });
+  document.getElementById('rows').addEventListener('click', function(e){
+    var b = e.target.closest('[data-copy]'); if(!b) return;
+    var slug = b.getAttribute('data-copy');
+    var p = P.filter(function(x){return x.slug===slug;})[0]; if(!p) return;
+    copyText(p.template).then(function(ok){ toast(ok?'اتنسخ — عدّل اللي بين [ ]':'النسخ مش متاح'); });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
