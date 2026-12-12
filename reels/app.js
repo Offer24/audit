@@ -872,6 +872,11 @@
     if (!player || !player.playVideo) return;
     if (state.activeIdx !== i || state.paused) return;
     if (audioOn) { try { player.unMute(); player.setVolume(100); } catch {} } else { try { player.mute(); } catch {} }
+    // لو المشغّل كان مسخّن في الخلفية ووصل لنص الفيديو، نرجّعه للبداية قبل ما نكمّل
+    try {
+      const ct = player.getCurrentTime ? player.getCurrentTime() : 0;
+      if (ct > 0.3 && player.seekTo) player.seekTo(0);
+    } catch (e) {}
     try { player.playVideo(); } catch {}
     state.playing = true;
     syncPlayUI();
