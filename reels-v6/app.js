@@ -104,6 +104,7 @@
   let failApi = Math.max(0, parseInt(qs.get('failapi') || '0', 10) || 0);   // فحص فقط: عدد مرات فشل الـAPI المصطنع
   const FAIL_PLAIN = qs.get('failplain') === '1';
   const NO_WARM = qs.get('warm') === '0';        // فحص: قارن من غير pre-warm
+  const CUE_NEXT = qs.get('cue') !== '0';        // فحص: ?cue=0 يقارن قبل/بعد
   if (FAIL_PLAIN) failApi = 99;                            // فحص فقط: تعطيل الإطار المباشر كمان
 
   function injectApi() {
@@ -552,7 +553,7 @@
     const items = state.ctx && state.ctx.items;
     if (!items) return;
     const slides = $$('.slide', $('#feed'));
-    for (let k = 1; k <= 2; k++) {
+    for (let k = 1; k <= 1; k++) {
       const j = i + k, it = items[j], sl = slides[j];
       if (!it || !sl) break;
       const src = SOURCES[it.source];
@@ -563,6 +564,7 @@
         ytPlayers.set(j, p);
         layout(sl);
         try { p.mute(); } catch (e) {}
+        if (CUE_NEXT) { try { p.cueVideoById(it.id); } catch (e) {} }   // تحميل مسبق حقيقي، واقف مش شغال
       }).catch(() => {});
     }
   }
@@ -581,6 +583,7 @@
     layout(slide);
     mount(slide, it, i);
     warmAhead(i);
+    setTimeout(() => { if (!slide.classList.contains('is-ready')) slide.classList.add('is-waiting'); }, 300);
     const next = state.ctx.items[i + 1];
     if (next) { const im = new Image(); im.src = thumbOf(next); }
     if (!it.title && it.source === 'youtube') enrich(it, slide);
@@ -641,6 +644,10 @@
       veil.innerHTML = '<span class="bufspin"></span>';
       const stg = $('.stage', slide) || slide;
       stg.appendChild(veil);
+      const sp = document.createElement('div');
+      sp.className = 'waitspin';
+      sp.setAttribute('aria-hidden', 'true');
+      stg.appendChild(sp);
       const pv = $('.poster', slide);
       let bg = '';
       if (pv) bg = pv.currentSrc || pv.getAttribute('src') || '';
@@ -696,7 +703,7 @@
 
   function showRetry(slide, it, i) {
     // الغلاف لازم يرجع تحت الرسالة، وإلا الزائر يشوف شاشة سودة
-    slide.classList.remove('is-playing', 'is-ready', 'is-buffering');
+    slide.classList.remove('is-playing', 'is-ready', 'is-buffering', 'is-waiting');
     const old = $('.slide-retry', slide);
     if (old) old.remove();
     const watch = (SOURCES[it.source] && SOURCES[it.source].watch) ? SOURCES[it.source].watch(it.id) : it.url;
@@ -741,7 +748,7 @@
     layout(slide);
     const hold = holdMs || (it.source === 'youtube' ? 1100 : 500);
     let readyOnce = false, loaded = false;
-    const markReady = () => { if (readyOnce) return; readyOnce = true; slide.classList.add('is-ready'); };
+    const markReady = () => { if (readyOnce) return; readyOnce = true; slide.classList.add('is-ready'); slide.classList.remove('is-waiting'); };
     ifr.addEventListener('load', () => { loaded = true; setTimeout(markReady, hold); });
     setTimeout(() => {
       slide.classList.add('is-playing');
@@ -847,7 +854,7 @@
       let t = 0, st = -1;
       try { t = player.getCurrentTime(); } catch (e) {}
       try { st = player.getPlayerState(); } catch (e) {}
-      if (st === 1 && t >= REVEAL_AT) { slide.classList.add('is-ready'); return; }
+      if (st === 1 && t >= REVEAL_AT) { slide.classList.add('is-ready'); slide.classList.remove('is-waiting'); return; }
       if (n++ < 200) setTimeout(tick, 100);
     };
     tick();
