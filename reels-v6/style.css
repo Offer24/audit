@@ -472,10 +472,11 @@ a{color:inherit;text-decoration:none}
 @keyframes viewIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
 
 /* زر التشغيل/الإيقاف */
+#btn-play{color:var(--accent)}
+#btn-play svg{width:22px;height:22px;display:block}
 #btn-play .i-play{display:none}
 #btn-play.paused .i-play{display:block}
 #btn-play.paused .i-pause{display:none}
-#btn-play{color:var(--accent)}
 
 /* رمز التشغيل لما الفيديو يوقف (بيغطي حالة الإيقاف بتاعة المشغّل) */
 .pause-glyph{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);width:74px;height:74px;
