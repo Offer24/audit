@@ -21,7 +21,11 @@
       .replace(/[ً-ْٰـ]/g,'')
       .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
       .replace(/[^0-9a-zء-ي]+/g,' ').trim(); }
+  var PRE=[['تي في','tv'],['تلفزيون','tv'],['تليفزيون','tv'],['لاب توب','laptop'],['ماك بوك','macbook'],
+           ['اكس بوكس','xbox'],['بلاي ستيشن','playstation'],['هيد فون','headphones'],['اير بودز','airpods'],
+           ['ساوند بار','soundbar'],['باور بانك','power bank'],['مكنسة كهربائية','vacuum']];
   function expand(term){
+    PRE.forEach(function(p){ term=term.replace(new RegExp(p[0],'g'),p[1]); });
     var toks=norm(term).split(' ').filter(function(t){return t.length>=2;}), out=[];
     toks.forEach(function(t){
       var g=SYN[t];
