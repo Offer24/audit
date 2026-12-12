@@ -77,9 +77,10 @@
     if(empty && shown===0 && toks.length){ fillStores(term); }
     if(near){
       near.innerHTML='';
-      var lead=toks[0]||'', good=close.filter(function(x){
+      var lead=toks[0]||'', latin=/^[a-z0-9]/.test(lead), good=close.filter(function(x){
         var c=x[0];
-        return x[1]>=2 || (c.dataset.nn||'').indexOf(lead)>-1 || (c.dataset.na||'').indexOf(lead)>-1 || (c.dataset.nb||'').indexOf(lead)>-1;
+        var leadHit=(c.dataset.nn||'').indexOf(lead)>-1 || (c.dataset.na||'').indexOf(lead)>-1 || (c.dataset.nb||'').indexOf(lead)>-1;
+        return leadHit || (!latin && x[1]>=2);
       });
       good.slice(0,4).forEach(function(x){ near.appendChild(x[0].cloneNode(true)); });
       var lbl=document.getElementById('nearlbl');
