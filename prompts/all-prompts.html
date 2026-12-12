@@ -117,6 +117,35 @@ td.acts{white-space:nowrap;text-align:end}
 /* export card */
 .exportnote{margin-top:16px;background:var(--teal-soft);border:1px solid #cfe6e2;border-radius:16px;padding:14px 16px;font-size:13px;color:#0d5f58}
 .exportnote b{font-weight:600}
+/* mobile compact filter bar + sheet */
+.mobar{display:none}
+.stitle{display:none}
+.sbackdrop{position:fixed;inset:0;background:rgba(17,21,26,.45);z-index:74;opacity:0;pointer-events:none;transition:.2s}
+.sbackdrop.open{opacity:1;pointer-events:auto}
+@media(max-width:576px){
+  .phead{padding:18px 0 2px}
+  .phead h1{font-size:clamp(24px,7vw,32px)}
+  .phead p{display:none}
+  .pstats{margin-top:10px;gap:6px}
+  .stat{padding:6px 10px;font-size:11.5px}
+  .toolbar{margin-top:10px;padding:0;background:transparent;border:0;box-shadow:none}
+  .tb-foot{display:none}
+  @media(min-width:577px){.sheet-actions{display:none}}
+.sheet-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px solid #f0eee8}
+  .sheet-actions .tb-count{flex:1 1 100%;font-size:12.5px;color:var(--muted)}
+  .sheet-actions .btn{flex:1 1 auto}
+  .mobar{height:48px}
+  .tb-row{position:fixed;left:0;right:0;bottom:0;z-index:75;display:grid;gap:10px;grid-template-columns:1fr;background:var(--surface);border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:75vh;overflow:auto;transform:translateY(110%);visibility:hidden;transition:transform .26s ease, visibility 0s linear .26s;box-shadow:0 -10px 34px rgba(17,21,26,.22);border-top:1px solid var(--line)}
+  .tb-row.open{transform:none;visibility:visible;transition:transform .26s ease}
+  .stitle{display:block;font-family:"Alexandria",sans-serif;font-size:15px;font-weight:600;margin-bottom:2px}
+  .mobar{display:flex;align-items:center;gap:8px;height:48px}
+  .mobar .cur{flex:1 1 auto;min-width:0;display:flex;align-items:center;height:38px;padding:0 12px;background:#fbfaf7;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .mobar .btn{height:38px;flex:none}
+  .tb-foot{margin-top:10px;padding-top:10px}
+  .exportnote{display:none}
+  .preview{display:none}
+}
+
 .preview{margin-top:16px;background:#11151a;border-radius:16px;padding:0;overflow:hidden}
 .preview .ptop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08);color:#cfd4db;font-size:12px}
 .preview pre{margin:0;padding:14px;max-height:320px;overflow:auto;color:#e7e9ec;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;direction:rtl;text-align:start}
@@ -155,7 +184,13 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 30px;colo
   </section>
 
   <section class="toolbar">
-    <div class="tb-row">
+    <div class="mobar">
+      <span class="cur" id="curFilters">كل البرومبتات</span>
+      <button class="btn ghost" id="openFilters" type="button">الفلاتر</button>
+      <button class="btn ghost" id="clearTop" type="button">مسح</button>
+    </div>
+    <div class="tb-row" id="tbRow">
+      <span class="stitle">الفلاتر</span>
       <div class="searchbox">
         <span class="sicon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg></span>
         <input id="q" type="search" placeholder="ابحث في العنوان أو الوصف أو جوه البرومبت…" aria-label="بحث">
@@ -168,6 +203,11 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 30px;colo
       </select>
       <select id="fTool" aria-label="الأداة"><option value="all">كل الأدوات</option></select>
       <select id="fLevel" aria-label="المستوى"><option value="all">كل المستويات</option></select>
+      <div class="sheet-actions">
+        <span class="tb-count">بيظهر <b id="cShow2">0</b> من <b>260</b> برومبت</span>
+        <button class="btn ghost" id="reset2" type="button">إلغاء الفلاتر</button>
+        <button class="btn primary" id="export2" type="button">تصدير TXT</button>
+      </div>
     </div>
     <div class="tb-foot">
       <span class="tb-count">بيظهر <b id="cShow">0</b> من <b id="cTotal">0</b> برومبت</span>
@@ -206,6 +246,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 30px;colo
     <pre id="prev"></pre>
   </section>
 </main>
+<div class="sbackdrop" id="sbackdrop"></div>
 
 <footer>
   <div class="wrap foot-in">
@@ -259,6 +300,8 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 30px;colo
   function render(){
     var list = filtered();
     document.getElementById('cShow').textContent = list.length;
+    var cs2=document.getElementById('cShow2'); if(cs2) cs2.textContent = list.length;
+    summary();
     var rows = document.getElementById('rows');
     if(!list.length){
       rows.innerHTML=''; document.getElementById('empty').hidden=false;
@@ -362,11 +405,39 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 30px;colo
     return parts.join('-') + '-' + new Date().toISOString().slice(0,10) + '.txt';
   }
 
+  function closeSheet(){
+    var r=document.getElementById('tbRow'); if(r) r.classList.remove('open');
+    var b=document.getElementById('sbackdrop'); if(b) b.classList.remove('open');
+  }
+  function summary(){
+    var parts=[];
+    if(state.cat!=='all') parts.push(catName(state.cat));
+    if(state.lang!=='all') parts.push(LANG[state.lang]);
+    if(state.tool!=='all') parts.push(state.tool);
+    if(state.level!=='all') parts.push(state.level);
+    if(state.q) parts.push('«'+state.q+'»');
+    var el=document.getElementById('curFilters');
+    if(el) el.textContent = parts.length ? parts.join(' · ') : 'كل البرومبتات';
+  }
+  document.getElementById('openFilters').addEventListener('click', function(){
+    document.getElementById('tbRow').classList.add('open');
+    document.getElementById('sbackdrop').classList.add('open');
+  });
+  document.getElementById('sbackdrop').addEventListener('click', closeSheet);
+  document.getElementById('clearTop').addEventListener('click', function(){
+    document.getElementById('reset').click(); closeSheet();
+  });
   document.getElementById('q').addEventListener('input', function(){ state.q=this.value; render(); });
-  catSel.addEventListener('change', function(){ state.cat=this.value; render(); });
-  document.getElementById('fLang').addEventListener('change', function(){ state.lang=this.value; render(); });
-  toolSel.addEventListener('change', function(){ state.tool=this.value; render(); });
-  lvlSel.addEventListener('change', function(){ state.level=this.value; render(); });
+  catSel.addEventListener('change', function(){ state.cat=this.value; render(); closeSheet(); });
+  document.getElementById('fLang').addEventListener('change', function(){ state.lang=this.value; render(); closeSheet(); });
+  toolSel.addEventListener('change', function(){ state.tool=this.value; render(); closeSheet(); });
+  lvlSel.addEventListener('change', function(){ state.level=this.value; render(); closeSheet(); });
+  document.getElementById('reset2').addEventListener('click', function(){
+    document.getElementById('reset').click(); closeSheet();
+  });
+  document.getElementById('export2').addEventListener('click', function(){
+    document.getElementById('export').click();
+  });
   document.getElementById('reset').addEventListener('click', function(){
     state={q:'',cat:'all',lang:'all',tool:'all',level:'all'};
     document.getElementById('q').value=''; catSel.value='all'; document.getElementById('fLang').value='all'; toolSel.value='all'; lvlSel.value='all';
