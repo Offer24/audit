@@ -51,6 +51,19 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .pg button{padding:6px 10px}
 .hint{font-size:12px;color:var(--ink2)}
 .cards{display:none}
+#mbar{display:none;position:sticky;top:0;z-index:50;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px;margin-bottom:10px;align-items:center;gap:8px;height:48px}
+#mbar .chip2{flex:1;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mbar button{padding:6px 10px;font-size:13px}
+#ovl{display:none;position:fixed;inset:0;background:rgba(6,20,26,.45);z-index:55}
+#ovl.on{display:block}
+@media(max-width:767px){
+ .kpi{min-height:64px;padding:8px 10px}
+ .kpi b{font-size:19px}
+ .kpi span{font-size:11px}
+ #mbar{display:flex}
+ .filterpanel{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:78vh;overflow:auto;margin:0;border-radius:18px 18px 0 0;transform:translateY(112%);transition:transform .25s ease;box-shadow:0 -10px 40px rgba(6,20,26,.3)}
+ .filterpanel.open{transform:translateY(0)}
+}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
 .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
 .card .num{font-size:12px;color:var(--ink2)}
@@ -79,7 +92,9 @@ table{table-layout:auto;min-width:860px}}
 </header>
 <div class="wrap">
   <div class="kpis" id="kpis"></div>
-  <div class="panel">
+  <div id="mbar"><span class="chip2" id="chip">كل الحالات</span><button id="fbtn">الفلاتر</button><button id="fclr">مسح</button></div>
+  <div id="ovl"></div>
+  <div class="panel filterpanel">
     <div class="row" style="margin-bottom:8px">
       <input type="text" id="q" placeholder="ابحث بالدومين أو الاسم أو التليفون أو الإيميل...">
       <select id="fst"><option value="">كل الحالات</option><option value="0">لم يتم التواصل</option><option value="talk">اتكلم</option><option value="rep">رد</option><option value="no">رفض</option><option value="cli">عميل</option></select>
@@ -153,6 +168,19 @@ function kpis(rows){
   const items=[[fmt(t),'إجمالي الليدز',''],[fmt(c.non),'لم يتم التواصل',''],[fmt(c.talk),'اتكلم','blu'],[fmt(c.rep),'رد','grn'],[fmt(c.no),'رفض','red'],[fmt(c.cli),'عميل','pur'],[reply()+'%','معدل الرد من اللي اتكلم',''],[conv()+'%','معدل التحويل لعميل','']];
   el('kpis').innerHTML=items.map(i=>'<div class="kpi '+i[2]+'"><b>'+i[0]+'</b><span>'+i[1]+'</span></div>').join('');
 }
+function sumFilters(){
+  const parts=[];
+  const st=el('fst'),cc=el('fcc'),ni=el('fni'),ph=el('fph'),em=el('fem'),q=el('q').value.trim(),d1=el('fd1').value.trim(),d2=el('fd2').value.trim();
+  if(q)parts.push('بحث: '+q);
+  if(st.value)parts.push(st.options[st.selectedIndex].textContent);
+  if(cc.value)parts.push(cc.value);
+  if(ni.value)parts.push(ni.value);
+  if(ph.value)parts.push(ph.value==='1'?'فيه تليفون':'بدون تليفون');
+  if(em.value)parts.push(em.value==='1'?'فيه إيميل':'بدون إيميل');
+  if(d1)parts.push('من '+d1); if(d2)parts.push('إلى '+d2);
+  return parts.length?parts.join(' · '):'كل الليدز — مفيش فلاتر';
+}
+function closeSheet(){document.querySelector('.filterpanel').classList.remove('open');document.getElementById('ovl').classList.remove('on')}
 function render(){
   const rows=filtered();
   kpis(rows);
@@ -191,6 +219,7 @@ function render(){
       +'</div></td></tr>';
   }).join('');
   el('cards').innerHTML=mobile?slice.map(cardHTML).join(''):'';
+  const ch=document.getElementById('chip');if(ch)ch.textContent=sumFilters();
   let ph='';
   const rest=rows.length-view.length;
   if(rest>0){ph+='<button id="more">تحميل المزيد ('+Math.min(STEP,rest)+')</button>';ph+='<button id="allb">عرض الكل ('+fmt(rows.length)+')</button>';}
@@ -225,7 +254,10 @@ el('file').addEventListener('change',ev=>{
   rd.onload=()=>{try{const o=JSON.parse(rd.result);let n=0;for(const k in o){ST[k]=o[k];n++}save();render();alert('تم استرجاع '+n+' حالة')}catch(e){alert('الملف غير صالح')}};
   rd.readAsText(f);
 });
-['q','fst','fcc','fni','fph','fem','fd1','fd2'].forEach(i=>{el(i).addEventListener('input',()=>{shown=STEP;render()});el(i).addEventListener('change',()=>{shown=STEP;render()})});
+['q','fst','fcc','fni','fph','fem','fd1','fd2'].forEach(i=>{el(i).addEventListener('input',()=>{shown=STEP;render()});el(i).addEventListener('change',()=>{shown=STEP;render();if(window.innerWidth<768)closeSheet()})});
+document.getElementById('fbtn').addEventListener('click',e=>{e.stopPropagation();document.querySelector('.filterpanel').classList.add('open');document.getElementById('ovl').classList.add('on')});
+document.getElementById('ovl').addEventListener('click',closeSheet);
+document.getElementById('fclr').addEventListener('click',()=>{['q','fst','fcc','fni','fph','fem','fd1','fd2'].forEach(i=>el(i).value='');shown=STEP;render();closeSheet()});
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>render(),200)});
 render();
 </script>
