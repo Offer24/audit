@@ -65,7 +65,14 @@
         <button class="chip" type="button" data-quick="strong">الأعلى قوة أولًا</button>
       </div>
 
-      <div class="panel filters">
+      <div class="filter-bar" id="filterBar">
+        <button class="fb-btn" type="button" id="openFilters">الفلاتر</button>
+        <div class="fb-summary" id="filterSummary">كل الدول · كل التخصصات</div>
+        <button class="fb-clear" type="button" id="clearFiltersBar">مسح</button>
+      </div>
+      <div class="sheet-backdrop" id="filterBackdrop"></div>
+      <div class="panel filters" id="filterPanel">
+        <div class="sheet-head"><b>الفلاتر</b><button class="icon-btn" type="button" id="closeFilters">إغلاق</button></div>
         <div class="filter-grid">
           <div class="field" style="grid-column:span 1">
             <label for="f-q">بحث</label>
@@ -131,6 +138,7 @@
           <button class="chip" type="button" id="f-gulf" aria-pressed="false">مواقع خليجية فقط</button>
           <button class="btn btn-ghost btn-sm" type="button" id="clearFilters">مسح الكل</button>
         </div>
+        <button class="btn btn-primary btn-block sheet-apply" type="button" id="applyFilters">تطبيق</button>
       </div>
 
       <div class="results-bar">

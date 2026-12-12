@@ -45,7 +45,14 @@
 
   <section class="section" id="tblTop">
     <div class="wrap">
-      <div class="panel filters">
+      <div class="filter-bar" id="filterBar">
+        <button class="fb-btn" type="button" id="openFilters">الفلاتر</button>
+        <div class="fb-summary" id="filterSummary">كل الدول · كل التخصصات</div>
+        <button class="fb-clear" type="button" id="clearFiltersBar">مسح</button>
+      </div>
+      <div class="sheet-backdrop" id="filterBackdrop"></div>
+      <div class="panel filters" id="filterPanel">
+        <div class="sheet-head"><b>الفلاتر</b><button class="icon-btn" type="button" id="closeFilters">إغلاق</button></div>
         <div class="filter-grid">
           <div class="field">
             <label for="q">بحث</label>
@@ -106,6 +113,7 @@
           </span>
           <span class="results-count" id="count" style="margin-inline-start:auto"></span>
         </div>
+        <button class="btn btn-primary btn-block sheet-apply" type="button" id="applyFilters">تطبيق</button>
       </div>
 
       <div class="table-wrap" style="margin-top:12px">

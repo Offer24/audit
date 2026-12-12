@@ -90,6 +90,19 @@
     /* حالة فلاتر */
     el.gulfOnly.setAttribute("aria-pressed", state.gulfOnly ? "true" : "false");
     el.showReq.checked = state.showReq;
+
+    const parts = [];
+    if (state.q) parts.push("بحث: " + state.q);
+    if (state.country) parts.push(state.country);
+    if (state.category) parts.push(state.category);
+    if (state.gulfOnly) parts.push("خليجي فقط");
+    if (state.gccMin) parts.push("خليج " + state.gccMin + "%+");
+    if (state.tMin !== null) parts.push("ترافيك ≥ " + fmt(state.tMin));
+    if (state.tMax !== null) parts.push("ترافيك ≤ " + fmt(state.tMax));
+    if (state.pMin !== null) parts.push("سعر ≥ " + fmt(state.pMin));
+    if (state.pMax !== null) parts.push("سعر ≤ " + fmt(state.pMax));
+    if (state.showReq) parts.push("مع «عند الطلب»");
+    window.APP.filterSummary(parts);
   }
 
   /* ربط الأحداث */
@@ -104,12 +117,13 @@
   el.size.addEventListener("change", () => { state.size = Number(el.size.value); state.page = 1; render(); });
   el.showReq.addEventListener("change", () => { state.showReq = el.showReq.checked; state.page = 1; render(); });
   el.gulfOnly.addEventListener("click", () => { state.gulfOnly = !state.gulfOnly; state.page = 1; render(); });
-  el.clear.addEventListener("click", () => {
+  function clearAll() {
     Object.assign(state, { q: "", country: "", category: "", tMin: null, tMax: null, gccMin: 0, pMin: null, pMax: null, showReq: false, gulfOnly: false, sort: "default", page: 1 });
     el.q.value = ""; el.country.value = ""; el.category.value = ""; el.tMin.value = ""; el.tMax.value = ""; el.gcc.value = "0";
-    el.pMin.value = ""; el.pMax.value = ""; el.sort.value = "default";
+    el.pMin.value = ""; el.pMax.value = ""; el.sort.value = "default"; el.showReq.checked = false;
     render();
-  });
+  }
+  el.clear.addEventListener("click", clearAll);
   el.pager.addEventListener("click", e => {
     const b = e.target.closest("button[data-p]"); if (!b || b.disabled) return;
     state.page = Number(b.dataset.p); render();
@@ -217,6 +231,7 @@
     ].join("\n"), "تم نسخ نموذج عرض المواقع");
   });
 
+  window.APP.initFilterSheet({ onClear: clearAll });
   renderSaved();
   render();
 })();

@@ -98,6 +98,18 @@
     win.forEach(p => { btns.push(p === "…" ? '<button disabled>…</button>' : '<button data-p="' + p + '" aria-current="' + (p === state.page) + '">' + p + "</button>"); });
     btns.push('<button data-p="' + (state.page + 1) + '" ' + (state.page >= pages ? "disabled" : "") + '>‹</button>');
     el.pager.innerHTML = btns.join("");
+    const parts = [];
+    if (state.q) parts.push("بحث: " + state.q);
+    if (state.country) parts.push(state.country);
+    if (state.category) parts.push(state.category);
+    if (state.qMin) parts.push("قوة " + state.qMin + "+");
+    if (state.gccMin) parts.push("خليج " + state.gccMin + "%+");
+    if (state.pMin !== null) parts.push("سعر ≥ " + fmt(state.pMin));
+    if (state.pMax !== null) parts.push("سعر ≤ " + fmt(state.pMax));
+    if (state.tMin !== null) parts.push("ترافيك ≥ " + fmt(state.tMin));
+    if (state.showReq) parts.push("مع «عند الطلب»");
+    window.APP.filterSummary(parts);
+
     buildExport(list);
   }
 
@@ -121,12 +133,13 @@
   [["gccMin", el.gcc], ["qMin", el.qMin]].forEach(([k, n]) => n.addEventListener("change", () => { state[k] = Number(n.value) || 0; state.page = 1; render(); }));
   el.showReq.addEventListener("change", () => { state.showReq = el.showReq.checked; state.page = 1; render(); });
   el.size.addEventListener("change", () => { state.size = Number(el.size.value); state.page = 1; render(); });
-  el.clear.addEventListener("click", () => {
+  function clearAll() {
     Object.assign(state, { q: "", country: "", category: "", pMin: null, pMax: null, tMin: null, gccMin: 0, qMin: 0, showReq: false, sort: "strength_desc", page: 1, size: 100 });
     el.q.value = ""; el.country.value = ""; el.category.value = ""; el.pMin.value = ""; el.pMax.value = ""; el.tMin.value = "";
     el.gcc.value = "0"; el.qMin.value = "0"; el.showReq.checked = false; el.sort.value = "strength_desc"; el.size.value = "100";
     render();
-  });
+  }
+  el.clear.addEventListener("click", clearAll);
   el.pager.addEventListener("click", e => {
     const b = e.target.closest("button[data-p]"); if (!b || b.disabled) return;
     state.page = Number(b.dataset.p); render();
@@ -172,5 +185,6 @@
     pickPage.checked = !!(ids.length && ids.every(id => sel.has(id)));
   });
 
+  window.APP.initFilterSheet({ onClear: clearAll });
   render();
 })();

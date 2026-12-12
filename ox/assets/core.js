@@ -312,9 +312,51 @@ window.CONFIG = {
     document.getElementById("selNoPrice").textContent = noPrice ? "(+" + fmt(noPrice) + " بسعر عند الطلب)" : "";
   }
 
+
+  /* ===== شريط الفلاتر المختصر + الشيت السفلي ===== */
+  function initFilterSheet(opts) {
+    const panel = document.getElementById("filterPanel");
+    const bar = document.getElementById("filterBar");
+    if (!panel || !bar) return;
+    const back = document.getElementById("filterBackdrop");
+    const open = () => {
+      panel.classList.add("open");
+      if (back) back.classList.add("open");
+      document.body.classList.add("sheet-open");
+    };
+    const close = () => {
+      panel.classList.remove("open");
+      if (back) back.classList.remove("open");
+      document.body.classList.remove("sheet-open");
+    };
+    const b = document.getElementById("openFilters");
+    if (b) b.addEventListener("click", open);
+    const c = document.getElementById("closeFilters");
+    if (c) c.addEventListener("click", close);
+    const ap = document.getElementById("applyFilters");
+    if (ap) ap.addEventListener("click", close);
+    if (back) back.addEventListener("click", close);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    panel.addEventListener("change", e => {
+      const t = e.target;
+      if (t && t.matches && t.matches("select, input[type=checkbox], input[type=radio]")) close();
+    });
+    const clr = document.getElementById("clearFiltersBar");
+    if (clr) clr.addEventListener("click", () => { if (opts && opts.onClear) opts.onClear(); close(); });
+    return { open, close };
+  }
+
+  function filterSummary(parts) {
+    const el = document.getElementById("filterSummary");
+    if (!el) return;
+    const clean = parts.filter(Boolean);
+    el.textContent = clean.length ? clean.join(" · ") : "كل المواقع";
+    el.title = el.textContent;
+  }
+
   window.APP = { SITES, META, fmt, pct, pctH, egp, usd, normDomain, isDomainLike, toast, copyText, download,
     saved, sel, orderText, bulkOrderText, openWhatsApp, tierBadge, strengthBar, cardHTML, rowHTML, pickBox,
-    buildTxt, buildCsv, bandOf, renderSelBar, CONFIG };
+    buildTxt, buildCsv, bandOf, renderSelBar, initFilterSheet, filterSummary, CONFIG };
 
   /* ===== أحداث عامة ===== */
   document.addEventListener("click", function (e) {

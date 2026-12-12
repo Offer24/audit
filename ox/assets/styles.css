@@ -349,3 +349,36 @@ body.has-selbar{padding-bottom:160px}
 /* شارة اسم المشروع */
 .brand-ox{background:linear-gradient(140deg,#0d9488,#115e59);color:#fff;font-weight:900;font-size:11px;
   letter-spacing:.5px;border-radius:999px;padding:3px 9px;flex:0 0 auto;direction:ltr}
+
+/* ===== شريط الفلاتر المختصر + الشيت (موبايل) ===== */
+.filter-bar{display:none}
+@media (max-width:640px){
+  .hero{padding:16px 0 14px}
+  .hero h1{font-size:20px}
+  .hero p{font-size:13px}
+  .hero-stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+  .hero-stat{padding:6px 7px}
+  .hero-stat b{font-size:14px}
+  .hero-stat span{font-size:10px;line-height:1.3}
+  .filter-bar{display:flex;align-items:center;gap:8px;height:48px;margin:0 0 8px;background:#fff;
+    border:1px solid var(--line);border-radius:12px;padding:0 8px;box-shadow:var(--shadow)}
+  .fb-btn{flex:0 0 auto;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--brand);
+    background:var(--brand);color:#fff;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer}
+  .fb-summary{flex:1 1 auto;min-width:0;font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fb-clear{flex:0 0 auto;height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line-2);
+    background:#fff;color:var(--ink-2);font-weight:800;font-size:12.5px;font-family:inherit;cursor:pointer}
+  #filterPanel{position:fixed;inset-inline:0;bottom:0;z-index:70;margin:0;border-radius:16px 16px 0 0;
+    max-height:82vh;overflow:auto;transform:translateY(105%);transition:transform .22s ease;
+    padding:12px 12px calc(14px + env(safe-area-inset-bottom))}
+  #filterPanel.open{transform:translateY(0)}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .sheet-head b{font-size:14px;color:var(--ink)}
+  .sheet-apply{display:flex;margin-top:10px;height:44px}
+  .sheet-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:65;display:none}
+  .sheet-backdrop.open{display:block}
+  body.sheet-open{overflow:hidden}
+}
+@media (min-width:641px){
+  .sheet-head,.sheet-apply,.sheet-backdrop{display:none!important}
+  #filterPanel{position:static;transform:none;max-height:none}
+}
