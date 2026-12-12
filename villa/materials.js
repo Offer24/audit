@@ -297,15 +297,7 @@ function nightViewCanvas({ w = 1024, h = 512, seed = 91 } = {}) {
       ctx.fill();
     }
   }
-  // warm garden lights
-  for (let i = 0; i < 26; i++) {
-    const x = R() * w, y = h * (0.74 + R() * 0.2);
-    const rg = ctx.createRadialGradient(x, y, 0, x, y, 10 + R() * 16);
-    rg.addColorStop(0, 'rgba(255,206,150,0.95)');
-    rg.addColorStop(1, 'rgba(255,180,110,0)');
-    ctx.fillStyle = rg;
-    ctx.beginPath(); ctx.arc(x, y, 26, 0, Math.PI * 2); ctx.fill();
-  }
+  // (horizon dot lights removed: they read as white dots on the horizon line)
   // pool glow
   const pg = ctx.createLinearGradient(0, h * 0.86, 0, h);
   pg.addColorStop(0, 'rgba(120,200,205,0.55)');
@@ -512,6 +504,7 @@ export function buildMaterials(quality = 'high') {
     trunk: new THREE.MeshStandardMaterial({ color: 0x5a4633, roughness: 0.9 }),
     ceramic: new THREE.MeshStandardMaterial({ color: 0xd8cbb6, roughness: 0.6 }),
     emissiveWarm: new THREE.MeshBasicMaterial({ color: 0xffdcae }),
+    groundGlow: new THREE.MeshBasicMaterial({ color: 0xffcf9a, transparent: true, opacity: 0.20, depthWrite: false, blending: THREE.AdditiveBlending }),
     emissiveSoft: new THREE.MeshStandardMaterial({ color: 0xf3e3c9, emissive: 0xffbe84, emissiveIntensity: 0.18, roughness: 0.95 }),
     screen: new THREE.MeshStandardMaterial({ color: 0x08080a, roughness: 0.08, metalness: 0.4, envMapIntensity: 1.2 }),
     mirror: new THREE.MeshStandardMaterial({ color: 0xdfe6e8, roughness: 0.05, metalness: 0.9, envMapIntensity: 1.2 })

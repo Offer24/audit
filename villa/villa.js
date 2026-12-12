@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
 /* Villa Sukoon — architecture, lighting and scene assembly */
 
-import { buildFurniture } from './furniture.js?v=49';
+import { buildFurniture } from './furniture.js?v=50';
 
 const WALL_T = 0.16;
 
@@ -506,13 +506,14 @@ export function buildVilla(THREE, M, opts = {
   add(canopyMesh);
   add(trunkMesh);
 
-  // warm garden lights: low, scattered, tucked between the trees so they do not sit on the horizon line
+  // garden lighting: ground-level pools only, so nothing floats as a dot on the horizon line
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * Math.PI * 2 + 0.42;
     const rad = 13 + (i % 3) * 5.5;
-    const l = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), M.emissiveWarm);
-    l.position.set(Math.cos(a) * rad, 0.62 + (i % 4) * 0.16, Math.sin(a) * rad);
-    add(l);
+    const pool = new THREE.Mesh(new THREE.CircleGeometry(0.9, 16), M.groundGlow);
+    pool.rotation.x = -Math.PI / 2;
+    pool.position.set(Math.cos(a) * rad, 0.02, Math.sin(a) * rad);
+    add(pool);
   }
 
   // ground all around, so every window shows land and sky instead of a void
