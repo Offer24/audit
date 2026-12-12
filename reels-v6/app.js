@@ -268,39 +268,23 @@
     });
   }
 
-  /* معاينة الفيديو جوه الكارت: هوفر على الديسكتوب، وضغط مطوّل على الموبايل */
+  /* معاينة حركية من الغلاف نفسه: زوم/بان بطيء + طبقة تدرّج.
+     الديسكتوب: بالهوفر. الموبايل: أول ما الكارت يبان في الشاشة.
+     الفيديو الحقيقي بيفضل في شاشة الفيديو بس. */
+  const previewWatcher = (typeof IntersectionObserver !== 'undefined')
+    ? new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting && e.intersectionRatio > 0.65) e.target.classList.add('previewing');
+          else e.target.classList.remove('previewing');
+        });
+      }, { threshold: [0, 0.65, 0.9] })
+    : null;
+
   function attachPreview(el, it) {
-    if (!it || it.source !== 'youtube') return;
-    let timer = null, frame = null;
-    const start = () => {
-      if (frame) return;
-      frame = mk('iframe', 'card-preview');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + it.id +
-        '?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&loop=1&playlist=' + it.id + '&modestbranding=1&disablekb=1';
-      frame.setAttribute('tabindex', '-1');
-      frame.setAttribute('aria-hidden', 'true');
-      frame.allow = 'autoplay; encrypted-media';
-      el.appendChild(frame);
-      el.classList.add('previewing');
-    };
-    const stop = () => {
-      clearTimeout(timer); timer = null;
-      if (frame) { frame.remove(); frame = null; el.classList.remove('previewing'); }
-    };
-    el.addEventListener('pointerenter', e => {
-      if (e.pointerType !== 'mouse') return;
-      timer = setTimeout(start, 420);
-    });
-    el.addEventListener('pointerleave', stop);
-    el.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'mouse') return;
-      timer = setTimeout(start, 200);
-    });
-    ['pointerup', 'pointercancel'].forEach(ev => el.addEventListener(ev, () => {
-      if (e_isTouch()) setTimeout(stop, 120);
-    }));
-    const e_isTouch = () => true;
-    el.addEventListener('click', () => setTimeout(stop, 400));
+    if (!it) return;
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') el.classList.add('previewing'); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') el.classList.remove('previewing'); });
+    if (previewWatcher) previewWatcher.observe(el);
   }
 
   function renderResume() {
