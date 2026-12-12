@@ -1,0 +1,38 @@
+from pathlib import Path
+from html import escape as e
+import json
+from datetime import date
+k=json.loads(Path('knowledge.json').read_text()); ar=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'); num=lambda x:str(x).translate(ar)
+date_label=lambda t: f'{num(date.fromisoformat(t).day)} '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][date.fromisoformat(t).month-1]+f' {num(date.fromisoformat(t).year)}'
+groups={'dog':'الكلاب','cat':'القطط','lion':'الأسود','project':'ملفات المشروع','method':'المنهج'}; n=len(k['milestones']); d=sum(m['done'] for m in k['milestones']); pct=round(d/n*100); cites=lambda ids:' · '.join(f'<a href="#{e(i)}"><bdi>{e(i)}</bdi></a>' for i in ids)
+rows=''; allrows=''; sources=''; media=''; cycles=''; questions=''
+for g, label in groups.items():
+    mm=[m for m in k['milestones'] if m['group']==g]; ss=[s for s in k['sources'] if s['species']==g]
+    if mm:
+        c=sum(m['done'] for m in mm)
+        rows+=f'<div class="barrow"><div><strong>{label}</strong><span>{num(c)} من {num(len(mm))} مراحل</span></div><meter min="0" max="{len(mm)}" value="{c}" aria-label="مراحل {label}">{c}/{len(mm)}</meter></div>'
+        allrows+=f'<li><strong>{label}</strong><ul>'+''.join(f'<li>{"مكتمل" if m["done"] else "مفتوح"}: {e(m["label"])}</li>' for m in mm)+'</ul></li>'
+    for r in ss:
+        sources+=f'<article id="{e(r["id"])}" class="source"><span class="tag">{label} · {e(r["kind"])}</span><h3>{e(r["author"])}، {num(r["year"])}</h3><p>{e(r["finding"])}</p><p class="muted"><b>حد الدليل:</b> {e(r["limit"])}</p><a href="{e(r["url"],quote=True)}">افتح المصدر <bdi>{e(r["id"])}</bdi></a></article>'
+for m in k['media']:
+    media+=f'<li id="{e(m["id"])}"><a href="{e(m["url"],quote=True)}">{e(m["name"])}</a> · <a href="{e(m["license_url"],quote=True)}"><bdi>{e(m["license"])}</bdi></a><p>{e(m["status"])}</p></li>'
+for c in reversed(k['cycles']): cycles+=f'<li><time datetime="{e(c["date"])}">{date_label(c["date"])}</time><p>{e(c["summary"])}</p></li>'
+for o in k['open_questions']: questions+=f'<li><strong>{groups[o["species"]]}:</strong> {e(o["question"])}. {e(o["status"])}.</li>'
+counts=''
+mx=max(sum(s['species']==g for s in k['sources']) for g in ('dog','cat','lion','method'))
+for g in ('dog','cat','lion','method'):
+    c=sum(s['species']==g for s in k['sources']); counts+=f'<div class="barrow"><div><strong>{groups[g]}</strong><span>{num(c)} <small aria-hidden="true">/</small> {num(mx)}</span></div><meter min="0" max="{mx}" value="{c}" aria-label="عدد مصادر {groups[g]}">{c}</meter></div>'
+protocols=''
+for p in k['protocols']:
+    sessions='' if p['planned_sessions'] is None else f'<p><b>{num(p["completed_sessions"])}</b> من أصل {num(p["planned_sessions"])} (عدد الجلسات المنفذة)</p>'
+    protocols+=f'<div class="protocol"><h3>{groups[p["species"]]}</h3><div>{e(p["status"])}</div>{sessions}<div class="muted">الأساس: {cites(p["sources"])}</div></div>'
+page='''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إشارات الحيوان | سجل الأدلة والاختبارات</title><meta name="description" content="سجل بحثي عربي عن تواصل الكلاب والقطط والأسود، يوثق الدراسات وبروتوكولات الاختبار وما لم يثبت بعد."><meta name="color-scheme" content="light"><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#content">انتقل إلى المحتوى</a><header class="mast wrap"><span class="brand"><span aria-hidden="true" class="mark">⌁</span> إشارات الحيوان</span><nav aria-label="أقسام الصفحة"><a href="#map">الخريطة</a><a href="#progress">التقدم</a><a href="#evidence">الأدلة</a><a href="#tests">الاختبارات</a></nav></header><main class="wrap" id="content">
+<section class="hero"><div class="intro"><p class="eyebrow">دفتر بحث سلوكي · {ASOF}</p><h1>ما الذي تقوله<br>إشارات الحيوان؟</h1><p class="lede">من ومض القطة إلى زئير الأسد: نرصد الإشارة، نقيس الرد، ونفصل ما تتيحه الأدلة عما لم يثبت بعد.</p><div class="actions"><a class="button" href="#evidence">اقرأ الأدلة</a><a href="knowledge.json">بيانات السجل <bdi>JSON</bdi></a></div></div><aside class="summary"><div class="eyebrow">جاهزية العمل الموثّق</div><div class="metric">{PCT}<span>٪</span></div><p>{D} من {N} مراحل عمل مكتملة.</p><p>هذا مقياس إنجاز للمشروع، وليس نسبة لفهم لغة الحيوانات.</p><a href="#criteria">كيف تُحسب النسبة؟</a></aside></section>
+<section class="notice"><strong>حالة الدليل</strong><p>نتائج الدراسات المنشورة موثّقة أدناه. لم ينفّذ المشروع أي تجربة بعد. رصد الأسود يقتصر على الأدبيات والمواد المسجلة؛ لا اقتراب ولا تشغيل أصوات قربها.</p></section>
+<section id="map" class="block"><p class="eyebrow">مسار البحث</p><h2>خريطة الإشارات</h2><div class="mapbox"><img src="map.svg" alt="خريطة: للكلاب إشارة اليد والنباح، وللقطط الومض والمواء، وللأسود الزئير وحك الرأس. نجمع الدليل ونقيس الاستجابة ونحدد حدود الاستنتاج."><div class="maptext"><h3>إشارة، ثم استجابة، ثم دليل</h3><ol><li><b>حدّد الإشارة:</b> ابدأ بسلوك يمكن رؤيته أو سماعه وتوقيت بدايته.</li><li><b>قِس ما حدث:</b> حدّد الرد مسبقًا وقارنه بضابط حيث يمكن تنفيذ ذلك بأمان.</li><li><b>اضبط الاستنتاج:</b> فرّق بين ما استجاب له الحيوان وما نستطيع قوله عن معنى الإشارة.</li></ol><a href="map.svg">افتح الخريطة بصيغة <bdi>SVG</bdi></a></div></div></section>
+<section id="progress" class="block"><p class="eyebrow">القياس</p><h2>تقدم المشروع</h2><div class="panels"><article class="panel"><h3>المراحل بحسب المسار</h3>{ROWS}<p class="muted">مراحل مكتملة من إجمالي مراحل كل مسار.</p></article><article class="panel"><h3>المصادر العلمية بحسب المسار</h3>{COUNTS}<p class="muted">{SOURCECOUNT} هو إجمالي عدد المصادر المنشورة. طول كل عمود مقارنة بأكبر عدد في مسار واحد. لا تُحتسب تسجيلات الرصد ضمنها.</p></article></div><details id="criteria"><summary>طريقة الحساب وسجل المراحل</summary><p>المراحل المكتملة ÷ المراحل المخططة، بأوزان متساوية، إلى أقرب نسبة مئوية. القائمة أدناه مطابقة لحقول <bdi>milestones</bdi> في <a href="knowledge.json">ملف البيانات</a>. لا نعطي تقديرًا لنسبة فهم الحيوان.</p><ul>{ALLROWS}</ul></details></section>
+<section id="evidence" class="block"><p class="eyebrow">المراجع</p><h2>ما تدعمه الأدلة</h2><div class="sources">{SOURCES}</div><details><summary>مواد مرخّصة مرشحة للرصد</summary><ul>{MEDIA}</ul></details></section>
+<section id="tests" class="block"><p class="eyebrow">منهج التحقق</p><h2>ما اختُبر وما لم يُختبر</h2><div class="protocols">{PROTOCOLS}</div><p><a href="protocols.md">خطوات البروتوكول ونموذج التسجيل</a></p><details><summary>أسئلة مفتوحة ومصادر مطلوبة</summary><ul>{QUESTIONS}</ul></details></section>
+<section class="block"><p class="eyebrow">السجل التراكمي</p><h2>دورات البحث</h2><ol class="timeline">{CYCLES}</ol><p><a href="knowledge.md">قاعدة المعرفة المقروءة</a> <span class="muted">·</span> <a href="knowledge.json">سجل البيانات</a></p></section></main><footer class="wrap">إشارات الحيوان · دفتر بحث سلوكي</footer></body></html>'''
+for key,x in {'ASOF':date_label(k['as_of']),'PCT':num(pct),'D':num(d),'N':num(n),'ROWS':rows,'COUNTS':counts,'SOURCECOUNT':num(len(k['sources'])),'ALLROWS':allrows,'SOURCES':sources,'MEDIA':media,'PROTOCOLS':protocols,'QUESTIONS':questions,'CYCLES':cycles}.items(): page=page.replace('{'+key+'}',str(x))
+Path('index.html').write_text(page+'\n')

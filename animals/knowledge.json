@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-12",
+  "title": "إشارات الحيوان",
+  "sources": [
+    {
+      "id": "D01",
+      "species": "dog",
+      "year": 2011,
+      "author": "Scheider وآخرون",
+      "kind": "تجربة منشورة",
+      "doi": "10.1371/journal.pone.0021676",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0021676",
+      "finding": "تغيّر البحث بعد إشارة اليد تبعًا للسياق ونبرة الصوت؛ واستمر البحث أكثر عند وجود الإشارة مقارنة بغيابها.",
+      "limit": "إشارة إنسانية داخل اختبار، لا دليل على فهم كلام بشري أو على تواصل ثنائي مكتمل."
+    },
+    {
+      "id": "D02",
+      "species": "dog",
+      "year": 2004,
+      "author": "Yin وMcCowan",
+      "kind": "تحليل صوتي منشور",
+      "doi": "10.1016/j.anbehav.2003.07.016",
+      "url": "https://cattledogpublishing.com/wp-content/uploads/2022/01/YinMcCowan04.pdf",
+      "finding": "اختلفت خصائص النباح بين مواقف الاضطراب والعزلة واللعب؛ وكانت بحة النداء وانخفاض تردده أكثر شيوعًا عند الاضطراب في العينة.",
+      "limit": "ارتباط في عينة الدراسة؛ لا يمكن تعيين معنى ثابت لنباح كلب جديد من التردد وحده."
+    },
+    {
+      "id": "C01",
+      "species": "cat",
+      "year": 2020,
+      "author": "Humphrey وآخرون",
+      "kind": "تجربتان منشورتان",
+      "doi": "10.1038/s41598-020-73426-0",
+      "url": "https://www.nature.com/articles/s41598-020-73426-0",
+      "finding": "زاد تضييق العين ونصف الإغماض عند القطط بعد ومض المالك البطيء مقارنة بغياب التفاعل؛ وكانت أكثر ميلًا للاقتراب من مجرّب بعد الومض مقارنة بتعبير محايد في تجربة أخرى.",
+      "limit": "سلوك مقاس في ظروف الدراسة. ترجمة الومض إلى كلمة أو نية ثابتة غير مثبتة."
+    },
+    {
+      "id": "C02",
+      "species": "cat",
+      "year": 2024,
+      "author": "Schötz وآخرون",
+      "kind": "تحليل صوتي منشور",
+      "doi": "10.1016/j.applanim.2023.106146",
+      "url": "https://lup.lub.lu.se/search/publication/40b1d3f7-19ed-4d70-ad32-788423c96d0b",
+      "finding": "ارتبط السياق بمدة المواء ومتوسط تردده الأساسي، ولم يظهر أثر دال على نطاق التردد الأساسي في الدراسة.",
+      "limit": "لم تثبت الدراسة أن كل مواء يحمل معنى ثابتًا، ولا أن محاكاته تحقق تواصلًا."
+    },
+    {
+      "id": "L01",
+      "species": "lion",
+      "year": 1994,
+      "author": "McComb وPacker وPusey",
+      "kind": "تجربة ميدانية منشورة",
+      "doi": "10.1006/anbe.1994.1052",
+      "url": "https://experts.umn.edu/en/publications/roaring-and-numerical-assessment-in-contests-between-groups-of-fe/",
+      "finding": "في سيرينغيتي كانت اللبؤات المدافعات أقل ميلًا للاقتراب عند سماع تسجيل ثلاث لبؤات غريبات مقارنة بتسجيل لبؤة واحدة.",
+      "limit": "تجربة باحثين بتصاريح وظروف ميدانية، وليست تجربة لهذا المشروع أو دعوة لتشغيل أصوات قرب الأسود."
+    },
+    {
+      "id": "L02",
+      "species": "lion",
+      "year": 2013,
+      "author": "Matoba وKutsukake وHasegawa",
+      "kind": "ملاحظة سلوكية منشورة",
+      "doi": "10.1371/journal.pone.0073044",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0073044",
+      "finding": "أنماط حكّ الرأس واللعق في مجموعة أسود أسيرة دعمت فرضية صيانة الروابط الاجتماعية.",
+      "limit": "رصد مجموعة أسيرة واحدة؛ لا يثبت وظيفة كل واقعة ولا يعمم تلقائيًا على البرية."
+    },
+    {
+      "id": "L03",
+      "species": "lion",
+      "year": 2025,
+      "author": "Growcott وآخرون",
+      "kind": "تصنيف صوتي منشور",
+      "doi": "10.1002/ece3.72474",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/ece3.72474",
+      "finding": "ميّز الباحثون أربع فئات صوتية داخل سلسلة زئير الأسد في بياناتهم، اعتمادًا على توصيف طيفي وتصنيف إحصائي.",
+      "limit": "الفئات شكلية صوتية وليست أربع معانٍ. لم يدرّب هذا المشروع نموذجًا."
+    },
+    {
+      "id": "M01",
+      "species": "method",
+      "year": 2020,
+      "author": "Percie du Sert وآخرون",
+      "kind": "إرشادات منهجية منشورة",
+      "doi": "10.1371/journal.pbio.3000410",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.3000410",
+      "finding": "تدعو إرشادات ARRIVE إلى توثيق تصميم الدراسة والتحيزات ومعايير الإدراج والاستبعاد والتحليل.",
+      "limit": "مرجع تصميم وإبلاغ؛ ليس إذنًا أخلاقيًا أو محليًا للتنفيذ."
+    }
+  ],
+  "media": [
+    {
+      "id": "A01",
+      "species": "lion",
+      "name": "سلسلة زئير من بحث Growcott وآخرين",
+      "url": "https://commons.wikimedia.org/wiki/File:Lionroar.wav",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "status": "تم التحقق من صفحة الملف والترخيص؛ لم يُحلّل الصوت بعد."
+    },
+    {
+      "id": "V01",
+      "species": "lion",
+      "name": "أسد في البرية، تصوير Earth-Touch.com",
+      "url": "https://commons.wikimedia.org/wiki/File:Lion.ogv",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "status": "تم التحقق من صفحة الملف والترخيص. لم يُرمّز الفيديو؛ ملاءمة السياق غير مثبتة."
+    }
+  ],
+  "protocols": [
+    {
+      "species": "dog",
+      "id": "P-D01",
+      "status": "بروتوكول أولي؛ لم يُنفّذ",
+      "planned_sessions": 2,
+      "completed_sessions": 0,
+      "sources": [
+        "D01",
+        "M01"
+      ]
+    },
+    {
+      "species": "cat",
+      "id": "P-C01",
+      "status": "بروتوكول أولي؛ لم يُنفّذ",
+      "planned_sessions": 2,
+      "completed_sessions": 0,
+      "sources": [
+        "C01",
+        "M01"
+      ]
+    },
+    {
+      "species": "lion",
+      "id": "P-L01",
+      "status": "تحليل مواد مسجلة فقط؛ تجربة مباشرة غير ممكنة ضمن النطاق",
+      "planned_sessions": null,
+      "completed_sessions": null,
+      "sources": [
+        "L01",
+        "L02",
+        "L03",
+        "A01"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "D-LIT",
+      "group": "dog",
+      "label": "مصادر أدبية مفحوصة",
+      "done": true,
+      "evidence": [
+        "D01",
+        "D02"
+      ]
+    },
+    {
+      "id": "D-PLAN",
+      "group": "dog",
+      "label": "بروتوكول اختبار مكتوب",
+      "done": true,
+      "evidence": [
+        "P-D01"
+      ]
+    },
+    {
+      "id": "D-TEST",
+      "group": "dog",
+      "label": "جلستان مسجلتان ومحللتان",
+      "done": false,
+      "evidence": []
+    },
+    {
+      "id": "C-LIT",
+      "group": "cat",
+      "label": "مصادر أدبية مفحوصة",
+      "done": true,
+      "evidence": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "id": "C-PLAN",
+      "group": "cat",
+      "label": "بروتوكول اختبار مكتوب",
+      "done": true,
+      "evidence": [
+        "P-C01"
+      ]
+    },
+    {
+      "id": "C-TEST",
+      "group": "cat",
+      "label": "جلستان مسجلتان ومحللتان",
+      "done": false,
+      "evidence": []
+    },
+    {
+      "id": "L-LIT",
+      "group": "lion",
+      "label": "مصادر أدبية مفحوصة",
+      "done": true,
+      "evidence": [
+        "L01",
+        "L02",
+        "L03"
+      ]
+    },
+    {
+      "id": "L-AUD",
+      "group": "lion",
+      "label": "تحليل صوتي قابل للإعادة",
+      "done": false,
+      "evidence": []
+    },
+    {
+      "id": "L-VID",
+      "group": "lion",
+      "label": "ترميز مرئي قابل للإعادة من فيديو مرخّص",
+      "done": false,
+      "evidence": []
+    },
+    {
+      "id": "K-BASE",
+      "group": "project",
+      "label": "قاعدة معرفة بصيغتين",
+      "done": true,
+      "evidence": [
+        "knowledge.json",
+        "knowledge.md"
+      ]
+    },
+    {
+      "id": "K-MAP",
+      "group": "project",
+      "label": "خريطة ولوحة ورسوم قابلة للعرض",
+      "done": true,
+      "evidence": [
+        "index.html",
+        "map.svg"
+      ]
+    },
+    {
+      "id": "K-PUB",
+      "group": "project",
+      "label": "مراجعة مستقلة ونشر نسخة تحققنا من رابطها",
+      "done": false,
+      "evidence": []
+    }
+  ],
+  "cycles": [
+    {
+      "id": "2026-12-12-baseline",
+      "date": "2026-12-12",
+      "summary": "فتح سجل المصادر، فصل الأدلة المنشورة عن النتائج غير المثبتة، وتجهيز لوحة المتابعة وبروتوكولي الكلب والقطة. لا نتائج تجريبية جديدة."
+    }
+  ],
+  "open_questions": [
+    {
+      "species": "dog",
+      "question": "ربط أوضاع الذيل والأذن أو إشارة الأنف باستجابة قابلة للقياس",
+      "status": "مصدر مطلوب لكل إشارة قبل إسناد معنى لها"
+    },
+    {
+      "species": "cat",
+      "question": "قراءة أوضاع الأذن والذيل عبر سياقات متعددة",
+      "status": "مصدر مطلوب لكل تفسير"
+    },
+    {
+      "species": "lion",
+      "question": "عينة فيديو موثقة السياق والترخيص تصلح للترميز البصري",
+      "status": "مرشح مرخص V01؛ ملاءمته ومحتوى السلوك قيد التحقق"
+    }
+  ],
+  "observations": []
+}
