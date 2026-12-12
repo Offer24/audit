@@ -483,4 +483,4 @@ a{color:inherit;text-decoration:none}
   background:rgba(10,10,14,.55);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(6px);
   opacity:0;transition:opacity .25s ease,transform .25s ease}
 .pause-glyph svg{width:30px;height:30px;margin-inline-start:3px}
-.slide.is-ready:not(.is-playing) .pause-glyph{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.slide:not(.is-playing) .pause-glyph{opacity:1;transform:translate(-50%,-50%) scale(1)}
