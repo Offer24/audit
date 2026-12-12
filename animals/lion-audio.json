@@ -1,0 +1,65 @@
+{
+  "id": "A01",
+  "source": "https://commons.wikimedia.org/wiki/File:Lionroar.wav",
+  "media_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Lionroar.wav",
+  "license": "CC BY 4.0",
+  "authors": "Jonathan Growcott, Alex Lobora, Andrew Markham, Charlotte E. Searle, Johan Wahlström, Matthew Wijers, Benno I. Simmons",
+  "sha256": "3a558af767011536f90abcadf9fde6990473cbb3b2c65073604eb65a1d051172",
+  "sample_rate_hz": 16000,
+  "frames": 681743,
+  "duration_s": 42.6089375,
+  "window_s": 0.25,
+  "hop_s": 0.125,
+  "n_windows": 339,
+  "frequency_resolution_hz": 4.0,
+  "band_energy": [
+    {
+      "lower_hz": 20,
+      "upper_hz_excluded": 100,
+      "pct_in_20_to_1000_hz": 18.023
+    },
+    {
+      "lower_hz": 100,
+      "upper_hz_excluded": 300,
+      "pct_in_20_to_1000_hz": 81.073
+    },
+    {
+      "lower_hz": 300,
+      "upper_hz_excluded": 1000,
+      "pct_in_20_to_1000_hz": 0.904
+    }
+  ],
+  "strongest_overlapping_windows": [
+    {
+      "time_s": 15.125,
+      "band_power": 20558382.497779783,
+      "spectral_peak_hz": 136.0,
+      "relative_db": 0.0
+    },
+    {
+      "time_s": 13.125,
+      "band_power": 18985107.57167588,
+      "spectral_peak_hz": 124.0,
+      "relative_db": -0.3457587979669704
+    },
+    {
+      "time_s": 13.0,
+      "band_power": 17885363.402778298,
+      "spectral_peak_hz": 132.0,
+      "relative_db": -0.6049117327574073
+    },
+    {
+      "time_s": 16.75,
+      "band_power": 16190003.922593854,
+      "spectral_peak_hz": 140.0,
+      "relative_db": -1.0374198806266817
+    },
+    {
+      "time_s": 24.25,
+      "band_power": 13070283.742371049,
+      "spectral_peak_hz": 140.0,
+      "relative_db": -1.9670392627118225
+    }
+  ],
+  "limitations": "Summed relative file power in the stated bands only. Spectral peak is not a fundamental-frequency estimate. Consecutive windows overlap, can be from the same call, and are not independent or call counts. No behavioral meaning assigned."
+}
