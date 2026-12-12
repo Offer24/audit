@@ -82,7 +82,7 @@
         var leadHit=(c.dataset.nn||'').indexOf(lead)>-1 || (c.dataset.na||'').indexOf(lead)>-1 || (c.dataset.nb||'').indexOf(lead)>-1;
         return leadHit || (!latin && x[1]>=2);
       });
-      good.slice(0,4).forEach(function(x){ near.appendChild(x[0].cloneNode(true)); });
+      good.slice(0,4).forEach(function(x){ var cl=x[0].cloneNode(true); cl.style.display=''; cl.style.order=0; near.appendChild(cl); });
       var lbl=document.getElementById('nearlbl');
       if(lbl) lbl.style.display=good.length?'':'none';
       if(!good.length) near.innerHTML='<p style="font-size:13px;color:#4a5a52;margin:0">مفيش بدائل قريبة فعلًا في الفهرس للبحث ده.</p>';
