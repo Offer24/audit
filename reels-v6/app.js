@@ -646,9 +646,10 @@
     if (host.dataset.mounted === '1') { const p = ytPlayers.get(i); if (p) tryPlay(p, i); return; }
     const src = SOURCES[it.source];
     if (src && src.api) {
+      const HOSTS = ['https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://www.youtube.com'];
       for (let attempt = 1; attempt <= 3; attempt++) {
         try {
-          const player = await mountYT(slide, host, it, i);
+          const player = await mountYT(slide, host, it, i, HOSTS[attempt - 1]);
           ytPlayers.set(i, player);
           layout(slide);
           tryPlay(player, i);
@@ -718,12 +719,29 @@
       const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
       if (audioOn) { post(ifr, 'unMute'); post(ifr, 'setVolume', [100]); }
     }, 1400);
+    if (it.source === 'youtube') {
+      setBuf(slide, true);
+      const onMsg = ev => {
+        if (!ev.source || ev.source !== ifr.contentWindow) return;
+        let d = ev.data;
+        try { d = typeof d === 'string' ? JSON.parse(d) : d; } catch (e) { return; }
+        if (!d || d.event !== 'infoDelivery' || !d.info) return;
+        const st = d.info.playerState;
+        if (st === 1) { setBuf(slide, false); markReady(); }
+        else if (st === 3 || st === 0 || st === 5 || st === -1) { if (!state.paused) setBuf(slide, true); }
+      };
+      window.addEventListener('message', onMsg);
+      const ping = setInterval(() => {
+        try { ifr.contentWindow.postMessage('{"event":"listening","channel":"widget"}', '*'); } catch (e) {}
+      }, 700);
+      setTimeout(() => { clearInterval(ping); window.removeEventListener('message', onMsg); setBuf(slide, false); markReady(); }, 14000);
+    }
     setTimeout(() => { if (!loaded) { resetHost(host, i); showRetry(slide, it, i); } }, 8000);
   }
 
   function setBuf(slide, on) { if (slide) slide.classList.toggle('is-buffering', !!on); }
 
-  function mountYT(slide, host, it, i) {
+  function mountYT(slide, host, it, i, ytHost) {
     let created = null;
     const boot = new Promise((resolve, reject) => {
       loadYT().then(YT => {
@@ -734,7 +752,7 @@
         host.dataset.api = '1';
         const player = new YT.Player(mountEl, {
           videoId: it.id,
-          host: 'https://www.youtube-nocookie.com',
+          host: ytHost || 'https://www.youtube.com',
           playerVars: {
             autoplay: 0, mute: audioOn ? 0 : 1, controls: 0, rel: 0, playsinline: 1,
             modestbranding: 1, loop: 1, playlist: it.id, disablekb: 1, fs: 0,
