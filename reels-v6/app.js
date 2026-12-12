@@ -431,10 +431,14 @@
 
     const poster = $('.poster', s);
     if (poster && SOURCES[it.source] && SOURCES[it.source].thumb2) {
+      const chain = [SOURCES[it.source].thumb2(it.id), 'https://i.ytimg.com/vi/' + it.id + '/maxresdefault.jpg',
+                     'https://i.ytimg.com/vi/' + it.id + '/hqdefault.jpg'];
+      let ci = 0;
       poster.addEventListener('error', () => {
-        const f = SOURCES[it.source].thumb2(it.id);
+        if (ci >= chain.length) return;
+        const f = chain[ci++];
         if (poster.src !== f) poster.src = f;
-      }, { once: true });
+      });
     }
 
     const favBtn = $('.act-fav', s);
