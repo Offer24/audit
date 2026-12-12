@@ -4,23 +4,63 @@
       chips=[].slice.call(document.querySelectorAll('.chip')), cards=[].slice.call(document.querySelectorAll('.card')),
       market='EG', cat='all', count=document.getElementById('count'), perf=document.getElementById('perf'),
       empty=document.getElementById('empty'), near=document.getElementById('near');
+  var SYN={'ايفون':['iphone','ايفون','ابل'],'iphone':['iphone','ايفون','ابل'],'آيفون':['iphone','ايفون','ابل'],
+    'سامسونج':['samsung','سامسونج'],'samsung':['samsung','سامسونج'],'جالاكسي':['galaxy','جالاكسي'],'galaxy':['galaxy','جالاكسي'],
+    'ماك':['macbook','ماك'],'بوك':['macbook','بوك'],'macbook':['macbook','ماك'],'ايربودز':['airpods','ايربودز','سماعه'],
+    'airpods':['airpods','ايربودز'],'بلايستيشن':['playstation','بلايستيشن'],'playstation':['playstation','بلايستيشن'],
+    'اكس':['xbox','اكس'],'بوكس':['xbox','بوكس'],'xbox':['xbox','اكس'],'شاومي':['xiaomi','شاومي'],'xiaomi':['xiaomi','شاومي'],
+    'هونر':['honor','هونر'],'honor':['honor','هونر'],'ريلمي':['realme','ريلمي'],'realme':['realme','ريلمي'],
+    'هواوي':['huawei','هواوي'],'huawei':['huawei','هواوي'],'لاب':['laptop','لاب','لابتوب'],'لابتوب':['laptop','لابتوب','لاب'],
+    'laptop':['laptop','لابتوب','لاب'],'سماعه':['headphones','earbuds','سماعه'],'سماعة':['headphones','earbuds','سماعه'],
+    'headphones':['headphones','سماعه'],'ساعه':['watch','ساعه'],'ساعة':['watch','ساعه'],'watch':['watch','ساعه'],
+    'غساله':['washing','غساله'],'غسالة':['washing','غساله'],'مكواه':['iron','مكواه'],'مكواة':['iron','مكواه'],
+    'مكنسه':['vacuum','مكنسه'],'مكنسة':['vacuum','مكنسه'],'ثلاجه':['refrigerator','ثلاجه'],'تلاجة':['refrigerator','ثلاجه'],
+    'تكييف':['air conditioner','تكييف'],'خلاط':['blender','خلاط'],'قلايه':['air fryer','قلايه'],'كاميرا':['camera','كاميرا'],
+    'camera':['camera','كاميرا'],'ماوس':['mouse','ماوس'],'mouse':['mouse','ماوس'],'شاحن':['charger','شاحن'],'باوربانك':['power bank','باوربانك']};
+  function norm(t){ return (t||'').toLowerCase()
+      .replace(/[ً-ْٰـ]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+      .replace(/[^0-9a-zء-ي]+/g,' ').trim(); }
+  function expand(term){
+    var toks=norm(term).split(' ').filter(function(t){return t.length>=2;}), out=[];
+    toks.forEach(function(t){
+      var g=SYN[t];
+      if(g){ g.forEach(function(x){ x=norm(x); if(out.indexOf(x)<0) out.push(x); }); }
+      else if(out.indexOf(t)<0) out.push(t);
+    });
+    return out;
+  }
+  function score(c,toks){
+    var nn=c.dataset.nn||'', na=c.dataset.na||'', nb=c.dataset.nb||'', all=c.dataset.search||'', s=0;
+    for(var i=0;i<toks.length;i++){
+      var t=toks[i], hit=false;
+      if(nn.indexOf(t)>-1){ s+=6; hit=true; }
+      else if(na.indexOf(t)>-1){ s+=6; hit=true; }
+      else if(nb.indexOf(t)>-1){ s+=4; hit=true; }
+      else if(all.indexOf(t)>-1){ s+=2; hit=true; }
+      if(!hit) return 0;
+    }
+    return s;
+  }
   function apply(){
-    var t0=performance.now(), term=(q.value||'').trim().toLowerCase(), shown=0, close=[];
+    var t0=performance.now(), term=(q.value||'').trim(), toks=expand(term), shown=0, close=[];
     cards.forEach(function(c){
-      var okM=c.dataset.market===market, okC=(cat==='all'||c.dataset.cat===cat);
-      var txt=c.dataset.search||'', okT=!term||term.split(/\s+/).every(function(w){return txt.indexOf(w)>-1});
-      var vis=okM&&okC&&okT;
+      var okM=c.dataset.market===market, okC=(cat==='all'||c.dataset.cat===cat), sc=0;
+      if(okM&&okC){ sc=toks.length?score(c,toks):1; }
+      var vis=okM&&okC&&(!toks.length||sc>0);
       c.style.display=vis?'':'none';
+      c.style.order=vis?-sc:0;
       if(vis) shown++;
-      if(okM&&okC&&term&&!okT&&close.length<4){
-        var hit=term.split(/\s+/).filter(function(w){return txt.indexOf(w)>-1}).length;
-        if(hit>0) close.push(c);
+      if(okM&&okC&&toks.length&&sc===0){
+        var partial=toks.filter(function(t){ return (c.dataset.search||'').indexOf(t)>-1; }).length;
+        if(partial>0) close.push([c,partial]);
       }
     });
+    close.sort(function(a,b){return b[1]-a[1];});
     if(count) count.textContent=shown;
     if(perf) perf.textContent=(performance.now()-t0).toFixed(1);
-    if(empty) empty.style.display=(shown===0&&term)?'':'none';
-    if(near&&close.length){ near.innerHTML=''; close.forEach(function(c){ near.appendChild(c.cloneNode(true)); }); }
+    if(empty) empty.style.display=(shown===0&&toks.length)?'':'none';
+    if(near){ near.innerHTML=''; close.slice(0,4).forEach(function(x){ near.appendChild(x[0].cloneNode(true)); }); }
   }
   tabs.forEach(function(b){ b.addEventListener('click',function(){ tabs.forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); market=b.dataset.market; apply(); }); });
   chips.forEach(function(b){ b.addEventListener('click',function(){ chips.forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); cat=b.dataset.cat; apply(); }); });
