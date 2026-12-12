@@ -25,12 +25,34 @@ h2{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:clamp
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
 .chip{padding:9px 14px;min-height:42px;font:inherit;color:var(--ink2);background:#fff;border:1px solid var(--hair);border-radius:999px;cursor:pointer}
 .chip.on{color:var(--ink);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);font-weight:600}
+.filterbar{display:block}
+.fbtn{display:none}
+.sheet-bg{position:fixed;inset:0;background:rgba(24,20,17,.42);z-index:40}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:41;background:#fff;border-radius:16px 16px 0 0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));max-height:72vh;overflow:auto;box-shadow:0 -10px 34px rgba(0,0,0,.22)}
+.sheet[hidden],.sheet-bg[hidden]{display:none}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 10px;border-bottom:1px solid var(--hair)}
+.sheet-h h2{margin:0;font-size:19px}
+.sheet-x{padding:8px 12px;min-height:40px;font:inherit;color:var(--ink2);background:#fff;border:1px solid var(--hair);border-radius:8px;cursor:pointer}
+.sheet-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 4px;min-height:48px;font:inherit;text-align:start;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--hair);cursor:pointer}
+.sheet-item:last-child{border-bottom:0}
+.sheet-item[aria-pressed="true"]{color:var(--teal);font-weight:600}
+.sheet-item .tick{color:var(--teal);font-weight:700}
 @media(max-width:639px){
 .frame{height:180px}
-.chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:2px 0 4px;margin:12px 0 8px}
+}
+@media(max-width:576px){
+.wrap{padding:18px 16px 44px}
+.top{padding:2px 0 16px}
+h1{font-size:24px;margin:0 0 8px}
+.intro{font-size:14px;line-height:1.5}
+section{padding-top:18px}
+h2{margin:0 0 10px}
+.filterbar{display:flex;align-items:center;gap:8px;height:48px;max-height:48px;margin:10px 0 10px;overflow:hidden}
+.fbtn{display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;height:40px;padding:0 14px;font:inherit;font-size:14px;font-weight:600;color:var(--teal);background:#fff;border:1px solid var(--teal);border-radius:999px;cursor:pointer}
+.fbtn .n{font-weight:400;color:var(--ink2);font-size:12px}
+.chips{flex:1 1 auto;min-width:0;display:flex;align-items:center;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:0;margin:0;height:48px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;scroll-snap-align:start}
-.chip:first-child{position:sticky;inset-inline-start:0;z-index:2;box-shadow:0 0 0 6px var(--cream)}
+.chip{flex:0 0 auto;scroll-snap-align:start;height:40px;min-height:40px;padding:0 14px;white-space:nowrap}
 }
 .count{margin:0 0 16px;color:var(--ink2);font-size:13px}
 .grid{display:grid;grid-template-columns:1fr;gap:16px}
@@ -64,11 +86,19 @@ h2{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:clamp
   <section>
     <h2>ابحث واختار</h2>
     <input id="q" class="search" type="search" placeholder="ابحث باسم المنتج…" aria-label="ابحث في المنتجات">
-    <div class="chips" id="chips" role="group" aria-label="فلتر بالنوع"></div>
+    <div class="filterbar" id="filterbar">
+      <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="sheet">الفلاتر<span class="n" id="fbn"></span></button>
+      <div class="chips" id="chips" role="group" aria-label="فلتر بالنوع"></div>
+    </div>
     <p class="count" id="count"></p>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>مفيش منتج بالاسم ده في النوع المختار. جرّب كلمة تانية أو اختار «كل المنتجات».</p>
   </section>
+  <div class="sheet-bg" id="sbg" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" hidden>
+    <div class="sheet-h"><h2 id="sh">الفلاتر</h2><button type="button" class="sheet-x" id="sx">إغلاق</button></div>
+    <div id="slist"></div>
+  </div>
   <p class="close">المنتجات والأسعار دي مقروءة من متجر Beacons يوم 2026-12-12. الدفع والتسليم بيحصلوا على Beacons، والصفحة دي مش بتاخد فلوس ولا بتستقبل طلبات.</p>
 </div>
 <script>
@@ -89,6 +119,27 @@ CATS.forEach(c => {
   chips.appendChild(b);
 });
 qEl.addEventListener("input", e => { q = e.target.value; paint(); });
+const fbtn = document.getElementById("fbtn"), fbn = document.getElementById("fbn");
+const sheet = document.getElementById("sheet"), sbg = document.getElementById("sbg"), slist = document.getElementById("slist");
+function closeSheet() { sheet.hidden = true; sbg.hidden = true; fbtn.setAttribute("aria-expanded", "false"); }
+function openSheet() {
+  slist.innerHTML = "";
+  CATS.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "sheet-item";
+    b.setAttribute("aria-pressed", c.id === cat ? "true" : "false");
+    const t = document.createElement("span"); t.textContent = c.label;
+    const k = document.createElement("span"); k.className = "tick"; k.textContent = c.id === cat ? "✓" : "";
+    b.appendChild(t); b.appendChild(k);
+    b.addEventListener("click", () => { cat = c.id; paint(); closeSheet(); });
+    slist.appendChild(b);
+  });
+  sheet.hidden = false; sbg.hidden = false; fbtn.setAttribute("aria-expanded", "true");
+}
+fbtn.addEventListener("click", () => { sheet.hidden ? openSheet() : closeSheet(); });
+document.getElementById("sx").addEventListener("click", closeSheet);
+sbg.addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
 function paint() {
   [...chips.children].forEach((b, i) => {
     const on = CATS[i].id === cat;
@@ -98,6 +149,8 @@ function paint() {
   const needle = q.trim().toLowerCase();
   const list = PRODUCTS.filter(p => (cat === "all" || p.cat === cat) &&
     (needle === "" || (p.name + " " + p.catLabel).toLowerCase().includes(needle)));
+  const active = CATS.find(c => c.id === cat) || CATS[0];
+  fbn.textContent = cat === "all" ? "" : " · " + active.label;
   countEl.textContent = list.length + " من " + PRODUCTS.length + " منتج";
   emptyEl.hidden = list.length !== 0;
   grid.innerHTML = "";
