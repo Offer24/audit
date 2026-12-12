@@ -287,7 +287,7 @@
       const sub = it.author ? it.author : catOf(it.cat).name;
       b.innerHTML = (t ? '<span class="nc-img" style="background-image:url(\'' + t + '\')"></span>' : '') +
         (isNew(it) ? '<span class="badge-new sm">جديد</span>' : '') +
-        '<span class="nc-txt"><strong dir="auto">' + esc(ttl(it.title) || sub) + '</strong>' +
+        '<span class="nc-txt"><strong dir="auto">' + (titleHtml(it.title) || esc(sub)) + '</strong>' +
         '<small>' + esc(sub) + '</small></span>';
       attachPreview(b, it);
       b.addEventListener('click', () => {
@@ -1131,7 +1131,17 @@
 
   // عناوين يوتيوب بتوصل بفواصل معلّقة في الآخر زي " |" — بنشيلها قبل العرض
   function ttl(t) {
-    return String(t || '').replace(/[\s\-–—|·•]+$/u, '').trim();
+    return String(t || '')
+      .replace(/\s*[|｜]\s*/gu, ' ')
+      .replace(/\s{2,}/gu, ' ')
+      .replace(/[\s\-–—·•،,:.]+$/u, '')
+      .trim();
+  }
+  // الهاشتاجات والإيموجي بس اللي بيتكسروا في أي مكان؛ الكلام العادي بيكسر عند الكلمات
+  function titleHtml(t) {
+    return esc(ttl(t))
+      .replace(/(^|\s)(#[^\s#]+)/gu, '$1<span class="tagx">$2</span>')
+      .replace(/([\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{1F1E6}-\u{1F1FF}]+)/gu, '<span class="tagx">$1</span>');
   }
 
   /* ---------------- events ---------------- */
