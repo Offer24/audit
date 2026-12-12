@@ -400,6 +400,7 @@
       });
     }, { root: feed, threshold: [0.2, 0.56, 0.9] });
     $$('.slide', feed).forEach(s => feedObs.observe(s));
+    wireFeedSwipe();
   }
 
   function buildSlide(it, i) {
@@ -470,6 +471,44 @@
     $('.stage', slide).appendChild(b);
     requestAnimationFrame(() => { b.style.transform = 'translate(-50%,-50%) scale(1.1)'; b.style.opacity = '0'; });
     setTimeout(() => b.remove(), 600);
+  }
+
+  /* سحب أفقي بين الفيديوهات (يمين/شمال) مع انتقال ناعم */
+  function wireFeedSwipe() {
+    const feed = $('#feed');
+    if (!feed || feed.dataset.swipe === '1') return;
+    feed.dataset.swipe = '1';
+    let sx = null, sy = null, moved = false;
+    feed.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      sx = e.clientX; sy = e.clientY; moved = false;
+    }, { passive: true });
+    feed.addEventListener('pointermove', e => {
+      if (sx == null) return;
+      if (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12) moved = true;
+    }, { passive: true });
+    feed.addEventListener('pointerup', e => {
+      if (sx == null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null; sy = null;
+      if (!moved) return;
+      if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    feed.addEventListener('pointercancel', () => { sx = null; sy = null; });
+  }
+
+  function step(dir) {
+    const slides = $$('.slide', $('#feed'));
+    const target = state.activeIdx + dir;
+    if (!slides[target]) return;
+    const s = slides[target];
+    s.classList.remove('swipe-next', 'swipe-prev');
+    void s.offsetWidth;
+    s.classList.add(dir > 0 ? 'swipe-next' : 'swipe-prev');
+    setTimeout(() => s.classList.remove('swipe-next', 'swipe-prev'), 460);
+    $('#feed').scrollTop = s.offsetTop;
+    activate(target);
   }
 
   function activate(i) {
@@ -576,6 +615,9 @@
     ifr.dataset.plain = '1';
     host.appendChild(ifr);
     layout(slide);
+    let readyOnce = false;
+    const markReady = () => { if (readyOnce) return; readyOnce = true; slide.classList.add('is-ready'); };
+    ifr.addEventListener('load', () => setTimeout(markReady, it.source === 'youtube' ? 1100 : 500));
     setTimeout(() => {
       slide.classList.add('is-playing');
       const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
@@ -609,7 +651,7 @@
               },
               onStateChange: ev => {
                 if (ev.data === 1) {
-                  slide.classList.add('is-playing');
+                  slide.classList.add('is-playing', 'is-ready');
                   const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
                 }
                 if (ev.data === 0) { try { ev.target.seekTo(0); ev.target.playVideo(); } catch {} }
