@@ -212,6 +212,28 @@ footer b{color:var(--ink)}
   table.cmp td.nm{font-size:16px;border-bottom:1px dashed var(--hair);margin-bottom:5px;padding-bottom:7px}
   .cmp-wrap{border:0;background:transparent;overflow:visible}
 }
+
+/* —— mobile: شريط واحد 48px مش ثابت + شيت فلاتر من تحت (دستور الجودة v4) —— */
+.sbackdrop{position:fixed;inset:0;background:rgba(20,18,16,.45);z-index:74;opacity:0;pointer-events:none;transition:.2s}
+.sbackdrop.open{opacity:1;pointer-events:auto}
+.sheet-head{display:none}
+.fclose{border:0;background:#f2ece6;color:var(--ink);width:32px;height:32px;border-radius:9px;font-size:15px;cursor:pointer;line-height:1}
+@media (max-width:576px){
+  .wrap{padding:16px 14px 40px}
+  .top{padding:2px 0 14px}
+  .intro{font-size:14px}
+  .counters{margin-top:12px;gap:6px}
+  .counters span{padding:4px 10px;font-size:12px}
+  .controls{position:static;padding:0;margin:0 0 6px;border-bottom:0;background:transparent;backdrop-filter:none}
+  .searchrow{height:48px;align-items:center;gap:8px}
+  .ftoggle{display:inline-flex;align-items:center;height:38px;border-radius:999px;padding:0 16px;font-size:13.5px;order:0}
+  input[type=search]{height:38px;padding:7px 12px;font-size:14px}
+  .filters{position:fixed;left:0;right:0;bottom:0;z-index:75;display:block;background:var(--cream);border-radius:18px 18px 0 0;padding:14px 14px calc(20px + env(safe-area-inset-bottom));max-height:72vh;overflow:auto;transform:translateY(110%);visibility:hidden;transition:transform .26s ease, visibility 0s linear .26s;box-shadow:0 -10px 30px rgba(0,0,0,.18);border-top:1px solid var(--hair)}
+  .filters.open{transform:none;visibility:visible;transition:transform .26s ease}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font-weight:700;font-size:15px}
+  .chiprow{margin-top:8px}
+  .chip{padding:8px 12px;font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -230,15 +252,17 @@ footer b{color:var(--ink)}
 
   <div class="controls">
     <div class="searchrow">
-      <input type="search" id="q" placeholder="ابحث بالكلام: بينتريست، سيو، ستوك، فيديو…" aria-label="بحث">
       <button id="ftoggle" class="ftoggle" aria-expanded="false" aria-controls="filters">الفلاتر</button>
+      <input type="search" id="q" placeholder="ابحث بالكلام: بينتريست، سيو، ستوك، فيديو…" aria-label="بحث">
     </div>
     <div id="filters" class="filters">
+      <div class="sheet-head"><span>الفلاتر</span><button id="fclose" class="fclose" type="button" aria-label="إغلاق">✕</button></div>
       <div class="chiprow"><b>الحالة</b>${chips(statuses, "status", "الكل")}</div>
       <div class="chiprow"><b>المجال</b>${chips(fields, "field", "كل المجالات")}</div>
       <div class="chiprow"><b>السرعة</b>${chips(speeds, "speed", "أي سرعة")}</div>
     </div>
   </div>
+  <div id="sbackdrop" class="sbackdrop"></div>
 
   <div id="list">
 ${section("sec-proposed", "أفكار لسه متختبرتش", "دي الأفكار اللي مستنية قرارك. أي فكرة جديدة تتضاف هنا بحالة «مقترحة».", proposed)}
@@ -303,7 +327,18 @@ ${section("sec-rejected", "مرفوضة", "اتشالت بقرار واضح عش
     });
   }
   var fT=document.getElementById("ftoggle"), fBox=document.getElementById("filters");
-  if(fT&&fBox){ fT.addEventListener("click",function(){ fBox.classList.toggle("open"); fT.classList.toggle("on"); fT.setAttribute("aria-expanded", fBox.classList.contains("open")?"true":"false"); }); }
+  var fBk=document.getElementById("sbackdrop"), fCl=document.getElementById("fclose");
+  function setSheet(open){
+    if(!fBox) return;
+    fBox.classList.toggle("open", open);
+    fT.classList.toggle("on", open || state.status!=="all"||state.field!=="all"||state.speed!=="all");
+    fT.setAttribute("aria-expanded", open?"true":"false");
+    if(fBk) fBk.classList.toggle("open", open);
+  }
+  if(fT&&fBox){ fT.addEventListener("click",function(){ setSheet(!fBox.classList.contains("open")); }); }
+  if(fBk) fBk.addEventListener("click",function(){ setSheet(false); });
+  if(fCl) fCl.addEventListener("click",function(){ setSheet(false); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") setSheet(false); });
   function markFilters(){
     var on = state.status!=="all"||state.field!=="all"||state.speed!=="all";
     if(fT){ fT.classList.toggle("on", on||fBox.classList.contains("open")); }
@@ -327,7 +362,7 @@ ${section("sec-rejected", "مرفوضة", "اتشالت بقرار واضح عش
       state[key]=b.dataset[key];
       [].slice.call(b.parentNode.querySelectorAll(".chip")).forEach(function(x){x.classList.remove("on");});
       b.classList.add("on");
-      apply(); markFilters();
+      apply(); markFilters(); setSheet(false);
     });
   });
   apply();
