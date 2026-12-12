@@ -532,6 +532,7 @@
     if (next) { const im = new Image(); im.src = thumbOf(next); }
     if (!it.title && it.source === 'youtube') enrich(it, slide);
     syncAudioUI();
+    syncPlayUI();
   }
 
   function deactivate(i) {
@@ -566,12 +567,15 @@
     const frame = $('.frame', slide);
     if (frame) { frame.style.width = w + 'px'; frame.style.height = h + 'px'; }
     // نكبّر الإطار رأسياً شوية ونقصّه، عشان شريط يوتيوب (العنوان فوق والعلامة تحت) يطلع برة الحاوية
-    const ifr = frame && frame.querySelector('iframe');
-    if (ifr && !horiz) {
-      const crop = 34;
-      ifr.style.width = w + 'px';
-      ifr.style.height = (h + crop * 2) + 'px';
-      ifr.style.top = (-crop) + 'px';
+    const ifrs = frame ? frame.querySelectorAll('iframe') : [];
+    if (ifrs.length && !horiz) {
+      const crop = 64;
+      ifrs.forEach(ifr => {
+        ifr.style.width = w + 'px';
+        ifr.style.height = (h + crop * 2) + 'px';
+        ifr.style.top = (-crop) + 'px';
+        ifr.style.pointerEvents = 'none';
+      });
     }
     const poster = $('.poster', slide);
     if (poster) { poster.style.width = w + 'px'; poster.style.height = h + 'px'; }
@@ -649,16 +653,22 @@
             events: {
               onReady: ev => {
                 try { ev.target.setVolume(100); } catch {}
+                layout(slide);
+                syncPlayUI();
                 if (audioOn) { try { ev.target.unMute(); } catch {} } else { try { ev.target.mute(); } catch {} }
                 if (state.activeIdx === i && !state.paused) tryPlay(ev.target, i);
                 resolve(ev.target);
               },
               onStateChange: ev => {
                 if (ev.data === 1) {
+                  state.playing = true;
+                  layout(slide);
                   slide.classList.add('is-playing', 'is-ready');
                   const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
                 }
-                if (ev.data === 0) { try { ev.target.seekTo(0); ev.target.playVideo(); } catch {} }
+                if (ev.data === 2) state.playing = false;
+                if (ev.data === 0) { state.playing = false; try { ev.target.seekTo(0); ev.target.playVideo(); } catch {} }
+                syncPlayUI();
               },
               onError: () => showError(slide, it)
             }
@@ -684,6 +694,8 @@
     if (state.activeIdx !== i || state.paused) return;
     if (audioOn) { try { player.unMute(); player.setVolume(100); } catch {} } else { try { player.mute(); } catch {} }
     try { player.playVideo(); } catch {}
+    state.playing = true;
+    syncPlayUI();
     startProgress();
   }
 
@@ -702,12 +714,19 @@
   function togglePlay(slide, i) {
     const p = ytPlayers.get(i);
     if (p && p.getPlayerState) {
-      if (p.getPlayerState() === 1) { try { p.pauseVideo(); } catch {}; state.paused = true; }
+      if (p.getPlayerState() === 1) { try { p.pauseVideo(); } catch {}; state.paused = true; state.playing = false; }
       else { state.paused = false; tryPlay(p, i); }
+      syncPlayUI();
       return;
     }
     const ifr = $('.frame iframe', slide);
-    if (ifr) { post(ifr, 'pauseVideo'); }
+    if (ifr) {
+      const nowPaused = !state.paused;
+      state.paused = nowPaused;
+      state.playing = !nowPaused;
+      post(ifr, nowPaused ? 'pauseVideo' : 'playVideo');
+      syncPlayUI();
+    }
   }
 
   /* ---------------- audio ---------------- */
@@ -734,6 +753,16 @@
       if (on) post(f, 'playVideo');
     });
     syncAudioUI();
+  }
+
+  function syncPlayUI() {
+    const b = $('#btn-play');
+    if (!b) return;
+    const p = ytPlayers.get(state.activeIdx);
+    let playing = !!state.playing && !state.paused;
+    if (p && p.getPlayerState) { try { playing = p.getPlayerState() === 1; } catch {} }
+    b.classList.toggle('paused', !playing);
+    b.setAttribute('aria-pressed', playing ? 'true' : 'false');
   }
 
   function syncAudioUI() {
@@ -904,6 +933,11 @@
     $('#lib-back').addEventListener('click', () => { state.folderOpen = null; showView('home'); });
     $('#feed-back').addEventListener('click', () => showView('home'));
     $('#btn-sound').addEventListener('click', () => setAudio(!audioOn));
+    const playBtn = $('#btn-play');
+    if (playBtn) playBtn.addEventListener('click', () => {
+      const slides = $$('.slide', $('#feed'));
+      togglePlay(slides[state.activeIdx], state.activeIdx);
+    });
     $('#sound-hint').addEventListener('click', () => setAudio(true));
 
     $('#btn-shuffle').addEventListener('click', () => {
