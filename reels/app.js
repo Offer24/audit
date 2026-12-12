@@ -129,6 +129,7 @@
       source: p.source, id: p.id, url: SOURCES[p.source].watch(p.id),
       title: (raw.t || raw.title || '').trim(), author: (raw.a || raw.author || '').trim(),
       cat: catId || raw.c || raw.cat || '',
+      date: (raw.d || raw.date || '').slice(0, 10),
       vertical: !/watch\?v=|youtu\.be\//.test(String(raw.u || raw.url || ''))
     };
   }
@@ -165,6 +166,25 @@
   }
 
   const itemsOf = catId => state.data.items.filter(it => it.cat === catId);
+  /* ترتيب يومي متغيّر: نفس اليوم = نفس الترتيب، ويوم جديد = ترتيب مختلف */
+  const dayKey = () => new Date().toISOString().slice(0, 10);
+  function seededShuffle(arr, seedStr) {
+    let h = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+    const rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; };
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  const dailyItems = catId => seededShuffle(itemsOf(catId), catId + '|' + dayKey());
+  const isNew = it => {
+    if (!it.date) return false;
+    const days = (Date.now() - Date.parse(it.date + 'T00:00:00Z')) / 864e5;
+    return days >= 0 && days <= 7;
+  };
+  const newCount = catId => itemsOf(catId).filter(isNew).length;
+  const recentItems = n => state.data.items.filter(it => it.date)
+    .sort((a, b) => b.date.localeCompare(a.date)).slice(0, n || 18);
   const catOf = id => state.data.categories.find(c => c.id === id) || { id, name: id, icon: 'sparkle', hue: 268 };
   const resolveSaved = key => state.byKey.get(key) || (snaps[key] ? normItem(snaps[key], snaps[key].c) : null);
   function snapshot(it) { snaps[keyOf(it)] = { u: it.url, t: it.title, a: it.author, c: it.cat }; saveSnaps(); }
@@ -199,15 +219,72 @@
       const n = itemsOf(c.id).length;
       const card = mk('button', 'cat-card');
       card.style.setProperty('--h', String(c.hue == null ? 268 : c.hue));
-      const cover = n ? coverOf(itemsOf(c.id)[0]) : '';
+      const list = dailyItems(c.id);
+      const coverItem = list.find(x => coverOf(x));
+      const cover = coverItem ? coverOf(coverItem) : '';
+      const fresh = newCount(c.id);
       card.innerHTML = (cover ? '<span class="cover" style="background-image:url(\'' + cover + '\')"></span>' : '') +
+        '<span class="cat-scrim"></span>' +
+        (fresh ? '<span class="badge-new">جديد</span>' : '') +
         '<span class="cat-head">' + iconFor(c) + '<span class="cat-name">' + esc(c.name) + '</span></span>' +
-        '<span class="cat-meta">' + (n ? n + ' فيديو' : 'لسه فاضي') + '</span>';
+        '<span class="cat-meta">' + (n ? n + ' فيديو' + (fresh ? ' · ' + fresh + ' جديد' : '') : 'لسه فاضي') + '</span>';
+      card.style.setProperty('--i', String(grid.children.length));
+      if (list.length) attachPreview(card, list[0]);
       card.addEventListener('click', () => openCategory(c.id));
       grid.appendChild(card);
     });
     renderResume();
+    renderNewRail();
     $('#data-stamp').textContent = state.data.updated ? 'آخر تحديث للكتالوج: ' + state.data.updated : '';
+  }
+
+  /* شريط «وصل حديثًا» */
+  function renderNewRail() {
+    const sec = $('#new-sec'), rail = $('#new-rail');
+    if (!sec || !rail) return;
+    const list = recentItems(18);
+    if (!list.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    const fresh = state.data.items.filter(isNew).length;
+    const cnt = $('#new-count');
+    if (cnt) cnt.textContent = fresh ? fresh + ' فيديو في آخر ٧ أيام' : 'آخر الإضافات';
+    rail.innerHTML = '';
+    list.forEach((it, i) => {
+      const b = mk('button', 'newcard');
+      b.style.setProperty('--i', String(i));
+      const t = thumbOf(it) || coverOf(it);
+      const sub = it.author ? it.author : catOf(it.cat).name;
+      b.innerHTML = (t ? '<span class="nc-img" style="background-image:url(\'' + t + '\')"></span>' : '') +
+        (isNew(it) ? '<span class="badge-new sm">جديد</span>' : '') +
+        '<span class="nc-txt"><strong dir="auto">' + esc(it.title || sub) + '</strong>' +
+        '<small>' + esc(sub) + '</small></span>';
+      attachPreview(b, it);
+      b.addEventListener('click', () => {
+        const items = dailyItems(it.cat);
+        const idx = Math.max(0, items.findIndex(x => keyOf(x) === keyOf(it)));
+        openCollection('cat:' + it.cat, catOf(it.cat).name, items, idx, it.cat);
+      });
+      rail.appendChild(b);
+    });
+  }
+
+  /* معاينة حركية من الغلاف نفسه: زوم/بان بطيء + طبقة تدرّج.
+     الديسكتوب: بالهوفر. الموبايل: أول ما الكارت يبان في الشاشة.
+     الفيديو الحقيقي بيفضل في شاشة الفيديو بس. */
+  const previewWatcher = (typeof IntersectionObserver !== 'undefined')
+    ? new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting && e.intersectionRatio > 0.65) e.target.classList.add('previewing');
+          else e.target.classList.remove('previewing');
+        });
+      }, { threshold: [0, 0.65, 0.9] })
+    : null;
+
+  function attachPreview(el, it) {
+    if (!it) return;
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') el.classList.add('previewing'); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') el.classList.remove('previewing'); });
+    if (previewWatcher) previewWatcher.observe(el);
   }
 
   function renderResume() {
@@ -283,7 +360,7 @@
   /* ---------------- feed ---------------- */
   function openCategory(catId, startIdx) {
     const c = catOf(catId);
-    openCollection('cat:' + catId, c.name, itemsOf(catId), startIdx || 0, catId);
+    openCollection('cat:' + catId, c.name, dailyItems(catId), startIdx || 0, catId);
   }
 
   function openCollection(key, name, items, startIdx, catId) {
