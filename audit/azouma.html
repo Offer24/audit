@@ -111,6 +111,11 @@ input[type=number]:focus{outline:2px solid #c9a26a;outline-offset:1px}
   h1{letter-spacing:0}
 }
 
+/* قاعدة ٤٤ بكسل: أي عنصر بيتلمس ٤٤×٤٤ على الأقل */
+button,.btn{min-height:44px;min-width:44px}
+input,select,textarea{min-height:44px}
+input[type=checkbox],input[type=radio]{width:44px;height:44px}
+
 </style>
 </head>
 <body>
@@ -135,12 +140,12 @@ input[type=number]:focus{outline:2px solid #c9a26a;outline-offset:1px}
 <main class="wrap">
   <section class="card" aria-labelledby="h-guests">
     <h2 id="h-guests"><span class="num">١</span> العدد والهامش</h2>
-    <p class="hint">العدد بالأفراد الكبار والصغار. الطفل بيتحسب ٦٠٪ من الفرد الكبير، وأكيل الأكل بضرب ١٥٪.</p>
+    <p class="hint">العدد بالأفراد الكبار والصغار. الطفل بيتحسب ٦٠٪ من الفرد الكبير، والأكيل (اللي بياكل أكتر) بيتحسب ×١٫١٥.</p>
     <div class="grid4">
       <label class="field"><span>كبار</span><input type="number" id="adults" min="0" max="400" value="10" inputmode="numeric"></label>
       <label class="field"><span>صغار</span><input type="number" id="kids" min="0" max="400" value="4" inputmode="numeric"></label>
       <label class="field"><span>هامش ضيافة ٪</span><input type="number" id="margin" min="0" max="60" value="10" inputmode="numeric"></label>
-      <label class="check"><input type="checkbox" id="heavy"> <span>أكيل أكل</span></label>
+      <label class="check"><input type="checkbox" id="heavy"> <span>فيه حد أكيل (بياكل أكتر)</span></label>
     </div>
   </section>
 
