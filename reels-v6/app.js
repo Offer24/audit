@@ -739,14 +739,16 @@
   }
 
   var playWatch = null;
-  // الغلاف مبيتشالش غير لما الفيديو يعرض إطار حقيقي (currentTime > 0)
+  // الغلاف مبيتشالش غير لما الفيديو يبقى شغال فعلاً وشرايط يوتيوب تكون اختفت
+  const REVEAL_AT = 4.2;
   function markPlaying(slide, player) {
     let n = 0;
     const tick = () => {
-      let t = 0;
+      let t = 0, st = -1;
       try { t = player.getCurrentTime(); } catch (e) {}
-      if (t > 0) { slide.classList.add('is-ready'); return; }
-      if (n++ < 40) setTimeout(tick, 100);
+      try { st = player.getPlayerState(); } catch (e) {}
+      if (st === 1 && t >= REVEAL_AT) { slide.classList.add('is-ready'); return; }
+      if (n++ < 200) setTimeout(tick, 100);
     };
     tick();
   }
