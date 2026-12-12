@@ -680,6 +680,8 @@
               onError: () => showError(slide, it)
             }
           });
+          // المشغّل بيعمل الـiframe فورًا: نطبّق القص عليه من غير ما نستنى onReady
+          setTimeout(() => layout(slide), 60);
         }).catch(reject);
       }),
       new Promise((_, reject) => setTimeout(() => reject(new Error('yt-api-timeout')), 9000))
