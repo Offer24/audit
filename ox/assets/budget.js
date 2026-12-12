@@ -339,7 +339,7 @@
     el.planBox.dataset.plan = JSON.stringify(rows.map(r => r.combo ? { m: r.m, cost: r.combo.cost, sites: r.combo.picked.map(s => s.domain) } : { m: r.m }));
 
     function planText(sep) {
-      const L = ["خطة جيست بوست شهرية — " + CONFIG.brand, "الميزانية الشهرية: " + fmt(budget) + " ج.م", ""];
+      const L = ["OX — خطة جيست بوست شهرية — " + CONFIG.brand, "الميزانية الشهرية: " + fmt(budget) + " ج.م", ""];
       rows.filter(r => r.combo).forEach(r => {
         const c = r.combo;
         const avgT = Math.round(c.picked.reduce((a, s) => a + s.traffic, 0) / c.picked.length);

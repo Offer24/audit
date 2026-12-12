@@ -106,7 +106,7 @@
     const group = el.group.value;
     const scope = el.scope.value;
     const items = scope === "saved" ? saved.sites() : scope === "selected" ? sel.sites() : list;
-    const txt = buildTxt(items, { group: group, title: scope === "selected" ? "المواقع المحددة" : "OX — دليل مواقع الجيست بوست" });
+    const txt = buildTxt(items, { group: group, title: scope === "selected" ? "OX — المواقع المحددة" : "OX — دليل مواقع الجيست بوست" });
     el.preview.textContent = txt.split("\r\n").slice(0, 26).join("\n") + "\n… (" + fmt(txt.split("\r\n").length) + " سطر)";
     el.sum.textContent = "حجم الملف: " + Math.round(new Blob([txt]).size / 1024) + " ك.ب — " + fmt(items.length) + " موقع";
     el._txt = txt;
