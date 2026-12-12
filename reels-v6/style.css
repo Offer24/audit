@@ -402,7 +402,6 @@ a{color:inherit;text-decoration:none}
   pointer-events:none;background:#000;animation:fadein .28s ease both;
   transform:scale(1.45);transform-origin:center center;
 }
-.cat-card.previewing .cover,.newcard.previewing .nc-img{filter:blur(1px)}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 
 /* شارة العدّاد على الكارت */
@@ -431,3 +430,18 @@ a{color:inherit;text-decoration:none}
 @keyframes railIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 .slide.is-active .frame{animation:frameIn .5s ease both}
 @keyframes frameIn{from{opacity:.4;transform:scale(1.015)}to{opacity:1;transform:none}}
+
+/* معاينة حركية: زوم/بان بطيء على الغلاف نفسه (بدون iframe) */
+.cat-card .cover,.newcard .nc-img{
+  transition:transform 5.5s cubic-bezier(.22,.61,.36,1),filter .35s ease;
+  will-change:transform;
+}
+.cat-card.previewing .cover{transform:scale(1.16) translate3d(0,-1.5%,0)}
+.newcard.previewing .nc-img{transform:scale(1.18) translate3d(1%,-1%,0)}
+.cat-card.previewing::after{
+  background:linear-gradient(180deg,transparent 0%,transparent 52%,rgba(0,0,0,.42) 74%,rgba(0,0,0,.9) 100%);
+}
+.cat-card::before,.newcard::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 60% at 50% 100%,rgba(255,255,255,.07),transparent 70%);
+  opacity:0;transition:opacity .5s ease}
+.previewing::before{opacity:1}
