@@ -1,0 +1,58 @@
+/* t61 — مسار مرقّم: شريط خطوات أفقي، كشف أسعار قابل للفتح، شريط صور بعناوين */
+.rt-hero{padding:34px 0 10px;background:linear-gradient(180deg,var(--soft),var(--bg))}
+.rt-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.rt-hero h1{font-size:clamp(26px,4.4vw,44px);line-height:1.25;margin:6px 0 10px;max-width:20ch}
+.rt-hero .deck{font-size:clamp(15px,1.6vw,18px);color:var(--acc);font-weight:700;margin:0 0 8px}
+.rt-hero .lead{color:var(--muted);max-width:62ch;margin:0 0 14px}
+.rt-rate{font-size:14px;color:var(--muted);margin:0 0 14px}
+.rt-route{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 8px;padding:0;counter-reset:none}
+.rt-step{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 14px;position:relative}
+.rt-step::after{content:"";position:absolute;inset-inline-start:-14px;top:50%;width:14px;height:2px;background:var(--line)}
+.rt-step:first-child::after{display:none}
+.rt-n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
+.rt-step b{display:block;font-size:15.5px;margin-bottom:4px}
+.rt-step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.sh-wrap h2,.bd-band+h2{margin:34px 0 14px}
+.sh-list{display:grid;gap:10px}
+.sh-row{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.sh-row summary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none}
+.sh-row summary::-webkit-details-marker{display:none}
+.sh-row summary::after{content:"+";font-weight:800;color:var(--acc);font-size:20px;line-height:1}
+.sh-row[open] summary::after{content:"–"}
+.sh-nm{display:flex;flex-direction:column;gap:3px;font-weight:700}
+.sh-nm small{font-weight:400;color:var(--muted);font-size:12.5px}
+.sh-pr{font-weight:800;color:var(--acc);white-space:nowrap}
+.sh-pr small{font-weight:500;color:var(--muted);font-size:11.5px}
+.sh-body{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 16px 14px;border-top:1px dashed var(--line)}
+.sh-body .sh-add{margin-top:12px}
+.sh-hint{font-size:12px;color:var(--muted)}
+.bd-band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bd-cell{margin:0;position:relative;border-radius:12px;overflow:hidden;background:var(--soft)}
+.bd-cell img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.bd-cell figcaption{position:absolute;inset-inline:0;bottom:0;padding:8px 10px;font-size:11.5px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent)}
+.rt-hours{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:30px}
+.rt-hrs{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rt-hrs li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.rt-hrs li:last-child{border-bottom:0}
+.rt-hrs .d{font-weight:700}
+.rt-hrs .t{color:var(--muted);text-align:end}
+.badge-ok,.badge-warn{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line)}
+.badge-ok{color:#0d6b3a;background:#e8f6ee}
+.badge-warn{color:#8a4b00;background:#fdf1e2}
+@media(max-width:900px){
+ .rt-route{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rt-step::after{display:none}
+ .bd-band{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rt-hours{grid-template-columns:1fr;gap:22px}
+}
+@media(max-width:560px){
+ .rt-route{grid-template-columns:1fr}
+ .sh-row summary{flex-wrap:wrap}
+ .bd-cell img{aspect-ratio:4/3}
+}
+
+/* site palette: hue 232 from activity+photo-peak */
+:root{--ink:#0f1329;--bg:#eff0f8;--acc:#323d85;--soft:#d6d9f0;--line:#c6c8dd;--muted:#4f5269;--hdr-bg:#fafafd;--mark-bg:#d6d9f0;--foot-bg:#0f1329;--foot-ink:#dbdef0;--foot-head:#8e95c2;--acc2:#aa4cf0}
+main{display:flex;flex-direction:column}main>*{order:10}main>section:first-child{order:0}
+main>section#services{order:1}main>section#menu{order:2}main>section#gallery{order:3}
+@media(min-width:801px){.rt-route{grid-template-columns:1fr}.bd-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
