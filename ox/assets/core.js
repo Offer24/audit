@@ -472,7 +472,9 @@ try {
       '<div class="m-modal-foot">' +
       '<button type="button" class="btn btn-ghost btn-sm" id="mdExport">صدّر التعديلات JSON</button>' +
       '<button type="button" class="btn btn-primary btn-sm" id="mdSave">حفظ</button>' +
-      '</div></div></div>';
+      '</div>' +
+      '<p class="m-note">الحفظ هنا على الجهاز ده بس (المتصفح) لحد ما تضغط «صدّر التعديلات JSON» وتحط الملف في الموقع — ساعتها البيانات تبقى ثابتة وبتظهر لأي حد يفتح الصفحة.</p>' +
+      '</div></div>';
     document.body.appendChild(d);
     d.addEventListener("click", e => { if (e.target === d) closeManual(); });
     d.querySelector("#mdClose").addEventListener("click", closeManual);
@@ -530,7 +532,7 @@ try {
     if (s) s.manual = manualOf(s);
     closeManual();
     document.dispatchEvent(new CustomEvent("manual:change", { detail: { id } }));
-    toast("اتحفظ — اصدّره JSON من المحرر لما تخلص");
+    toast("اتحفظ على الجهاز ده — اصدّره JSON عشان يثبت للكل");
   }
   function exportManual() {
     const out = {};
