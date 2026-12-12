@@ -18,10 +18,10 @@ var WA = '';
     if(!keys.length){html='<p class="cart-empty">السلة فارغة — أضف ما يعجبك من القائمة.</p>'}
     keys.forEach(function(k){
       var q=store[k]; qty+=q; total+=priceOf(k)*q;
-      html+='<div class="ci"><div><p class="ci-name">'+k+'</p><p class="ci-meta">'+money(priceOf(k))+' ر.س × '+q+'</p></div>'+
+      html+='<div class="ci"><div><p class="ci-name">'+k+'</p><p class="ci-meta">'+'الكمية: '+q+'</p></div>'+
         '<div class="ci-qty"><button type="button" data-dec="'+k+'">−</button><span>'+q+'</span><button type="button" data-inc="'+k+'">+</button></div></div>';
     });
-    itemsEl.innerHTML=html; totalEl.textContent=money(total)+" ر.س"; countEl.textContent=qty||"";
+    itemsEl.innerHTML=html; totalEl.textContent="السعر يُحدد بعد المعاينة"; countEl.textContent=qty||"";
     countEl.style.display=qty?"grid":"none";
   }
   function open(){panel.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden"}
@@ -51,8 +51,8 @@ var WA = '';
     e.preventDefault();
     var keys=Object.keys(store); if(!keys.length){toast("السلة فارغة");return}
     var name=($("#custName").value||"").trim(), notes=($("#custNotes").value||"").trim(), total=0;
-    var lines=keys.map(function(k){var q=store[k];total+=priceOf(k)*q;return "• "+k+" × "+q+" = "+(priceOf(k)*q)+" ر.س"});
-    var msg="طلب جديد — "+SHOP+"\n"+lines.join("\n")+"\nالإجمالي التقديري: "+total+" ر.س\nالاسم: "+(name||"—")+(notes?"\nملاحظات: "+notes:"");
+    var lines=keys.map(function(k){var q=store[k];total+=priceOf(k)*q;return "• "+k+" × "+q});
+    var msg="طلب جديد — "+SHOP+"\n"+lines.join("\n")+"\nالسعر: يُحدد بعد المعاينة\nالاسم: "+(name||"—")+(notes?"\nملاحظات: "+notes:"");
     window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
   });
   render();
