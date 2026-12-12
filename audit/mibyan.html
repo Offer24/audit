@@ -39,7 +39,9 @@
   --cream:#f7f3e8; --paper:#fffdf6; --ink:#241b14; --ink2:#5b4a38; --muted:#8b7a66;
   --line:#e6dbc6; --deep:#12303a; --deep2:#1d4650; --teal:#2f8f86; --gold:#d9a53b; --radius:16px;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
+img,svg,video,table,pre{max-width:100%}
+#chart{display:block;width:100%!important;height:100%!important;max-width:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;line-height:1.6}
 h1,h2{font-family:'Cairo','Tajawal',sans-serif;margin:0}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
@@ -49,7 +51,7 @@ header{background:linear-gradient(120deg,var(--deep),var(--deep2) 70%,#2b5a55);c
 .mark{width:42px;height:42px}
 h1{font-size:26px;font-weight:900;letter-spacing:-.3px}
 .sub{margin:0;font-size:12.5px;color:#dfe9e6}
-.btn{border:0;border-radius:12px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;background:var(--teal);color:#fff}
+.btn{border:0;border-radius:12px;padding:11px 20px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;background:var(--teal);color:#fff}
 .btn:hover{filter:brightness(.94)}
 .btn.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff}
 .btn.ghost2{background:#fff;border:1px solid var(--line);color:var(--ink2)}
@@ -67,11 +69,11 @@ textarea:focus{outline:2px solid #9ecdc6;outline-offset:1px}
 .field{display:block}
 .field.wide{grid-column:1 / -1}
 .field > span{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink2)}
-select,input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:'Tajawal',sans-serif;background:#fff;color:var(--ink)}
+select,input[type=text]{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:'Tajawal',sans-serif;background:#fff;color:var(--ink)}
 select:focus,input[type=text]:focus{outline:2px solid #9ecdc6;outline-offset:1px}
-.check{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;cursor:pointer}
-.check input{accent-color:var(--teal);width:16px;height:16px}
-.canvas-wrap{position:relative;height:460px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.check{display:flex;align-items:center;gap:8px;min-height:44px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;width:44px;height:44px;flex:0 0 44px;margin:0;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;background-position:center;background-repeat:no-repeat;background-size:22px 22px}.check input:checked{border-color:var(--teal);background-color:var(--teal);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E")}
+.canvas-wrap{position:relative;min-width:0;height:460px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
 .empty{font-size:13px;color:var(--muted);margin:10px 0 0}
 .summary{white-space:pre-line;font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:12px}
 .summary:empty{display:none}
@@ -162,7 +164,7 @@ select:focus,input[type=text]:focus{outline:2px solid #9ecdc6;outline-offset:1px
 
   <section class="card" aria-labelledby="h-chart">
     <h2 id="h-chart"><span class="num">٣</span> الرسم</h2>
-    <div class="canvas-wrap"><canvas id="chart" width="900" height="460"></canvas></div>
+    <div class="canvas-wrap"><canvas id="chart" role="img" aria-label="الرسم البياني"></canvas></div>
     <p id="chartEmpty" class="empty">لسه مفيش بيانات — الصق جدول فوق أو دوس «جرّب مثال».</p>
     <div class="row">
       <button id="pngBtn" class="btn" type="button">نزّل الصورة PNG</button>
@@ -341,7 +343,7 @@ select:focus,input[type=text]:focus{outline:2px solid #9ecdc6;outline-offset:1px
       type: state.type,
       data: { labels: res.labels, datasets: datasets },
       options: {
-        responsive: true, maintainAspectRatio: false, devicePixelRatio: 2,
+        responsive: true, maintainAspectRatio: false,
         animation: { duration: 250 },
         plugins: {
           legend: { display: state.legend, position: "bottom",
@@ -358,7 +360,22 @@ select:focus,input[type=text]:focus{outline:2px solid #9ecdc6;outline-offset:1px
       }
     });
     $("#summary").textContent = P.summary(res, state.digits);
+    fitChart();
   }
+  // إعادة الرسم لما حجم الشاشة يتغير (الكانفس بياخد عرض الحاوية مش عرض ثابت)
+  var rzTimer = null;
+  function fitChart() {
+    if (!chart) return;
+    chart.resize();
+    chart.update("none");
+  }
+  function onResize() {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(fitChart, 150);
+  }
+  window.addEventListener("resize", onResize);
+  window.addEventListener("orientationchange", function () { setTimeout(fitChart, 200); });
+
 
   function set(key, value) { state[key] = value; save(); render(); }
 
