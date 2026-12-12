@@ -232,6 +232,7 @@
   });
 
   window.APP.initFilterSheet({ onClear: clearAll });
+  document.addEventListener("manual:change", () => { renderSaved(); render(); });
   renderSaved();
   render();
 })();

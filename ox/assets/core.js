@@ -7,13 +7,93 @@ window.CONFIG = {
   phoneDisplay: "+20 102 663 8047",
   email: "ahmedashour406@gmail.com",
   egpPerUsd: 54.46,
-  rateNote: "1 دولار = 54.46 جنيه (البنك المركزي المصري، سعر البيع 30 نوفمبر 2026)"
+  rateNote: "1 دولار = 54.46 جنيه (البنك المركزي المصري، سعر البيع 30 نوفمبر 2026)",
+  // موردين / جروبات واتساب — بتظهر في تبويب الميزانية لما OX_FLAGS.suppliers = true
+  // الشكل: { name: "اسم المورد", phone: "2010...", note: "سوشيال · رد سريع" }
+  suppliers: []
 };
+
+/* ===== مفاتيح الميزات =====
+   الأربعة اللي مستنيين رد أحمد عليهم جاهزين في الكود وكل واحد ورا مفتاح مقفول.
+   لما يرد، حوّل قيمته لـ true وبس — الكروت والجدول والتصدير والتخطيط بيظهر بيهم تلقائيًا.
+*/
+window.OX_FLAGS = {
+  manualAuthority: false, // DR/DA يدوي: أعمدة + محرر + تصدير JSON
+  linkMeta: false,        // نوع اللينك + مدة النشر لكل موقع (أعمدة يدوية)
+  publishSchedule: false, // جدول النشر الافتراضي (10 أيام/موقع · 2 بالتوازي) + تواريخ الأسابيع
+  suppliers: false        // قسم واتساب الموردين (بيبان لما CONFIG.suppliers يبقى فيه أرقام)
+};
+
+/* معاينة سريعة من غير تعديل الكود: ?flags=manualAuthority,linkMeta,publishSchedule,suppliers */
+try {
+  const fq = new URLSearchParams(location.search).get("flags");
+  if (fq) fq.split(",").map(x => x.trim()).filter(Boolean).forEach(k => { if (k in window.OX_FLAGS) window.OX_FLAGS[k] = true; });
+} catch (e) {}
 
 (function () {
   const D = window.OX_DATA;
   const SITES = D.sites;
   const META = D.meta;
+
+  /* ===== البيانات اليدوية (DR/DA · نوع اللينك · مدة النشر) ===== */
+  const FLAGS = window.OX_FLAGS || {};
+  const MAN_KEY = "ox_manual_v1";
+  const MAN_BASE = window.OX_MANUAL || {};
+  const mEdits = () => { try { return JSON.parse(localStorage.getItem(MAN_KEY) || "{}"); } catch (e) { return {}; } };
+  const mStore = (o) => { try { localStorage.setItem(MAN_KEY, JSON.stringify(o)); } catch (e) {} };
+  function manualOf(s) {
+    const out = { dr: null, da: null, linkType: "", days: null, note: "" };
+    const ed = mEdits();
+    [MAN_BASE[s.id] || {}, ed[s.id] || {}].forEach(o => {
+      Object.keys(o).forEach(k => { const v = o[k]; if (v !== "" && v !== null && v !== undefined) out[k] = v; });
+    });
+    return out;
+  }
+  SITES.forEach(s => { s.manual = manualOf(s); });
+  const manualCols = () => (FLAGS.manualAuthority ? 2 : 0) + (FLAGS.linkMeta ? 2 : 0);
+  const mDash = '<span class="m-dash">—</span>';
+  const mVal = (v) => (v === null || v === undefined || v === "" ? mDash : v);
+  function manualMetrics(s) {
+    if (!manualCols()) return "";
+    const m = s.manual || manualOf(s);
+    const isEmpty = (m.dr === null || m.dr === undefined) && (m.da === null || m.da === undefined) &&
+      !m.linkType && (m.days === null || m.days === undefined);
+    if (isEmpty) return '<div class="metric m-metric" style="grid-column:1/-1"><span class="k">بيانات يدوية</span>' +
+      '<span class="v"><button type="button" class="m-edit m-add" data-manual="' + s.id + '">＋ ضيف DR/DA ونوع اللينك ومدة النشر</button></span></div>';
+    const one = (k, label, val) => '<div class="metric m-metric"><span class="k">' + label +
+      '</span><span class="v num"><button type="button" class="m-edit" data-manual="' + s.id + '" data-k="' + k +
+      '" title="تعديل ' + label + '">' + mVal(val) + ' <i class="m-pen">✎</i></button></span></div>';
+    let h = "";
+    if (FLAGS.manualAuthority) h += one("dr", "DR", m.dr) + one("da", "DA", m.da);
+    if (FLAGS.linkMeta) h += one("linkType", "نوع اللينك", m.linkType) + one("days", "مدة النشر", m.days ? m.days + " يوم" : "");
+    return h;
+  }
+  function manualCells(s) {
+    if (!manualCols()) return "";
+    const m = s.manual || manualOf(s);
+    const td = (k, label, val) => '<td data-label="' + label + '" class="nowrap m-cell"><button type="button" class="m-edit" data-manual="' +
+      s.id + '" data-k="' + k + '">' + mVal(val) + ' <i class="m-pen">✎</i></button></td>';
+    let h = "";
+    if (FLAGS.manualAuthority) h += td("dr", "DR", m.dr) + td("da", "DA", m.da);
+    if (FLAGS.linkMeta) h += td("linkType", "نوع اللينك", m.linkType) + td("days", "مدة النشر", m.days ? m.days + " يوم" : "");
+    return h;
+  }
+  function manualHeads() {
+    let h = "";
+    if (FLAGS.manualAuthority) h += "<th>DR</th><th>DA</th>";
+    if (FLAGS.linkMeta) h += "<th>نوع اللينك</th><th>مدة النشر</th>";
+    return h;
+  }
+  function applyFlagColumns() {
+    if (!manualCols()) return;
+    const tr = document.querySelector("table thead tr");
+    if (!tr) return;
+    const ths = Array.from(tr.children);
+    let anchor = ths.find(t => t.textContent.trim() === "القوة") || ths[ths.length - 1];
+    const tmp = document.createElement("tr");
+    tmp.innerHTML = manualHeads();
+    Array.from(tmp.children).forEach(th => { anchor.insertAdjacentElement("afterend", th); anchor = th; });
+  }
 
   const nf = new Intl.NumberFormat("en-US");
   const fmt = (n) => (n === null || n === undefined || isNaN(n) ? "—" : nf.format(Math.round(n)));
@@ -160,13 +240,21 @@ window.CONFIG = {
     const price = s.price === null
       ? "السعر عند الطلب (يُأكد قبل الطلب)"
       : fmt(s.price) + " ج.م  (≈ $" + usdVal(s.price) + ")";
-    return [
+    const lines = [
       "[" + idx + "] " + s.domain + " — " + s.name,
       "    التخصص: " + s.category + " | الدولة: " + s.country + (s.countryPct ? " (" + pct(s.countryPct) + ")" : "") + " | نسبة الخليج: " + pct(s.gccPct),
       "    الترافيك الشهري التقديري: " + fmt(s.traffic) + " | مؤشر القوة: " + s.strength + "/100 (" + s.tier + ")",
-      "    السعر: " + price,
-      "    الكود: " + s.id
-    ].join("\r\n");
+      "    السعر: " + price
+    ];
+    if (manualCols()) {
+      const m = s.manual || manualOf(s);
+      const bits = [];
+      if (FLAGS.manualAuthority) bits.push("DR: " + (m.dr ?? "—"), "DA: " + (m.da ?? "—"));
+      if (FLAGS.linkMeta) bits.push("نوع اللينك: " + (m.linkType || "—"), "مدة النشر: " + (m.days ? m.days + " يوم" : "—"));
+      lines.push("    " + bits.join(" | "));
+    }
+    lines.push("    الكود: " + s.id);
+    return lines.join("\r\n");
   }
   function buildTxt(items, opts) {
     const o = opts || {};
@@ -213,8 +301,18 @@ window.CONFIG = {
       return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
     };
     const head = ["الكود", "الدومين", "الاسم", "التخصص", "الدولة", "نسبة الدولة %", "نسبة الخليج %", "الترافيك الشهري", "مؤشر القوة", "الشريحة", "السعر (ج.م)", "السعر (دولار)"];
-    const rows = items.map(s => [s.id, s.domain, s.name, s.category, s.country, s.countryPct, s.gccPct, s.traffic, s.strength, s.tier,
-      s.price === null ? "" : s.price, s.price === null ? "" : usdVal(s.price).replace(/,/g, "")]);
+    if (FLAGS.manualAuthority) head.push("DR", "DA");
+    if (FLAGS.linkMeta) head.push("نوع اللينك", "مدة النشر (أيام)");
+    const rows = items.map(s => {
+      const r = [s.id, s.domain, s.name, s.category, s.country, s.countryPct, s.gccPct, s.traffic, s.strength, s.tier,
+        s.price === null ? "" : s.price, s.price === null ? "" : usdVal(s.price).replace(/,/g, "")];
+      if (manualCols()) {
+        const m = s.manual || manualOf(s);
+        if (FLAGS.manualAuthority) r.push(m.dr ?? "", m.da ?? "");
+        if (FLAGS.linkMeta) r.push(m.linkType || "", m.days ?? "");
+      }
+      return r;
+    });
     return "\uFEFF" + [head].concat(rows).map(r => r.map(esc).join(",")).join("\r\n");
   }
 
@@ -243,6 +341,7 @@ window.CONFIG = {
       '<div class="metric"><span class="k">أعلى دولة</span><span class="v" style="font-size:12.5px">' + s.country + (s.countryPct ? " · " + pctH(s.countryPct) : "") + '</span></div>' +
       '<div class="metric"><span class="k">الترافيك الشهري</span><span class="v num">' + fmt(s.traffic) + '</span></div>' +
       '<div class="metric"><span class="k">نسبة الخليج</span><span class="v num">' + pctH(s.gccPct) + '</span></div>' +
+      manualMetrics(s) +
       '</div>' +
       '<div class="card-foot"><div class="price">' + egp(s.price) + ' <small class="num">' + usd(s.price) + '</small></div><div class="spacer"></div>' +
       '<div class="card-actions">' +
@@ -261,6 +360,7 @@ window.CONFIG = {
       '<td data-label="نسبة الخليج" class="num nowrap">' + pctH(s.gccPct) + '</td>' +
       '<td data-label="الترافيك" class="num nowrap">' + fmt(s.traffic) + '</td>' +
       '<td data-label="القوة" class="nowrap">' + strengthBar(s) + '</td>' +
+      manualCells(s) +
       '<td data-label="السعر" class="nowrap"><b>' + egp(s.price) + '</b></td>' +
       '<td data-label="إجراء" class="nowrap"><button class="btn btn-ghost btn-sm js-save" data-id="' + s.id + '">' + (saved.has(s.id) ? "♥" : "♡") + '</button> ' +
       '<button class="btn btn-primary btn-sm js-order" data-id="' + s.id + '">اطلب</button></td>' +
@@ -354,12 +454,105 @@ window.CONFIG = {
     el.title = el.textContent;
   }
 
-  window.APP = { SITES, META, fmt, pct, pctH, egp, usd, normDomain, isDomainLike, toast, copyText, download,
+  /* ===== محرر البيانات اليدوية ===== */
+  let mdId = null;
+  function ensureManualDlg() {
+    let d = document.getElementById("manualDlg");
+    if (d) return d;
+    d = document.createElement("div");
+    d.id = "manualDlg";
+    d.className = "m-modal";
+    d.hidden = true;
+    d.innerHTML =
+      '<div class="m-modal-card" role="dialog" aria-modal="true" aria-labelledby="mdTitle">' +
+      '<div class="m-modal-head"><h3 id="mdTitle">بيانات يدوية</h3>' +
+      '<button type="button" class="m-modal-x" id="mdClose" aria-label="إغلاق">✕</button></div>' +
+      '<div class="m-modal-body"><p class="m-modal-sub" id="mdDom"></p>' +
+      '<div class="m-grid" id="mdFields"></div>' +
+      '<div class="m-modal-foot">' +
+      '<button type="button" class="btn btn-ghost btn-sm" id="mdExport">صدّر التعديلات JSON</button>' +
+      '<button type="button" class="btn btn-primary btn-sm" id="mdSave">حفظ</button>' +
+      '</div></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener("click", e => { if (e.target === d) closeManual(); });
+    d.querySelector("#mdClose").addEventListener("click", closeManual);
+    d.querySelector("#mdSave").addEventListener("click", saveManual);
+    d.querySelector("#mdExport").addEventListener("click", exportManual);
+    d.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input")) { e.preventDefault(); saveManual(); } });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !d.hidden) closeManual(); });
+    return d;
+  }
+  function manualFields() {
+    const f = [];
+    if (FLAGS.manualAuthority) f.push(["dr", "DR", "number"], ["da", "DA", "number"]);
+    if (FLAGS.linkMeta) f.push(["linkType", "نوع اللينك", "text"], ["days", "مدة النشر (أيام)", "number"]);
+    f.push(["note", "ملاحظة", "text"]);
+    return f;
+  }
+  function openManual(id, focusKey) {
+    const s = SITES.find(x => x.id === id);
+    if (!s) return;
+    mdId = id;
+    const d = ensureManualDlg();
+    const m = s.manual || manualOf(s);
+    d.querySelector("#mdDom").textContent = s.domain + " · " + s.id + " · " + s.category + " · " + s.country;
+    d.querySelector("#mdFields").innerHTML = manualFields().map(([k, label, type]) =>
+      '<label class="m-field"><span>' + label + '</span><input data-mk="' + k + '" type="' + type + '"' +
+      (type === "number" ? ' inputmode="numeric" min="0"' : '') +
+      ' value="' + (m[k] === null || m[k] === undefined ? "" : String(m[k]).replace(/"/g, "&quot;")) + '"></label>'
+    ).join("");
+    d.hidden = false;
+    document.body.classList.add("m-modal-open");
+    const t = focusKey ? d.querySelector('[data-mk="' + focusKey + '"]') : d.querySelector("[data-mk]");
+    if (t) t.focus();
+  }
+  function closeManual() {
+    const d = document.getElementById("manualDlg");
+    if (d) d.hidden = true;
+    document.body.classList.remove("m-modal-open");
+    mdId = null;
+  }
+  function saveManual() {
+    if (!mdId) return;
+    const d = document.getElementById("manualDlg");
+    const o = {};
+    d.querySelectorAll("[data-mk]").forEach(inp => {
+      const k = inp.dataset.mk;
+      let v = inp.value.trim();
+      if (inp.type === "number") v = v === "" ? "" : Number(v);
+      o[k] = v;
+    });
+    const ed = mEdits();
+    ed[mdId] = o;
+    mStore(ed);
+    const id = mdId;
+    const s = SITES.find(x => x.id === id);
+    if (s) s.manual = manualOf(s);
+    closeManual();
+    document.dispatchEvent(new CustomEvent("manual:change", { detail: { id } }));
+    toast("اتحفظ — اصدّره JSON من المحرر لما تخلص");
+  }
+  function exportManual() {
+    const out = {};
+    SITES.forEach(s => {
+      const m = manualOf(s);
+      const o = {};
+      ["dr", "da", "linkType", "days", "note"].forEach(k => { if (m[k] !== "" && m[k] !== null && m[k] !== undefined) o[k] = m[k]; });
+      if (Object.keys(o).length) out[s.id] = o;
+    });
+    download("manual.json", JSON.stringify(out, null, 2), "application/json");
+    toast("اتصدّر manual.json — حطه مكان data/manual.json");
+  }
+
+  window.APP = { SITES, META, FLAGS, fmt, pct, pctH, egp, usd, normDomain, isDomainLike, toast, copyText, download,
     saved, sel, orderText, bulkOrderText, openWhatsApp, tierBadge, strengthBar, cardHTML, rowHTML, pickBox,
-    buildTxt, buildCsv, bandOf, renderSelBar, initFilterSheet, filterSummary, CONFIG };
+    buildTxt, buildCsv, bandOf, renderSelBar, initFilterSheet, filterSummary, CONFIG,
+    manualOf, manualCols, manualCells, manualHeads, manualMetrics, applyFlagColumns, openManual };
 
   /* ===== أحداث عامة ===== */
   document.addEventListener("click", function (e) {
+    const me = e.target.closest("[data-manual]");
+    if (me) { openManual(me.dataset.manual, me.dataset.k); return; }
     const sv = e.target.closest(".js-save");
     if (sv) {
       const added = saved.toggle(sv.dataset.id);
@@ -403,6 +596,7 @@ window.CONFIG = {
   });
 
   document.addEventListener("DOMContentLoaded", function () {
+    applyFlagColumns();
     if (!document.getElementById("selBar")) ensureBar();
     renderSelBar();
   });

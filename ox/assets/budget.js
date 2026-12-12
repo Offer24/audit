@@ -15,6 +15,7 @@
   fill(el.category, META.categories, "كل التخصصات");
 
   const rate = CONFIG.egpPerUsd;
+  const FLAGS = window.OX_FLAGS || {};
   const toEGP = (v) => (el.cur.value === "USD" ? v * rate : v);
 
   function basePool() {
@@ -197,8 +198,45 @@
     return Math.ceil(count / par) * d;
   }
 
-  function sortCombos(list, mode) {
-    const a = list.slice();
+  /* ===== جدول النشر الافتراضي (ورا OX_FLAGS.publishSchedule) ===== */
+  function arDate(d) {
+    try { return d.toLocaleDateString("ar-EG", { day: "numeric", month: "long" }); }
+    catch (e) { return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); }
+  }
+  function weekRange(i) {
+    const d = Number(el.days.value) || 10;
+    const st = new Date(); st.setHours(0, 0, 0, 0); st.setDate(st.getDate() + i * d);
+    const en = new Date(st); en.setDate(en.getDate() + d - 1);
+    return arDate(st) + " – " + arDate(en);
+  }
+  function renderSchedNote() {
+    const n = $("#schedNote");
+    if (!n) return;
+    if (!FLAGS.publishSchedule) { n.hidden = true; n.innerHTML = ""; return; }
+    const d = Number(el.days.value) || 10;
+    const par = Math.max(1, Number(el.par.value) || 2);
+    n.hidden = false;
+    n.innerHTML = 'جدول النشر الافتراضي: <b>' + d + ' يوم</b> للموقع الواحد و<b>' + par + ' مواقع بالتوازي</b> — ' +
+      'المدة التقديرية = (عدد المواقع ÷ ' + par + ') × ' + d + ' يوم، وبداية كل أسبوع في الخطة متحسوبة على الأساس ده.';
+  }
+
+  /* ===== قسم الموردين (ورا OX_FLAGS.suppliers + CONFIG.suppliers) ===== */
+  function renderSuppliers() {
+    const box = $("#suppliersBox");
+    if (!box) return;
+    const list = (CONFIG.suppliers || []).filter(x => x && x.phone);
+    if (!FLAGS.suppliers || !list.length) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    box.innerHTML = '<div class="wrap"><div class="section-head"><h2>موردين وقروبات واتساب</h2></div>' +
+      '<div class="sup-grid">' + list.map(x => {
+        const ph = String(x.phone).replace(/[^0-9]/g, "");
+        return '<a class="sup-card" href="https://wa.me/' + ph + '" target="_blank" rel="noopener">' +
+          '<b>' + x.name + '</b>' + (x.note ? '<span>' + x.note + '</span>' : '') +
+          '<em class="ltr">+' + ph + '</em></a>';
+      }).join("") + '</div></div>';
+  }
+
+  function sortCombos(list, mode) {    const a = list.slice();
     if (mode === "strength") a.sort((x, y) => (y.avgS * y.picked.length) - (x.avgS * x.picked.length) || x.cost - y.cost);
     else if (mode === "cost") a.sort((x, y) => x.cost - y.cost);
     else if (mode === "count") a.sort((x, y) => y.picked.length - x.picked.length || x.cost - y.cost);
@@ -279,6 +317,7 @@
       'عدد المواقع المؤهلة: <b>' + fmt(pool.length) + '</b> — التشكيلات المقترحة: <b>' + combos.length + '</b>' +
       ' — أقل ترافيك: <b>' + (el.minTraffic && el.minTraffic.value !== "" ? fmt(Number(el.minTraffic.value)) + '+' : "بدون حد") + '</b>';
     el.planBox.style.display = "";
+    renderSchedNote();
     buildPlan(budget, pool);
   }
 
@@ -325,7 +364,9 @@
         '<span>الدول <b>' + c.countries.join(" · ") + '</b></span>' +
         '</div>' +
         '<div class="weeks">' + weeks.map((w, i) => w.length ?
-          '<div class="week-block"><div class="week-head">أسبوع ' + (i + 1) + '<span>' + fmt(w.reduce((a, s) => a + s.price, 0)) + ' ج.م</span></div>' +
+          '<div class="week-block"><div class="week-head">أسبوع ' + (i + 1) +
+          (FLAGS.publishSchedule ? '<i class="wk-date">' + weekRange(i) + '</i>' : '') +
+          '<span>' + fmt(w.reduce((a, s) => a + s.price, 0)) + ' ج.م</span></div>' +
           w.map(s => siteCard(s)).join("") + '</div>' : '').join("") + '</div>' +
         '</div>';
     }).join("");
@@ -386,7 +427,10 @@
   });
   $$(".preset").forEach(p => p.addEventListener("click", () => { el.amount.value = p.dataset.v; el.cur.value = "EGP"; run(); }));
 
+  window.APP.renderSuppliers = renderSuppliers;
+
   /* تشغيل تلقائي بميزانية 60 دولار (خطة ديسمبر) */
+  renderSuppliers();
   el.amount.value = 3267;
   run();
 })();

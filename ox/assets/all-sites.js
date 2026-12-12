@@ -63,6 +63,7 @@
       '<td data-label="الخليج" class="num nowrap">' + pctH(s.gccPct) + '</td>' +
       '<td data-label="الترافيك" class="num nowrap">' + fmt(s.traffic) + '</td>' +
       '<td data-label="القوة" class="nowrap">' + strengthBar(s) + '</td>' +
+      window.APP.manualCells(s) +
       '<td data-label="السعر" class="nowrap"><b>' + (s.price === null ? "عند الطلب" : fmt(s.price) + " ج.م") + '</b></td>' +
       '<td data-label="الكود" class="nowrap num" style="font-size:11.5px;color:#64748b">' + s.id + '</td>' +
       '<td data-label="" class="nowrap"><button class="btn btn-ghost btn-sm js-copyone" data-id="' + s.id + '">نسخ</button></td>' +
@@ -76,7 +77,7 @@
     const start = (state.page - 1) * state.size;
     const slice = list.slice(start, start + state.size);
     el.tbody.innerHTML = slice.map((s, i) => row(s, start + i + 1)).join("") ||
-      '<tr><td colspan="11"><div class="empty">مفيش مواقع مطابقة للفلاتر الحالية</div></td></tr>';
+      '<tr><td colspan="' + (11 + window.APP.manualCols()) + '"><div class="empty">مفيش مواقع مطابقة للفلاتر الحالية</div></td></tr>';
 
     const priced = list.filter(s => s.price !== null);
     const avgP = priced.length ? Math.round(priced.reduce((a, s) => a + s.price, 0) / priced.length) : 0;
@@ -186,5 +187,6 @@
   });
 
   window.APP.initFilterSheet({ onClear: clearAll });
+  document.addEventListener("manual:change", render);
   render();
 })();
