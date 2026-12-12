@@ -48,8 +48,10 @@ h1{font-size:24px;margin:0 0 8px}
 section{padding-top:18px}
 h2{margin:0 0 10px}
 .filterbar{display:flex;align-items:center;gap:8px;height:48px;max-height:48px;margin:10px 0 10px;overflow:hidden}
-.fbtn{display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;height:40px;padding:0 14px;font:inherit;font-size:14px;font-weight:600;color:var(--teal);background:#fff;border:1px solid var(--teal);border-radius:999px;cursor:pointer}
-.fbtn .n{font-weight:400;color:var(--ink2);font-size:12px}
+.fbtn{display:inline-flex;flex:0 0 auto;align-items:center;gap:7px;height:40px;padding:0 14px;font:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--teal);border:1px solid var(--teal);border-radius:999px;cursor:pointer}
+.fbtn .fi{flex:0 0 auto;display:block}
+.fbtn[aria-expanded="true"]{background:#17564c}
+.fbtn .n{font-weight:400;color:#d8ece7;font-size:12px}
 .chips{flex:1 1 auto;min-width:0;display:flex;align-items:center;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:0;margin:0;height:48px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;scroll-snap-align:start;height:40px;min-height:40px;padding:0 14px;white-space:nowrap}
@@ -87,7 +89,7 @@ h2{margin:0 0 10px}
     <h2>ابحث واختار</h2>
     <input id="q" class="search" type="search" placeholder="ابحث باسم المنتج…" aria-label="ابحث في المنتجات">
     <div class="filterbar" id="filterbar">
-      <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="sheet">الفلاتر<span class="n" id="fbn"></span></button>
+      <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="sheet"><svg class="fi" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span>الفلاتر</span><span class="n" id="fbn"></span></button>
       <div class="chips" id="chips" role="group" aria-label="فلتر بالنوع"></div>
     </div>
     <p class="count" id="count"></p>
