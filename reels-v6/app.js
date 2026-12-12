@@ -568,12 +568,15 @@
     const frame = $('.frame', slide);
     if (frame) { frame.style.width = w + 'px'; frame.style.height = h + 'px'; }
     // نكبّر الإطار رأسياً شوية ونقصّه، عشان شريط يوتيوب (العنوان فوق والعلامة تحت) يطلع برة الحاوية
+    // المشغّل بنسبة 9:16 أكبر من الحاوية شوية، فشرايط يوتيوب العلوية والسفلية تقع برّه القص
     const ifrs = frame ? frame.querySelectorAll('iframe') : [];
+    const zoom = horiz ? 1 : 1.1;
+    const w2 = Math.round(w * zoom), h2 = Math.round(h * zoom);
     ifrs.forEach(ifr => {
-      ifr.style.width = w + 'px';
-      ifr.style.height = h + 'px';
-      ifr.style.left = '0px';
-      ifr.style.top = '0px';
+      ifr.style.width = w2 + 'px';
+      ifr.style.height = h2 + 'px';
+      ifr.style.left = Math.round((w - w2) / 2) + 'px';
+      ifr.style.top = Math.round((h - h2) / 2) + 'px';
       ifr.style.pointerEvents = 'none';
     });
     const poster = $('.poster', slide);
