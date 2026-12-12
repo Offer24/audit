@@ -98,6 +98,9 @@
   let ytApiBroken = false;
   let apiAttempts = 0;
   let feedObs = null, progressTimer = null, lastSaveT = 0;
+  const IS_MOBILE = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 820;
+  const START_QUALITY = IS_MOBILE ? 'small' : 'medium';   // نبدأ خفيف، يوتيوب يطلّع لوحده لو النت ساعد
+  let feedOpenAt = 0, firstFrameAt = 0;
 
   /* ---------------- YouTube API ---------------- */
   let ytApiPromise = null;
@@ -398,6 +401,7 @@
   }
 
   function openCollection(key, name, items, startIdx, catId) {
+    feedOpenAt = performance.now(); firstFrameAt = 0;
     try { loadYT().catch(() => {}); } catch (e) {}   // نحمّل الـAPI بدري بالتوازي مع بناء الفيد
     state.ctx = { key, name, items: items.slice(), catId: catId || null };
     state.activeIdx = -1; state.paused = false;
@@ -776,7 +780,10 @@
         try { d = typeof d === 'string' ? JSON.parse(d) : d; } catch (e) { return; }
         if (!d || d.event !== 'infoDelivery' || !d.info) return;
         const st = d.info.playerState;
-        if (st === 1) { setBuf(slide, false); slide.classList.add('is-playing'); markReady(); }
+        if (st === 1) {
+          slide.classList.add('is-playing');
+          if ((d.info.currentTime || 0) > 0.1) { setBuf(slide, false); markReady(); if (!firstFrameAt) firstFrameAt = performance.now(); }
+        }
         else if (st === 2) { slide.classList.remove('is-playing'); setBuf(slide, false); }
         else if (st === 3 || st === 0 || st === 5 || st === -1) { if (!state.paused) setBuf(slide, true); }
       };
@@ -804,13 +811,15 @@
           videoId: it.id,
           host: ytHost || 'https://www.youtube.com',
           playerVars: {
-            autoplay: 0, mute: audioOn ? 0 : 1, controls: 0, rel: 0, playsinline: 1,
+            autoplay: 0, mute: audioOn ? 0 : 1, controls: 0, rel: 0, playsinline: 1, vq: START_QUALITY,
             modestbranding: 1, loop: 1, playlist: it.id, disablekb: 1, fs: 0,
             iv_load_policy: 3, cc_load_policy: 0, origin: location.origin
           },
           events: {
             onReady: ev => {
               try { ev.target.setVolume(100); } catch {}
+              // أول فرايم أسرع: نبدأ بجودة صغيرة ويوتيوب يرفّعها لوحده بعد كده
+              try { if (ev.target.setPlaybackQuality) ev.target.setPlaybackQuality(START_QUALITY); } catch {}
               layout(slide);
               syncPlayUI();
               if (audioOn) { try { ev.target.unMute(); } catch {} } else { try { ev.target.mute(); } catch {} }
@@ -860,14 +869,18 @@
 
   var playWatch = null;
   // الغلاف بيتشالش بسرعة بعد ما التشغيل يبدأ فعلاً (0.6ث) بدل 4.2ث كان الفيديو بيشتغل مخفي ورا البوستر
-  const REVEAL_AT = 0.6;
+  const REVEAL_AT = 0.15;   // أول فرايم حقيقي (مش حدث playing بس)
   function markPlaying(slide, player) {
     let n = 0;
     const tick = () => {
       let t = 0, st = -1;
       try { t = player.getCurrentTime(); } catch (e) {}
       try { st = player.getPlayerState(); } catch (e) {}
-      if (st === 1 && t >= REVEAL_AT) { slide.classList.add('is-ready'); slide.classList.remove('is-waiting'); return; }
+      if (st === 1 && t >= REVEAL_AT) {
+        slide.classList.add('is-ready'); slide.classList.remove('is-waiting');
+        if (!firstFrameAt) firstFrameAt = performance.now();
+        return;
+      }
       if (n++ < 200) setTimeout(tick, 100);
     };
     tick();
@@ -1257,7 +1270,9 @@
       t: (p && p.getCurrentTime) ? Math.round(p.getCurrentTime() * 10) / 10 : null,
       d: (p && p.getDuration) ? Math.round(p.getDuration() * 10) / 10 : null,
       prog: (document.querySelector('#prog') || {}).style ? document.querySelector('#prog').style.width : null,
-      play: (document.querySelector('#btn-play') || {}).getAttribute ? document.querySelector('#btn-play').getAttribute('aria-pressed') : null
+      play: (document.querySelector('#btn-play') || {}).getAttribute ? document.querySelector('#btn-play').getAttribute('aria-pressed') : null,
+      firstFrameMs: firstFrameAt && feedOpenAt ? Math.round(firstFrameAt - feedOpenAt) : null,
+      quality: (p && p.getPlaybackQuality) ? (function(){ try { return p.getPlaybackQuality(); } catch(e){ return null; } })() : null
     };
   };
 
