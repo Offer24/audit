@@ -569,11 +569,14 @@
     // نكبّر الإطار رأسياً شوية ونقصّه، عشان شريط يوتيوب (العنوان فوق والعلامة تحت) يطلع برة الحاوية
     const ifrs = frame ? frame.querySelectorAll('iframe') : [];
     if (ifrs.length && !horiz) {
-      const crop = 64;
+      // نكبّر المشغّل شوية ونزحزحه لتحت عشان أدوات يوتيوب (شعار/عنوان) تطلع برة الحاوية
+      const zoom = 1.08, drop = 76;
+      const w2 = Math.round(w * zoom), h2 = Math.round(h * zoom);
       ifrs.forEach(ifr => {
-        ifr.style.width = w + 'px';
-        ifr.style.height = (h + crop * 2) + 'px';
-        ifr.style.top = (-crop) + 'px';
+        ifr.style.width = w2 + 'px';
+        ifr.style.height = h2 + 'px';
+        ifr.style.left = Math.round((w - w2) / 2) + 'px';
+        ifr.style.top = (h - h2 + drop) + 'px';
         ifr.style.pointerEvents = 'none';
       });
     }
@@ -1028,7 +1031,12 @@
       plain: !!(ifr && ifr.dataset.plain === '1'),
       vw: window.innerWidth, vh: window.innerHeight,
       frameW: fw, scrollW: document.documentElement.scrollWidth,
-      view: state.view
+      view: state.view,
+      pstate: (p && p.getPlayerState) ? p.getPlayerState() : null,
+      t: (p && p.getCurrentTime) ? Math.round(p.getCurrentTime() * 10) / 10 : null,
+      d: (p && p.getDuration) ? Math.round(p.getDuration() * 10) / 10 : null,
+      prog: (document.querySelector('#prog') || {}).style ? document.querySelector('#prog').style.width : null,
+      play: (document.querySelector('#btn-play') || {}).getAttribute ? document.querySelector('#btn-play').getAttribute('aria-pressed') : null
     };
   };
 
