@@ -77,10 +77,12 @@
     if(empty && shown===0 && toks.length){ fillStores(term); }
     if(near){
       near.innerHTML='';
-      var lead=toks[0]||'', latin=/^[a-z0-9]/.test(lead), good=close.filter(function(x){
+      var lead=toks[0]||'', latin=/^[a-z0-9]/.test(lead), pickCat=close.length?close[0][0].dataset.cat:'', good=close.filter(function(x){
         var c=x[0];
         var leadHit=(c.dataset.nn||'').indexOf(lead)>-1 || (c.dataset.na||'').indexOf(lead)>-1 || (c.dataset.nb||'').indexOf(lead)>-1;
-        return leadHit || (!latin && x[1]>=2);
+        var okBrand=leadHit || (!latin && x[1]>=2);
+        var okCat=!pickCat || c.dataset.cat===pickCat;
+        return okBrand && okCat;
       });
       good.slice(0,4).forEach(function(x){ var cl=x[0].cloneNode(true); cl.style.display=''; cl.style.order=0; near.appendChild(cl); });
       var lbl=document.getElementById('nearlbl');
