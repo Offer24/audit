@@ -416,6 +416,7 @@
         '<div class="slide-loading"></div>' +
         '<div class="scrim-t"></div><div class="scrim-b"></div>' +
         '<div class="tap" role="button" tabindex="-1" aria-label="تشغيل أو إيقاف"></div>' +
+        '<div class="pause-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6.4v11.2L18.5 12 9 6.4Z" fill="currentColor"/></svg></div>' +
         '<div class="rail">' +
           '<button class="rail-btn act-fav" aria-label="حفظ في المفضلة" aria-pressed="false">' + I.heart + '<span class="lbl">حفظ</span></button>' +
           '<button class="rail-btn act-save" aria-label="حفظ في مجلد">' + I.bookmark + '<span class="lbl">مجلد</span></button>' +
@@ -423,7 +424,7 @@
           '<a class="rail-btn act-open" aria-label="افتح المصدر" target="_blank" rel="noopener">' + I.external + '<span class="lbl">المصدر</span></a>' +
         '</div>' +
         '<div class="meta">' +
-          '<div class="chips"><span class="chip cat">' + esc(cat.name) + '</span><span class="chip">' + src.label + '</span></div>' +
+          '<div class="chips"><span class="chip cat">' + esc(cat.name) + '</span>' + (it.source === 'youtube' ? '' : '<span class="chip">' + esc(src.label) + '</span>') + '</div>' +
           '<h3 dir="auto">' + esc(it.title || '') + '</h3>' +
           '<p class="author" dir="auto">' + esc(it.author ? '@' + it.author.replace(/^@/, '') : '') + '</p>' +
         '</div>' +
@@ -568,18 +569,13 @@
     if (frame) { frame.style.width = w + 'px'; frame.style.height = h + 'px'; }
     // نكبّر الإطار رأسياً شوية ونقصّه، عشان شريط يوتيوب (العنوان فوق والعلامة تحت) يطلع برة الحاوية
     const ifrs = frame ? frame.querySelectorAll('iframe') : [];
-    if (ifrs.length && !horiz) {
-      // نكبّر المشغّل شوية ونزحزحه لتحت عشان أدوات يوتيوب (شعار/عنوان) تطلع برة الحاوية
-      const zoom = 1.08, drop = 76;
-      const w2 = Math.round(w * zoom), h2 = Math.round(h * zoom);
-      ifrs.forEach(ifr => {
-        ifr.style.width = w2 + 'px';
-        ifr.style.height = h2 + 'px';
-        ifr.style.left = Math.round((w - w2) / 2) + 'px';
-        ifr.style.top = (h - h2 + drop) + 'px';
-        ifr.style.pointerEvents = 'none';
-      });
-    }
+    ifrs.forEach(ifr => {
+      ifr.style.width = w + 'px';
+      ifr.style.height = h + 'px';
+      ifr.style.left = '0px';
+      ifr.style.top = '0px';
+      ifr.style.pointerEvents = 'none';
+    });
     const poster = $('.poster', slide);
     if (poster) { poster.style.width = w + 'px'; poster.style.height = h + 'px'; }
   }
@@ -717,8 +713,14 @@
   function togglePlay(slide, i) {
     const p = ytPlayers.get(i);
     if (p && p.getPlayerState) {
-      if (p.getPlayerState() === 1) { try { p.pauseVideo(); } catch {}; state.paused = true; state.playing = false; }
-      else { state.paused = false; tryPlay(p, i); }
+      if (p.getPlayerState() === 1) {
+        try { p.pauseVideo(); } catch {}
+        state.paused = true; state.playing = false;
+        slide.classList.remove('is-playing');
+      } else {
+        state.paused = false; tryPlay(p, i);
+        slide.classList.add('is-playing');
+      }
       syncPlayUI();
       return;
     }
@@ -727,6 +729,7 @@
       const nowPaused = !state.paused;
       state.paused = nowPaused;
       state.playing = !nowPaused;
+      slide.classList.toggle('is-playing', !nowPaused);
       post(ifr, nowPaused ? 'pauseVideo' : 'playVideo');
       syncPlayUI();
     }
