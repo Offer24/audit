@@ -451,3 +451,18 @@ a{color:inherit;text-decoration:none}
   -webkit-line-clamp:none;
 }
 .newcard{contain:paint}
+
+/* ===== بوستر إجباري: مفيش شاشة سودة وقت التحميل ===== */
+.slide .frame{opacity:0;transition:opacity .5s ease}
+.slide.is-ready .frame{opacity:1}
+.slide .poster{opacity:1;transition:opacity .5s ease}
+.slide.is-ready .poster{opacity:0;pointer-events:none}
+.slide.is-ready .slide-loading{display:none}
+.slide-loading{opacity:.85}
+.slide-bg{filter:blur(18px) saturate(1.15)}
+
+/* ===== انتقال السحب الأفقي ===== */
+@keyframes swipeNext{from{transform:translateX(34px);opacity:.55}to{transform:none;opacity:1}}
+@keyframes swipePrev{from{transform:translateX(-34px);opacity:.55}to{transform:none;opacity:1}}
+.slide.swipe-next{animation:swipeNext .42s cubic-bezier(.2,.85,.25,1)}
+.slide.swipe-prev{animation:swipePrev .42s cubic-bezier(.2,.85,.25,1)}
