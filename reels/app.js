@@ -129,6 +129,7 @@
       source: p.source, id: p.id, url: SOURCES[p.source].watch(p.id),
       title: (raw.t || raw.title || '').trim(), author: (raw.a || raw.author || '').trim(),
       cat: catId || raw.c || raw.cat || '',
+      date: (raw.d || raw.date || '').slice(0, 10),
       vertical: !/watch\?v=|youtu\.be\//.test(String(raw.u || raw.url || ''))
     };
   }
@@ -165,6 +166,25 @@
   }
 
   const itemsOf = catId => state.data.items.filter(it => it.cat === catId);
+  /* ترتيب يومي متغيّر: نفس اليوم = نفس الترتيب، ويوم جديد = ترتيب مختلف */
+  const dayKey = () => new Date().toISOString().slice(0, 10);
+  function seededShuffle(arr, seedStr) {
+    let h = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+    const rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; };
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  const dailyItems = catId => seededShuffle(itemsOf(catId), catId + '|' + dayKey());
+  const isNew = it => {
+    if (!it.date) return false;
+    const days = (Date.now() - Date.parse(it.date + 'T00:00:00Z')) / 864e5;
+    return days >= 0 && days <= 7;
+  };
+  const newCount = catId => itemsOf(catId).filter(isNew).length;
+  const recentItems = n => state.data.items.filter(it => it.date)
+    .sort((a, b) => b.date.localeCompare(a.date)).slice(0, n || 18);
   const catOf = id => state.data.categories.find(c => c.id === id) || { id, name: id, icon: 'sparkle', hue: 268 };
   const resolveSaved = key => state.byKey.get(key) || (snaps[key] ? normItem(snaps[key], snaps[key].c) : null);
   function snapshot(it) { snaps[keyOf(it)] = { u: it.url, t: it.title, a: it.author, c: it.cat }; saveSnaps(); }
@@ -199,15 +219,72 @@
       const n = itemsOf(c.id).length;
       const card = mk('button', 'cat-card');
       card.style.setProperty('--h', String(c.hue == null ? 268 : c.hue));
-      const cover = n ? coverOf(itemsOf(c.id)[0]) : '';
+      const list = dailyItems(c.id);
+      const coverItem = list.find(x => coverOf(x));
+      const cover = coverItem ? coverOf(coverItem) : '';
+      const fresh = newCount(c.id);
       card.innerHTML = (cover ? '<span class="cover" style="background-image:url(\'' + cover + '\')"></span>' : '') +
+        '<span class="cat-scrim"></span>' +
+        (fresh ? '<span class="badge-new">جديد</span>' : '') +
         '<span class="cat-head">' + iconFor(c) + '<span class="cat-name">' + esc(c.name) + '</span></span>' +
-        '<span class="cat-meta">' + (n ? n + ' فيديو' : 'لسه فاضي') + '</span>';
+        '<span class="cat-meta">' + (n ? n + ' فيديو' + (fresh ? ' · ' + fresh + ' جديد' : '') : 'لسه فاضي') + '</span>';
+      card.style.setProperty('--i', String(grid.children.length));
+      if (list.length) attachPreview(card, list[0]);
       card.addEventListener('click', () => openCategory(c.id));
       grid.appendChild(card);
     });
     renderResume();
+    renderNewRail();
     $('#data-stamp').textContent = state.data.updated ? 'آخر تحديث للكتالوج: ' + state.data.updated : '';
+  }
+
+  /* شريط «وصل حديثًا» */
+  function renderNewRail() {
+    const sec = $('#new-sec'), rail = $('#new-rail');
+    if (!sec || !rail) return;
+    const list = recentItems(18);
+    if (!list.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    const fresh = state.data.items.filter(isNew).length;
+    const cnt = $('#new-count');
+    if (cnt) cnt.textContent = fresh ? fresh + ' فيديو في آخر ٧ أيام' : 'آخر الإضافات';
+    rail.innerHTML = '';
+    list.forEach((it, i) => {
+      const b = mk('button', 'newcard');
+      b.style.setProperty('--i', String(i));
+      const t = thumbOf(it) || coverOf(it);
+      const sub = it.author ? it.author : catOf(it.cat).name;
+      b.innerHTML = (t ? '<span class="nc-img" style="background-image:url(\'' + t + '\')"></span>' : '') +
+        (isNew(it) ? '<span class="badge-new sm">جديد</span>' : '') +
+        '<span class="nc-txt"><strong dir="auto">' + esc(it.title || sub) + '</strong>' +
+        '<small>' + esc(sub) + '</small></span>';
+      attachPreview(b, it);
+      b.addEventListener('click', () => {
+        const items = dailyItems(it.cat);
+        const idx = Math.max(0, items.findIndex(x => keyOf(x) === keyOf(it)));
+        openCollection('cat:' + it.cat, catOf(it.cat).name, items, idx, it.cat);
+      });
+      rail.appendChild(b);
+    });
+  }
+
+  /* معاينة حركية من الغلاف نفسه: زوم/بان بطيء + طبقة تدرّج.
+     الديسكتوب: بالهوفر. الموبايل: أول ما الكارت يبان في الشاشة.
+     الفيديو الحقيقي بيفضل في شاشة الفيديو بس. */
+  const previewWatcher = (typeof IntersectionObserver !== 'undefined')
+    ? new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting && e.intersectionRatio > 0.65) e.target.classList.add('previewing');
+          else e.target.classList.remove('previewing');
+        });
+      }, { threshold: [0, 0.65, 0.9] })
+    : null;
+
+  function attachPreview(el, it) {
+    if (!it) return;
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') el.classList.add('previewing'); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') el.classList.remove('previewing'); });
+    if (previewWatcher) previewWatcher.observe(el);
   }
 
   function renderResume() {
@@ -283,7 +360,7 @@
   /* ---------------- feed ---------------- */
   function openCategory(catId, startIdx) {
     const c = catOf(catId);
-    openCollection('cat:' + catId, c.name, itemsOf(catId), startIdx || 0, catId);
+    openCollection('cat:' + catId, c.name, dailyItems(catId), startIdx || 0, catId);
   }
 
   function openCollection(key, name, items, startIdx, catId) {
@@ -323,6 +400,7 @@
       });
     }, { root: feed, threshold: [0.2, 0.56, 0.9] });
     $$('.slide', feed).forEach(s => feedObs.observe(s));
+    wireFeedSwipe();
   }
 
   function buildSlide(it, i) {
@@ -338,14 +416,15 @@
         '<div class="slide-loading"></div>' +
         '<div class="scrim-t"></div><div class="scrim-b"></div>' +
         '<div class="tap" role="button" tabindex="-1" aria-label="تشغيل أو إيقاف"></div>' +
+        '<div class="pause-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6.4v11.2L18.5 12 9 6.4Z" fill="currentColor"/></svg></div>' +
         '<div class="rail">' +
-          '<button class="rail-btn act-fav" aria-label="حفظ في المفضلة" aria-pressed="false">' + I.heart + '<span class="lbl">حفظ</span></button>' +
-          '<button class="rail-btn act-save" aria-label="حفظ في مجلد">' + I.bookmark + '<span class="lbl">مجلد</span></button>' +
+          '<button class="rail-btn act-fav" aria-label="إعجاب" aria-pressed="false">' + I.heart + '<span class="lbl">إعجاب</span></button>' +
+          '<button class="rail-btn act-save" aria-label="حفظ">' + I.bookmark + '<span class="lbl">حفظ</span></button>' +
           '<button class="rail-btn act-share" aria-label="مشاركة">' + I.share + '<span class="lbl">مشاركة</span></button>' +
           '<a class="rail-btn act-open" aria-label="افتح المصدر" target="_blank" rel="noopener">' + I.external + '<span class="lbl">المصدر</span></a>' +
         '</div>' +
         '<div class="meta">' +
-          '<div class="chips"><span class="chip cat">' + esc(cat.name) + '</span><span class="chip">' + src.label + '</span></div>' +
+          '<div class="chips"><span class="chip cat">' + esc(cat.name) + '</span>' + (it.source === 'youtube' ? '' : '<span class="chip">' + esc(src.label) + '</span>') + '</div>' +
           '<h3 dir="auto">' + esc(it.title || '') + '</h3>' +
           '<p class="author" dir="auto">' + esc(it.author ? '@' + it.author.replace(/^@/, '') : '') + '</p>' +
         '</div>' +
@@ -353,10 +432,14 @@
 
     const poster = $('.poster', s);
     if (poster && SOURCES[it.source] && SOURCES[it.source].thumb2) {
+      const chain = [SOURCES[it.source].thumb2(it.id), 'https://i.ytimg.com/vi/' + it.id + '/maxresdefault.jpg',
+                     'https://i.ytimg.com/vi/' + it.id + '/hqdefault.jpg'];
+      let ci = 0;
       poster.addEventListener('error', () => {
-        const f = SOURCES[it.source].thumb2(it.id);
+        if (ci >= chain.length) return;
+        const f = chain[ci++];
         if (poster.src !== f) poster.src = f;
-      }, { once: true });
+      });
     }
 
     const favBtn = $('.act-fav', s);
@@ -395,6 +478,44 @@
     setTimeout(() => b.remove(), 600);
   }
 
+  /* سحب أفقي بين الفيديوهات (يمين/شمال) مع انتقال ناعم */
+  function wireFeedSwipe() {
+    const feed = $('#feed');
+    if (!feed || feed.dataset.swipe === '1') return;
+    feed.dataset.swipe = '1';
+    let sx = null, sy = null, moved = false;
+    feed.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      sx = e.clientX; sy = e.clientY; moved = false;
+    }, { passive: true });
+    feed.addEventListener('pointermove', e => {
+      if (sx == null) return;
+      if (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12) moved = true;
+    }, { passive: true });
+    feed.addEventListener('pointerup', e => {
+      if (sx == null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null; sy = null;
+      if (!moved) return;
+      if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    feed.addEventListener('pointercancel', () => { sx = null; sy = null; });
+  }
+
+  function step(dir) {
+    const slides = $$('.slide', $('#feed'));
+    const target = state.activeIdx + dir;
+    if (!slides[target]) return;
+    const s = slides[target];
+    s.classList.remove('swipe-next', 'swipe-prev');
+    void s.offsetWidth;
+    s.classList.add(dir > 0 ? 'swipe-next' : 'swipe-prev');
+    setTimeout(() => s.classList.remove('swipe-next', 'swipe-prev'), 460);
+    $('#feed').scrollTop = s.offsetTop;
+    activate(target);
+  }
+
   function activate(i) {
     const slides = $$('.slide', $('#feed'));
     if (state.activeIdx >= 0 && slides[state.activeIdx]) deactivate(state.activeIdx);
@@ -412,6 +533,7 @@
     if (next) { const im = new Image(); im.src = thumbOf(next); }
     if (!it.title && it.source === 'youtube') enrich(it, slide);
     syncAudioUI();
+    syncPlayUI();
   }
 
   function deactivate(i) {
@@ -446,35 +568,74 @@
     const frame = $('.frame', slide);
     if (frame) { frame.style.width = w + 'px'; frame.style.height = h + 'px'; }
     // نكبّر الإطار رأسياً شوية ونقصّه، عشان شريط يوتيوب (العنوان فوق والعلامة تحت) يطلع برة الحاوية
-    const ifr = frame && frame.querySelector('iframe');
-    if (ifr && !horiz) {
-      const crop = 34;
-      ifr.style.width = w + 'px';
-      ifr.style.height = (h + crop * 2) + 'px';
-      ifr.style.top = (-crop) + 'px';
-    }
+    // المشغّل بنسبة 9:16 أكبر من الحاوية شوية، فشرايط يوتيوب العلوية والسفلية تقع برّه القص
+    const ifrs = frame ? frame.querySelectorAll('iframe') : [];
+    const zoom = horiz ? 1 : 1.1;
+    const w2 = Math.round(w * zoom), h2 = Math.round(h * zoom);
+    ifrs.forEach(ifr => {
+      ifr.style.width = w2 + 'px';
+      ifr.style.height = h2 + 'px';
+      ifr.style.left = Math.round((w - w2) / 2) + 'px';
+      ifr.style.top = Math.round((h - h2) / 2) + 'px';
+      ifr.style.pointerEvents = 'none';
+    });
     const poster = $('.poster', slide);
     if (poster) { poster.style.width = w + 'px'; poster.style.height = h + 'px'; }
   }
   function layoutAll() { $$('.slide', $('#feed')).forEach(layout); }
 
   /* ---------------- mounting ---------------- */
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  function resetHost(host, i) {
+    if (!host) return;
+    const p = ytPlayers.get(i);
+    if (p && p.destroy) { try { p.destroy(); } catch (e) {} }
+    ytPlayers.delete(i);
+    try { host.innerHTML = ''; } catch (e) {}
+    host.dataset.mounted = '';
+    host.dataset.api = '';
+  }
+
   async function mount(slide, it, i) {
     const host = $('.frame', slide);
-    if (!host || host.dataset.mounted === '1') { const p = ytPlayers.get(i); if (p) tryPlay(p, i); return; }
+    if (!host) return;
+    if (host.dataset.mounted === '1') { const p = ytPlayers.get(i); if (p) tryPlay(p, i); return; }
     const src = SOURCES[it.source];
-    if (src && src.api && !ytApiBroken) {
-      try {
-        const player = await mountYT(slide, host, it, i);
-        ytPlayers.set(i, player);
-        tryPlay(player, i);
-        return;
-      } catch (e) {
-        console.warn('YT API mount failed, fallback', e);
-        ytApiBroken = true;
+    if (src && src.api) {
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          const player = await mountYT(slide, host, it, i);
+          ytPlayers.set(i, player);
+          layout(slide);
+          tryPlay(player, i);
+          return;
+        } catch (e) {
+          console.warn('YT mount attempt ' + attempt + ' failed', e);
+          resetHost(host, i);
+          if (attempt < 3) await wait(1500);
+        }
       }
+      showRetry(slide, it, i);
+      return;
     }
     plainMount(slide, host, it);
+  }
+
+  function showRetry(slide, it, i) {
+    slide.classList.remove('is-playing');
+    const old = $('.slide-retry', slide);
+    if (old) old.remove();
+    const box = mk('div', 'slide-retry',
+      '<p>المشغّل ماردّش. الغلاف تحت، جرّب تاني.</p>' +
+      '<button type="button" class="retry-btn">إعادة المحاولة</button>');
+    $('.stage', slide).appendChild(box);
+    $('.retry-btn', box).addEventListener('click', () => {
+      box.remove();
+      const host = $('.frame', slide);
+      resetHost(host, i);
+      mount(slide, it, i);
+    });
   }
 
   function plainMount(slide, host, it) {
@@ -499,6 +660,9 @@
     ifr.dataset.plain = '1';
     host.appendChild(ifr);
     layout(slide);
+    let readyOnce = false;
+    const markReady = () => { if (readyOnce) return; readyOnce = true; slide.classList.add('is-ready'); };
+    ifr.addEventListener('load', () => setTimeout(markReady, it.source === 'youtube' ? 1100 : 500));
     setTimeout(() => {
       slide.classList.add('is-playing');
       const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
@@ -526,23 +690,41 @@
             events: {
               onReady: ev => {
                 try { ev.target.setVolume(100); } catch {}
+                layout(slide);
+                syncPlayUI();
                 if (audioOn) { try { ev.target.unMute(); } catch {} } else { try { ev.target.mute(); } catch {} }
                 if (state.activeIdx === i && !state.paused) tryPlay(ev.target, i);
                 resolve(ev.target);
               },
               onStateChange: ev => {
                 if (ev.data === 1) {
+                  state.playing = true;
+                  layout(slide);
                   slide.classList.add('is-playing');
+                  markPlaying(slide, ev.target);
                   const ld = $('.slide-loading', slide); if (ld) ld.hidden = true;
                 }
-                if (ev.data === 0) { try { ev.target.seekTo(0); ev.target.playVideo(); } catch {} }
+                if (ev.data === 2) state.playing = false;
+                if (ev.data === 0) {
+                  state.playing = false;
+                  slide.classList.remove('is-ready');   // الغلاف يرجع مع لفة الإعادة
+                  try { ev.target.seekTo(0); ev.target.playVideo(); } catch {}
+                }
+                if (ev.data === 3) {
+                  let tt = 0;
+                  try { tt = ev.target.getCurrentTime(); } catch (e) {}
+                  if (tt < 0.6) slide.classList.remove('is-ready');
+                }
+                syncPlayUI();
               },
               onError: () => showError(slide, it)
             }
           });
+          // المشغّل بيعمل الـiframe فورًا: نطبّق القص عليه من غير ما نستنى onReady
+          setTimeout(() => layout(slide), 60);
         }).catch(reject);
       }),
-      new Promise((_, reject) => setTimeout(() => reject(new Error('yt-api-timeout')), 4000))
+      new Promise((_, reject) => setTimeout(() => reject(new Error('yt-api-timeout')), 9000))
     ]);
   }
 
@@ -556,12 +738,40 @@
     $('.stage', slide).appendChild(box);
   }
 
+  var playWatch = null;
+  // الغلاف مبيتشالش غير لما الفيديو يبقى شغال فعلاً وشرايط يوتيوب تكون اختفت
+  const REVEAL_AT = 4.2;
+  function markPlaying(slide, player) {
+    let n = 0;
+    const tick = () => {
+      let t = 0, st = -1;
+      try { t = player.getCurrentTime(); } catch (e) {}
+      try { st = player.getPlayerState(); } catch (e) {}
+      if (st === 1 && t >= REVEAL_AT) { slide.classList.add('is-ready'); return; }
+      if (n++ < 200) setTimeout(tick, 100);
+    };
+    tick();
+  }
+
   function tryPlay(player, i) {
     if (!player || !player.playVideo) return;
     if (state.activeIdx !== i || state.paused) return;
     if (audioOn) { try { player.unMute(); player.setVolume(100); } catch {} } else { try { player.mute(); } catch {} }
     try { player.playVideo(); } catch {}
+    state.playing = true;
+    syncPlayUI();
     startProgress();
+    // لو المتصفح منع التشغيل بالصوت: نكمّل مكتوم ونعرض زر «شغّل الصوت»
+    clearTimeout(playWatch);
+    playWatch = setTimeout(() => {
+      let st = -1;
+      try { st = player.getPlayerState(); } catch (e) {}
+      if (st === 1 || state.activeIdx !== i || state.paused) return;
+      audioOn = false;
+      store.set(LS.audio, false);
+      try { player.mute(); player.playVideo(); } catch (e) {}
+      syncAudioUI();
+    }, 1600);
   }
 
   function startProgress() {
@@ -579,12 +789,26 @@
   function togglePlay(slide, i) {
     const p = ytPlayers.get(i);
     if (p && p.getPlayerState) {
-      if (p.getPlayerState() === 1) { try { p.pauseVideo(); } catch {}; state.paused = true; }
-      else { state.paused = false; tryPlay(p, i); }
+      if (p.getPlayerState() === 1) {
+        try { p.pauseVideo(); } catch {}
+        state.paused = true; state.playing = false;
+        slide.classList.remove('is-playing');
+      } else {
+        state.paused = false; tryPlay(p, i);
+        slide.classList.add('is-playing');
+      }
+      syncPlayUI();
       return;
     }
     const ifr = $('.frame iframe', slide);
-    if (ifr) { post(ifr, 'pauseVideo'); }
+    if (ifr) {
+      const nowPaused = !state.paused;
+      state.paused = nowPaused;
+      state.playing = !nowPaused;
+      slide.classList.toggle('is-playing', !nowPaused);
+      post(ifr, nowPaused ? 'pauseVideo' : 'playVideo');
+      syncPlayUI();
+    }
   }
 
   /* ---------------- audio ---------------- */
@@ -611,6 +835,16 @@
       if (on) post(f, 'playVideo');
     });
     syncAudioUI();
+  }
+
+  function syncPlayUI() {
+    const b = $('#btn-play');
+    if (!b) return;
+    const p = ytPlayers.get(state.activeIdx);
+    let playing = !!state.playing && !state.paused;
+    if (p && p.getPlayerState) { try { playing = p.getPlayerState() === 1; } catch {} }
+    b.classList.toggle('paused', !playing);
+    b.setAttribute('aria-pressed', playing ? 'true' : 'false');
   }
 
   function syncAudioUI() {
@@ -781,6 +1015,11 @@
     $('#lib-back').addEventListener('click', () => { state.folderOpen = null; showView('home'); });
     $('#feed-back').addEventListener('click', () => showView('home'));
     $('#btn-sound').addEventListener('click', () => setAudio(!audioOn));
+    const playBtn = $('#btn-play');
+    if (playBtn) playBtn.addEventListener('click', () => {
+      const slides = $$('.slide', $('#feed'));
+      togglePlay(slides[state.activeIdx], state.activeIdx);
+    });
     $('#sound-hint').addEventListener('click', () => setAudio(true));
 
     $('#btn-shuffle').addEventListener('click', () => {
@@ -871,7 +1110,12 @@
       plain: !!(ifr && ifr.dataset.plain === '1'),
       vw: window.innerWidth, vh: window.innerHeight,
       frameW: fw, scrollW: document.documentElement.scrollWidth,
-      view: state.view
+      view: state.view,
+      pstate: (p && p.getPlayerState) ? p.getPlayerState() : null,
+      t: (p && p.getCurrentTime) ? Math.round(p.getCurrentTime() * 10) / 10 : null,
+      d: (p && p.getDuration) ? Math.round(p.getDuration() * 10) / 10 : null,
+      prog: (document.querySelector('#prog') || {}).style ? document.querySelector('#prog').style.width : null,
+      play: (document.querySelector('#btn-play') || {}).getAttribute ? document.querySelector('#btn-play').getAttribute('aria-pressed') : null
     };
   };
 
