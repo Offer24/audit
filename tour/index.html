@@ -403,7 +403,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",
   function keyOf(si, id){ return SCENES[si].id + ":" + id; }
 
   function setCrop(el, si, it){
-    var c = it.c, f = 0.6;
+    var c = it.c, f = 0.85;
     var cw = c[2] * f, ch = c[3] * f;
     var cx = c[0] + (c[2] - cw) / 2, cy = c[1] + (c[3] - ch) / 2;
     el.style.backgroundImage = "url(img/s" + SCENES[si].id + ".webp)";
