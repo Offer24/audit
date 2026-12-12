@@ -220,13 +220,14 @@
       const card = mk('button', 'cat-card');
       card.style.setProperty('--h', String(c.hue == null ? 268 : c.hue));
       const list = dailyItems(c.id);
-      const cover = n ? coverOf(list[0]) : '';
+      const coverItem = list.find(x => coverOf(x));
+      const cover = coverItem ? coverOf(coverItem) : '';
       const fresh = newCount(c.id);
       card.innerHTML = (cover ? '<span class="cover" style="background-image:url(\'' + cover + '\')"></span>' : '') +
         '<span class="cat-scrim"></span>' +
-        (fresh ? '<span class="badge-new">' + fresh + ' جديد</span>' : '') +
+        (fresh ? '<span class="badge-new">جديد</span>' : '') +
         '<span class="cat-head">' + iconFor(c) + '<span class="cat-name">' + esc(c.name) + '</span></span>' +
-        '<span class="cat-meta">' + (n ? n + ' فيديو' : 'لسه فاضي') + '</span>';
+        '<span class="cat-meta">' + (n ? n + ' فيديو' + (fresh ? ' · ' + fresh + ' جديد' : '') : 'لسه فاضي') + '</span>';
       card.style.setProperty('--i', String(grid.children.length));
       if (list.length) attachPreview(card, list[0]);
       card.addEventListener('click', () => openCategory(c.id));
@@ -252,10 +253,11 @@
       const b = mk('button', 'newcard');
       b.style.setProperty('--i', String(i));
       const t = thumbOf(it) || coverOf(it);
-      b.innerHTML = '<span class="nc-img" style="background-image:url(\'' + t + '\')"></span>' +
+      const sub = it.author ? it.author : catOf(it.cat).name;
+      b.innerHTML = (t ? '<span class="nc-img" style="background-image:url(\'' + t + '\')"></span>' : '') +
         (isNew(it) ? '<span class="badge-new sm">جديد</span>' : '') +
-        '<span class="nc-txt"><strong dir="auto">' + esc(it.title || catOf(it.cat).name) + '</strong>' +
-        '<small>' + esc(catOf(it.cat).name) + '</small></span>';
+        '<span class="nc-txt"><strong dir="auto">' + esc(it.title || sub) + '</strong>' +
+        '<small>' + esc(sub) + '</small></span>';
       attachPreview(b, it);
       b.addEventListener('click', () => {
         const items = dailyItems(it.cat);
