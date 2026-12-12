@@ -102,7 +102,8 @@
   let ytApiPromise = null;
   const qs = new URLSearchParams(location.search);
   let failApi = Math.max(0, parseInt(qs.get('failapi') || '0', 10) || 0);   // فحص فقط: عدد مرات فشل الـAPI المصطنع
-  const FAIL_PLAIN = qs.get('failplain') === '1';                            // فحص فقط: تعطيل الإطار المباشر كمان
+  const FAIL_PLAIN = qs.get('failplain') === '1';
+  if (FAIL_PLAIN) failApi = 99;                            // فحص فقط: تعطيل الإطار المباشر كمان
 
   function injectApi() {
     return new Promise((resolve, reject) => {
@@ -675,9 +676,13 @@
     slide.classList.remove('is-playing', 'is-ready', 'is-buffering');
     const old = $('.slide-retry', slide);
     if (old) old.remove();
+    const watch = (SOURCES[it.source] && SOURCES[it.source].watch) ? SOURCES[it.source].watch(it.id) : it.url;
     const box = mk('div', 'slide-retry',
       '<p>المشغّل ماردّش. الغلاف تحت، جرّب تاني.</p>' +
-      '<button type="button" class="retry-btn">إعادة المحاولة</button>');
+      '<div class="retry-actions">' +
+        '<button type="button" class="retry-btn">إعادة المحاولة</button>' +
+        '<a class="retry-btn go-src" href="' + watch + '" target="_blank" rel="noopener">شغّل على يوتيوب</a>' +
+      '</div>');
     $('.stage', slide).appendChild(box);
     $('.retry-btn', box).addEventListener('click', () => {
       box.remove();
