@@ -17,11 +17,14 @@ for g, label in groups.items():
 for m in k['media']:
     path=e(m['file'],quote=True)
     if m['kind']=='audio': item=f'<audio controls preload="metadata" dir="ltr" aria-label="{e(m["name"])}" src="{path}"></audio>'
-    elif m['kind']=='video': item=f'<video controls playsinline preload="metadata" poster="media/lion-poster.jpg" dir="ltr" aria-label="{e(m["name"])}" src="{path}"></video>'
+    elif m['kind']=='video':
+        poster=f' poster="{e(m["poster"],quote=True)}"' if m.get('poster') else ''
+        rend=''.join(f'<source src="{e(x["file"],quote=True)}" type="{e(x["type"],quote=True)}">' for x in m.get('renditions',[]))
+        item=f'<video controls playsinline preload="metadata"{poster} dir="ltr" aria-label="{e(m["name"])}">{rend}<source src="{path}" type="{e(m.get("mime","video/mp4"),quote=True)}"></video>'
     if m['kind']=='audio' and 'alternate' in m:
         alt=e(m['alternate']['file'],quote=True)
         item=f'<audio controls preload="metadata" dir="ltr" aria-label="{e(m["name"])}"><source src="{alt}" type="audio/mp4"><source src="{path}" type="audio/ogg; codecs=opus"></audio><a class="muted" href="{alt}">نسخة <bdi>AAC/M4A</bdi></a>'
-    if m['kind']=='image': item=f'<img src="{path}" alt="أربع لقطات من الدراسة: عين مفتوحة، نصف إغماض، إغلاق ثم تضييق العين عند القطة">'
+    if m['kind']=='image': item=f'<img src="{path}" alt="{e(m["alt"])}">'
     duration=f'<p class="duration">المدة: {e(m["duration_label"])}</p>' if 'duration_label' in m else ''
     media+=f'<article id="{e(m["id"])}" class="source media-card"><span class="tag">{groups[m["species"]]} · مادة توثيق</span><h3>{e(m["name"])}</h3>{duration}{item}<p>{e(m["status"])}</p><p class="muted"><a href="{e(m["url"],quote=True)}">المصدر</a> · <a href="{e(m["license_url"],quote=True)}"><bdi>{e(m["license"])}</bdi></a> · <bdi>{e(m["credit"])}</bdi></p><a href="{path}">افتح الملف</a></article>'
 obs=''.join(f'<li><a href="#{e(o["source_id"])}"><bdi>{e(o["source_id"])}</bdi></a> · <strong>{e(o["evidence"])}</strong><p>{e(o["finding"])}</p><p class="muted">{e(o["limit"])}</p></li>' for o in k['observations'])
@@ -45,7 +48,7 @@ page='''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><me
 <section id="media" class="block"><p class="eyebrow">اسمع وشاهد</p><h2>وسائط التوثيق والاختبار</h2><h3>مواد توثيق، لا تُستخدم كمثيرات للحيوانات</h3><p><a href="media/attribution.md">إسناد الوسائط وشروط إعادة الاستخدام</a></p><p>هذه أمثلة يمكن سماعها أو مشاهدتها لتعرّف الإشارة. الصوت وحده لا يحدد معناها. شغّل التسجيلات للاستماع البشري بعيدًا عن الحيوانات.</p><div class="sources">{MEDIA}</div>
 <details><summary>ماذا رصدنا من المصادر المسجلة؟</summary><ul>{OBS}</ul><p><a href="lion-audio.json">بيانات تحليل الصوت</a> · <a href="analyze_lion.py">كود إعادة التحليل</a></p></details>
 <article class="source cue-card"><span class="tag">مادة اختبار · القطط فقط</span><h3>بطاقة الومض البطيء للشخص المسؤول</h3><img src="media/cat-cue-card.svg" alt="وجه محايد، ثم إغماض بطيء، ثم عودة إلى المحايد"><p><b>الدليل:</b> في الدراسة المنشورة، أعقب الومض البطيء تضييق عين أو نصف إغماض بمعدل أعلى في ظروف الاختبار. <a href="#C01">الدراسة C01</a>.</p><p><b>الرد المحتمل غير المختبَر هنا:</b> يتوقع البروتوكول أن تضيّق القطة عينيها أو تُغمضهما جزئيًا أكثر بعد ومض الإنسان مقارنة بالوجه المحايد. لا نعد ذلك رسالة ثقة ثابتة.</p><p>البطاقة للإنسان، وليست للتشغيل أو العرض على القطة. طبّق الإشارة طوعًا دون تحديق أو ملاحقة؛ وجّه الاختبار حسب <a href="protocols.md">خطوات التجربة وضابطها</a>.</p></article></section>
-<section id="tests" class="block"><p class="eyebrow">منهج التحقق</p><h2>ما اختُبر وما لم يُختبر</h2><div class="protocols">{PROTOCOLS}</div><p><a href="protocols.md">خطوات البروتوكول ونموذج التسجيل</a> · <a href="lion-visual-codebook.md">مسودة ترميز رصد الأسود</a></p><details><summary>أسئلة مفتوحة ومصادر مطلوبة</summary><ul>{QUESTIONS}</ul></details></section>
+<section id="tests" class="block"><p class="eyebrow">منهج التحقق</p><h2>ما اختُبر وما لم يُختبر</h2><div class="protocols">{PROTOCOLS}</div><p><a href="protocols.md">خطوات البروتوكول ونموذج التسجيل</a> · <a href="trial-recording.md">بطاقة تسجيل جلسة</a> · <a href="lion-visual-codebook.md">مسودة ترميز رصد الأسود</a> · <a href="lion-v02-first-pass.md">الترميز الأولي لمقطع <bdi>V02</bdi></a></p><details><summary>أسئلة مفتوحة ومصادر مطلوبة</summary><ul>{QUESTIONS}</ul></details></section>
 <section class="block"><p class="eyebrow">السجل التراكمي</p><h2>دورات البحث</h2><ol class="timeline">{CYCLES}</ol><p><a href="knowledge.md">قاعدة المعرفة المقروءة</a> <span class="muted">·</span> <a href="knowledge.json">سجل البيانات</a></p></section></main><footer class="wrap">إشارات الحيوان · دفتر بحث سلوكي</footer></body></html>'''
 for key,x in {'ASOF':date_label(k['as_of']),'PCT':num(pct),'D':num(d),'N':num(n),'ROWS':rows,'COUNTS':counts,'SOURCECOUNT':num(len(k['sources'])),'ALLROWS':allrows,'SOURCES':sources,'MEDIA':media,'OBS':obs,'PROTOCOLS':protocols,'QUESTIONS':questions,'CYCLES':cycles}.items(): page=page.replace('{'+key+'}',str(x))
 Path('index.html').write_text(page+'\n')

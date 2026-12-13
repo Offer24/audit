@@ -192,7 +192,8 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "status": "الشكل كما عرضه الناشر. يدعم تعريف الإشارة بصريًا، ولا يثبت معنى ثابتًا لها.",
       "kind": "image",
-      "sha256": "31479b3192a2d6e1b371b1db0d1fa8386c032da8d311aea970f357543d6f02ed"
+      "sha256": "31479b3192a2d6e1b371b1db0d1fa8386c032da8d311aea970f357543d6f02ed",
+      "alt": "أربع لقطات من الدراسة: عين مفتوحة، نصف إغماض، إغلاق ثم تضييق العين عند القطة"
     },
     {
       "id": "C-M02",
@@ -259,7 +260,45 @@
       "sha256": "83a7bddeef202ec97da7c7147bf8272d330ae0b27a2745b98f1a616c199afeb3",
       "archive_url": "https://archive.org/download/WildlifeVideoMedia/Lion_512kb.mp4",
       "duration_label": "دقيقة و٢٤٫٧٤ ثانية",
-      "duration_s": 84.736
+      "duration_s": 84.736,
+      "poster": "media/lion-poster.jpg"
+    },
+    {
+      "id": "L-M01",
+      "species": "lion",
+      "kind": "image",
+      "name": "لقطة ثابتة لأسد يحك فراء لبؤة",
+      "file": "media/lion-grooming-lioness.jpg",
+      "alt": "أسد خلف لبؤة، رأسه منخفض عند كتفها ولسانه ظاهر عند فرائها، في حديقة حيوان",
+      "url": "https://commons.wikimedia.org/wiki/File:Lion_grooming_lioness_(9342819283).jpg",
+      "credit": "zoofanatic (Flickr) عبر ويكيميديا كومنز",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "status": "لقطة واحدة في حديقة حيوان تُظهر لحظة ملامسة كما يصفها الرمز LK في مسودة الترميز. لا تُعطي بداية السلوك ولا مدته ولا تكراره، ولا تثبت سببه أو نيته، ولا تُرمَّز كحدث. النسخة المنشورة معاد ضغطها من ملف Flickr الأصلي، والاستخدام مشروط بالإسناد والرخصة.",
+      "sha256": "256c89cb0af7a1d8b33bc2350b4136cd05ad88046dd6c9b7ed5c7edafdbf5d7f"
+    },
+    {
+      "id": "V02",
+      "species": "lion",
+      "kind": "video",
+      "name": "أسد يحك فراء أسد آخر، مقطع كامل ١٤ ثانية",
+      "file": "media/lion-social-grooming.ogv",
+      "poster": "media/lion-grooming-poster.jpg",
+      "mime": "video/ogg",
+      "renditions": [
+        {
+          "file": "media/lion-social-grooming-480p.webm",
+          "type": "video/webm; codecs=\"vp9, opus\""
+        }
+      ],
+      "duration_label": "١٤٫٠ ثانية",
+      "url": "https://commons.wikimedia.org/wiki/File:Social_grooming_lions.ogv",
+      "credit": "NJR ZA، محمية Rietvlei، غوتنغ، ٢٠١٣",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "status": "مقطع واحد متصل مدته ١٤ ثانية، نُزّل من المصدر وتحقّقنا من حجمه وبصمته. يظهر حكّ رأس أسد في فراء أسد آخر مع لسان ظاهر عند الفراء في لحظات متعددة. لا يبيّن المقطع ما فعله الأسد الآخر، ولا سبب السلوك. الترميز المنشور أولي بمرمّز واحد ومعدل ٥ إطارات في الثانية، فلا يُحتسب ترميزًا مستقلًا ولا تُحسب منه اتفاقية.",
+      "bytes": 2796294,
+      "sha256": "f45a203234fc3f3b45a1301b520dcbee50c25b22fd81e8e0120a9c7012101ae1"
     }
   ],
   "protocols": [
@@ -431,6 +470,16 @@
       "id": "2026-12-13-0608",
       "date": "2026-12-13",
       "summary": "إضافة مرجع لتعريف سلوكيات الأسود، وتجهيز مسودة ترميز للرصد المرئي. لم يُرمّز المرشح الجديد ولم تُنفّذ تجارب حية."
+    },
+    {
+      "id": "2026-12-13-1208",
+      "date": "2026-12-13",
+      "summary": "إضافة لقطة مرخّصة لسلوك الحك بين أسدين كمثال تعريفي على معيار الملامسة في مسودة الترميز، وتجهيز بطاقة تسجيل عملية للبروتوكولين المنشورين. تنزيل فيديو V02 لم يكتمل، ولم تُنفّذ أي جلسة على حيوان."
+    },
+    {
+      "id": "2026-12-13-1608",
+      "date": "2026-12-13",
+      "summary": "تنزيل مقطع V02 المرخّص بعد انتهاء الحجب، والتحقق من الحجم والبصمة والمدة وبنيته كمقطع متصل، وإضافة ترميز أولي وصفي بمرمّز واحد ونسخة قابلة للتشغيل في المتصفح. لم تُنفّذ جلسات على حيوان، ولم تُحسب اتفاقية بين مرمّزين."
     }
   ],
   "open_questions": [
@@ -474,13 +523,14 @@
     }
   ],
   "visual_coding": {
-    "status": "مسودة، بلا نتائج جديدة",
+    "status": "مسودة ترميز، مع ترميز أولي بمرمّز واحد",
     "codebook": "lion-visual-codebook.md",
+    "first_pass": "lion-v02-first-pass.md",
     "candidate": {
       "id": "V02",
       "url": "https://commons.wikimedia.org/wiki/File:Social_grooming_lions.ogv",
       "author": "NJR ZA",
-      "stage": "تم التحقق من بيانات المصدر، وتعذّر تنزيل ملف الفيديو وقت الفحص"
+      "stage": "تم تنزيل الملف والتحقق: ٢٬٧٩٦٬٢٩٤ بايت، ٥٥٢×٤٩٢، ١٤٫٠ ثانية، بلا قطع مشهد عند عتبة ٠٫٢٥، وبصمة موثقة. المطلوب: مرمّز ثانٍ مستقل ونسبة اتفاق."
     }
   }
 }
