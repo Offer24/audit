@@ -14,7 +14,6 @@
 <meta name="theme-color" content="#0B2E45">
 <link rel="preload" href="assets/fonts/NotoSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoKufiArabic-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -41,6 +40,7 @@
       <a href="#screens">الواجهات</a>
       <a href="#security">الحماية</a>
       <a href="#seo">السيو</a>
+      <a href="#en">English</a>
       <a class="btn btn-a" href="requirements.html">المتطلبات ومدة التنفيذ</a>
     </nav>
   </div>
@@ -885,6 +885,36 @@
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+
+<section id="en" style="border-top:1px solid var(--line)">
+  <div class="wrap" dir="ltr" lang="en" style="text-align:left">
+    <span class="eyebrow" style="direction:ltr">English summary</span>
+    <h2 style="text-align:left">HRlight in brief</h2>
+    <p class="lead" style="text-align:left">HRlight is a multi-tenant HR and operations SaaS for companies that run payroll, projects and site-based labour. One system connects the employee file, contracts and documents, leave balances, attendance, payroll, project labour cost, housing, travel, fleet, custody and procurement.</p>
+    <div class="grid g2" style="margin-top:14px;text-align:left">
+      <div class="card">
+        <h3 style="text-align:left">Architecture</h3>
+        <ul class="clean small" style="text-align:left">
+          <li>Laravel 11 (PHP 8.3) with PostgreSQL 16, Redis queues and S3-compatible private storage.</li>
+          <li>Bootstrap 5 RTL with Vue 3 only where real interactivity is needed. Arabic first, English and LTR supported.</li>
+          <li>Tenant isolation by <code>tenant_id</code> on every operational row plus PostgreSQL row-level security, and a company layer for multi-company accounts.</li>
+          <li>Page, button and operation level RBAC with an append-only audit log chained by hash.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="text-align:left">Delivery and evidence</h3>
+        <ul class="clean small" style="text-align:left">
+          <li>20 designed screens captured at 1440x900 and 390x844 from real rendered pages, not wireframes.</li>
+          <li>Nine delivery phases with deliverables and acceptance criteria per phase, 36 weeks of estimated work.</li>
+          <li>Security controls mapped to OWASP Top 10, with a testing plan that includes an independent penetration test before go-live.</li>
+          <li>Saudi regulatory references are linked to official sources (HRSD wage protection programme, the labour law text, HRSD and Qiwa transfer services).</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px;text-align:left">All figures and names in the screenshots are demonstration data, not real client data. This proposal contains no pricing; cost is agreed per phase.</p>
   </div>
 </section>
 
