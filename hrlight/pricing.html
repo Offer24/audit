@@ -24,7 +24,7 @@
 .track h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pkg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .pkg ul{margin:0}
-@media(max-width:760px){.legend,.pkg{grid-template-columns:1fr}}
+@media(max-width:760px){.legend,.pkg{grid-template-columns:1fr}.tablewrap.wide table{min-width:620px}.tablewrap.wide th,.tablewrap.wide td{padding:8px 9px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -112,9 +112,9 @@
     </ul>
 
     <h3 style="margin-top:26px">ما يُحاسب منفصلًا، ولا يُقرأ كأنه داخل السعر</h3>
-    <div class="tablewrap" style="margin-top:8px">
+    <div class="tablewrap wide" style="margin-top:8px">
       <table>
-        <thead><tr><th style="width:240px">البند</th><th>الحالة</th><th style="width:130px">الصفة</th></tr></thead>
+        <thead><tr><th style="width:210px">البند</th><th>الحالة</th><th style="width:120px">الصفة</th></tr></thead>
         <tbody>
           <tr><td>الاستضافة والرسائل والتراخيص ورسوم الدفع</td><td>تُدفع لمزوديها مباشرة (السيرفر، مزود الرسائل، التراخيص، بوابة الدفع). ليست داخل الـ650 ألف، وليست داخل النطاق.</td><td><span class="badge b-grey">منفصل</span></td></tr>
           <tr><td>الفحص الأمني المستقل واختبار الاختراق</td><td>جهة مستقلة، وليست ضمن مراحل البناء. المؤشر السعودي للأنظمة متعددة المستأجرين: 50–85 ألف ريال. يُستبدل بعرض سعر فعلي من الجهة قبل التعاقد.</td><td><span class="badge b-amber">مؤشر</span></td></tr>
@@ -125,7 +125,7 @@
 
     <h3 style="margin-top:26px">أساس السوق: ما هو منشور، ومن نشره</h3>
     <p class="small">هذه أرقام معلنة على صفحات جهات أخرى، تُقرأ كمرجع لتقييم الرقم، ولا تُقرأ كضمان سعر ولا كعقود منفذة. الأرقام تخص أصحابها، وليست عرضًا منّا.</p>
-    <div class="tablewrap" style="margin-top:8px">
+    <div class="tablewrap wide" style="margin-top:8px">
       <table>
         <thead><tr><th style="width:250px">النطاق</th><th style="width:200px">الرقم المنشور</th><th>المصدر وتاريخه</th></tr></thead>
         <tbody>
