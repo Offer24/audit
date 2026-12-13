@@ -77,7 +77,6 @@ h2{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:clamp
 .sheet-item[aria-pressed="true"]{color:var(--teal);font-weight:600}
 .sheet-item .tick{color:var(--teal);font-weight:700}
 @media(max-width:639px){
-.frame{height:180px}
 }
 @media(max-width:576px){
 .wrap{padding:18px 16px 44px}
@@ -101,8 +100,8 @@ h2{margin:0 0 10px}
 @media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
 .card{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:#fff}
 .card.off{opacity:.72}
-.frame{background:var(--frame);height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.frame img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
+.frame{background:var(--frame);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.frame img{width:100%;height:auto;object-fit:contain;object-position:center center;display:block}
 .badge{position:absolute;inset-block-start:10px;inset-inline-start:10px;background:#8a3b2e;color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
 .body{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;flex:1}
 .type{margin:0;font-size:12px;color:var(--ink2)}
