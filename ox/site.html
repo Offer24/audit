@@ -10,6 +10,10 @@
 <meta property="og:description" content="كل تفاصيل موقع الجيست بوست في صفحة واحدة.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/styles.css">
+<style>
+  .detail-mobile-nav { flex-wrap: wrap; overflow: visible; }
+  .detail-head-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
 <script type="application/ld+json" id="siteLd">
 {"@context":"https://schema.org","@type":"Organization","name":"OX — أحمد عاشور","url":"https://offer24.github.io/audit/ox/","email":"ahmedashour406@gmail.com","telephone":"+201026638047"}
 </script>
@@ -20,15 +24,24 @@
   <div class="wrap head-in">
     <a class="brand" href="index.html">
       <span class="brand-mark">OX</span>
-      <span class="brand-txt"><b>أحمد عاشور</b><small>خبير السيو وتنمية المواقع والتسويق الإلكتروني</small></span>
+      <span class="brand-txt">
+        <span class="brand-name">أحمد عاشور</span>
+        <span class="brand-sub">خبير السيو وتنمية المواقع والتسويق الإلكتروني</span>
+      </span>
     </a>
-    <nav class="nav" aria-label="التنقل">
-      <a class="nav-pill" href="index.html">الرئيسية</a>
-      <a class="nav-pill" href="all-sites.html">الجدول الشامل</a>
-      <a class="nav-pill" href="budget.html">الميزانية</a>
-      <a class="nav-pill" href="index.html#guide">دليل الطلب</a>
+    <nav class="head-nav detail-head-nav" aria-label="التنقل">
+      <a href="index.html">الرئيسية</a>
+      <a href="all-sites.html">الجدول الشامل</a>
+      <a href="budget.html">الميزانية</a>
+      <a href="index.html#guide">دليل الطلب</a>
     </nav>
   </div>
+  <nav class="mobile-nav detail-mobile-nav" aria-label="التنقل">
+    <a class="nav-pill" href="index.html">الرئيسية</a>
+    <a class="nav-pill" href="all-sites.html">الجدول الشامل</a>
+    <a class="nav-pill" href="budget.html">الميزانية</a>
+    <a class="nav-pill" href="index.html#guide">دليل الطلب</a>
+  </nav>
 </header>
 
 <main id="detail">
