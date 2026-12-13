@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "sources": {
+    "amazon_eg": true,
+    "jumia_eg": true,
+    "noon_eg": true,
+    "amazon_sa": true,
+    "noon_sa": true,
+    "amazon_ae": true,
+    "noon_ae": true
+  },
+  "blockedImages": []
+}
