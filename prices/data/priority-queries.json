@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "recorded_at": "2026-12-13T21:00:00+02:00",
+  "approved_by": "main agent, per user direction",
+  "cycle_mode": "manual, on request only (no automatic schedule)",
+  "rules": [
+    "same-model / same-variant matching only; no fuzzy grouping",
+    "uncertain products show independent store observations with no best-price claim",
+    "every offer keeps its own observation timestamp; never advance freshness on a failed cycle",
+    "keep history separated by market and currency",
+    "Amazon (amazon.eg, amazon.sa, amazon.ae) is unavailable in Instinct: do not attempt it in a cycle"
+  ],
+  "available_stores": {
+    "EG": ["jumia_eg", "noon_eg"],
+    "SA": ["noon_sa"],
+    "AE": ["noon_ae"]
+  },
+  "queries": [
+    {"n": 1, "market": "EG", "query": "iphone 17 256gb", "category": "mobile", "why": "top mobile demand, high ticket"},
+    {"n": 2, "market": "EG", "query": "samsung galaxy s25 ultra", "category": "mobile", "why": "flagship, high ticket"},
+    {"n": 3, "market": "EG", "query": "macbook air m4 13 inch", "category": "laptops", "why": "highest-value laptop query"},
+    {"n": 4, "market": "EG", "query": "asus tuf gaming laptop", "category": "laptops", "why": "highest single observed price"},
+    {"n": 5, "market": "EG", "query": "dyson v15 detect", "category": "appliances", "why": "high ticket appliance"},
+    {"n": 6, "market": "EG", "query": "lg 55 inch 4k tv", "category": "tv", "why": "high ticket, wide price spread"},
+    {"n": 7, "market": "EG", "query": "airpods 4", "category": "audio", "why": "high demand accessory"},
+    {"n": 8, "market": "EG", "query": "nintendo switch 2", "category": "gaming", "why": "new console, high demand"},
+    {"n": 9, "market": "SA", "query": "playstation 5 slim", "category": "gaming", "why": "top gaming query in SA"},
+    {"n": 10, "market": "AE", "query": "dyson airwrap", "category": "personalcare", "why": "high demand, high ticket in AE"}
+  ],
+  "measured_cost": {
+    "probe_date": "2026-12-13",
+    "per_store_seconds": {"jumia_eg": 25.0, "noon_eg": "3 load + 4-7 render", "amazon": "unavailable"},
+    "estimate_full_cycle_minutes": "45-60 plus ~10 for build, publish and verify"
+  }
+}
