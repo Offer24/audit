@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "source": "https://beacons.ai/creatives",
   "platform": "Beacons",
   "currency": "USD",
@@ -233,6 +233,36 @@
       "image": "img/5b2bb3ea-306c-457b-820f-9c98e303ff60.jpg",
       "available": true,
       "added": "2026-12-12"
+    },
+    {
+      "id": "da4a0ca9-558b-4b9f-b7d1-e0d2f9116122",
+      "name": "The Waiting Room - 24-page ten-minute workbook (English + Arabic)",
+      "category": "workbooks",
+      "price": "5",
+      "url": "https://shop.beacons.ai/creatives/da4a0ca9-558b-4b9f-b7d1-e0d2f9116122",
+      "image": "img/da4a0ca9-558b-4b9f-b7d1-e0d2f9116122.jpg",
+      "available": true,
+      "added": "2026-12-13"
+    },
+    {
+      "id": "339bebe6-dffd-4b1a-b355-bda1754dc443",
+      "name": "The Lunch You Actually Eat - 24-page five-lunch rotation (English + Arabic)",
+      "category": "workbooks",
+      "price": "5",
+      "url": "https://shop.beacons.ai/creatives/339bebe6-dffd-4b1a-b355-bda1754dc443",
+      "image": "img/339bebe6-dffd-4b1a-b355-bda1754dc443.jpg",
+      "available": true,
+      "added": "2026-12-13"
+    },
+    {
+      "id": "ed863bfb-0487-4c5f-9d58-498fa34b8113",
+      "name": "Shape Safari - 26-page counting and tracing workbook (English + Arabic)",
+      "category": "kids",
+      "price": "5",
+      "url": "https://shop.beacons.ai/creatives/ed863bfb-0487-4c5f-9d58-498fa34b8113",
+      "image": "img/ed863bfb-0487-4c5f-9d58-498fa34b8113.jpg",
+      "available": true,
+      "added": "2026-12-13"
     }
   ],
   "external": [
