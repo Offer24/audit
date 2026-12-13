@@ -123,3 +123,8 @@ p{margin:0 0 1em}
 .brand{min-width:0;max-width:calc(100% - 104px)}
 .brand .mark{flex:0 0 auto}
 .brand>span{min-width:0;overflow-wrap:anywhere}
+
+/* 2026-12-13 patch 2: touch targets in contact blocks + lightbox close */
+a.tel,a[href^="tel:"],a[href*="google.com/maps"],a[href*="maps.app.goo.gl"],li>a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.lb-close{width:44px;height:44px;display:grid;place-items:center;font-size:26px;line-height:1;padding:0}
+.ci-qty button{width:44px;height:44px;min-width:44px;min-height:44px}

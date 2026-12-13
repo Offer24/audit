@@ -3,7 +3,7 @@ var WA = '';
 /* DEMO_GUARD */(function(){var _o=window.open;window.open=function(u){if(u&&String(u).indexOf('https://wa.me')===0){alert(DEMO_MSG);return null;}return _o.apply(window,arguments);};})();
 /* t48 — cart sheet + theme behaviour. */
 (function(){
-  var WA_DEAD = '', SHOP="Hashim Workshop - AC & Fridge Repair Dammamورشة هاشم – صيانة مكيفات وثلاجات وغسالات", PRODUCTS=[{"name": "فحص وتشخيص مكيف", "price": 0}, {"name": "تنظيف سبليت شامل", "price": 0}, {"name": "تعبئة فريون", "price": 0}, {"name": "تركيب مكيف سبليت", "price": 0}, {"name": "فك ونقل مكيف", "price": 0}, {"name": "صيانة مكيف شباك", "price": 0}], KEY="list_ac_dammam_2";
+  var WA_DEAD = '', SHOP="ورشة هاشم – صيانة مكيفات وثلاجات وغسالات", PRODUCTS=[{"name": "فحص وتشخيص مكيف", "price": 0}, {"name": "تنظيف سبليت شامل", "price": 0}, {"name": "تعبئة فريون", "price": 0}, {"name": "تركيب مكيف سبليت", "price": 0}, {"name": "فك ونقل مكيف", "price": 0}, {"name": "صيانة مكيف شباك", "price": 0}], KEY="list_ac_dammam_2";
   var $=function(s){return document.querySelector(s)};
   var panel=$("#cartPanel"), overlay=$("#cartOverlay"), itemsEl=$("#cartItems"), totalEl=$("#cartTotal"), countEl=$("#cartCount");
   var nav=$("#mainNav"), toggle=$("#menuToggle"), lb=$("#lightbox"), lbImg=$("#lbImg"), toastEl=$("#toast");
