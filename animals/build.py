@@ -47,7 +47,7 @@ if r1:
     body=''.join('<tr><th scope="row"><bdi>'+a+'</bdi></th>'+''.join(f'<td>{num((cf.get(a) or {}).get(b,0))}</td>' for b in cats)+'</tr>' for a in cats)
     agree=(f'<h3>اتفاق مرمّزين على مقطع <bdi>V02</bdi></h3>'
       f'<p>سبعون نافذة، مدة كل واحدة 0.2 ثانية. اتفاق تام <b>{num(r1["agreement"])} من {num(r1["windows"])}</b> = <bdi>{r1["percent"]}%</bdi>. '
-      f'كابا كوهين <bdi><b>{r1["kappa4"]}</b></bdi> بأربعة رموز، و<bdi>{r1["kappa3"]}</bdi> بعد استثناء النوافذ التي استُخدم فيها <bdi>UV</bdi>.</p>'
+      f'كابا كوهين <bdi><b>{r1["kappa4"]}</b></bdi> على خمسة رموز، و<bdi>{r1["kappa3"]}</bdi> على أربعة رموز بعد استبعاد نوافذ <bdi>UV</bdi>.</p>'
       f'<table class="matrix"><caption>مصفوفة الالتباس: الصفوف ترميز المرمّز الأول، والأعمدة ترميز المرمّز الثاني.</caption><thead><tr><th></th>{head}</tr></thead><tbody>{body}</tbody></table>'
       f'<p>الخلاف يتركّز في الحد بين <bdi>HT</bdi> و<bdi>LK</bdi>، والمرمّز الثاني لم يستخدم <bdi>UV</bdi> إطلاقًا. لذلك هذا اتفاق ضعيف، ولا يُبنى عليه وصف سلوكي. '
       f'<a href="lion-v02-agreement.md">التقرير الكامل ومصفوفة الالتباس</a>.</p>')
