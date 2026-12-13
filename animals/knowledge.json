@@ -1,609 +1,609 @@
 {
-  "schema_version": 1,
-  "as_of": "2026-12-13",
-  "title": "إشارات الحيوان",
-  "sources": [
-    {
-      "id": "D01",
-      "species": "dog",
-      "year": 2011,
-      "author": "Scheider وآخرون",
-      "kind": "تجربة منشورة",
-      "doi": "10.1371/journal.pone.0021676",
-      "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0021676",
-      "finding": "تغيّر البحث بعد إشارة اليد تبعًا للسياق ونبرة الصوت؛ واستمر البحث أكثر عند وجود الإشارة مقارنة بغيابها.",
-      "limit": "إشارة إنسانية داخل اختبار، لا دليل على فهم كلام بشري أو على تواصل ثنائي مكتمل."
-    },
-    {
-      "id": "D02",
-      "species": "dog",
-      "year": 2004,
-      "author": "Yin وMcCowan",
-      "kind": "تحليل صوتي منشور",
-      "doi": "10.1016/j.anbehav.2003.07.016",
-      "url": "https://cattledogpublishing.com/wp-content/uploads/2022/01/YinMcCowan04.pdf",
-      "finding": "اختلفت خصائص النباح بين مواقف الاضطراب والعزلة واللعب؛ وكانت بحة النداء وانخفاض تردده أكثر شيوعًا عند الاضطراب في العينة.",
-      "limit": "ارتباط في عينة الدراسة؛ لا يمكن تعيين معنى ثابت لنباح كلب جديد من التردد وحده."
-    },
-    {
-      "id": "C01",
-      "species": "cat",
-      "year": 2020,
-      "author": "Humphrey وآخرون",
-      "kind": "تجربتان منشورتان",
-      "doi": "10.1038/s41598-020-73426-0",
-      "url": "https://www.nature.com/articles/s41598-020-73426-0",
-      "finding": "زاد تضييق العين ونصف الإغماض عند القطط بعد ومض المالك البطيء مقارنة بغياب التفاعل؛ وكانت أكثر ميلًا للاقتراب من مجرّب بعد الومض مقارنة بتعبير محايد في تجربة أخرى.",
-      "limit": "سلوك مقاس في ظروف الدراسة. ترجمة الومض إلى كلمة أو نية ثابتة غير مثبتة."
-    },
-    {
-      "id": "C02",
-      "species": "cat",
-      "year": 2024,
-      "author": "Schötz وآخرون",
-      "kind": "تحليل صوتي منشور",
-      "doi": "10.1016/j.applanim.2023.106146",
-      "url": "https://lup.lub.lu.se/search/publication/40b1d3f7-19ed-4d70-ad32-788423c96d0b",
-      "finding": "ارتبط السياق بمدة المواء ومتوسط تردده الأساسي، ولم يظهر أثر دال على نطاق التردد الأساسي في الدراسة.",
-      "limit": "لم تثبت الدراسة أن كل مواء يحمل معنى ثابتًا، ولا أن محاكاته تحقق تواصلًا."
-    },
-    {
-      "id": "L01",
-      "species": "lion",
-      "year": 1994,
-      "author": "McComb وPacker وPusey",
-      "kind": "تجربة ميدانية منشورة",
-      "doi": "10.1006/anbe.1994.1052",
-      "url": "https://experts.umn.edu/en/publications/roaring-and-numerical-assessment-in-contests-between-groups-of-fe/",
-      "finding": "في سيرينغيتي كانت اللبؤات المدافعات أقل ميلًا للاقتراب عند سماع تسجيل ثلاث لبؤات غريبات مقارنة بتسجيل لبؤة واحدة.",
-      "limit": "تجربة باحثين بتصاريح وظروف ميدانية، وليست تجربة لهذا المشروع أو دعوة لتشغيل أصوات قرب الأسود."
-    },
-    {
-      "id": "L02",
-      "species": "lion",
-      "year": 2013,
-      "author": "Matoba وKutsukake وHasegawa",
-      "kind": "ملاحظة سلوكية منشورة",
-      "doi": "10.1371/journal.pone.0073044",
-      "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0073044",
-      "finding": "أنماط حكّ الرأس واللعق في مجموعة أسود أسيرة دعمت فرضية صيانة الروابط الاجتماعية.",
-      "limit": "رصد مجموعة أسيرة واحدة؛ لا يثبت وظيفة كل واقعة ولا يعمم تلقائيًا على البرية."
-    },
-    {
-      "id": "L03",
-      "species": "lion",
-      "year": 2025,
-      "author": "Growcott وآخرون",
-      "kind": "تصنيف صوتي منشور",
-      "doi": "10.1002/ece3.72474",
-      "url": "https://onlinelibrary.wiley.com/doi/10.1002/ece3.72474",
-      "finding": "ميّز الباحثون أربع فئات صوتية داخل سلسلة زئير الأسد في بياناتهم، اعتمادًا على توصيف طيفي وتصنيف إحصائي.",
-      "limit": "الفئات شكلية صوتية وليست أربع معانٍ. لم يدرّب هذا المشروع نموذجًا."
-    },
-    {
-      "id": "M01",
-      "species": "method",
-      "year": 2020,
-      "author": "Percie du Sert وآخرون",
-      "kind": "إرشادات منهجية منشورة",
-      "doi": "10.1371/journal.pbio.3000410",
-      "url": "https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.3000410",
-      "finding": "تدعو إرشادات ARRIVE إلى توثيق تصميم الدراسة والتحيزات ومعايير الإدراج والاستبعاد والتحليل.",
-      "limit": "مرجع تصميم وإبلاغ؛ ليس إذنًا أخلاقيًا أو محليًا للتنفيذ."
-    },
-    {
-      "id": "D03",
-      "species": "dog",
-      "year": 2013,
-      "author": "Siniscalchi وآخرون",
-      "kind": "تجربة فيديو منشورة",
-      "doi": "10.1016/j.cub.2013.09.027",
-      "url": "https://iris.unitn.it/handle/11572/100576",
-      "finding": "زادت مؤشرات النشاط القلبي والقلق لدى كلاب الدراسة أثناء مشاهدة فيديو لهزّ ذيل يميل جهة يسار الكلب المُصوَّر مقارنة بيمينه.",
-      "limit": "الاستجابة لعرض فيديو في سياق الدراسة؛ لا تُقرأ مشاعر كلب بعينه من اتجاه ذيله وحده."
-    },
-    {
-      "id": "D04",
-      "species": "dog",
-      "year": 2014,
-      "author": "Savalli وAdes وGaunet",
-      "kind": "تجربة سلوكية منشورة",
-      "doi": "10.1371/journal.pone.0108003",
-      "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0108003",
-      "finding": "بدّلت كلاب الدراسة النظر بين أصحابها وطعام مرغوب يتعذر الوصول إليه، ضمن مجموعة مؤشرات رصدها الباحثون لتوصيف الإشارة المرجعية.",
-      "limit": "لا يميّز الاختبار بين الآليات الأبسط وبين عزو حالة ذهنية للمالك. لا يثبت قدرة الإنسان على قراءة أي تبادل نظر بالطريقة نفسها."
-    },
-    {
-      "id": "D05",
-      "species": "dog",
-      "year": 2018,
-      "author": "Siniscalchi وآخرون",
-      "kind": "مراجعة علمية منشورة",
-      "doi": "10.3390/ani8080131",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6116041/",
-      "finding": "تصف المراجعة موضع الأذنين والذيل ضمن مجموعة إشارات الجسم وتعرض السياقات المختلفة التي قد تصاحبها.",
-      "limit": "مصدر ثانوي لتحديد عناصر الترميز، وليس تجربة تثبت معنى مستقلًا لإشارة الأذن."
-    },
-    {
-      "id": "C03",
-      "species": "cat",
-      "year": 2021,
-      "author": "Deputte وآخرون",
-      "kind": "ملاحظة سلوكية منشورة",
-      "doi": "10.3390/ani11092752",
-      "url": "https://www.mdpi.com/2076-2615/11/9/2752",
-      "finding": "في عينة قطط الدراسة كان وضع الأذنين مرتبطًا بمآل التفاعلات بين القطط، بينما ظهر رفع الذيل كثيرًا عند اقتراب القطط من البشر في الرصد نفسه.",
-      "limit": "رصد ارتباطي لا يثبت معنى ثابتًا لأي وضع. لا يصح نقل قاعدة من تفاعل قط–قط إلى تفاعل قط مع إنسان دون اختبار."
-    },
-    {
-      "id": "D06",
-      "species": "dog",
-      "author": "Worsley وO’Hara",
-      "year": 2018,
-      "kind": "رصد منزلي منشور",
-      "doi": "10.1007/s10071-018-1181-3",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6004278/",
-      "finding": "سجّلت الدراسة ملامسة الأنف أو الوجه لشيء أو لشخص ضمن الإشارات التي ظهر استخدامها في أكثر من سياق منزلي.",
-      "limit": "رصد لسلوك مبادر من الكلب. اللمسة وحدها لا تحدد مطلبه، ولم يختبر المشروع ردًا عليها."
-    },
-    {
-      "id": "C04",
-      "species": "cat",
-      "author": "Zhang وآخرون",
-      "year": 2021,
-      "kind": "اختبار سلوكي منشور",
-      "doi": "10.1007/s10071-021-01503-6",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8360888/",
-      "finding": "زاد تبديل النظر بين الشخص والهدف عندما تعذّر الوصول للمكافأة مقارنة بالموقف القابل للحل. وارتبط انتباه الشخص ببعض مؤشرات نظر القطط وسلوكها.",
-      "limit": "تبديل النظر لا يثبت أن القطة ترسل طلبًا ثابتًا. الباحثون قدّموا الحالة القابلة للحل أولًا."
-    },
-    {
-      "id": "M02",
-      "species": "method",
-      "author": "Miklósi وآخرون",
-      "year": 2005,
-      "kind": "مقارنة تجريبية منشورة",
-      "doi": "10.1037/0735-7036.119.2.179",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/15982161/",
-      "finding": "استخدمت الكلاب والقطط إشارة الإنسان في مهمة اختيار مكان طعام مخفي؛ وظهرت اختلافات في محاولات جذب انتباه الإنسان عندما تعذر الوصول إلى الطعام.",
-      "limit": "لا تعني نتيجة عدم وجود فرق في اختبار الإشارة أن النوعين متساويان في جميع الظروف."
-    },
-    {
-      "id": "L04",
-      "species": "lion",
-      "year": 2026,
-      "author": "Racciatti وآخرون",
-      "kind": "مراجعة منهجية منشورة",
-      "doi": "10.3390/ani16193122",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13663599/",
-      "finding": "وجدت المراجعة تفاوتًا في تعريف سلوكيات الأسود بين الأدلة المنشورة، وقدّمت سجلًا سلوكيًا موحّدًا مقترحًا للترميز في الأسر.",
-      "limit": "أداة لتعريف ما يمكن للمراقب رؤيته، لا دليل على معنى كل إشارة ولا على صلاحية تلقائية في البرية."
-    },
-    {
-      "id": "D07",
-      "species": "dog",
-      "year": 2026,
-      "author": "Bowers وSamipour وKöse",
-      "kind": "تجربة منشورة",
-      "doi": "10.1177/17470218261500300",
-      "url": "https://doi.org/10.1177/17470218261500300",
-      "finding": "بعد تكرار مهمة الخيارين، استخدم الباحثون ستة خيارات. اختار الكلاب الموضع المشار إليه بأعلى من الصدفة بقليل في المهمتين، ولم تزد الدقة بزيادة عدد الخيارات، واختاروا الجانب الصحيح وأنجحوا في الاختيار التالي بمعدلات غير متساوية.",
-      "limit": "النتيجة تضعّف تفسير أن الكلب يفهم الجانب المرجعي للإشارة، ولا تعني أن الكلب لا يستخدم الإشارة إطلاقًا. تصميم واحد، والتحليل يعتمد على العلاقة بين معدل الخطأ ومعدل الصدفة."
-    },
-    {
-      "id": "D08",
-      "species": "dog",
-      "year": 2026,
-      "author": "Sánchez-Moreno",
-      "kind": "تحليل مفاهيمي منشور",
-      "doi": "10.1007/s10539-026-10033-9",
-      "url": "https://doi.org/10.1007/s10539-026-10033-9",
-      "finding": "يناقش الاعتراض بأن سلوك الكلاب مع أزرار الكلام مجرد استجابة مشروطة، ويرى أن الاعتراض يقوم على افتراضات اختزالية وعلى غياب معيار لتمييز السلوك التواصلي، ويقترح إطارًا نيو-جرايسيًا بمؤشرات قابلة للاختبار مثل فحص الجمهور والإصرار.",
-      "limit": "تحليل مفاهيمي لا يجمع بيانات جديدة، والمؤشرات المقترحة قابلة للاختبار ولم تُختبر في هذا المشروع."
-    }
-  ],
-  "media": [
-    {
-      "id": "C-M01",
-      "species": "cat",
-      "name": "تسلسل الومض البطيء في دراسة منشورة",
-      "file": "media/cat-slow-blink-study.jpg",
-      "url": "https://www.nature.com/articles/s41598-020-73426-0",
-      "credit": "Humphrey, Proops, Forman, Spooner & McComb (2020), Fig. 1",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "status": "الشكل كما عرضه الناشر. يدعم تعريف الإشارة بصريًا، ولا يثبت معنى ثابتًا لها.",
-      "kind": "image",
-      "sha256": "31479b3192a2d6e1b371b1db0d1fa8386c032da8d311aea970f357543d6f02ed",
-      "alt": "أربع لقطات من الدراسة: عين مفتوحة، نصف إغماض، إغلاق ثم تضييق العين عند القطة"
-    },
-    {
-      "id": "C-M02",
-      "species": "cat",
-      "name": "صوت مواء قطة",
-      "file": "media/cat-meow.opus",
-      "url": "https://commons.wikimedia.org/wiki/File:Meow_normalized.opus",
-      "credit": "Dcrosby؛ نسخة معدّلة الشدة من Meow.ogg على كومنز",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "status": "مواء واحد قصير. أصل كومنز بصيغة Opus متاح، ومعه نسخة AAC/M4A للتوافق بلا تكرار أو إطالة. لا تتوافر بيانات كافية لتحديد سبب المواء.",
-      "kind": "audio",
-      "sha256": "cd10942c0209f08cc344b2637ee154ab46b555d2ba8d0b0d043ffb9002d68d65",
-      "duration_label": "0.79 ثانية",
-      "duration_s": 0.785292,
-      "alternate": {
-        "file": "media/cat-meow.m4a",
-        "format": "AAC in M4A",
-        "sha256": "b5ceb2dc67efb2a0e6732e589d2f29b910d9504941dadc1bde26ca3ffb718c31",
-        "transformation": "Transcoded from the Commons Opus file for playback. No padding, looping or time stretching. Codecs may report slightly different container durations."
-      }
-    },
-    {
-      "id": "D-M01",
-      "species": "dog",
-      "name": "مثال مسموع لنباح كلب",
-      "file": "media/dog-bark.wav",
-      "url": "https://opengameart.org/content/dog-barking-mono",
-      "credit": "Brandon Morris (HaelDB)",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "status": "نسخة المصدر الأحادية وقد صُفّيت فيه ضوضاء الخلفية؛ ليست عينة خام ولا تكفي لاستنتاج سبب النباح.",
-      "kind": "audio",
-      "sha256": "bbd0f908b3514dd3bd7d2bc04dcf64f8d360a161e7f43cac5d6761e7add79451",
-      "duration_label": "2.04 ثانية",
-      "duration_s": 2.038594
-    },
-    {
-      "id": "A01",
-      "species": "lion",
-      "name": "سلسلة زئير من بحث Growcott وآخرين",
-      "file": "media/lion-roar.wav",
-      "url": "https://commons.wikimedia.org/wiki/File:Lionroar.wav",
-      "credit": "Jonathan Growcott, Alex Lobora, Andrew Markham, Charlotte E. Searle, Johan Wahlström, Matthew Wijers & Benno I. Simmons",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "status": "الملف الأصلي من كومنز، بدون تعديل. تحليل وصفي لملف واحد؛ للاستماع البشري بعيدًا عن الحيوانات فقط.",
-      "kind": "audio",
-      "sha256": "3a558af767011536f90abcadf9fde6990473cbb3b2c65073604eb65a1d051172",
-      "duration_label": "42.61 ثانية",
-      "duration_s": 42.608938
-    },
-    {
-      "id": "V01",
-      "species": "lion",
-      "name": "أسد في البرية",
-      "file": "media/lion-wild.mp4",
-      "url": "https://commons.wikimedia.org/wiki/File:Lion.ogv",
-      "credit": "Earth-Touch.com؛ نسخة MP4 من أرشيف المصدر",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "status": "مقطع أرشيفي محرر، مرفوع كما حمّلناه. لا نسند معنى سلوكيًا لمشاهده.",
-      "kind": "video",
-      "sha256": "83a7bddeef202ec97da7c7147bf8272d330ae0b27a2745b98f1a616c199afeb3",
-      "archive_url": "https://archive.org/download/WildlifeVideoMedia/Lion_512kb.mp4",
-      "duration_label": "دقيقة و24.74 ثانية",
-      "duration_s": 84.736,
-      "poster": "media/lion-poster.jpg"
-    },
-    {
-      "id": "L-M01",
-      "species": "lion",
-      "kind": "image",
-      "name": "لقطة ثابتة لأسد يحك فراء لبؤة",
-      "file": "media/lion-grooming-lioness.jpg",
-      "alt": "أسد خلف لبؤة، رأسه منخفض عند كتفها ولسانه ظاهر عند فرائها، في حديقة حيوان",
-      "url": "https://commons.wikimedia.org/wiki/File:Lion_grooming_lioness_(9342819283).jpg",
-      "credit": "zoofanatic (Flickr) عبر ويكيميديا كومنز",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "status": "لقطة واحدة في حديقة حيوان تُظهر لحظة ملامسة كما يصفها الرمز LK في مسودة الترميز. لا تُعطي بداية السلوك ولا مدته ولا تكراره، ولا تثبت سببه أو نيته، ولا تُرمَّز كحدث. النسخة المنشورة معاد ضغطها من ملف Flickr الأصلي، والاستخدام مشروط بالإسناد والرخصة.",
-      "sha256": "256c89cb0af7a1d8b33bc2350b4136cd05ad88046dd6c9b7ed5c7edafdbf5d7f"
-    },
-    {
-      "id": "V02",
-      "species": "lion",
-      "kind": "video",
-      "name": "أسد يحك فراء أسد آخر، مقطع كامل ١٤ ثانية",
-      "file": "media/lion-social-grooming.ogv",
-      "poster": "media/lion-grooming-poster.jpg",
-      "mime": "video/ogg",
-      "renditions": [
-        {
-          "file": "media/lion-social-grooming-480p.webm",
-          "type": "video/webm; codecs=\"vp9, opus\""
-        }
-      ],
-      "duration_label": "14.0 ثانية",
-      "url": "https://commons.wikimedia.org/wiki/File:Social_grooming_lions.ogv",
-      "credit": "NJR ZA، محمية Rietvlei، غوتنغ، ٢٠١٣",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "status": "مقطع واحد متصل مدته ١٤ ثانية، نُزّل من المصدر وتحقّقنا من حجمه وبصمته. يظهر حكّ رأس أسد في فراء أسد آخر مع لسان ظاهر عند الفراء في لحظات متعددة. لا يبيّن المقطع ما فعله الأسد الآخر، ولا سبب السلوك. الترميز المنشور أولي بمرمّز واحد ومعدل ٥ إطارات في الثانية، فلا يُحتسب ترميزًا مستقلًا ولا تُحسب منه اتفاقية.",
-      "bytes": 2796294,
-      "sha256": "f45a203234fc3f3b45a1301b520dcbee50c25b22fd81e8e0120a9c7012101ae1"
-    }
-  ],
-  "protocols": [
-    {
-      "species": "dog",
-      "id": "P-D01",
-      "status": "بروتوكول معدّل بعد D07؛ لم يُنفّذ",
-      "planned_sessions": 2,
-      "completed_sessions": 0,
-      "sources": [
-        "D01",
-        "D07",
-        "M01"
-      ]
-    },
-    {
-      "species": "cat",
-      "id": "P-C01",
-      "status": "بروتوكول أولي؛ لم يُنفّذ",
-      "planned_sessions": 2,
-      "completed_sessions": 0,
-      "sources": [
-        "C01",
-        "M01"
-      ]
-    },
-    {
-      "species": "lion",
-      "id": "P-L01",
-      "status": "تحليل مواد مسجلة فقط؛ تجربة مباشرة غير ممكنة ضمن النطاق",
-      "planned_sessions": null,
-      "completed_sessions": null,
-      "sources": [
-        "L01",
-        "L02",
-        "L03",
-        "A01"
-      ]
-    }
-  ],
-  "milestones": [
-    {
-      "id": "D-LIT",
-      "group": "dog",
-      "label": "مصادر أدبية مفحوصة",
-      "done": true,
-      "evidence": [
-        "D01",
-        "D02"
-      ]
-    },
-    {
-      "id": "D-PLAN",
-      "group": "dog",
-      "label": "بروتوكول اختبار مكتوب",
-      "done": true,
-      "evidence": [
-        "P-D01"
-      ]
-    },
-    {
-      "id": "D-TEST",
-      "group": "dog",
-      "label": "جلستان مسجلتان ومحللتان",
-      "done": false,
-      "evidence": []
-    },
-    {
-      "id": "C-LIT",
-      "group": "cat",
-      "label": "مصادر أدبية مفحوصة",
-      "done": true,
-      "evidence": [
-        "C01",
-        "C02"
-      ]
-    },
-    {
-      "id": "C-PLAN",
-      "group": "cat",
-      "label": "بروتوكول اختبار مكتوب",
-      "done": true,
-      "evidence": [
-        "P-C01"
-      ]
-    },
-    {
-      "id": "C-TEST",
-      "group": "cat",
-      "label": "جلستان مسجلتان ومحللتان",
-      "done": false,
-      "evidence": []
-    },
-    {
-      "id": "L-LIT",
-      "group": "lion",
-      "label": "مصادر أدبية مفحوصة",
-      "done": true,
-      "evidence": [
-        "L01",
-        "L02",
-        "L03"
-      ]
-    },
-    {
-      "id": "L-AUD",
-      "group": "lion",
-      "label": "تحليل صوتي قابل للإعادة",
-      "done": true,
-      "evidence": [
-        "OBS-A01",
-        "lion-audio.json",
-        "analyze_lion.py"
-      ]
-    },
-    {
-      "id": "L-VID",
-      "group": "lion",
-      "label": "ترميز مرئي قابل للإعادة من فيديو مرخّص",
-      "done": false,
-      "evidence": []
-    },
-    {
-      "id": "K-BASE",
-      "group": "project",
-      "label": "قاعدة معرفة بصيغتين",
-      "done": true,
-      "evidence": [
-        "knowledge.json",
-        "knowledge.md"
-      ]
-    },
-    {
-      "id": "K-MAP",
-      "group": "project",
-      "label": "خريطة ولوحة ورسوم قابلة للعرض",
-      "done": true,
-      "evidence": [
-        "index.html",
-        "map.svg"
-      ]
-    },
-    {
-      "id": "K-PUB",
-      "group": "project",
-      "label": "مراجعة مستقلة ونشر نسخة تحققنا من رابطها",
-      "done": true,
-      "evidence": [
-        "https://offer24.github.io/audit/animals/"
-      ]
-    }
-  ],
-  "cycles": [
-    {
-      "id": "2026-12-12-baseline",
-      "date": "2026-12-12",
-      "summary": "فتح سجل المصادر، فصل الأدلة المنشورة عن النتائج غير المثبتة، وتجهيز لوحة المتابعة وبروتوكولي الكلب والقطة. لا نتائج تجريبية جديدة."
-    },
-    {
-      "id": "2026-12-12-media",
-      "date": "2026-12-12",
-      "summary": "توثيق نشر النسخة الأولى، وإضافة مواد مرخّصة للأنواع الثلاثة، وتحليل وصفي لصوت أسد، ومعاينة أولية للفيديو، وأربعة مراجع جديدة. لم تُنفّذ جلسة على حيوان."
-    },
-    {
-      "id": "2026-12-13-0008",
-      "date": "2026-12-13",
-      "summary": "فحص ثلاثة مراجع جديدة في ملامسة الكلب بأنفه وتبديل القطط للنظر واستخدام الكلاب والقطط لإشارة اليد. لم تُضف جلسات أو نتائج تجارب جديدة."
-    },
-    {
-      "id": "2026-12-13-0608",
-      "date": "2026-12-13",
-      "summary": "إضافة مرجع لتعريف سلوكيات الأسود، وتجهيز مسودة ترميز للرصد المرئي. لم يُرمّز المرشح الجديد ولم تُنفّذ تجارب حية."
-    },
-    {
-      "id": "2026-12-13-1208",
-      "date": "2026-12-13",
-      "summary": "إضافة لقطة مرخّصة لسلوك الحك بين أسدين كمثال تعريفي على معيار الملامسة في مسودة الترميز، وتجهيز بطاقة تسجيل عملية للبروتوكولين المنشورين. تنزيل فيديو V02 لم يكن مكتملًا وقتها، وأُنجز في دورة ٦:٠٨ مساءً من اليوم نفسه. لم تُنفّذ أي جلسة على حيوان في تلك الدورة."
-    },
-    {
-      "id": "2026-12-13-1608",
-      "date": "2026-12-13",
-      "summary": "تنزيل مقطع V02 المرخّص بعد انتهاء الحجب، والتحقق من الحجم والبصمة والمدة وبنيته كمقطع متصل، وإضافة ترميز أولي وصفي بمرمّز واحد ونسخة قابلة للتشغيل في المتصفح. لم تُنفّذ جلسات على حيوان، ولم تُحسب اتفاقية بين مرمّزين."
-    },
-    {
-      "id": "2026-12-13-1808",
-      "date": "2026-12-13",
-      "summary": "إضافة مرجعين جديدين عن الإشارة باليد للكلاب وتحليل أزرار الكلام، وتعديل بروتوكول الكلب إلى أربعة مواضع مع تسجيل ميل الجانب والاختيار التالي. لم تُنفّذ جلسات."
-    },
-    {
-      "id": "2026-12-13-agreement1",
-      "date": "2026-12-13",
-      "summary": "جولة ترميز أولى بمرمّزين مستقلين على ٧٠ نافذة: اتفاق 52.9٪ وكابا 0.12. الاختلاف تركّز في النوافذ منخفضة الثقة، وسببه عتبة LK/HT واستخدام UV غير المتماثل. عُدّلت معايير الترميز، ولم تُنفّذ جلسات."
-    }
-  ],
-  "open_questions": [
-    {
-      "species": "dog",
-      "question": "اختبار رد بشري قابل للقياس على ملامسة الكلب بأنفه",
-      "status": "D06 يوثّق الملامسة، ولا يحدد معناها أو الرد المناسب من غير اختبار"
-    },
-    {
-      "species": "cat",
-      "question": "تعميم قراءة الأذن والذيل بين سياقات القطط",
-      "status": "C03 رصد ارتباطي، والتعميم قيد الاختبار"
-    },
-    {
-      "species": "cat",
-      "question": "هل تزيد القطة تبديل نظرها عندما لا تتمكن من الوصول إلى المكافأة، وهل يتكرر ذلك مع القطة نفسها في جلستين؟",
-      "status": "سؤال مفتوح مستند إلى C04، غير مختبَر في هذا المشروع"
-    },
-    {
-      "species": "lion",
-      "question": "عينة فيديو تسمح بترميز مستقل ومقارنة سلسلتين موثقتين",
-      "status": "تم الحصول على المقطع وترميزه بمرمّزين مستقلين؛ كابا الجولة الأولى 0.12 (اتفاق ضعيف). المعايير عُدّلت، وجولة ثانية مطلوبة قبل أي وصف سلوكي"
-    },
-    {
-      "species": "dog",
-      "question": "هل يغيّر تعدد المواضع في بروتوكول P-D01 نتيجة اختيار الكلب للإشارة مقارنة بالضبط؟",
-      "status": "سؤال مفتوح مبني على D07، ولم يُنفّذ في هذا المشروع."
-    }
-  ],
-  "observations": [
-    {
-      "id": "OBS-A01",
-      "source_id": "A01",
-      "evidence": "تحليل وصفي لتسجيل منشور، وليس تجربة",
-      "analysis": "lion-audio.json",
-      "code": "analyze_lion.py",
-      "finding": "مدة الملف 42.61 ثانية. يحتوي النطاق من ١٠٠ إلى أقل من ٣٠٠ هرتز على 81.1٪ من مجموع القدرة الطيفية المقاسة في النطاق من ٢٠ إلى أقل من ١٠٠٠ هرتز؛ ليس ذلك تقديرًا للتردد الأساسي.",
-      "limit": "ملف واحد؛ لا تفصل هذه النسبة أنواع النداء ولا تفسّر معناه."
-    },
-    {
-      "id": "OBS-V01",
-      "source_id": "V01",
-      "evidence": "معاينة مرئية وصفية، قبل الترميز المستقل",
-      "finding": "تظهر عند ٠٠:١٤ عين مغلقة ورأس ملامس للأرض، وعند ٠١:١١ رأس مرفوع وعينان ظاهرتان. لا نعامل اللقطتين كتسلسل لحيوان واحد.",
-      "limit": "المقطع محرر ويمزج لقطات؛ لا يمكن نسبة المشاهد إلى استجابة أو نية."
-    }
-  ],
-  "visual_coding": {
-    "status": "مسودة ترميز بعد جولة اتفاق أولى فاشلة؛ جولة ثانية مطلوبة",
-    "codebook": "lion-visual-codebook.md",
-    "first_pass": "lion-v02-first-pass.md",
-    "agreement": "lion-v02-agreement.md",
-    "round1": {
-      "windows": 70,
-      "agreement": 37,
-      "percent": 52.9,
-      "kappa4": 0.12,
-      "kappa3": 0.13,
-      "note": "اتفاق ضعيف؛ لا يُبنى عليه أي وصف سلوكي. السببان: عتبة LK/HT غير تشغيلية واستخدام UV غير متماثل.",
-      "confusion": {
-        "HT": {
-          "HT": 30,
-          "LK": 8,
-          "NC": 4,
-          "UV": 0
-        },
-        "LK": {
-          "HT": 11,
-          "LK": 6,
-          "NC": 1,
-          "UV": 0
-        },
-        "NC": {
-          "HT": 2,
-          "LK": 1,
-          "NC": 1,
-          "UV": 0
-        },
-        "UV": {
-          "HT": 4,
-          "LK": 0,
-          "NC": 2,
-          "UV": 0
-        }
-      }
-    },
-    "candidate": {
-      "id": "V02",
-      "url": "https://commons.wikimedia.org/wiki/File:Social_grooming_lions.ogv",
-      "author": "NJR ZA",
-      "stage": "الملف متحقق ومنشور؛ جولة ترميز أولى بمرمّزين مستقلين انتهت بكابا 0.12؛ المعايير عُدّلت وجولة ثانية مطلوبة."
-    }
+ "schema_version": 1,
+ "as_of": "2026-12-13",
+ "title": "إشارات الحيوان",
+ "sources": [
+  {
+   "id": "D01",
+   "species": "dog",
+   "year": 2011,
+   "author": "Scheider وآخرون",
+   "kind": "تجربة منشورة",
+   "doi": "10.1371/journal.pone.0021676",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0021676",
+   "finding": "تغيّر البحث بعد إشارة اليد تبعًا للسياق ونبرة الصوت؛ واستمر البحث أكثر عند وجود الإشارة مقارنة بغيابها.",
+   "limit": "إشارة إنسانية داخل اختبار، لا دليل على فهم كلام بشري أو على تواصل ثنائي مكتمل."
+  },
+  {
+   "id": "D02",
+   "species": "dog",
+   "year": 2004,
+   "author": "Yin وMcCowan",
+   "kind": "تحليل صوتي منشور",
+   "doi": "10.1016/j.anbehav.2003.07.016",
+   "url": "https://cattledogpublishing.com/wp-content/uploads/2022/01/YinMcCowan04.pdf",
+   "finding": "اختلفت خصائص النباح بين مواقف الاضطراب والعزلة واللعب؛ وكانت بحة النداء وانخفاض تردده أكثر شيوعًا عند الاضطراب في العينة.",
+   "limit": "ارتباط في عينة الدراسة؛ لا يمكن تعيين معنى ثابت لنباح كلب جديد من التردد وحده."
+  },
+  {
+   "id": "C01",
+   "species": "cat",
+   "year": 2020,
+   "author": "Humphrey وآخرون",
+   "kind": "تجربتان منشورتان",
+   "doi": "10.1038/s41598-020-73426-0",
+   "url": "https://www.nature.com/articles/s41598-020-73426-0",
+   "finding": "زاد تضييق العين ونصف الإغماض عند القطط بعد ومض المالك البطيء مقارنة بغياب التفاعل؛ وكانت أكثر ميلًا للاقتراب من مجرّب بعد الومض مقارنة بتعبير محايد في تجربة أخرى.",
+   "limit": "سلوك مقاس في ظروف الدراسة. ترجمة الومض إلى كلمة أو نية ثابتة غير مثبتة."
+  },
+  {
+   "id": "C02",
+   "species": "cat",
+   "year": 2024,
+   "author": "Schötz وآخرون",
+   "kind": "تحليل صوتي منشور",
+   "doi": "10.1016/j.applanim.2023.106146",
+   "url": "https://lup.lub.lu.se/search/publication/40b1d3f7-19ed-4d70-ad32-788423c96d0b",
+   "finding": "ارتبط السياق بمدة المواء ومتوسط تردده الأساسي، ولم يظهر أثر دال على نطاق التردد الأساسي في الدراسة.",
+   "limit": "لم تثبت الدراسة أن كل مواء يحمل معنى ثابتًا، ولا أن محاكاته تحقق تواصلًا."
+  },
+  {
+   "id": "L01",
+   "species": "lion",
+   "year": 1994,
+   "author": "McComb وPacker وPusey",
+   "kind": "تجربة ميدانية منشورة",
+   "doi": "10.1006/anbe.1994.1052",
+   "url": "https://experts.umn.edu/en/publications/roaring-and-numerical-assessment-in-contests-between-groups-of-fe/",
+   "finding": "في سيرينغيتي كانت اللبؤات المدافعات أقل ميلًا للاقتراب عند سماع تسجيل ثلاث لبؤات غريبات مقارنة بتسجيل لبؤة واحدة.",
+   "limit": "تجربة باحثين بتصاريح وظروف ميدانية، وليست تجربة لهذا المشروع أو دعوة لتشغيل أصوات قرب الأسود."
+  },
+  {
+   "id": "L02",
+   "species": "lion",
+   "year": 2013,
+   "author": "Matoba وKutsukake وHasegawa",
+   "kind": "ملاحظة سلوكية منشورة",
+   "doi": "10.1371/journal.pone.0073044",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0073044",
+   "finding": "أنماط حكّ الرأس واللعق في مجموعة أسود أسيرة دعمت فرضية صيانة الروابط الاجتماعية.",
+   "limit": "رصد مجموعة أسيرة واحدة؛ لا يثبت وظيفة كل واقعة ولا يعمم تلقائيًا على البرية."
+  },
+  {
+   "id": "L03",
+   "species": "lion",
+   "year": 2025,
+   "author": "Growcott وآخرون",
+   "kind": "تصنيف صوتي منشور",
+   "doi": "10.1002/ece3.72474",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1002/ece3.72474",
+   "finding": "ميّز الباحثون أربع فئات صوتية داخل سلسلة زئير الأسد في بياناتهم، اعتمادًا على توصيف طيفي وتصنيف إحصائي.",
+   "limit": "الفئات شكلية صوتية وليست أربع معانٍ. لم يدرّب هذا المشروع نموذجًا."
+  },
+  {
+   "id": "M01",
+   "species": "method",
+   "year": 2020,
+   "author": "Percie du Sert وآخرون",
+   "kind": "إرشادات منهجية منشورة",
+   "doi": "10.1371/journal.pbio.3000410",
+   "url": "https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.3000410",
+   "finding": "تدعو إرشادات ARRIVE إلى توثيق تصميم الدراسة والتحيزات ومعايير الإدراج والاستبعاد والتحليل.",
+   "limit": "مرجع تصميم وإبلاغ؛ ليس إذنًا أخلاقيًا أو محليًا للتنفيذ."
+  },
+  {
+   "id": "D03",
+   "species": "dog",
+   "year": 2013,
+   "author": "Siniscalchi وآخرون",
+   "kind": "تجربة فيديو منشورة",
+   "doi": "10.1016/j.cub.2013.09.027",
+   "url": "https://iris.unitn.it/handle/11572/100576",
+   "finding": "زادت مؤشرات النشاط القلبي والقلق لدى كلاب الدراسة أثناء مشاهدة فيديو لهزّ ذيل يميل جهة يسار الكلب المُصوَّر مقارنة بيمينه.",
+   "limit": "الاستجابة لعرض فيديو في سياق الدراسة؛ لا تُقرأ مشاعر كلب بعينه من اتجاه ذيله وحده."
+  },
+  {
+   "id": "D04",
+   "species": "dog",
+   "year": 2014,
+   "author": "Savalli وAdes وGaunet",
+   "kind": "تجربة سلوكية منشورة",
+   "doi": "10.1371/journal.pone.0108003",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0108003",
+   "finding": "بدّلت كلاب الدراسة النظر بين أصحابها وطعام مرغوب يتعذر الوصول إليه، ضمن مجموعة مؤشرات رصدها الباحثون لتوصيف الإشارة المرجعية.",
+   "limit": "لا يميّز الاختبار بين الآليات الأبسط وبين عزو حالة ذهنية للمالك. لا يثبت قدرة الإنسان على قراءة أي تبادل نظر بالطريقة نفسها."
+  },
+  {
+   "id": "D05",
+   "species": "dog",
+   "year": 2018,
+   "author": "Siniscalchi وآخرون",
+   "kind": "مراجعة علمية منشورة",
+   "doi": "10.3390/ani8080131",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6116041/",
+   "finding": "تصف المراجعة موضع الأذنين والذيل ضمن مجموعة إشارات الجسم وتعرض السياقات المختلفة التي قد تصاحبها.",
+   "limit": "مصدر ثانوي لتحديد عناصر الترميز، وليس تجربة تثبت معنى مستقلًا لإشارة الأذن."
+  },
+  {
+   "id": "C03",
+   "species": "cat",
+   "year": 2021,
+   "author": "Deputte وآخرون",
+   "kind": "ملاحظة سلوكية منشورة",
+   "doi": "10.3390/ani11092752",
+   "url": "https://www.mdpi.com/2076-2615/11/9/2752",
+   "finding": "في عينة قطط الدراسة كان وضع الأذنين مرتبطًا بمآل التفاعلات بين القطط، بينما ظهر رفع الذيل كثيرًا عند اقتراب القطط من البشر في الرصد نفسه.",
+   "limit": "رصد ارتباطي لا يثبت معنى ثابتًا لأي وضع. لا يصح نقل قاعدة من تفاعل قط–قط إلى تفاعل قط مع إنسان دون اختبار."
+  },
+  {
+   "id": "D06",
+   "species": "dog",
+   "author": "Worsley وO’Hara",
+   "year": 2018,
+   "kind": "رصد منزلي منشور",
+   "doi": "10.1007/s10071-018-1181-3",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6004278/",
+   "finding": "سجّلت الدراسة ملامسة الأنف أو الوجه لشيء أو لشخص ضمن الإشارات التي ظهر استخدامها في أكثر من سياق منزلي.",
+   "limit": "رصد لسلوك مبادر من الكلب. اللمسة وحدها لا تحدد مطلبه، ولم يختبر المشروع ردًا عليها."
+  },
+  {
+   "id": "C04",
+   "species": "cat",
+   "author": "Zhang وآخرون",
+   "year": 2021,
+   "kind": "اختبار سلوكي منشور",
+   "doi": "10.1007/s10071-021-01503-6",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8360888/",
+   "finding": "زاد تبديل النظر بين الشخص والهدف عندما تعذّر الوصول للمكافأة مقارنة بالموقف القابل للحل. وارتبط انتباه الشخص ببعض مؤشرات نظر القطط وسلوكها.",
+   "limit": "تبديل النظر لا يثبت أن القطة ترسل طلبًا ثابتًا. الباحثون قدّموا الحالة القابلة للحل أولًا."
+  },
+  {
+   "id": "M02",
+   "species": "method",
+   "author": "Miklósi وآخرون",
+   "year": 2005,
+   "kind": "مقارنة تجريبية منشورة",
+   "doi": "10.1037/0735-7036.119.2.179",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15982161/",
+   "finding": "استخدمت الكلاب والقطط إشارة الإنسان في مهمة اختيار مكان طعام مخفي؛ وظهرت اختلافات في محاولات جذب انتباه الإنسان عندما تعذر الوصول إلى الطعام.",
+   "limit": "لا تعني نتيجة عدم وجود فرق في اختبار الإشارة أن النوعين متساويان في جميع الظروف."
+  },
+  {
+   "id": "L04",
+   "species": "lion",
+   "year": 2026,
+   "author": "Racciatti وآخرون",
+   "kind": "مراجعة منهجية منشورة",
+   "doi": "10.3390/ani16193122",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13663599/",
+   "finding": "وجدت المراجعة تفاوتًا في تعريف سلوكيات الأسود بين الأدلة المنشورة، وقدّمت سجلًا سلوكيًا موحّدًا مقترحًا للترميز في الأسر.",
+   "limit": "أداة لتعريف ما يمكن للمراقب رؤيته، لا دليل على معنى كل إشارة ولا على صلاحية تلقائية في البرية."
+  },
+  {
+   "id": "D07",
+   "species": "dog",
+   "year": 2026,
+   "author": "Bowers وSamipour وKöse",
+   "kind": "تجربة منشورة",
+   "doi": "10.1177/17470218261500300",
+   "url": "https://doi.org/10.1177/17470218261500300",
+   "finding": "بعد تكرار مهمة الخيارين، استخدم الباحثون ستة خيارات. اختار الكلاب الموضع المشار إليه بأعلى من الصدفة بقليل في المهمتين، ولم تزد الدقة بزيادة عدد الخيارات، واختاروا الجانب الصحيح وأنجحوا في الاختيار التالي بمعدلات غير متساوية.",
+   "limit": "النتيجة تضعّف تفسير أن الكلب يفهم الجانب المرجعي للإشارة، ولا تعني أن الكلب لا يستخدم الإشارة إطلاقًا. تصميم واحد، والتحليل يعتمد على العلاقة بين معدل الخطأ ومعدل الصدفة."
+  },
+  {
+   "id": "D08",
+   "species": "dog",
+   "year": 2026,
+   "author": "Sánchez-Moreno",
+   "kind": "تحليل مفاهيمي منشور",
+   "doi": "10.1007/s10539-026-10033-9",
+   "url": "https://doi.org/10.1007/s10539-026-10033-9",
+   "finding": "يناقش الاعتراض بأن سلوك الكلاب مع أزرار الكلام مجرد استجابة مشروطة، ويرى أن الاعتراض يقوم على افتراضات اختزالية وعلى غياب معيار لتمييز السلوك التواصلي، ويقترح إطارًا نيو-جرايسيًا بمؤشرات قابلة للاختبار مثل فحص الجمهور والإصرار.",
+   "limit": "تحليل مفاهيمي لا يجمع بيانات جديدة، والمؤشرات المقترحة قابلة للاختبار ولم تُختبر في هذا المشروع."
   }
+ ],
+ "media": [
+  {
+   "id": "C-M01",
+   "species": "cat",
+   "name": "تسلسل الومض البطيء في دراسة منشورة",
+   "file": "media/cat-slow-blink-study.jpg",
+   "url": "https://www.nature.com/articles/s41598-020-73426-0",
+   "credit": "Humphrey, Proops, Forman, Spooner & McComb (2020), Fig. 1",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "status": "الشكل كما عرضه الناشر. يدعم تعريف الإشارة بصريًا، ولا يثبت معنى ثابتًا لها.",
+   "kind": "image",
+   "sha256": "31479b3192a2d6e1b371b1db0d1fa8386c032da8d311aea970f357543d6f02ed",
+   "alt": "أربع لقطات من الدراسة: عين مفتوحة، نصف إغماض، إغلاق ثم تضييق العين عند القطة"
+  },
+  {
+   "id": "C-M02",
+   "species": "cat",
+   "name": "صوت مواء قطة",
+   "file": "media/cat-meow.opus",
+   "url": "https://commons.wikimedia.org/wiki/File:Meow_normalized.opus",
+   "credit": "Dcrosby؛ نسخة معدّلة الشدة من Meow.ogg على كومنز",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "status": "مواء واحد قصير. أصل كومنز بصيغة Opus متاح، ومعه نسخة AAC/M4A للتوافق بلا تكرار أو إطالة. لا تتوافر بيانات كافية لتحديد سبب المواء.",
+   "kind": "audio",
+   "sha256": "cd10942c0209f08cc344b2637ee154ab46b555d2ba8d0b0d043ffb9002d68d65",
+   "duration_label": "0.79 ثانية",
+   "duration_s": 0.785292,
+   "alternate": {
+    "file": "media/cat-meow.m4a",
+    "format": "AAC in M4A",
+    "sha256": "b5ceb2dc67efb2a0e6732e589d2f29b910d9504941dadc1bde26ca3ffb718c31",
+    "transformation": "Transcoded from the Commons Opus file for playback. No padding, looping or time stretching. Codecs may report slightly different container durations."
+   }
+  },
+  {
+   "id": "D-M01",
+   "species": "dog",
+   "name": "مثال مسموع لنباح كلب",
+   "file": "media/dog-bark.wav",
+   "url": "https://opengameart.org/content/dog-barking-mono",
+   "credit": "Brandon Morris (HaelDB)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "status": "نسخة المصدر الأحادية وقد صُفّيت فيه ضوضاء الخلفية؛ ليست عينة خام ولا تكفي لاستنتاج سبب النباح.",
+   "kind": "audio",
+   "sha256": "bbd0f908b3514dd3bd7d2bc04dcf64f8d360a161e7f43cac5d6761e7add79451",
+   "duration_label": "2.04 ثانية",
+   "duration_s": 2.038594
+  },
+  {
+   "id": "A01",
+   "species": "lion",
+   "name": "سلسلة زئير من بحث Growcott وآخرين",
+   "file": "media/lion-roar.wav",
+   "url": "https://commons.wikimedia.org/wiki/File:Lionroar.wav",
+   "credit": "Jonathan Growcott, Alex Lobora, Andrew Markham, Charlotte E. Searle, Johan Wahlström, Matthew Wijers & Benno I. Simmons",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "status": "الملف الأصلي من كومنز، بدون تعديل. تحليل وصفي لملف واحد؛ للاستماع البشري بعيدًا عن الحيوانات فقط.",
+   "kind": "audio",
+   "sha256": "3a558af767011536f90abcadf9fde6990473cbb3b2c65073604eb65a1d051172",
+   "duration_label": "42.61 ثانية",
+   "duration_s": 42.608938
+  },
+  {
+   "id": "V01",
+   "species": "lion",
+   "name": "أسد في البرية",
+   "file": "media/lion-wild.mp4",
+   "url": "https://commons.wikimedia.org/wiki/File:Lion.ogv",
+   "credit": "Earth-Touch.com؛ نسخة MP4 من أرشيف المصدر",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "status": "مقطع أرشيفي محرر، مرفوع كما حمّلناه. لا نسند معنى سلوكيًا لمشاهده.",
+   "kind": "video",
+   "sha256": "83a7bddeef202ec97da7c7147bf8272d330ae0b27a2745b98f1a616c199afeb3",
+   "archive_url": "https://archive.org/download/WildlifeVideoMedia/Lion_512kb.mp4",
+   "duration_label": "دقيقة و24.74 ثانية",
+   "duration_s": 84.736,
+   "poster": "media/lion-poster.jpg"
+  },
+  {
+   "id": "L-M01",
+   "species": "lion",
+   "kind": "image",
+   "name": "لقطة ثابتة لأسد يحك فراء لبؤة",
+   "file": "media/lion-grooming-lioness.jpg",
+   "alt": "أسد خلف لبؤة، رأسه منخفض عند كتفها ولسانه ظاهر عند فرائها، في حديقة حيوان",
+   "url": "https://commons.wikimedia.org/wiki/File:Lion_grooming_lioness_(9342819283).jpg",
+   "credit": "zoofanatic (Flickr) عبر ويكيميديا كومنز",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "status": "لقطة واحدة في حديقة حيوان تُظهر لحظة ملامسة كما يصفها الرمز LK في مسودة الترميز. لا تُعطي بداية السلوك ولا مدته ولا تكراره، ولا تثبت سببه أو نيته، ولا تُرمَّز كحدث. النسخة المنشورة معاد ضغطها من ملف Flickr الأصلي، والاستخدام مشروط بالإسناد والرخصة.",
+   "sha256": "256c89cb0af7a1d8b33bc2350b4136cd05ad88046dd6c9b7ed5c7edafdbf5d7f"
+  },
+  {
+   "id": "V02",
+   "species": "lion",
+   "kind": "video",
+   "name": "أسد يحك فراء أسد آخر، مقطع كامل ١٤ ثانية",
+   "file": "media/lion-social-grooming.ogv",
+   "poster": "media/lion-grooming-poster.jpg",
+   "mime": "video/ogg",
+   "renditions": [
+    {
+     "file": "media/lion-social-grooming-480p.webm",
+     "type": "video/webm; codecs=\"vp9, opus\""
+    }
+   ],
+   "duration_label": "14.0 ثانية",
+   "url": "https://commons.wikimedia.org/wiki/File:Social_grooming_lions.ogv",
+   "credit": "NJR ZA، محمية Rietvlei، غوتنغ، ٢٠١٣",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "status": "مقطع واحد متصل مدته ١٤ ثانية، نُزّل من المصدر وتحقّقنا من حجمه وبصمته. يظهر حكّ رأس أسد في فراء أسد آخر مع لسان ظاهر عند الفراء في لحظات متعددة. لا يبيّن المقطع ما فعله الأسد الآخر، ولا سبب السلوك. الترميز المنشور أولي بمرمّز واحد ومعدل ٥ إطارات في الثانية، فلا يُحتسب ترميزًا مستقلًا ولا تُحسب منه اتفاقية.",
+   "bytes": 2796294,
+   "sha256": "f45a203234fc3f3b45a1301b520dcbee50c25b22fd81e8e0120a9c7012101ae1"
+  }
+ ],
+ "protocols": [
+  {
+   "species": "dog",
+   "id": "P-D01",
+   "status": "بروتوكول معدّل بعد D07؛ لم يُنفّذ",
+   "planned_sessions": 2,
+   "completed_sessions": 0,
+   "sources": [
+    "D01",
+    "D07",
+    "M01"
+   ]
+  },
+  {
+   "species": "cat",
+   "id": "P-C01",
+   "status": "بروتوكول أولي؛ لم يُنفّذ",
+   "planned_sessions": 2,
+   "completed_sessions": 0,
+   "sources": [
+    "C01",
+    "M01"
+   ]
+  },
+  {
+   "species": "lion",
+   "id": "P-L01",
+   "status": "تحليل مواد مسجلة فقط؛ تجربة مباشرة غير ممكنة ضمن النطاق",
+   "planned_sessions": null,
+   "completed_sessions": null,
+   "sources": [
+    "L01",
+    "L02",
+    "L03",
+    "A01"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "D-LIT",
+   "group": "dog",
+   "label": "مصادر أدبية مفحوصة",
+   "done": true,
+   "evidence": [
+    "D01",
+    "D02"
+   ]
+  },
+  {
+   "id": "D-PLAN",
+   "group": "dog",
+   "label": "بروتوكول اختبار مكتوب",
+   "done": true,
+   "evidence": [
+    "P-D01"
+   ]
+  },
+  {
+   "id": "D-TEST",
+   "group": "dog",
+   "label": "جلستان مسجلتان ومحللتان",
+   "done": false,
+   "evidence": []
+  },
+  {
+   "id": "C-LIT",
+   "group": "cat",
+   "label": "مصادر أدبية مفحوصة",
+   "done": true,
+   "evidence": [
+    "C01",
+    "C02"
+   ]
+  },
+  {
+   "id": "C-PLAN",
+   "group": "cat",
+   "label": "بروتوكول اختبار مكتوب",
+   "done": true,
+   "evidence": [
+    "P-C01"
+   ]
+  },
+  {
+   "id": "C-TEST",
+   "group": "cat",
+   "label": "جلستان مسجلتان ومحللتان",
+   "done": false,
+   "evidence": []
+  },
+  {
+   "id": "L-LIT",
+   "group": "lion",
+   "label": "مصادر أدبية مفحوصة",
+   "done": true,
+   "evidence": [
+    "L01",
+    "L02",
+    "L03"
+   ]
+  },
+  {
+   "id": "L-AUD",
+   "group": "lion",
+   "label": "تحليل صوتي قابل للإعادة",
+   "done": true,
+   "evidence": [
+    "OBS-A01",
+    "lion-audio.json",
+    "analyze_lion.py"
+   ]
+  },
+  {
+   "id": "L-VID",
+   "group": "lion",
+   "label": "ترميز مرئي قابل للإعادة من فيديو مرخّص",
+   "done": false,
+   "evidence": []
+  },
+  {
+   "id": "K-BASE",
+   "group": "project",
+   "label": "قاعدة معرفة بصيغتين",
+   "done": true,
+   "evidence": [
+    "knowledge.json",
+    "knowledge.md"
+   ]
+  },
+  {
+   "id": "K-MAP",
+   "group": "project",
+   "label": "خريطة ولوحة ورسوم قابلة للعرض",
+   "done": true,
+   "evidence": [
+    "index.html",
+    "map.svg"
+   ]
+  },
+  {
+   "id": "K-PUB",
+   "group": "project",
+   "label": "مراجعة مستقلة ونشر نسخة تحققنا من رابطها",
+   "done": true,
+   "evidence": [
+    "https://offer24.github.io/audit/animals/"
+   ]
+  }
+ ],
+ "cycles": [
+  {
+   "id": "2026-12-12-baseline",
+   "date": "2026-12-12",
+   "summary": "فتح سجل المصادر، فصل الأدلة المنشورة عن النتائج غير المثبتة، وتجهيز لوحة المتابعة وبروتوكولي الكلب والقطة. لا نتائج تجريبية جديدة."
+  },
+  {
+   "id": "2026-12-12-media",
+   "date": "2026-12-12",
+   "summary": "توثيق نشر النسخة الأولى، وإضافة مواد مرخّصة للأنواع الثلاثة، وتحليل وصفي لصوت أسد، ومعاينة أولية للفيديو، وأربعة مراجع جديدة. لم تُنفّذ جلسة على حيوان."
+  },
+  {
+   "id": "2026-12-13-0008",
+   "date": "2026-12-13",
+   "summary": "فحص ثلاثة مراجع جديدة في ملامسة الكلب بأنفه وتبديل القطط للنظر واستخدام الكلاب والقطط لإشارة اليد. لم تُضف جلسات أو نتائج تجارب جديدة."
+  },
+  {
+   "id": "2026-12-13-0608",
+   "date": "2026-12-13",
+   "summary": "إضافة مرجع لتعريف سلوكيات الأسود، وتجهيز مسودة ترميز للرصد المرئي. لم يُرمّز المرشح الجديد ولم تُنفّذ تجارب حية."
+  },
+  {
+   "id": "2026-12-13-1208",
+   "date": "2026-12-13",
+   "summary": "إضافة لقطة مرخّصة لسلوك الحك بين أسدين كمثال تعريفي على معيار الملامسة في مسودة الترميز، وتجهيز بطاقة تسجيل عملية للبروتوكولين المنشورين. تنزيل فيديو V02 لم يكن مكتملًا وقتها، وأُنجز في دورة ٦:٠٨ مساءً من اليوم نفسه. لم تُنفّذ أي جلسة على حيوان في تلك الدورة."
+  },
+  {
+   "id": "2026-12-13-1608",
+   "date": "2026-12-13",
+   "summary": "تنزيل مقطع V02 المرخّص بعد انتهاء الحجب، والتحقق من الحجم والبصمة والمدة وبنيته كمقطع متصل، وإضافة ترميز أولي وصفي بمرمّز واحد ونسخة قابلة للتشغيل في المتصفح. لم تُنفّذ جلسات على حيوان، ولم تُحسب اتفاقية بين مرمّزين."
+  },
+  {
+   "id": "2026-12-13-1808",
+   "date": "2026-12-13",
+   "summary": "إضافة مرجعين جديدين عن الإشارة باليد للكلاب وتحليل أزرار الكلام، وتعديل بروتوكول الكلب إلى أربعة مواضع مع تسجيل ميل الجانب والاختيار التالي. لم تُنفّذ جلسات."
+  },
+  {
+   "id": "2026-12-13-agreement1",
+   "date": "2026-12-13",
+   "summary": "جولة ترميز أولى بمرمّزين مستقلين على ٧٠ نافذة: اتفاق 52.9٪ وكابا 0.12. الاختلاف تركّز في النوافذ منخفضة الثقة، وسببه عتبة LK/HT واستخدام UV غير المتماثل. ١٩ من ٣٣ خلافًا (٥٧٫٦٪) على حدّ LK/HT وحده، فالكابا تقيس معايير غير تشغيلية لا ترميزًا عشوائيًا. عُدّلت معايير الترميز، ولم تُنفّذ جلسات."
+  }
+ ],
+ "open_questions": [
+  {
+   "species": "dog",
+   "question": "اختبار رد بشري قابل للقياس على ملامسة الكلب بأنفه",
+   "status": "D06 يوثّق الملامسة، ولا يحدد معناها أو الرد المناسب من غير اختبار"
+  },
+  {
+   "species": "cat",
+   "question": "تعميم قراءة الأذن والذيل بين سياقات القطط",
+   "status": "C03 رصد ارتباطي، والتعميم قيد الاختبار"
+  },
+  {
+   "species": "cat",
+   "question": "هل تزيد القطة تبديل نظرها عندما لا تتمكن من الوصول إلى المكافأة، وهل يتكرر ذلك مع القطة نفسها في جلستين؟",
+   "status": "سؤال مفتوح مستند إلى C04، غير مختبَر في هذا المشروع"
+  },
+  {
+   "species": "lion",
+   "question": "عينة فيديو تسمح بترميز مستقل ومقارنة سلسلتين موثقتين",
+   "status": "تم الحصول على المقطع وترميزه بمرمّزين مستقلين؛ كابا الجولة الأولى 0.12 (اتفاق ضعيف). المعايير عُدّلت، وجولة ثانية مطلوبة قبل أي وصف سلوكي"
+  },
+  {
+   "species": "dog",
+   "question": "هل يغيّر تعدد المواضع في بروتوكول P-D01 نتيجة اختيار الكلب للإشارة مقارنة بالضبط؟",
+   "status": "سؤال مفتوح مبني على D07، ولم يُنفّذ في هذا المشروع."
+  }
+ ],
+ "observations": [
+  {
+   "id": "OBS-A01",
+   "source_id": "A01",
+   "evidence": "تحليل وصفي لتسجيل منشور، وليس تجربة",
+   "analysis": "lion-audio.json",
+   "code": "analyze_lion.py",
+   "finding": "مدة الملف 42.61 ثانية. يحتوي النطاق من ١٠٠ إلى أقل من ٣٠٠ هرتز على 81.1٪ من مجموع القدرة الطيفية المقاسة في النطاق من ٢٠ إلى أقل من ١٠٠٠ هرتز؛ ليس ذلك تقديرًا للتردد الأساسي.",
+   "limit": "ملف واحد؛ لا تفصل هذه النسبة أنواع النداء ولا تفسّر معناه."
+  },
+  {
+   "id": "OBS-V01",
+   "source_id": "V01",
+   "evidence": "معاينة مرئية وصفية، قبل الترميز المستقل",
+   "finding": "تظهر عند ٠٠:١٤ عين مغلقة ورأس ملامس للأرض، وعند ٠١:١١ رأس مرفوع وعينان ظاهرتان. لا نعامل اللقطتين كتسلسل لحيوان واحد.",
+   "limit": "المقطع محرر ويمزج لقطات؛ لا يمكن نسبة المشاهد إلى استجابة أو نية."
+  }
+ ],
+ "visual_coding": {
+  "status": "مسودة ترميز بعد جولة اتفاق أولى فاشلة؛ جولة ثانية مطلوبة",
+  "codebook": "lion-visual-codebook.md",
+  "first_pass": "lion-v02-first-pass.md",
+  "agreement": "lion-v02-agreement.md",
+  "round1": {
+   "windows": 70,
+   "agreement": 37,
+   "percent": 52.9,
+   "kappa4": 0.12,
+   "kappa3": 0.13,
+   "note": "اتفاق ضعيف؛ لا يُبنى عليه أي وصف سلوكي. السببان: عتبة LK/HT غير تشغيلية واستخدام UV غير متماثل.",
+   "confusion": {
+    "HT": {
+     "HT": 30,
+     "LK": 8,
+     "NC": 4,
+     "UV": 0
+    },
+    "LK": {
+     "HT": 11,
+     "LK": 6,
+     "NC": 1,
+     "UV": 0
+    },
+    "NC": {
+     "HT": 2,
+     "LK": 1,
+     "NC": 1,
+     "UV": 0
+    },
+    "UV": {
+     "HT": 4,
+     "LK": 0,
+     "NC": 2,
+     "UV": 0
+    }
+   }
+  },
+  "candidate": {
+   "id": "V02",
+   "url": "https://commons.wikimedia.org/wiki/File:Social_grooming_lions.ogv",
+   "author": "NJR ZA",
+   "stage": "الملف متحقق ومنشور؛ جولة ترميز أولى بمرمّزين مستقلين انتهت بكابا 0.12؛ المعايير عُدّلت وجولة ثانية مطلوبة."
+  }
+ }
 }
