@@ -24,7 +24,7 @@
 .track h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pkg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .pkg ul{margin:0}
-@media(max-width:760px){.legend,.pkg{grid-template-columns:1fr}.tablewrap.wide table{min-width:620px}.tablewrap.wide th,.tablewrap.wide td{padding:8px 9px}}
+@media(max-width:760px){.legend,.pkg{grid-template-columns:1fr}.tablewrap.wide table{min-width:0}.tablewrap.wide thead{display:none}.tablewrap.wide tbody,.tablewrap.wide tr,.tablewrap.wide td{display:block;width:auto}.tablewrap.wide tr{padding:12px 13px;border-bottom:1px solid var(--line)}.tablewrap.wide tr:last-child{border-bottom:0}.tablewrap.wide td{border:0;padding:3px 0;text-align:right}.tablewrap.wide td:before{content:attr(data-label);display:block;font-size:11.5px;font-weight:700;color:#64748B;letter-spacing:.2px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -116,9 +116,9 @@
       <table>
         <thead><tr><th style="width:210px">البند</th><th>الحالة</th><th style="width:120px">الصفة</th></tr></thead>
         <tbody>
-          <tr><td>الاستضافة والرسائل والتراخيص ورسوم الدفع</td><td>تُدفع لمزوديها مباشرة (السيرفر، مزود الرسائل، التراخيص، بوابة الدفع). ليست داخل الـ650 ألف، وليست داخل النطاق.</td><td><span class="badge b-grey">منفصل</span></td></tr>
-          <tr><td>الفحص الأمني المستقل واختبار الاختراق</td><td>جهة مستقلة، وليست ضمن مراحل البناء. المؤشر السعودي للأنظمة متعددة المستأجرين: 50–85 ألف ريال. يُستبدل بعرض سعر فعلي من الجهة قبل التعاقد.</td><td><span class="badge b-amber">مؤشر</span></td></tr>
-          <tr><td>الضمان بعد القبول، والصيانة، والدعم</td><td>اتفاق منفصل يبدأ بعد قبول المرحلة 9. فترة الدعم المحددة داخل الباقة الرمزية في القسم الثالث هي 30 يومًا لعيوب التسليم فقط.</td><td><span class="badge b-grey">منفصل</span></td></tr>
+          <tr><td data-label="البند">الاستضافة والرسائل والتراخيص ورسوم الدفع</td><td data-label="الحالة">تُدفع لمزوديها مباشرة (السيرفر، مزود الرسائل، التراخيص، بوابة الدفع). ليست داخل الـ650 ألف، وليست داخل النطاق.</td><td data-label="الصفة"><span class="badge b-grey">منفصل</span></td></tr>
+          <tr><td data-label="البند">الفحص الأمني المستقل واختبار الاختراق</td><td data-label="الحالة">جهة مستقلة، وليست ضمن مراحل البناء. المؤشر السعودي للأنظمة متعددة المستأجرين: 50–85 ألف ريال. يُستبدل بعرض سعر فعلي من الجهة قبل التعاقد.</td><td data-label="الصفة"><span class="badge b-amber">مؤشر</span></td></tr>
+          <tr><td data-label="البند">الضمان بعد القبول، والصيانة، والدعم</td><td data-label="الحالة">اتفاق منفصل يبدأ بعد قبول المرحلة 9. وفترة الدعم المحددة داخل الباقة في القسم الثالث هي 30 يومًا لعيوب التسليم فقط.</td><td data-label="الصفة"><span class="badge b-grey">منفصل</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -129,10 +129,10 @@
       <table>
         <thead><tr><th style="width:250px">النطاق</th><th style="width:200px">الرقم المنشور</th><th>المصدر وتاريخه</th></tr></thead>
         <tbody>
-          <tr><td>نظام موارد بشرية ورواتب لشركة واحدة (حتى 200 موظف)</td><td>120–220 ألف ريال<br><span class="small">14–20 أسبوعًا</span></td><td>Logiolegion — صفحة منشورة في 2026 (التاريخ الظاهر على الصفحة: 12-05-2026). <span class="badge b-blue">منشور</span></td></tr>
-          <tr><td>منصة متعددة الفروع (حتى 1000 موظف)</td><td>230–450 ألف ريال<br><span class="small">20–30 أسبوعًا</span></td><td>Logiolegion — نفس الصفحة، 2026. <span class="badge b-blue">منشور</span></td></tr>
-          <tr><td>متعددة الشركات مع تكاملات ERP</td><td>480 ألف – مليون+ ريال<br><span class="small">32–52 أسبوعًا</span></td><td>Logiolegion — نفس الصفحة، 2026. <span class="badge b-blue">منشور</span></td></tr>
-          <tr><td>سعر ساعة مطور مدرج في الرياض</td><td>188–371 ريالًا للساعة<br><span class="small">وهي شريحة 50–99 دولارًا للساعة محوَّلة بسعر الصرف الرسمي 3.75</span></td><td>Clutch — دليل شركات التطوير في السعودية، الصفحة محدَّثة 12 ديسمبر 2026. <span class="badge b-blue">منشور</span></td></tr>
+          <tr><td data-label="النطاق">نظام موارد بشرية ورواتب لشركة واحدة (حتى 200 موظف)</td><td data-label="الرقم المنشور">120–220 ألف ريال<br><span class="small">14–20 أسبوعًا</span></td><td data-label="المصدر وتاريخه">Logiolegion — صفحة منشورة في 2026 (التاريخ الظاهر على الصفحة: 12-05-2026). <span class="badge b-blue">منشور</span></td></tr>
+          <tr><td data-label="النطاق">منصة متعددة الفروع (حتى 1000 موظف)</td><td data-label="الرقم المنشور">230–450 ألف ريال<br><span class="small">20–30 أسبوعًا</span></td><td data-label="المصدر وتاريخه">Logiolegion — نفس الصفحة، 2026. <span class="badge b-blue">منشور</span></td></tr>
+          <tr><td data-label="النطاق">متعددة الشركات مع تكاملات ERP</td><td data-label="الرقم المنشور">480 ألف – مليون+ ريال<br><span class="small">32–52 أسبوعًا</span></td><td data-label="المصدر وتاريخه">Logiolegion — نفس الصفحة، 2026. <span class="badge b-blue">منشور</span></td></tr>
+          <tr><td data-label="النطاق">سعر ساعة مطور مدرج في الرياض</td><td data-label="الرقم المنشور">188–371 ريالًا للساعة<br><span class="small">وهي شريحة 50–99 دولارًا للساعة محوَّلة بسعر الصرف الرسمي 3.75</span></td><td data-label="المصدر وتاريخه">Clutch — دليل شركات التطوير في السعودية، الصفحة محدَّثة 12 ديسمبر 2026. <span class="badge b-blue">منشور</span></td></tr>
         </tbody>
       </table>
     </div>
