@@ -1,2 +1,950 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>HRlight — قيد الإنشاء</title></head>
-<body style="font-family:sans-serif;padding:40px"><h1>HRlight</h1><p>صفحة العرض قيد الإنشاء.</p></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRlight — نظام HR ERP سحابي متعدد الشركات | عرض المشروع</title>
+<meta name="description" content="عرض مشروع HRlight: مخطط النظام والمعمارية وقاعدة البيانات، تصميم واجهات كامل بلقطات حقيقية، مسارات الترابط بين الأقسام، الحماية والتشفير، خطة السيو، والمتطلبات ومدة التنفيذ.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://offer24.github.io/audit/hrlight/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HRlight — نظام HR ERP سحابي متعدد الشركات">
+<meta property="og:description" content="مخطط شامل وتصميم UI/UX كامل وحماية وسيو ومدة تنفيذ لمشروع HRlight.">
+<meta property="og:locale" content="ar_SA">
+<meta name="theme-color" content="#0B2E45">
+<link rel="preload" href="assets/fonts/NotoSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/NotoKufiArabic-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"Offer24","url":"https://offer24.github.io/","founder":{"@type":"Person","name":"أحمد عاشور"}},
+{"@type":"WebSite","name":"HRlight — عرض المشروع","url":"https://offer24.github.io/audit/hrlight/","inLanguage":"ar"},
+{"@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Offer24","item":"https://offer24.github.io/"},
+ {"@type":"ListItem","position":2,"name":"HRlight — عرض المشروع","item":"https://offer24.github.io/audit/hrlight/"}]}
+]}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap hrow">
+    <a class="logo" href="#top"><i>H</i> HRlight</a>
+    <button class="btn btn-ghost mnav" id="mnavBtn" aria-label="القائمة">☰</button>
+    <nav class="top" id="topnav">
+      <a href="#overview">نظرة عامة</a>
+      <a href="#arch">المعمارية</a>
+      <a href="#modules">الوحدات</a>
+      <a href="#flows">الترابط</a>
+      <a href="#ux">تجربة الاستخدام</a>
+      <a href="#screens">الواجهات</a>
+      <a href="#security">الحماية</a>
+      <a href="#seo">السيو</a>
+      <a class="btn btn-a" href="requirements.html">المتطلبات ومدة التنفيذ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">عرض مشروع · نسخة 1.0 · ديسمبر 2026</span>
+      <h1>HRlight: نظام موارد بشرية سحابي مترابط، من التعيين إلى المسير وتكلفة المشروع</h1>
+      <p class="lead">منصة SaaS لإدارة الموارد البشرية والعمليات الإدارية والمالية والتشغيلية. نظام واحد يربط الموظف والعقد والإجازة والحضور والراتب والمشروع والسكن والمشتريات، بدل جداول منفصلة لا يعرف أحد كيف تتقاطع.</p>
+      <div class="hero-cta">
+        <a class="btn btn-p" href="#screens">شاهد الواجهات (20 شاشة)</a>
+        <a class="btn" href="#arch">المخطط المعماري</a>
+        <a class="btn" href="requirements.html">المتطلبات ومدة التنفيذ</a>
+      </div>
+      <div class="facts">
+        <span class="fact"><b>6</b>أقسام رئيسية</span>
+        <span class="fact"><b>20</b>شاشة مصممة</span>
+        <span class="fact"><b>40</b>لقطة على الموبايل والديسكتوب</span>
+        <span class="fact"><b>Multi-Tenant</b>عزل بيانات كامل</span>
+        <span class="fact"><b>RBAC</b>صلاحية للصفحة والزر</span>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card"><img src="shots/admin-1440.webp" width="1440" height="900" alt="لوحة تحكم مالك المنصة في HRlight" fetchpriority="high"></div>
+      <div class="hero-note">لقطة من الشاشة الفعلية. الأرقام والأسماء بيانات تجريبية للعرض.</div>
+    </div>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="wrap">
+    <span class="eyebrow">1 · نظرة عامة</span>
+    <h2>ما هو HRlight، وما المشكلة التي يحلها</h2>
+    <p class="lead">الشركات التي لديها عمالة موزعة على مشاريع ومواقع، وسكن، وإقامات، ومسير رواتب شهري، تعمل غالبًا على Excel وواتساب. النتيجة أخطاء خصم، أرصدة إجازات متناقضة، تكلفة مشروع لا تُعرف إلا بعد شهور، ومستندات تنتهي دون إنذار.</p>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card">
+        <h3>نظام لا موقع</h3>
+        <p class="small">اشتراكات وباقات، حدود مستخدمين وشركات، فترة تجريبية، وفوترة. وليس صفحة تعريفية عن الشركة.</p>
+      </div>
+      <div class="card">
+        <h3>مترابط لا مجمّع</h3>
+        <p class="small">الغياب يخصم من الراتب، والسلفة تصبح قسطًا في المسير، والإجازة تخصم من الرصيد وتظهر في الحضور، وتوزيع العامل يحمّل تكلفته على المشروع.</p>
+      </div>
+      <div class="card">
+        <h3>قابل للتوسع</h3>
+        <p class="small">التعيينات، بوابة الباحثين عن عمل، تطبيق الجوال، التكامل مع أنظمة الحضور والمحاسبة، كلها مذكورة كتوسعات والمعمارية تحتملها.</p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>المستخدمون الخمسة في النظام</h3>
+        <ul class="clean small">
+          <li><b>مالك المنصة:</b> يدير الشركات والباقات والاشتراكات والدعم.</li>
+          <li><b>مسؤول الشركة (مدير عام):</b> يرى مؤشرات شركته وموافقاته العليا.</li>
+          <li><b>مسؤول الموارد البشرية:</b> الموظفون والعقود والإجازات والمسير.</li>
+          <li><b>المدير المالي:</b> اعتماد المسير والمشتريات والعهد.</li>
+          <li><b>الموظف:</b> يقدّم طلباته ويرى رصيده ومسيره.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>مبدأ التصميم</h3>
+        <p class="small">كل عملية لها مسار واضح، ومن يعتمدها، وما يتغيّر بعدها. النظام لا يطلب من المستخدم أن يتذكّر أين وصل الطلب، ولا يعتمد على رسالة واتساب لتوثيق موافقة. كل خطوة مسجّلة في سجل تدقيق لا يُعدّل.</p>
+        <p class="small" style="margin-top:8px"><a href="requirements.html">قائمة ما نحتاجه منك قبل بدء التنفيذ ←</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="arch" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">2 · المخطط المعماري</span>
+    <h2>المعمارية، قاعدة البيانات، عزل البيانات، والنشر</h2>
+    <p class="lead">اختيار التقنيات مبني على نوع الحمل: عمليات إدارية كثيرة، تقارير مالية، موافقات، وملفات مستندات. مع فصل واضح بين طبقات العرض والخدمات والبيانات، وتشغيل قابل للتوسع الأفقي.</p>
+
+    <h3 style="margin-top:26px">التقنيات المقترحة وأسباب الاختيار</h3>
+    <div class="tablewrap" style="margin-top:10px">
+      <table>
+        <thead><tr><th style="width:180px">الطبقة</th><th>الاختيار</th><th>لماذا</th></tr></thead>
+        <tbody>
+          <tr><td>الخادم والتطبيق</td><td>Laravel 11 على PHP 8.3</td><td>نظام ERP يحتاج معاملات مترابطة، مهام مجدولة، طوابير، وترخيص واضح. Laravel يغطي هذه الأشياء بمكوّنات جاهزة ومصقولة، ويسرّع تسليم المراحل.</td></tr>
+          <tr><td>قاعدة البيانات</td><td>PostgreSQL 16</td><td>علاقات كثيرة ومجاميع مالية تحتاج معاملات دقيقة، وPostgreSQL يقدّم قيودًا وforeign keys وسياسات وصول على مستوى الصف (RLS) تُستخدم في عزل الشركات، إضافة إلى فهارس وأداء تقارير أفضل من MySQL في الاستعلامات التحليلية.</td></tr>
+          <tr><td>الواجهات</td><td>Bootstrap 5 RTL + قوالب Blade، وVue 3 للشاشات التفاعلية</td><td>طلبتَ Bootstrap 5 RTL صراحة. القوالب المُخدَّمة من الخادم أسرع تحميلًا وأبسط في الصيانة، وVue تُضاف فقط حيث يلزم تفاعل حقيقي (مسير الرواتب، توزيع العمالة، مصفوفة الصلاحيات) بلا بناء تطبيق كامل من الصفر.</td></tr>
+          <tr><td>ذاكرة وسيولة</td><td>Redis للطوابير والجلسات والكاش</td><td>إرسال التنبيهات، توليد ملفات PDF وExcel، ومزامنة أجهزة البصمة كلها مهام طويلة لا تُنفَّذ في طلب المستخدم.</td></tr>
+          <tr><td>الملفات</td><td>تخزين كائنات (S3-compatible) خاص</td><td>عقود ومستندات وإقامات. لا تُخزَّن في مجلد التطبيق، وتُقدَّم بروابط موقّعة قصيرة العمر بدل مسارات مفتوحة.</td></tr>
+          <tr><td>التشغيل</td><td>Docker + Nginx + PHP-FPM + PostgreSQL + Redis</td><td>بيئة واحدة متطابقة على جهاز التطوير والاختبار والإنتاج، ونسخ احتياطي واستعادة يمكن اختبارهما.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:26px">طبقات النظام</h3>
+    <div class="layers" style="margin-top:10px">
+      <div class="layer"><div class="lt">طبقة العرض</div><div class="lc"><span class="chipx on">Bootstrap 5 RTL</span><span class="chipx">Vue 3 (وحدات تفاعلية)</span><span class="chipx">عربي / English</span><span class="chipx">RTL / LTR</span><span class="chipx">جوال وتابلت</span></div></div>
+      <div class="arrowdown">▼</div>
+      <div class="layer"><div class="lt">طبقة الحماية</div><div class="lc"><span class="chipx">مصادقة + تحقق بخطوتين</span><span class="chipx">جلسات وأجهزة</span><span class="chipx">RBAC للصفحة والزر</span><span class="chipx">عزل الشركة على مستوى الصف</span><span class="chipx">CSRF / XSS / Rate limit</span></div></div>
+      <div class="arrowdown">▼</div>
+      <div class="layer"><div class="lt">طبقة الخدمات</div><div class="lc"><span class="chipx on">خدمات نطاق (HR · Payroll · Projects · Ops)</span><span class="chipx">محرك موافقات</span><span class="chipx">محرك قواعد الرواتب</span><span class="chipx">محرك تنبيهات</span><span class="chipx">مولّدات WPS / Excel / PDF</span></div></div>
+      <div class="arrowdown">▼</div>
+      <div class="layer"><div class="lt">طبقة البيانات</div><div class="lc"><span class="chipx on">PostgreSQL</span><span class="chipx">Redis (طوابير وكاش)</span><span class="chipx">تخزين كائنات للمستندات</span><span class="chipx">سجل تدقيق إلحاقي</span></div></div>
+      <div class="arrowdown">▼</div>
+      <div class="layer"><div class="lt">البنية والتشغيل</div><div class="lc"><span class="chipx">Docker</span><span class="chipx">نسخ احتياطي واستعادة</span><span class="chipx">مراقبة وتنبيه</span><span class="chipx">سجلات مركزية</span><span class="chipx">نسخ اختبار قبل كل نشر</span></div></div>
+    </div>
+
+    <h3 style="margin-top:30px">قاعدة البيانات: الجداول الأساسية والعلاقات</h3>
+    <p class="small">هذا هيكل مبسّط للجداول المحورية. كل جدول تشغيلي يحمل <code>tenant_id</code> و<code>company_id</code>، وكل علاقة موضّحة أدناه مفروضة بقيد في قاعدة البيانات لا في الكود فقط.</p>
+    <div class="erd" style="margin-top:12px">
+      <div class="tbl"><div class="th">tenants <span>العميل</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>name</li><li>plan_id <span class="fk">FK</span></li><li>status</li><li>trial_ends_at</li><li>users_limit</li></ul></div>
+      <div class="tbl"><div class="th">companies <span>الشركة</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>tenant_id <span class="fk">FK</span></li><li>parent_company_id <span class="fk">FK</span></li><li>name</li><li>cr_number</li><li>vat_number</li></ul></div>
+      <div class="tbl"><div class="th">users <span>المستخدم</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>tenant_id <span class="fk">FK</span></li><li>company_id <span class="fk">FK</span></li><li>employee_id <span class="fk">FK</span></li><li>email</li><li>password_hash</li><li>twofa_secret</li></ul></div>
+      <div class="tbl"><div class="th">roles / permissions <span>الصلاحيات</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>role_id <span class="fk">FK</span></li><li>permission_key</li><li>scope</li><li>company_id <span class="fk">FK</span></li></ul></div>
+      <div class="tbl"><div class="th">employees <span>الموظف</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>company_id <span class="fk">FK</span></li><li>department_id <span class="fk">FK</span></li><li>employee_no</li><li>national_id</li><li>nationality</li><li>hire_date</li><li>status</li></ul></div>
+      <div class="tbl"><div class="th">departments <span>الهيكل</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>company_id <span class="fk">FK</span></li><li>parent_id <span class="fk">FK</span></li><li>manager_employee_id <span class="fk">FK</span></li><li>cost_center</li></ul></div>
+      <div class="tbl"><div class="th">contracts <span>العقود</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>employee_id <span class="fk">FK</span></li><li>type</li><li>start_date</li><li>end_date</li><li>basic_salary</li><li>status</li></ul></div>
+      <div class="tbl"><div class="th">documents <span>المستندات</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>employee_id <span class="fk">FK</span></li><li>kind</li><li>number</li><li>expires_at</li><li>file_key</li></ul></div>
+      <div class="tbl"><div class="th">leave_balances <span>الأرصدة</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>employee_id <span class="fk">FK</span></li><li>leave_type_id <span class="fk">FK</span></li><li>year</li><li>entitled</li><li>used</li><li>carried</li></ul></div>
+      <div class="tbl"><div class="th">requests <span>الطلبات</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>employee_id <span class="fk">FK</span></li><li>type</li><li>payload_json</li><li>workflow_id <span class="fk">FK</span></li><li>status</li></ul></div>
+      <div class="tbl"><div class="th">approval_steps <span>الموافقات</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>request_id <span class="fk">FK</span></li><li>level</li><li>approver_id <span class="fk">FK</span></li><li>decision</li><li>decided_at</li></ul></div>
+      <div class="tbl"><div class="th">attendance <span>الحضور</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>employee_id <span class="fk">FK</span></li><li>date</li><li>check_in</li><li>check_out</li><li>source</li><li>project_id <span class="fk">FK</span></li></ul></div>
+      <div class="tbl"><div class="th">payroll_runs <span>المسير</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>company_id <span class="fk">FK</span></li><li>period</li><li>status</li><li>approved_by <span class="fk">FK</span></li><li>total_net</li></ul></div>
+      <div class="tbl"><div class="th">payslips <span>قسائم الرواتب</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>payroll_run_id <span class="fk">FK</span></li><li>employee_id <span class="fk">FK</span></li><li>basic</li><li>allowances</li><li>deductions</li><li>net</li></ul></div>
+      <div class="tbl"><div class="th">loans <span>السلف</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>employee_id <span class="fk">FK</span></li><li>amount</li><li>installments</li><li>start_period</li><li>status</li></ul></div>
+      <div class="tbl"><div class="th">projects <span>المشاريع</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>company_id <span class="fk">FK</span></li><li>client_name</li><li>status</li><li>start_date</li><li>end_date</li></ul></div>
+      <div class="tbl"><div class="th">project_assignments <span>التوزيع</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>project_id <span class="fk">FK</span></li><li>employee_id <span class="fk">FK</span></li><li>date</li><li>hours</li><li>cost_rate</li></ul></div>
+      <div class="tbl"><div class="th">assets / custody <span>العهد</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>company_id <span class="fk">FK</span></li><li>holder_employee_id <span class="fk">FK</span></li><li>kind</li><li>value</li><li>returned_at</li></ul></div>
+      <div class="tbl"><div class="th">purchase_requests <span>المشتريات</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>company_id <span class="fk">FK</span></li><li>department_id <span class="fk">FK</span></li><li>amount</li><li>status</li><li>po_id <span class="fk">FK</span></li></ul></div>
+      <div class="tbl"><div class="th">audit_logs <span>التدقيق</span></div><ul>
+        <li><b>id</b><span class="pk">PK</span></li><li>tenant_id <span class="fk">FK</span></li><li>user_id <span class="fk">FK</span></li><li>action</li><li>entity</li><li>before_json</li><li>after_json</li><li>prev_hash</li></ul></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>العلاقات المحورية</h3>
+      <div class="grid g2" style="gap:6px 20px">
+        <div class="rel"><code>tenants 1 ← * companies</code> · العميل يضم شركة أو أكثر، والشركة قد تكون فرعًا لشركة أم.</div>
+        <div class="rel"><code>companies 1 ← * employees</code> · الموظف ينتمي لشركة واحدة، والتنقل بين الشركات يُسجَّل كتاريخ حالة وظيفية.</div>
+        <div class="rel"><code>departments 1 ← * departments</code> · شجرة إدارات بلا حد للعمق، ولكل وحدة مسؤول ومركز تكلفة.</div>
+        <div class="rel"><code>employees 1 ← * contracts</code> · العقد له بداية ونهاية وراتب أساسي، والتجديد عقد جديد مرتبط بالسابق.</div>
+        <div class="rel"><code>employees 1 ← * documents</code> · الإقامة والجواز والتأمين ورخصة العمل، كلها بتاريخ انتهاء يُبنى عليه تنبيه.</div>
+        <div class="rel"><code>requests 1 ← * approval_steps</code> · كل طلب يمر بخطوات مرقّمة، ولكل خطوة معتمِد وقرار وتاريخ.</div>
+        <div class="rel"><code>payroll_runs 1 ← * payslips</code> · المسير يحتوي قسيمة لكل موظف، والقسيمة تجمّع الأساسي والبدلات والخصومات.</div>
+        <div class="rel"><code>loans 1 ← * payslips</code> · قسط السلفة يُدرج في القسيمة، فلا يمكن صرف سلفة مرتين أو نسيان قسط.</div>
+        <div class="rel"><code>projects 1 ← * project_assignments</code> · التوزيع اليومي هو مصدر ساعات العامل على المشروع.</div>
+        <div class="rel"><code>attendance 1 ← 1 project_assignments</code> · ساعات اليوم تُطابق التوزيع، والفرق يظهر كاستثناء للمراجعة.</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">عزل بيانات العملاء (Multi-Tenancy)</h3>
+    <div class="grid g2" style="margin-top:10px">
+      <div class="card">
+        <h3>كيف يُفرض العزل</h3>
+        <ul class="clean small">
+          <li><b>مفتاح في كل صف:</b> كل جدول تشغيلي يحمل <code>tenant_id</code>، وكل استعلام يمر عبر طبقة نطاق تضيف الشرط تلقائيًا، فلا يُكتب استعلام يدوي ينسى العزل.</li>
+          <li><b>سياسة على مستوى الصف:</b> PostgreSQL RLS مفعّلة على الجداول الحساسة، وقاعدة البيانات نفسها ترفض قراءة صف خارج نطاق الجلسة.</li>
+          <li><b>سياق الجلسة:</b> عند تسجيل الدخول يُثبَّت سياق الشركة والفرع، وأي طلب لمستخدم آخر لا يرى بيانات الشركة الأولى حتى لو عدّل معرّفًا في الرابط.</li>
+          <li><b>الملفات:</b> مسار تخزين منفصل لكل عميل وروابط موقّعة قصيرة العمر، فلا يعمل رابط مستند بعد انتهاء صلاحيته.</li>
+          <li><b>النسخ الاحتياطي والاستعادة:</b> استعادة عميل واحد ممكنة بلا المساس ببقية العملاء.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>الشكل العملي</h3>
+        <div class="tenants">
+          <div class="tenant"><h4>العميل أ · شركة النور</h4>
+            <div class="box">employees: صفوف تحمل <code>tenant_id=A</code></div>
+            <div class="box">payroll_runs: <code>tenant_id=A</code></div>
+            <div class="box">audit_logs: <code>tenant_id=A</code></div>
+          </div>
+          <div class="tenant"><h4>العميل ب · رواد التعليم</h4>
+            <div class="box">employees: صفوف تحمل <code>tenant_id=B</code></div>
+            <div class="box">payroll_runs: <code>tenant_id=B</code></div>
+            <div class="box">audit_logs: <code>tenant_id=B</code></div>
+          </div>
+        </div>
+        <p class="small" style="margin-top:10px">العميل أ يضم شركتين فرعيتين داخل حسابه. مستخدم الفرع يرى فرعه فقط، ومدير الشركة الأم يرى الاثنين، ومالك المنصة لا يرى بيانات تشغيلية إلا بصلاحية دعم مؤقتة مسجّلة.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">مخطط النشر</h3>
+    <div class="layers" style="margin-top:10px">
+      <div class="layer"><div class="lt">الواجهة</div><div class="lc"><span class="chipx">مستخدم · HTTPS · TLS</span><span class="chipx">تطبيق جوال لاحقًا (نفس الـAPI)</span></div></div>
+      <div class="arrowdown">▼</div>
+      <div class="layer"><div class="lt">الحافة</div><div class="lc"><span class="chipx on">Nginx</span><span class="chipx">شهادة SSL تلقائية</span><span class="chipx">تحديد معدل الطلبات</span><span class="chipx">ضغط وتخزين مؤقت ثابت</span></div></div>
+      <div class="arrowdown">▼</div>
+      <div class="layer"><div class="lt">التطبيق</div><div class="lc"><span class="chipx on">PHP-FPM (حاويات متعددة)</span><span class="chipx">عامل طوابير</span><span class="chipx">مجدول مهام</span><span class="chipx">إصدارات بنشر تدريجي</span></div></div>
+      <div class="arrowdown">▼</div>
+      <div class="layer"><div class="lt">البيانات</div><div class="lc"><span class="chipx on">PostgreSQL (أساسي + نسخة قراءة)</span><span class="chipx">Redis</span><span class="chipx">تخزين كائنات للمستندات</span></div></div>
+      <div class="arrowdown">▼</div>
+      <div class="layer"><div class="lt">الحماية والتشغيل</div><div class="lc"><span class="chipx">نسخ احتياطي يومي كامل</span><span class="chipx">أرشفة سجلات المعاملات (PITR)</span><span class="chipx">نسخة خارج الموقع</span><span class="chipx">اختبار استعادة دوري</span><span class="chipx">مراقبة وتنبيه</span></div></div>
+    </div>
+    <p class="small" style="margin-top:10px">أهداف التعافي المقترحة: فقدان بيانات لا يزيد عن ساعة (RPO) واستعادة خلال أربع ساعات (RTO)، ويُثبت ذلك باختبار استعادة مجدول لا بورقة سياسة.</p>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="wrap">
+    <span class="eyebrow">3 · الوحدات</span>
+    <h2>ستة أقسام، وكل قسم يعرف علاقته بغيره</h2>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card">
+        <span class="badge b-blue">أ</span>
+        <h3 style="margin-top:8px">إدارة المنصة والعملاء</h3>
+        <ul class="clean small">
+          <li>لوحة مالك المنصة: الشركات، الباقات، الحدود، التجربة المجانية.</li>
+          <li>تعدد العملاء وتعدد الشركات داخل الحساب.</li>
+          <li>مستخدمون وأدوار وصلاحيات على مستوى الصفحة والزر.</li>
+          <li>فوترة واشتراكات ومستخدمون إضافيون.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge b-blue">ب</span>
+        <h3 style="margin-top:8px">الموارد البشرية</h3>
+        <ul class="clean small">
+          <li>ملفات الموظفين والهيكل التنظيمي.</li>
+          <li>العقود وتجديدها والمستندات والإقامات.</li>
+          <li>الحالات الوظيفية وتقييم الأداء والملاحظات.</li>
+          <li>التوظيف وعروض العمل، الاستقالة وإنهاء الخدمة ومستحقاتها.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge b-blue">ج</span>
+        <h3 style="margin-top:8px">الإجازات والطلبات والموافقات</h3>
+        <ul class="clean small">
+          <li>طلبات إلكترونية بأنواع متعددة.</li>
+          <li>أرصدة إجازات محسوبة آليًا.</li>
+          <li>مسارات موافقات متعددة المستويات قابلة للتخصيص لكل شركة ونوع طلب.</li>
+          <li>طباعة النماذج ومتابعة العودة للعمل.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge b-blue">د</span>
+        <h3 style="margin-top:8px">الرواتب والحضور</h3>
+        <ul class="clean small">
+          <li>الرواتب والبدلات وسجل التعديلات.</li>
+          <li>حضور وانصراف وإضافي وغياب.</li>
+          <li>سلف وأقساط وخصومات مرتبطة بالمسير.</li>
+          <li>تجهيز ملف حماية الأجور وتقارير التكاليف.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge b-blue">هـ</span>
+        <h3 style="margin-top:8px">المشاريع وتوزيع العمالة</h3>
+        <ul class="clean small">
+          <li>المشاريع والأقسام التابعة لها.</li>
+          <li>توزيع يومي للعاملين وساعات لكل موظف.</li>
+          <li>تكلفة عمالة لكل مشروع ومركز تكلفة.</li>
+          <li>ربط مباشر بالحضور والمسير.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge b-blue">و</span>
+        <h3 style="margin-top:8px">الخدمات الإدارية والتشغيلية</h3>
+        <ul class="clean small">
+          <li>السكن والغرف وتوزيع الموظفين.</li>
+          <li>السفر والتذاكر وتأشيرات الخروج والعودة.</li>
+          <li>السيارات والمعدات والصيانة.</li>
+          <li>العهد والمشتريات والمخزون والمراسلات.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>التقارير والتنبيهات: الطبقة التي تجعل الباقي مفيدًا</h3>
+      <p class="small">لوحة لكل إدارة، تقارير رواتب وتكاليف مشاريع، تنبيهات انتهاء العقود والمستندات والإقامات، تصدير واستيراد Excel، وطباعة PDF بالعربية والإنجليزية. التصدير يستخدم نفس فلاتر الشاشة، فلا فرق بين ما تراه وما تصدّره.</p>
+    </div>
+  </div>
+</section>
+
+<section id="flows" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">4 · الترابط</span>
+    <h2>ستة مسارات حقيقية من طلبك، خطوة بخطوة</h2>
+    <p class="lead">هذه أمثلتك كما ذكرتها. كل مسار موضّح بخطواته، والقاعدة التي تحكمه، وما يُسجَّل في سجل التدقيق عند التنفيذ.</p>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="flow">
+        <h3><span class="n">1</span> غياب موظف ← خصم في الراتب</h3>
+        <div class="steps"><span class="step">سجل الحضور</span><span class="arw">←</span><span class="step">غياب بدون طلب</span><span class="arw">←</span><span class="step hot">احتساب الخصم</span><span class="arw">←</span><span class="step">مسير الرواتب</span><span class="arw">←</span><span class="step">قسيمة الموظف</span></div>
+        <div class="rule">القاعدة: نسبة الخصم وسياسة السماح تُعرَّف لكل شركة. لو وصل طلب إجازة معتمد بعد إغلاق المسير، يُسجَّل كتسوية في المسير التالي لا كتعديل رجعي صامت.</div>
+      </div>
+      <div class="flow">
+        <h3><span class="n">2</span> سلفة معتمدة ← قسط في الراتب</h3>
+        <div class="steps"><span class="step">طلب سلفة</span><span class="arw">←</span><span class="step">مدير مباشر</span><span class="arw">←</span><span class="step">الموارد البشرية</span><span class="arw">←</span><span class="step hot">المدير المالي</span><span class="arw">←</span><span class="step">جدول أقساط</span><span class="arw">←</span><span class="step">المسير الشهري</span></div>
+        <div class="rule">القاعدة: لا يُعتمد طلب يتجاوز سقف السلف أو الرصيد المتاح. الأقساط تُدرج تلقائيًا، وإيقاف الخصم يتطلب قرارًا موثّقًا لا حذفًا.</div>
+      </div>
+      <div class="flow">
+        <h3><span class="n">3</span> إجازة معتمدة ← رصيد وحضور وراتب</h3>
+        <div class="steps"><span class="step">طلب إجازة</span><span class="arw">←</span><span class="step">موافقات المستويات</span><span class="arw">←</span><span class="step hot">خصم الرصيد</span><span class="arw">←</span><span class="step">سجل الحضور</span><span class="arw">←</span><span class="step">المسير</span></div>
+        <div class="rule">القاعدة: الإجازة المعتمدة لا تُحسب غيابًا. نوع الإجازة يحدد الأثر المالي: مدفوعة، أو بدون راتب، أو جزئية. تسجيل العودة يقفل الطلب.</div>
+      </div>
+      <div class="flow">
+        <h3><span class="n">4</span> توزيع عامل على مشروع ← تكلفة المشروع</h3>
+        <div class="steps"><span class="step">توزيع يومي</span><span class="arw">←</span><span class="step hot">ساعات على المشروع</span><span class="arw">←</span><span class="step">تكلفة الساعة</span><span class="arw">←</span><span class="step">تقرير المشروع</span><span class="arw">←</span><span class="step">مركز التكلفة</span></div>
+        <div class="rule">القاعدة: تكلفة الساعة تُشتق من الراتب والبدلات في المسير، فلا تُدخل يدويًا. ساعات غير موزّعة تُحمَّل على الإدارة العامة وتظهر كاستثناء.</div>
+      </div>
+      <div class="flow">
+        <h3><span class="n">5</span> قرب انتهاء إقامة ← إشعار وإجراء تجديد</h3>
+        <div class="steps"><span class="step">تاريخ الانتهاء</span><span class="arw">←</span><span class="step hot">تنبيه 60 و30 و7 أيام</span><span class="arw">←</span><span class="step">مهمة تجديد</span><span class="arw">←</span><span class="step">مستند جديد</span><span class="arw">←</span><span class="step">إغلاق المهمة</span></div>
+        <div class="rule">القاعدة: التنبيه يذهب للمسؤول المحدد لا للجميع، ويتكرر حتى الإغلاق. المهمة لا تُغلق إلا بمستند جديد بتاريخ انتهاء محدّث.</div>
+      </div>
+      <div class="flow">
+        <h3><span class="n">6</span> طلب شراء ← مشتريات ← مالية</h3>
+        <div class="steps"><span class="step">القسم</span><span class="arw">←</span><span class="step">مدير القسم</span><span class="arw">←</span><span class="step hot">المشتريات (عروض)</span><span class="arw">←</span><span class="step">المالية</span><span class="arw">←</span><span class="step">أمر شراء</span><span class="arw">←</span><span class="step">استلام ومخزون</span></div>
+        <div class="rule">القاعدة: حد مالي لكل مستوى اعتماد. أمر الشراء لا يُصدر قبل اعتماد المالية، والمخزون يتحدّث عند الاستلام لا عند الطلب.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ux">
+  <div class="wrap">
+    <span class="eyebrow">5 · تجربة الاستخدام</span>
+    <h2>رحلة كل دور، وأين يقلّل التصميم الخطوات</h2>
+    <p class="lead">التصميم لا يقاس بجمال الشاشة بل بعدد الخطوات التي يوفّرها. هذه الرحلات الخمس مبنية على أكثر المهام تكرارًا في كل دور.</p>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="journey">
+        <h3>الموظف</h3>
+        <div class="who">أكثر ما يفعله: طلب إجازة، معرفة رصيده، رؤية قسيمة راتبه</div>
+        <ol class="jsteps">
+          <li><b>يدخل من الجوال</b> ويجد رصيد الإجازة والطلب الأخير في أول شاشة.</li>
+          <li>يقدّم طلب إجازة، فيرى الرصيد قبل وبعد الطلب قبل الإرسال.</li>
+          <li>يتابع حالة الطلب ومن اعتمده ومتى، بلا سؤال الموارد البشرية.</li>
+          <li>يستلم إشعار الاعتماد، ويجد قسيمة الراتب في ملفه.</li>
+        </ol>
+        <div class="gain">ما توفّره: لا نموذج ورقي، ولا سؤال «وصل طلبي؟».</div>
+      </div>
+      <div class="journey">
+        <h3>مسؤول الموارد البشرية</h3>
+        <div class="who">أكثر ما يفعله: متابعة المستندات، الإجازات، تشغيل المسير</div>
+        <ol class="jsteps">
+          <li>يفتح لوحة الموارد البشرية فيجد 27 إقامة تنتهي و14 عقدًا ينتهي، مرتبة بالأقرب.</li>
+          <li>يبدأ تجديدًا من نفس الصف، فتُنشأ مهمة وتُربط بالمستند.</li>
+          <li>يراجع الطلبات المعلقة ويعتمدها بضغطة، مع ظهور أثرها على الرصيد.</li>
+          <li>يشغّل المسير، فيرى الملاحظات قبل الاعتماد لا بعده.</li>
+        </ol>
+        <div class="gain">ما توفّره: لا ملف Excel لتتبّع الانتهاءات، ولا مسير يُعاد بناؤه كل شهر.</div>
+      </div>
+      <div class="journey">
+        <h3>المدير المالي</h3>
+        <div class="who">أكثر ما يفعله: اعتماد المسير، المشتريات، العهد</div>
+        <ol class="jsteps">
+          <li>يفتح المسير فيرى الإجمالي وصافي التحويل والملاحظات في شاشة واحدة.</li>
+          <li>يعتمد أو يعيد للمراجعة مع سبب مكتوب.</li>
+          <li>يستعرض طلبات الشراء عند مرحلته فقط، بلا طلبات لم تصل بعد.</li>
+          <li>يصدّر ملف حماية الأجور بعد التحقق من اكتمال السجلات.</li>
+        </ol>
+        <div class="gain">ما توفّره: قرار مبني على رقم واحد متفق عليه، لا على ثلاث نسخ من الملف.</div>
+      </div>
+      <div class="journey">
+        <h3>المدير العام</h3>
+        <div class="who">أكثر ما يفعله: نظرة على التكلفة والالتزام والموافقات العليا</div>
+        <ol class="jsteps">
+          <li>لوحة واحدة: تكلفة العمالة، الالتزام، الطلبات المنتظرة.</li>
+          <li>يفتح تكلفة مشروع ويرى العمالة والساعات والتكلفة.</li>
+          <li>يعتمد ما وصل لمستواه فقط.</li>
+          <li>يطلب تقريرًا فيصدّره بنفس الفلاتر التي يراها.</li>
+        </ol>
+        <div class="gain">ما توفّره: لا انتظار تقرير شهري أُعد يدويًا.</div>
+      </div>
+      <div class="journey">
+        <h3>مالك المنصة</h3>
+        <div class="who">أكثر ما يفعله: إدارة الشركات والاشتراكات والدعم</div>
+        <ol class="jsteps">
+          <li>لوحة المنصة: الشركات النشطة والتجريبية، الإيراد المتكرر، تنبيهات التجديد.</li>
+          <li>ينشئ شركة ويحدد باقتها وحدودها وفترتها التجريبية.</li>
+          <li>يراجع تجاوز الحدود والفواتير المتأخرة.</li>
+          <li>يدخل لحساب عميل بصلاحية دعم مؤقتة، وكل دخول مسجّل.</li>
+        </ol>
+        <div class="gain">ما توفّره: لا أدوات منفصلة للفوترة والدعم.</div>
+      </div>
+      <div class="journey" style="background:var(--soft)">
+        <h3>مبادئ UX المطبَّقة</h3>
+        <ul class="clean small">
+          <li>حالة واحدة واضحة لكل شيء: مسودة، بانتظار موافقة، معتمد، مرفوض، منتهي.</li>
+          <li>كل رقم قابل للنقر يقود إلى تفاصيله، من المؤشر إلى السجل.</li>
+          <li>التحقق قبل الحفظ: الرصيد والحدود تظهر أثناء الكتابة لا بعد الإرسال.</li>
+          <li>الجدول يتحول على الموبايل إلى صفوف مختصرة بدل تمرير أفقي.</li>
+          <li>الإجراءات الخطرة (حذف، تعديل راتب) تحتاج سببًا مكتوبًا وتُسجَّل.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="gal-intro">
+      <div>
+        <span class="eyebrow">6 · الواجهات</span>
+        <h2>20 شاشة، كل واحدة بلقطة ديسكتوب ولقطة موبايل</h2>
+        <p class="lead">كل اللقطات من شاشات مبنية فعليًا وتم فتحها وفحصها، لا رسومات توضيحية. المقاس 1440×900 للديسكتوب و390×844 للموبايل، بواجهة عربية RTL.</p>
+      </div>
+      <a class="btn btn-p" href="requirements.html">المتطلبات ومدة التنفيذ</a>
+    </div>
+    <p class="note" style="margin-top:14px">الأرقام والأسماء في اللقطات بيانات تجريبية للعرض فقط، وليست بيانات عميل حقيقي.</p>
+
+    <figure class="shot" id="shot-login">
+      <div class="shot-head"><span class="tag">01</span><h3>الدخول واختيار الشركة</h3><span class="spacer"></span><span class="badge b-grey">المنصة</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/login-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: الدخول واختيار الشركة في HRlight"></div>
+        <div class="mob"><img src="shots/login-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: الدخول واختيار الشركة في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">شاشة الدخول، ثم اختيار الشركة من الحساب نفسه. الحساب الواحد قد يضم شركة أم وفروعًا، والقائمة تُظهر حالة كل شركة.</p>
+        <p class="conn"><b>الترابط:</b> بعد اختيار الشركة يُثبَّت سياقها على الجلسة، ومنه يُحدَّد ما يراه المستخدم في كل شاشة لاحقة.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-admin">
+      <div class="shot-head"><span class="tag">02</span><h3>لوحة تحكم مالك المنصة</h3><span class="spacer"></span><span class="badge b-grey">المنصة</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/admin-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: لوحة تحكم مالك المنصة في HRlight"></div>
+        <div class="mob"><img src="shots/admin-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: لوحة تحكم مالك المنصة في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">الشركات المشتركة والمستخدمون النشطون والاشتراكات القريبة من الانتهاء والإيراد الشهري المتكرر وتذاكر الدعم، مع قائمة أحدث الشركات وحالة كل واحدة.</p>
+        <p class="conn"><b>الترابط:</b> كل صف شركة يقود إلى إدارة اشتراكها وحدودها؛ والتنبيهات هنا تُنشئ مهام متابعة لمالك المنصة.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-companies">
+      <div class="shot-head"><span class="tag">03</span><h3>إدارة الشركات</h3><span class="spacer"></span><span class="badge b-grey">المنصة</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/companies-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: إدارة الشركات في HRlight"></div>
+        <div class="mob"><img src="shots/companies-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: إدارة الشركات في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">قائمة الشركات بباقتها وعدد مستخدميها مقابل الحد المتعاقد عليه وشركاتها الفرعية ومسؤول الحساب وتاريخ التجديد.</p>
+        <p class="conn"><b>الترابط:</b> تجاوز حد المستخدمين يظهر هنا أولًا، ويُترجم إلى بند في الفاتورة القادمة بدل إيقاف الخدمة فجأة.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-billing">
+      <div class="shot-head"><span class="tag">04</span><h3>الباقات والفواتير</h3><span class="spacer"></span><span class="badge b-grey">المنصة</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/billing-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: الباقات والفواتير في HRlight"></div>
+        <div class="mob"><img src="shots/billing-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: الباقات والفواتير في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">حدود كل باقة (عدد المستخدمين والشركات) والفواتير الأخيرة بحالتها، وقواعد الفوترة: تجربة مجانية، مستخدمون إضافيون، تعامل مع التجاوز والتأخر.</p>
+        <p class="conn"><b>الترابط:</b> الاشتراك هو ما يحدد صلاحيات الشركة وعدد مستخدميها، وكل تغيير فيه يُسجَّل في سجل التدقيق.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-employees">
+      <div class="shot-head"><span class="tag">05</span><h3>ملفات الموظفين</h3><span class="spacer"></span><span class="badge b-grey">الموارد البشرية</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/employees-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: ملفات الموظفين في HRlight"></div>
+        <div class="mob"><img src="shots/employees-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: ملفات الموظفين في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">السجل الموحّد: 1,248 موظفًا، فلاتر بالحالة والإدارة والجنسية، وأعمدة تُبرز ما يحتاج إجراءً (إقامة تنتهي، عقد ينتهي، حالة وظيفية).</p>
+        <p class="conn"><b>الترابط:</b> ملف الموظف هو نقطة الالتقاء: منه تُفتح العقود والمستندات والأرصدة والحضور والقسائم.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-org">
+      <div class="shot-head"><span class="tag">06</span><h3>الهيكل التنظيمي</h3><span class="spacer"></span><span class="badge b-grey">الموارد البشرية</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/org-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: الهيكل التنظيمي في HRlight"></div>
+        <div class="mob"><img src="shots/org-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: الهيكل التنظيمي في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">شجرة إدارات وأقسام بلا حد للعمق، ولكل وحدة عدد موظفيها ومسؤولها ومركز تكلفتها، مع لوحة جانبية لتفاصيل الوحدة المختارة.</p>
+        <p class="conn"><b>الترابط:</b> الوحدة تحدد مسار الموافقة ومن يرى ماذا، ومركز التكلفة هو ما تُحمَّل عليه تكلفة العمالة.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-contracts">
+      <div class="shot-head"><span class="tag">07</span><h3>العقود والمستندات</h3><span class="spacer"></span><span class="badge b-grey">الموارد البشرية</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/contracts-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: العقود والمستندات في HRlight"></div>
+        <div class="mob"><img src="shots/contracts-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: العقود والمستندات في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">العقود والإقامات والجوازات والتأمين الطبي ورخص العمل، مع تاريخ الانتهاء والمتبقي والمسؤول عن الإجراء.</p>
+        <p class="conn"><b>الترابط:</b> قرب الانتهاء يولّد تنبيهًا ومهمة تجديد، والتجديد ينشئ عقدًا أو مستندًا جديدًا مرتبطًا بالسابق.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-requests">
+      <div class="shot-head"><span class="tag">08</span><h3>الطلبات والموافقات</h3><span class="spacer"></span><span class="badge b-grey">الموارد البشرية</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/requests-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: الطلبات والموافقات في HRlight"></div>
+        <div class="mob"><img src="shots/requests-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: الطلبات والموافقات في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">طلبات بانتظار الإجراء مع المرحلة الحالية، وبجانبها تفاصيل طلب سلفة ومسار موافقته بأربعة مستويات وسجل زمني لكل قرار.</p>
+        <p class="conn"><b>الترابط:</b> اعتماد الطلب هو ما يُفعّل أثره: خصم رصيد، أو قسط في المسير، أو بدء إجراء إداري.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-leaves">
+      <div class="shot-head"><span class="tag">09</span><h3>الإجازات والأرصدة</h3><span class="spacer"></span><span class="badge b-grey">الموارد البشرية</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/leaves-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: الإجازات والأرصدة في HRlight"></div>
+        <div class="mob"><img src="shots/leaves-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: الإجازات والأرصدة في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">أرصدة الإجازات لكل موظف (مستحق، مستخدم، متبقٍ، مرضية، بدون راتب) مع طلب إجازة يوضح الرصيد قبل الاعتماد وبعده.</p>
+        <p class="conn"><b>الترابط:</b> الاعتماد يخصم الرصيد ويسجّل الأيام في الحضور كإجازة معتمدة، فلا تتحول إلى غياب في المسير.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-attendance">
+      <div class="shot-head"><span class="tag">10</span><h3>الحضور والانصراف</h3><span class="spacer"></span><span class="badge b-grey">الموارد البشرية</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/attendance-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: الحضور والانصراف في HRlight"></div>
+        <div class="mob"><img src="shots/attendance-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: الحضور والانصراف في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">سجل اليوم بأوقات الدخول والخروج ووسيلة التسجيل (بصمة أو جوال وموقع)، ومؤشرات التأخير والغياب والإضافي، وخريطة كثافة أسبوعية.</p>
+        <p class="conn"><b>الترابط:</b> ساعات الحضور هي مصدر الخصم والإضافي في المسير، ومصدر ساعات العامل على المشروع.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-payroll">
+      <div class="shot-head"><span class="tag">11</span><h3>مسير الرواتب والسلف</h3><span class="spacer"></span><span class="badge b-grey">الموارد البشرية</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/payroll-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: مسير الرواتب والسلف في HRlight"></div>
+        <div class="mob"><img src="shots/payroll-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: مسير الرواتب والسلف في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">مسار المسير من تجميع الحضور حتى الصرف، وإجمالي المسير والبدلات والخصومات وصافي التحويل، مع ملاحظات ما قبل الاعتماد.</p>
+        <p class="conn"><b>الترابط:</b> كل قسط سلفة وخصم غياب يدخل المسير آليًا من وحدته الأصلية، لا يُكتب يدويًا هنا.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-wps">
+      <div class="shot-head"><span class="tag">12</span><h3>حماية الأجور WPS</h3><span class="spacer"></span><span class="badge b-grey">الرواتب</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/wps-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: حماية الأجور WPS في HRlight"></div>
+        <div class="mob"><img src="shots/wps-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: حماية الأجور WPS في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">سجلات المسير الجاهزة للتصدير، والسجلات التي تحتاج استكمال بيانات، وسجل الالتزام الشهري بأسباب الرفض، وقواعد الملف قبل الرفع.</p>
+        <p class="conn"><b>الترابط:</b> ملف WPS يُبنى من المسير نفسه، فلا توجد نسخة ثانية من الأجور تُكتب يدويًا.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-projects">
+      <div class="shot-head"><span class="tag">13</span><h3>المشاريع وتوزيع العمالة</h3><span class="spacer"></span><span class="badge b-grey">التشغيل</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/projects-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: المشاريع وتوزيع العمالة في HRlight"></div>
+        <div class="mob"><img src="shots/projects-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: المشاريع وتوزيع العمالة في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">تكلفة العمالة لكل مشروع مع عدد العاملين والساعات، وتوزيع اليوم على المشاريع، والعمالة غير الموزعة.</p>
+        <p class="conn"><b>الترابط:</b> ساعات التوزيع مضروبة في تكلفة الساعة تعطي تكلفة المشروع، والتكلفة تأتي من المسير.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-housing">
+      <div class="shot-head"><span class="tag">14</span><h3>السكن والغرف</h3><span class="spacer"></span><span class="badge b-grey">التشغيل</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/housing-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: السكن والغرف في HRlight"></div>
+        <div class="mob"><img src="shots/housing-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: السكن والغرف في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">المساكن والغرف ونسبة الإشغال والإيجار وتاريخ انتهاء العقد، مع تفاصيل غرف سكن واحد وطلبات الصيانة.</p>
+        <p class="conn"><b>الترابط:</b> الإخلاء مرتبط بانتهاء الخدمة، والإيجار يُحمَّل على مركز التكلفة كبند تشغيلي.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-travel">
+      <div class="shot-head"><span class="tag">15</span><h3>السفر والتذاكر</h3><span class="spacer"></span><span class="badge b-grey">التشغيل</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/travel-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: السفر والتذاكر في HRlight"></div>
+        <div class="mob"><img src="shots/travel-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: السفر والتذاكر في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">طلبات السفر والتذاكر والمسارات والتكلفة وحالة الإصدار، إضافة إلى تأشيرات الخروج والعودة.</p>
+        <p class="conn"><b>الترابط:</b> طلب السفر يمر بمسار موافقة، وتكلفته تُسجَّل على الموظف أو المشروع حسب نوع الرحلة.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-fleet">
+      <div class="shot-head"><span class="tag">16</span><h3>السيارات والمعدات</h3><span class="spacer"></span><span class="badge b-grey">التشغيل</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/fleet-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: السيارات والمعدات في HRlight"></div>
+        <div class="mob"><img src="shots/fleet-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: السيارات والمعدات في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">الأسطول بلوحاتاته وسائقيه ومواعيد التأمين والاستمارة، مع تنبيهات الصيانة المتأخرة وتكلفة الوقود والصيانة.</p>
+        <p class="conn"><b>الترابط:</b> المركبة مرتبطة بالسائق (موظف) وبالمشروع، فتكلفتها التشغيلية تظهر في تقرير المشروع.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-inventory">
+      <div class="shot-head"><span class="tag">17</span><h3>العهد والمشتريات والمخزون</h3><span class="spacer"></span><span class="badge b-grey">التشغيل</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/inventory-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: العهد والمشتريات والمخزون في HRlight"></div>
+        <div class="mob"><img src="shots/inventory-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: العهد والمشتريات والمخزون في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">طلبات الشراء ومرحلتها الحالية، وأصناف المخزون مقابل الحد الأدنى، وحالة العهد المالية.</p>
+        <p class="conn"><b>الترابط:</b> أمر الشراء يتولد بعد اعتماد المالية، والمخزون يتحدّث عند الاستلام، والعهد تُصفّى عند انتهاء الخدمة.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-reports">
+      <div class="shot-head"><span class="tag">18</span><h3>التقارير والتنبيهات</h3><span class="spacer"></span><span class="badge b-grey">التقارير</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/reports-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: التقارير والتنبيهات في HRlight"></div>
+        <div class="mob"><img src="shots/reports-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: التقارير والتنبيهات في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">تقارير جاهزة للتصدير Excel وPDF، وتنبيهات قادمة مرتبة بتاريخها والمسؤول عنها، ولوحات لكل إدارة.</p>
+        <p class="conn"><b>الترابط:</b> التنبيهات تُبنى من تواريخ النظام نفسه (عقود، إقامات، تأمين، اشتراكات) لا من إدخال يدوي.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-rbac">
+      <div class="shot-head"><span class="tag">19</span><h3>الأدوار والصلاحيات</h3><span class="spacer"></span><span class="badge b-grey">النظام</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/rbac-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: الأدوار والصلاحيات في HRlight"></div>
+        <div class="mob"><img src="shots/rbac-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: الأدوار والصلاحيات في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">مصفوفة صلاحيات لستة أدوار على تسع وحدات، ونطاق الوصول (شركة وفرع)، وصلاحيات على مستوى الزر نفسه.</p>
+        <p class="conn"><b>الترابط:</b> كل ما يظهر للمستخدم في أي شاشة يمر من هنا؛ وتغيير أي صلاحية يُسجَّل بالقيمة قبل وبعد.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" id="shot-audit">
+      <div class="shot-head"><span class="tag">20</span><h3>سجل التدقيق</h3><span class="spacer"></span><span class="badge b-grey">النظام</span></div>
+      <div class="shot-body">
+        <div class="desk"><img src="shots/audit-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: سجل التدقيق في HRlight"></div>
+        <div class="mob"><img src="shots/audit-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: سجل التدقيق في HRlight"></div>
+      </div>
+      <figcaption>
+        <p class="cap">كل عملية حساسة: من، ماذا، على أي كيان، القيمة قبل وبعد، ومن أي عنوان، مع سلامة سلسلة التجزئة.</p>
+        <p class="conn"><b>الترابط:</b> السجل إلحاقي فقط: لا تعديل ولا حذف لأي دور، ويُستخدم في المراجعة والتحقيق عند أي خلاف.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+<section id="security" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">7 · الحماية والتشفير</span>
+    <h2>الحماية هنا إجراءات قابلة للاختبار، لا قائمة شعارات</h2>
+    <p class="lead">كل بند أدناه له طريقة تحقق: سياسة في قاعدة البيانات، أو إعداد في الخادم، أو اختبار يُنفَّذ ويُوثَّق قبل التسليم. ولا نذكر شهادة أو اعتمادًا لم نحصل عليه.</p>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3>عزل بيانات العملاء</h3>
+        <ul class="clean small">
+          <li>مفتاح <code>tenant_id</code> في كل جدول تشغيلي، وطبقة نطاق تضيف شرط العزل لكل استعلام.</li>
+          <li>سياسات PostgreSQL على مستوى الصف (RLS) على الجداول الحساسة، فقاعدة البيانات نفسها ترفض القراءة خارج النطاق.</li>
+          <li>تحقق ملكية الكيان في كل طلب (Object-level authorization) قبل العرض أو التعديل، لا الاعتماد على إخفاء الرابط.</li>
+          <li>مسارات تخزين منفصلة للمستندات وروابط موقّعة قصيرة العمر.</li>
+          <li>استعادة بيانات عميل واحد ممكنة دون المساس بغيره.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>التشفير</h3>
+        <dl class="kv small">
+          <dt>أثناء النقل</dt><dd>TLS 1.2+ مع تفضيل 1.3، HSTS، وإعادة توجيه إلزامي من HTTP، وشهادة تُجدَّد آليًا.</dd>
+          <dt>عند التخزين</dt><dd>تشفير أقراص/حجم التخزين، وتشفير النسخ الاحتياطية، وتشفير الملفات الحساسة على مستوى الكائن.</dd>
+          <dt>كلمات المرور</dt><dd>Argon2id مع ملح لكل مستخدم، ولا تُخزَّن أو تُسجَّل نصًا صريحًا في أي مكان.</dd>
+          <dt>أسرار التطبيق</dt><dd>مفاتيح البيئة في مدير أسرار لا في المستودع، وتدوير دوري، وصلاحية محددة لكل خدمة.</dd>
+          <dt>البيانات الشخصية</dt><dd>تشفير أعمدة محددة (الهوية، الآيبان) وتقنيعها في السجلات والتقارير غير المصرح بها.</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>الجلسات والوصول</h3>
+        <ul class="clean small">
+          <li>كوكيز <code>HttpOnly</code> و<code>Secure</code> و<code>SameSite</code>، وتدوير المعرّف عند الدخول.</li>
+          <li>انتهاء تلقائي للجلسة الخاملة، وقائمة أجهزة نشطة يمكن للمستخدم إلغاؤها.</li>
+          <li>تحقق بخطوتين إلزامي لأدوار مالك المنصة والمدير المالي ومسؤول الشركة.</li>
+          <li>حد لمحاولات الدخول مع تأخير تصاعدي، وقفل مؤقت، وتنبيه لصاحب الحساب.</li>
+          <li>تفويض مؤقت بتاريخ انتهاء لأي وصول استثنائي، وكل استخدام مسجّل.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>النسخ الاحتياطي والاستعادة</h3>
+        <ul class="clean small">
+          <li>نسخة كاملة يومية + أرشفة سجلات المعاملات للاستعادة الدقيقة (PITR).</li>
+          <li>نسخة خارج الموقع، مشفّرة، وبصلاحية وصول منفصلة عن الإنتاج.</li>
+          <li>هدف فقدان بيانات لا يزيد عن ساعة، واستعادة خلال أربع ساعات.</li>
+          <li>اختبار استعادة فعلي مجدول مع تقرير نتيجة، لا مجرد إعداد مفعّل.</li>
+          <li>سجل بما استُعيد ومتى ومن نفّذه.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:26px">مقابلة OWASP Top 10</h3>
+    <div class="tablewrap" style="margin-top:10px">
+      <table class="owasp">
+        <thead><tr><th style="width:230px">الخطر</th><th>الإجراء في HRlight</th></tr></thead>
+        <tbody>
+          <tr><td>A01 صلاحيات معطوبة</td><td>تحقق ملكية الكيان في كل طلب، وسياسات صف في قاعدة البيانات، واختبارات صلاحيات لكل دور قبل كل إصدار.</td></tr>
+          <tr><td>A02 إعدادات أمنية ضعيفة</td><td>إعداد إنتاج مُثبَّت بقالب واحد (CSP، HSTS، تعطيل أدوات التطوير، حسابات خدمة بأقل صلاحية)، وفحص آلي يقارن الإعداد بالقالب.</td></tr>
+          <tr><td>A03 حقن SQL</td><td>استعلامات مُعاملة (Prepared statements) عبر ORM، ومنع الاستعلامات النصية المبنية من مدخلات، وقاعدة بيانات بصلاحية محدودة لا تملك إنشاء أو حذف جداول.</td></tr>
+          <tr><td>A04 تصميم غير آمن</td><td>نمذجة التهديد لكل وحدة قبل بنائها (مسير، موافقات، مستندات)، وقواعد عمل في الخادم لا في الواجهة.</td></tr>
+          <tr><td>A05 إعداد أمني خاطئ</td><td>فصل بيئات التطوير والاختبار والإنتاج، وإخفاء رسائل الخطأ التفصيلية عن المستخدم، وسجلات مركزية للمراجعة.</td></tr>
+          <tr><td>A06 مكوّنات قديمة</td><td>قفل الإصدارات، وفحص تلقائي للثغرات المعروفة في الاعتماديات، وسياسة تحديث شهرية.</td></tr>
+          <tr><td>A07 فشل التعريف والتحقق</td><td>Argon2id، تحقق بخطوتين للأدوار الحساسة، حد محاولات، وكشف محاولات الدخول المشبوهة.</td></tr>
+          <tr><td>A08 فشل سلامة البيانات</td><td>توقيع الحزم، تحقق من الملفات المرفوعة (النوع والحجم والمحتوى)، وسجل تدقيق إلحاقي بسلسلة تجزئة.</td></tr>
+          <tr><td>A09 ضعف التسجيل والمراقبة</td><td>تسجيل كل عملية حساسة مع الفاعل والوقت والقيمة قبل وبعد، وتنبيه آلي على الأنماط الشاذة.</td></tr>
+          <tr><td>A10 تزوير الطلبات من الخادم</td><td>قائمة سماح للنطاقات التي يتصل بها الخادم، وعدم جلب روابط مقدمة من المستخدم بلا تحقق.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3>سجل تدقيق لا يُعدّل</h3>
+        <p class="small">كل عملية حساسة تُكتب في سجل إلحاقي: من نفّذها، وماذا، وعلى أي كيان، والقيمة قبل وبعد، ومن أي عنوان. لا يوجد إجراء تعديل أو حذف في السجل لأي دور، ولا لمالك المنصة.</p>
+        <p class="small">كل سجل يحمل تجزئة السجل السابق، فأي محاولة تعديل تكسر السلسلة ويظهر أثرها في فحص دوري. السجل يُقرأ ولا يُصلَح.</p>
+      </div>
+      <div class="card">
+        <h3>خطة الاختبارات الأمنية</h3>
+        <ul class="clean small">
+          <li><b>قبل كل إصدار:</b> فحص ثابت للكود (SAST) وفحص الاعتماديات، واختبارات صلاحيات آلية لكل دور.</li>
+          <li><b>مع كل مرحلة:</b> فحص ديناميكي (DAST) على بيئة الاختبار، ومراجعة يدوية للسيناريوهات الحساسة (مسير، موافقات، مستندات).</li>
+          <li><b>قبل النشر:</b> اختبار اختراق مستقل من جهة خارجية، وتقرير ملاحظات يُعالج قبل التسليم.</li>
+          <li><b>بعد النشر:</b> مراقبة وتنبيه، ومراجعة صلاحيات ربع سنوية، واختبار استعادة نسخة احتياطية.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="margin-top:12px">لا نذكر ISO 27001 أو SOC 2 أو أي اعتماد آخر في هذا العرض. الحصول على أي منها مشروع مستقل بوقت وتكلفة ومراجعة خارجية، ويمكن الاتفاق عليه منفصلًا إن احتجته.</p>
+  </div>
+</section>
+
+<section id="seo">
+  <div class="wrap">
+    <span class="eyebrow">8 · السيو</span>
+    <h2>خطة الظهور في البحث، للموقع التسويقي وللمنتج نفسه</h2>
+    <p class="lead">السيو هنا ليس وعدًا بمرتبة أولى. هو بنية صفحات صحيحة، وأداء مقاس، ومحتوى يجيب على أسئلة حقيقية، وقياس مستمر. أي رقم عن حجم بحث ستحتاجه لاحقًا يُقرأ من أداة مدفوعة معتمدة ويُذكر مصدره، لا من تقدير.</p>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3>بنية الصفحات والروابط</h3>
+        <ul class="clean small">
+          <li>شجرة واضحة: الرئيسية ← الوحدات ← وحدة واحدة لكل صفحة ← صفحات المحتوى.</li>
+          <li>روابط قصيرة ثابتة باللاتينية: <code>/hr/</code>، <code>/payroll/</code>، <code>/attendance/</code>، مع نسخة إنجليزية بـ<code>/en/</code>.</li>
+          <li><code>hreflang</code> بين العربية والإنجليزية و<code>canonical</code> لكل صفحة.</li>
+          <li>صفحات المنتج مفهرسة، وتطبيق المستخدم خلف تسجيل الدخول مع <code>noindex</code> حتى لا يتكرر المحتوى.</li>
+          <li><code>sitemap.xml</code> و<code>robots.txt</code> يتحدّثان تلقائيًا، وبنية تنقّل داخلية من كل صفحة إلى الوحدات ذات العلاقة.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>البيانات المنظمة (Schema)</h3>
+        <ul class="clean small">
+          <li><code>Organization</code> و<code>WebSite</code> للتعريف بالجهة والموقع.</li>
+          <li><code>SoftwareApplication</code> بصنف BusinessApplication لصفحات المنتج.</li>
+          <li><code>BreadcrumbList</code> لمسار التنقل في نتائج البحث.</li>
+          <li><code>FAQPage</code> لصفحات الأسئلة المتكررة.</li>
+          <li>وعند إطلاق بوابة الوظائف مستقبلًا: <code>JobPosting</code> لكل وظيفة، وهي أكبر فرصة ظهور مجاني في هذا المجال.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:26px">الأداء وCore Web Vitals</h3>
+    <div class="tablewrap" style="margin-top:10px">
+      <table>
+        <thead><tr><th style="width:200px">المؤشر</th><th style="width:150px">الهدف</th><th>كيف نصل إليه</th></tr></thead>
+        <tbody>
+          <tr><td>LCP (سرعة أكبر عنصر)</td><td>2.5 ثانية أو أقل</td><td>خطوط محلية مُجزَّأة، صور WebP بأبعاد محددة، تحميل مسبق لصورة الغلاف، وتخزين مؤقت طويل للأصول الثابتة.</td></tr>
+          <tr><td>INP (استجابة التفاعل)</td><td>200 مللي ثانية أو أقل</td><td>JavaScript قليل في صفحات العرض، وتأجيل السكربتات غير الحرجة، وعدم حجب الخيط الرئيسي بعمليات ثقيلة.</td></tr>
+          <tr><td>CLS (استقرار التصميم)</td><td>0.1 أو أقل</td><td>أبعاد ثابتة لكل صورة وإطار، وحجز مساحة الخطوط قبل تحميلها، وعدم إدراج عناصر فوق المحتوى بعد الرسم.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:8px">هذه هي الحدود المعلنة لـCore Web Vitals في توثيق Google الرسمي، وتُقاس على الميدان لا على جهاز المطور. المصدر: <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev/articles/vitals</a>.</p>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3>خطة المحتوى</h3>
+        <p class="small">محتوى يجيب على سؤال يبحث عنه مسؤول موارد بشرية في السعودية والخليج، لا مقالات عامة عن «أهمية الموارد البشرية».</p>
+        <ul class="clean small">
+          <li>كيف تُحسب مكافأة نهاية الخدمة، مع مثال محسوب وحاسبة تفاعلية.</li>
+          <li>ملف حماية الأجور: الحقول المطلوبة وأسباب الرفض الشائعة.</li>
+          <li>احتساب الإجازات والأرصدة المرحّلة بين السنين.</li>
+          <li>ربط تكلفة العمالة بالمشروع ومركز التكلفة.</li>
+          <li>مقارنة بناء نظام داخلي مقابل نظام جاهز، بمعايير قرار لا بإطراء.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>الكلمات المستهدفة والقياس</h3>
+        <ul class="clean small">
+          <li>عربي: نظام موارد بشرية، برنامج رواتب، إدارة إجازات، حماية الأجور، نهاية الخدمة، نظام شؤون الموظفين.</li>
+          <li>إنجليزي: HR software Saudi Arabia، payroll system KSA، employee management system، HRIS for multi-company.</li>
+          <li>الاستهداف حسب النية: صفحات المنتج للنية التجارية، والمقالات للنية المعلوماتية، وربط داخلي بينهما.</li>
+          <li>القياس: Search Console للظهور والنقرات، وأداة تحليلات للسلوك، وتقرير شهري بما تغيّر ولماذا.</li>
+          <li>أي رقم عن حجم البحث يُذكر مع مصدره وتاريخ قراءته، ولا يُقدَّر من الذاكرة.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compliance" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">9 · الالتزام النظامي</span>
+    <h2>ما يلمسه النظام من أنظمة سعودية، بمصدر رسمي</h2>
+    <p class="lead">هذه البنود لا تُبنى من الذاكرة. كل قاعدة أدناه مأخوذة من صفحة رسمية، وتُراجع مع كل تحديث تنظيمي قبل تطبيقها. النظام يحسب ويُنبّه، ولا يصدر حكمًا قانونيًا مكان الجهة المختصة.</p>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3>حماية الأجور</h3>
+        <p class="small">النظام يرصد صرف الأجور ويقارنها بما هو مسجّل، ويقيس التزام المنشأة بالدفع في الوقت وبالقيمة المتفق عليها. ووفق صفحة البرنامج، يُرفض ملف حماية الأجور بالكامل إذا فُتح بعد استلامه من البنك، أو لم يوجد الرقم الموحد للمنشأة أو لم يطابق، أو تم الدفع بعملة غير الريال. وتُرفض سجلات الموظفين إذا لم يساوِ الإجمالي مجموع الأساسي وبدل السكن والمستحقات الأخرى والاستقطاعات، أو كان أحد تفاصيل الدفع أو الإجمالي بالسالب، أو كان إجمالي الراتب صفرًا، أو لم يُدخل رقم الهوية أو الإقامة.</p>
+        <p class="small">وتتضمن الصفحة نفسها أن التأخر عن رفع الملف يعرّض المنشأة لغرامة 10,000 ريال عن كل شهر، مع إيقاف الخدمات بعد شهرين، وإيقاف جميع الخدمات بعد ثلاثة أشهر مع السماح للعمالة بنقل خدماتها.</p>
+        <p class="small">في HRlight: ملف WPS يُبنى من المسير نفسه، مع فحص مسبق للحقول الإلزامية وتوازن الإجماليات، وسجل لكل ملف ومصيره. <a href="https://www.hrsd.gov.sa/knowledge-centre/initiatives/national-transformation-initiatives-bank/108808" target="_blank" rel="noopener">المصدر: وزارة الموارد البشرية والتنمية الاجتماعية، برنامج حماية الأجور</a>.</p>
+      </div>
+      <div class="card">
+        <h3>نظام العمل ونهاية الخدمة</h3>
+        <p class="small">وفق نص نظام العمل المنشور رسميًا: تُحسب مكافأة نهاية الخدمة على أساس أجر نصف شهر عن كل سنة من السنوات الخمس الأولى، وأجر شهر عن كل سنة من السنوات التالية، ويُتخذ الأجر الأخير أساسًا للحساب، ويستحق العامل مكافأة عن أجزاء السنة بنسبة ما قضاه منها في العمل (المادة الرابعة والثمانون). وعند انتهاء العلاقة بالاستقالة تُستحق ثلث المكافأة بعد خدمة لا تقل عن سنتين، وثلثاها إذا زادت على خمس سنوات ولم تبلغ عشرًا، وتُستحق كاملة عند عشر سنوات فأكثر (المادة الخامسة والثمانون). وتُصفّى الحقوق خلال أسبوع على الأكثر من تاريخ انتهاء العلاقة (المادة الثامنة والثمانون).</p>
+        <p class="small">ساعات العمل المعتادة: ثماني ساعات يوميًا أو ثمانٍ وأربعون ساعة أسبوعيًا. وفي HRlight تُبنى حاسبة نهاية الخدمة على هذه القواعد، وتُعرَّف استثناءاتها من النص الرسمي في مرحلة التحليل، مع مثال محسوب لكل حالة. <a href="https://www.hrsd.gov.sa/sites/default/files/2025-05/hrsd.pdf" target="_blank" rel="noopener">المصدر: نص نظام العمل، وزارة الموارد البشرية والتنمية الاجتماعية (PDF)</a>.</p>
+      </div>
+      <div class="card">
+        <h3>الإقامات ونقل الخدمة</h3>
+        <p class="small">إدارة الإقامات في النظام تتبّع تاريخ الانتهاء وتُصدر تنبيهات ومهام تجديد، وتُخزّن المستند المحدّث. أما الإجراء نفسه فيتم عبر القنوات الرسمية: خدمة نقل العمالة الوافدة عبر بوابة وزارة الموارد البشرية ومنصة قوى، وتجديد الإقامة عبر أبشر. النظام يُجهّز البيانات ويُتابع المواعيد، ولا يدّعي أنه بديل عن هذه المنصات.</p>
+        <p class="small"><a href="https://www.hrsd.gov.sa/ministry-services/services/%D8%B7%D9%84%D8%A8-%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%88%D8%A7%D9%81%D8%AF%D8%A9" target="_blank" rel="noopener">طلب نقل العمالة الوافدة، وزارة الموارد البشرية</a> · <a href="https://www.qiwa.sa/ar/service-overview/business-owners/manage-current-employees/employee-transfer" target="_blank" rel="noopener">نقل الموظفين، منصة قوى</a> · <a href="https://my.gov.sa/ar/services/487325" target="_blank" rel="noopener">تجديد الإقامة، المنصة الوطنية</a>.</p>
+      </div>
+      <div class="card">
+        <h3>كيف يُترجم ذلك إلى الكود</h3>
+        <ul class="clean small">
+          <li>قواعد الحساب (نهاية الخدمة، الغياب، الإضافي، أقساط السلف) في محرك واحد قابل للتهيئة، لا مبعثرة في الشاشات.</li>
+          <li>كل قاعدة تحمل مرجعها (المادة أو صفحة الجهة) وتاريخ آخر مراجعة، ويظهر المرجع لمن يراجع الحساب.</li>
+          <li>أي تحديث تنظيمي يُدخل كإصدار قاعدة جديد، فلا تتغيّر حسابات سابقة بأثر رجعي.</li>
+          <li>نماذج العقود والنماذج الإدارية تُراجع من جهة قانونية قبل الاستخدام، ويُذكر ذلك في مرحلة التحليل.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="phases">
+  <div class="wrap">
+    <span class="eyebrow">10 · التنفيذ</span>
+    <h2>تسع مراحل، ولكل مرحلة مخرجات ومعايير قبول</h2>
+    <p class="lead">التنفيذ مقسّم إلى تسع مراحل كما طلبت. كل مرحلة تُسلَّم بتحليلها ومخرجاتها ومعايير قبولها، ولا تبدأ المرحلة التالية قبل اعتماد السابقة. التفاصيل الكاملة، وما نحتاجه منك قبل البدء، في صفحة مستقلة.</p>
+    <div class="tablewrap" style="margin-top:14px">
+      <table>
+        <thead><tr><th style="width:60px">#</th><th>المرحلة</th><th style="width:130px">المدة المقترحة</th><th>أهم مخرج</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>تحليل النظام وتصميم المعمارية وقاعدة البيانات</td><td>3 أسابيع</td><td>وثيقة تحليل، مخطط ERD نهائي، نماذج الشاشات</td></tr>
+          <tr><td>2</td><td>المنصة والاشتراكات والشركات والصلاحيات</td><td>4 أسابيع</td><td>تسجيل، باقات، RBAC، عزل بيانات قابل للاختبار</td></tr>
+          <tr><td>3</td><td>الهيكل التنظيمي والموظفون والعقود والمستندات</td><td>5 أسابيع</td><td>ملف الموظف الكامل، تنبيهات الانتهاء</td></tr>
+          <tr><td>4</td><td>الطلبات والإجازات والموافقات</td><td>4 أسابيع</td><td>محرك موافقات ومسارات قابلة للتخصيص</td></tr>
+          <tr><td>5</td><td>الحضور والرواتب والسلف وتكاليف المشاريع</td><td>6 أسابيع</td><td>مسير آلي، WPS، تكلفة مشروع</td></tr>
+          <tr><td>6</td><td>السكن والسفر والسيارات والمعدات</td><td>4 أسابيع</td><td>وحدات تشغيلية مترابطة</td></tr>
+          <tr><td>7</td><td>العهد والمشتريات والمخزون والسكرتارية</td><td>4 أسابيع</td><td>دورة شراء كاملة وعهد مصفّاة</td></tr>
+          <tr><td>8</td><td>التقارير والتنبيهات ولوحات التحكم</td><td>3 أسابيع</td><td>تقارير Excel/PDF ولوحات إدارية</td></tr>
+          <tr><td>9</td><td>الاختبارات والحماية والنشر والتسليم</td><td>3 أسابيع</td><td>اختبار اختراق، نسخ واستعادة، تسليم كامل</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:10px">مجموع العمل المقترح 36 أسبوعًا، ويمكن أن يقصر التقويم الفعلي مع تداخل جزئي بين التصميم والتطوير. أي تغيير في النطاق يُقدَّر ويُعتمد قبل تنفيذه، والتكلفة تُتفق لكل مرحلة على حدة.</p>
+    <p style="margin-top:14px"><a class="btn btn-p" href="requirements.html">صفحة المتطلبات ومدة التنفيذ كاملة ←</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4>HRlight</h4>
+        <p class="small" style="color:#A9BECD">نظام موارد بشرية سحابي متعدد الشركات: موظفون وعقود وإجازات وحضور ورواتب ومشاريع وتشغيل، في منظومة واحدة مترابطة.</p>
+        <p class="small" style="color:#A9BECD">عرض مشروع من إعداد <b style="color:#fff">Offer24</b> — أحمد عاشور.</p>
+      </div>
+      <div>
+        <h4>أقسام الصفحة</h4>
+        <p class="small"><a href="#arch">المعمارية وقاعدة البيانات</a><br><a href="#flows">مسارات الترابط</a><br><a href="#screens">الواجهات (20 شاشة)</a><br><a href="#security">الحماية والتشفير</a></p>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <p class="small"><a href="requirements.html">المتطلبات ومدة التنفيذ</a><br><a href="#seo">خطة السيو</a><br><a href="#compliance">الالتزام النظامي</a></p>
+      </div>
+    </div>
+    <div class="fnote">
+      <span>الأرقام والأسماء في اللقطات بيانات تجريبية للعرض فقط، وليست بيانات عميل حقيقي. هذا العرض لا يتضمن أسعارًا، وتُتفق التكلفة لكل مرحلة على حدة.</span>
+      <span>© 2026 Offer24</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('mnavBtn'),n=document.getElementById('topnav');
+  if(b&&n){b.addEventListener('click',function(){n.classList.toggle('open')});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A')n.classList.remove('open')});}
+})();
+</script>
+</body>
+</html>
