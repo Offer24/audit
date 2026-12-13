@@ -1,0 +1,71 @@
+bin_index,t_start_s,t_end_s,code,confidence,note
+0,0.0,0.2,HT,medium,muzzle abuts neck fur; no tongue visible
+1,0.2,0.4,LK,high,tongue clearly out and against fur
+2,0.4,0.6,LK,medium,pink tongue at mouth in fur; partly occluded
+3,0.6,0.8,HT,medium,muzzle pressed into fur
+4,0.8,1.0,HT,medium,
+5,1.0,1.2,HT,medium,
+6,1.2,1.4,HT,medium,
+7,1.4,1.6,LK,high,tongue extended, touching fur
+8,1.6,1.8,HT,medium,
+9,1.8,2.0,HT,medium,
+10,2.0,2.2,HT,medium,possible tongue tip, not resolvable
+11,2.2,2.4,HT,medium,
+12,2.4,2.6,LK,low,pink sliver at mouth; could be lip, not tongue
+13,2.6,2.8,HT,medium,
+14,2.8,3.0,HT,medium,
+15,3.0,3.2,HT,medium,head slightly raised but muzzle on fur
+16,3.2,3.4,HT,medium,
+17,3.4,3.6,HT,medium,
+18,3.6,3.8,LK,medium,tongue tip visible at fur
+19,3.8,4.0,HT,medium,
+20,4.0,4.2,HT,medium,
+21,4.2,4.4,HT,medium,head begins to rise, still in contact
+22,4.4,4.6,NC,high,head lifted, clear gap to fur
+23,4.6,4.8,NC,high,head up, tongue out but not touching fur
+24,4.8,5.0,HT,medium,head returned to fur
+25,5.0,5.2,HT,medium,
+26,5.2,5.4,HT,medium,
+27,5.4,5.6,HT,medium,
+28,5.6,5.8,LK,low,pale tip at mouth on fur; tongue vs lip unclear
+29,5.8,6.0,LK,low,same pale tip; contact at frame edge
+30,6.0,6.2,HT,low,head rotated, contact point at frame edge
+31,6.2,6.4,NC,low,muzzle appears just off fur; grass visible under chin
+32,6.4,6.6,NC,medium,muzzle clearly off fur, gap visible
+33,6.6,6.8,NC,medium,head raised, tongue visible, no contact
+34,6.8,7.0,NC,medium,head raised, tongue visible, no contact
+35,7.0,7.2,HT,low,muzzle coming back onto fur; contact marginal
+36,7.2,7.4,HT,medium,
+37,7.4,7.6,HT,medium,
+38,7.6,7.8,LK,medium,tongue tip at fur
+39,7.8,8.0,LK,medium,tongue tip at fur
+40,8.0,8.2,HT,medium,
+41,8.2,8.4,HT,medium,
+42,8.4,8.6,HT,medium,
+43,8.6,8.8,HT,medium,
+44,8.8,9.0,LK,medium,pale tongue tip on fur
+45,9.0,9.2,HT,medium,
+46,9.2,9.4,HT,medium,
+47,9.4,9.6,HT,medium,
+48,9.6,9.8,LK,medium,tongue visible, muzzle over fur
+49,9.8,10.0,LK,low,tongue out, contact hard to resolve
+50,10.0,10.2,HT,medium,mouth closed on fur
+51,10.2,10.4,HT,medium,
+52,10.4,10.6,HT,medium,
+53,10.6,10.8,LK,medium,tongue tip visible at fur
+54,10.8,11.0,LK,medium,tongue clearly out on fur
+55,11.0,11.2,LK,low,tongue out, small gap possible
+56,11.2,11.4,NC,high,head lifted, clear gap, no contact
+57,11.4,11.6,NC,high,head up and rotated away from fur
+58,11.6,11.8,HT,medium,head lowering back onto fur
+59,11.8,12.0,HT,medium,
+60,12.0,12.2,HT,medium,
+61,12.2,12.4,HT,medium,
+62,12.4,12.6,HT,medium,
+63,12.6,12.8,HT,medium,
+64,12.8,13.0,HT,medium,
+65,13.0,13.2,HT,medium,
+66,13.2,13.4,HT,medium,
+67,13.4,13.6,HT,medium,
+68,13.6,13.8,HT,medium,
+69,13.8,14.0,HT,medium,muzzle on fur at end of clip
