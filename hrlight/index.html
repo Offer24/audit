@@ -15,6 +15,21 @@
 <link rel="preload" href="assets/fonts/NotoSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoKufiArabic-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<style>
+#experience,#public-website,#employee-portal{scroll-margin-top:76px}
+#experience .experience-jump{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 23px}
+#experience .experience-group{padding:18px 0 7px;border-top:1px solid var(--line)}
+#experience .experience-group h3{margin-bottom:5px}
+#experience .experience-shot{margin-inline:0}
+#experience .experience-shot .shot-body{grid-template-columns:minmax(0,1fr) 250px;align-items:start}
+#experience .experience-link{display:block}
+#experience .experience-preview{font-weight:700;white-space:nowrap}
+#experience .experience-link span,#experience .experience-label{display:block;padding:4px 7px;text-align:center;font-weight:700;font-size:12px;color:#0e6b60}
+#experience .experience-phone{display:grid;justify-items:center;gap:4px}
+#experience .experience-phone .mob{justify-self:center;margin:0}
+#experience .experience-link:focus-visible,#experience .experience-label:focus-visible{outline:3px solid #059586;outline-offset:2px}
+@media(max-width:1000px){#experience .experience-shot .shot-body{grid-template-columns:minmax(0,1fr)}}
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","name":"Offer24","url":"https://offer24.github.io/","founder":{"@type":"Person","name":"أحمد عاشور"}},
@@ -38,6 +53,7 @@
       <a href="#flows">الترابط</a>
       <a href="#ux">تجربة الاستخدام</a>
       <a href="#screens">الواجهات</a>
+      <a href="#experience">الموقع والموظف</a>
       <a href="#security">الحماية</a>
       <a href="#seo">السيو</a>
       <a href="#en">English</a>
@@ -56,6 +72,7 @@
       <p class="lead">منصة SaaS لإدارة الموارد البشرية والعمليات الإدارية والمالية والتشغيلية. نظام واحد يربط الموظف والعقد والإجازة والحضور والراتب والمشروع والسكن والمشتريات، بدل جداول منفصلة لا يعرف أحد كيف تتقاطع.</p>
       <div class="hero-cta">
         <a class="btn btn-p" href="#screens">شاهد الواجهات (20 شاشة)</a>
+        <a class="btn" href="#experience">الموقع العام وبوابة الموظف (١٣ شاشة)</a>
         <a class="btn" href="#arch">المخطط المعماري</a>
         <a class="btn" href="requirements.html">المتطلبات ومدة التنفيذ</a>
       </div>
@@ -696,6 +713,119 @@
 
   </div>
 </section>
+<section id="experience" class="alt" aria-labelledby="experience-title">
+  <div class="wrap">
+    <div class="gal-intro"><div><span class="eyebrow">6 · الواجهات</span><h2 id="experience-title">الموقع العام وبوابة الموظف</h2><p class="lead">١٣ شاشة إضافية: ٨ صفحات يراها العميل قبل التسجيل، و٥ شاشات للخدمات الذاتية للموظف. افتح أي لقطة لمشاهدتها بالحجم الكامل.</p></div></div>
+    <p class="note">الأرقام والأسماء في اللقطات بيانات تجريبية للعرض فقط، وليست بيانات عميل حقيقي. الواجهات نماذج تصميم ولا تُرسل بيانات.</p>
+    <div class="experience-jump"><a class="btn btn-p" href="#public-website">الموقع العام (٨ صفحات)</a><a class="btn" href="#employee-portal">بوابة الموظف (٥ شاشات)</a></div>
+    <div class="experience-group" id="public-website"><h3>من زيارة الموقع إلى إنشاء حساب</h3><p class="small">ما يراه العميل وهو بيتعرّف على HRlight، يقارن الباقات، أو يبدأ التسجيل.</p></div>
+    <figure class="shot experience-shot" id="experience-home">
+      <div class="shot-head"><span class="tag">01</span><h3>الرئيسية</h3><span class="spacer"></span><span class="badge b-blue">الموقع العام</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/home-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: الرئيسية"><img src="shots/experience/home-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: الرئيسية"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/home-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: الرئيسية"><img src="shots/experience/home-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: الرئيسية"></a><a class="experience-label" href="shots/experience/home-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">واجهة تعرّف العميل بالمنصة وتوضح بمثال واحد كيف تنتقل الإجازة من الطلب إلى الرصيد والحضور. <a class="experience-preview" href="previews/home.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>شاشة مرتبطة:</b> المميزات.</p></figcaption>
+    </figure>
+    <figure class="shot experience-shot" id="experience-features">
+      <div class="shot-head"><span class="tag">02</span><h3>المميزات</h3><span class="spacer"></span><span class="badge b-blue">الموقع العام</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/features-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: المميزات"><img src="shots/experience/features-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: المميزات"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/features-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: المميزات"><img src="shots/experience/features-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: المميزات"></a><a class="experience-label" href="shots/experience/features-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">نظرة على الوحدات التي يحتاجها العميل، مع مثال يوضح كيف تُشارك البيانات المعتمدة بين الوحدات. <a class="experience-preview" href="previews/features.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>شاشة مرتبطة:</b> الباقات والأسعار.</p></figcaption>
+    </figure>
+    <figure class="shot experience-shot" id="experience-plans">
+      <div class="shot-head"><span class="tag">03</span><h3>الباقات والأسعار</h3><span class="spacer"></span><span class="badge b-blue">الموقع العام</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/plans-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: الباقات والأسعار"><img src="shots/experience/plans-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: الباقات والأسعار"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/plans-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: الباقات والأسعار"><img src="shots/experience/plans-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: الباقات والأسعار"></a><a class="experience-label" href="shots/experience/plans-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">مقارنة حسب الوحدات ونطاق الاستخدام. اختيار الباقة يفتح مسار الاستفسار بدل عرض أسعار غير معتمدة. <a class="experience-preview" href="previews/plans.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>شاشة مرتبطة:</b> تواصل.</p></figcaption>
+    </figure>
+    <figure class="shot experience-shot" id="experience-about">
+      <div class="shot-head"><span class="tag">04</span><h3>من نحن</h3><span class="spacer"></span><span class="badge b-blue">الموقع العام</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/about-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: من نحن"><img src="shots/experience/about-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: من نحن"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/about-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: من نحن"><img src="shots/experience/about-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: من نحن"></a><a class="experience-label" href="shots/experience/about-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">لماذا صُممت المنصة، وكيف يبدأ فريق العميل الإعداد حسب هيكله وسياساته. <a class="experience-preview" href="previews/about.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>شاشة مرتبطة:</b> تواصل.</p></figcaption>
+    </figure>
+    <figure class="shot experience-shot" id="experience-contact">
+      <div class="shot-head"><span class="tag">05</span><h3>تواصل</h3><span class="spacer"></span><span class="badge b-blue">الموقع العام</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/contact-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: تواصل"><img src="shots/experience/contact-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: تواصل"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/contact-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: تواصل"><img src="shots/experience/contact-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: تواصل"></a><a class="experience-label" href="shots/experience/contact-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">نموذج تصوّري للاستفسار أو طلب عرض. الحقول لا تُرسل أي بيانات في هذه المعاينة. <a class="experience-preview" href="previews/contact.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>شاشة مرتبطة:</b> تسجيل شركة جديدة.</p></figcaption>
+    </figure>
+    <figure class="shot experience-shot" id="experience-blog">
+      <div class="shot-head"><span class="tag">06</span><h3>المدونة</h3><span class="spacer"></span><span class="badge b-blue">الموقع العام</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/blog-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: المدونة"><img src="shots/experience/blog-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: المدونة"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/blog-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: المدونة"><img src="shots/experience/blog-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: المدونة"></a><a class="experience-label" href="shots/experience/blog-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">أمثلة لموضوعات تساعد فرق الموارد البشرية في تنظيم الإجازات والحضور والملفات. المقالات عناوين تجريبية. <a class="experience-preview" href="previews/blog.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>شاشة مرتبطة:</b> المميزات.</p></figcaption>
+    </figure>
+    <figure class="shot experience-shot" id="experience-signup">
+      <div class="shot-head"><span class="tag">07</span><h3>تسجيل شركة جديدة</h3><span class="spacer"></span><span class="badge b-blue">الموقع العام</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/signup-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: تسجيل شركة جديدة"><img src="shots/experience/signup-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: تسجيل شركة جديدة"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/signup-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: تسجيل شركة جديدة"><img src="shots/experience/signup-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: تسجيل شركة جديدة"></a><a class="experience-label" href="shots/experience/signup-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">أول خطوة في إعداد حساب الشركة. الخطوات التالية للتصميم: بيانات مسؤول الحساب ثم مراجعة التسجيل. <a class="experience-preview" href="previews/signup.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>شاشة مرتبطة:</b> دخول.</p></figcaption>
+    </figure>
+    <figure class="shot experience-shot" id="experience-signin">
+      <div class="shot-head"><span class="tag">08</span><h3>دخول</h3><span class="spacer"></span><span class="badge b-blue">الموقع العام</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/signin-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: دخول"><img src="shots/experience/signin-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: دخول"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/signin-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: دخول"><img src="shots/experience/signin-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: دخول"></a><a class="experience-label" href="shots/experience/signin-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">مدخل للحساب الموجود، منفصل عن شاشة اختيار الشركة بعد تسجيل الدخول في معرض الإدارة. <a class="experience-preview" href="previews/signin.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>شاشة مرتبطة:</b> راتبي.</p></figcaption>
+    </figure>
+    <div class="experience-group" id="employee-portal"><h3>الخدمة الذاتية للموظف</h3><p class="small">ما يراه الموظف بعد الدخول: راتبه وإجازاته وطلباته وحضوره ومستنداته.</p></div>
+    <figure class="shot experience-shot" id="experience-salary">
+      <div class="shot-head"><span class="tag">01</span><h3>راتبي</h3><span class="spacer"></span><span class="badge b-green">بوابة الموظف</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/salary-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: راتبي"><img src="shots/experience/salary-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: راتبي"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/salary-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: راتبي"><img src="shots/experience/salary-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: راتبي"></a><a class="experience-label" href="shots/experience/salary-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">صافي الراتب وتفاصيل المسير الشهري للموظف مع كشف يخص حسابه فقط. <a class="experience-preview" href="previews/salary.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>مرتبط بـ:</b> مسير الرواتب.</p></figcaption>
+    </figure>
+    <figure class="shot experience-shot" id="experience-leave">
+      <div class="shot-head"><span class="tag">02</span><h3>إجازاتي</h3><span class="spacer"></span><span class="badge b-green">بوابة الموظف</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/leave-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: إجازاتي"><img src="shots/experience/leave-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: إجازاتي"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/leave-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: إجازاتي"><img src="shots/experience/leave-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: إجازاتي"></a><a class="experience-label" href="shots/experience/leave-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">الرصيد والمتبقي وسجل الإجازات، مع زر لبدء طلب جديد. <a class="experience-preview" href="previews/leave.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>مرتبط بـ:</b> الحضور والرواتب.</p></figcaption>
+    </figure>
+    <figure class="shot experience-shot" id="experience-requests">
+      <div class="shot-head"><span class="tag">03</span><h3>طلباتي</h3><span class="spacer"></span><span class="badge b-green">بوابة الموظف</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/requests-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: طلباتي"><img src="shots/experience/requests-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: طلباتي"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/requests-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: طلباتي"><img src="shots/experience/requests-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: طلباتي"></a><a class="experience-label" href="shots/experience/requests-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">متابعة كل طلب وحالته والمرحلة الحالية في مسار الموافقات. <a class="experience-preview" href="previews/requests.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>مرتبط بـ:</b> الطلبات والموافقات.</p></figcaption>
+    </figure>
+    <figure class="shot experience-shot" id="experience-attendance">
+      <div class="shot-head"><span class="tag">04</span><h3>حضوري</h3><span class="spacer"></span><span class="badge b-green">بوابة الموظف</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/attendance-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: حضوري"><img src="shots/experience/attendance-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: حضوري"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/attendance-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: حضوري"><img src="shots/experience/attendance-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: حضوري"></a><a class="experience-label" href="shots/experience/attendance-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">مواعيد الدخول والخروج وحالة الدوام، ومنها يمكن طلب تصحيح سجل اليوم. <a class="experience-preview" href="previews/attendance.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>مرتبط بـ:</b> الحضور والانصراف.</p></figcaption>
+    </figure>
+    <figure class="shot experience-shot" id="experience-docs">
+      <div class="shot-head"><span class="tag">05</span><h3>مستنداتي</h3><span class="spacer"></span><span class="badge b-green">بوابة الموظف</span></div>
+      <div class="shot-body">
+        <div><a class="desk experience-link" href="shots/experience/docs-1440.webp" aria-label="افتح لقطة ديسكتوب بالحجم الكامل: مستنداتي"><img src="shots/experience/docs-1440.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لقطة ديسكتوب: مستنداتي"><span>ديسكتوب · <bdi>1440 × 900</bdi> ↗</span></a></div>
+        <div class="experience-phone"><a class="mob experience-link" href="shots/experience/docs-390.webp" aria-label="افتح لقطة موبايل بالحجم الكامل: مستنداتي"><img src="shots/experience/docs-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="لقطة موبايل: مستنداتي"></a><a class="experience-label" href="shots/experience/docs-390.webp">موبايل · <bdi>390 × 844</bdi> ↗</a></div>
+      </div>
+      <figcaption><p class="cap">عرض العقود والخطابات المتاحة للموظف وحالة كل مستند. <a class="experience-preview" href="previews/docs.html">افتح نموذج الشاشة ↗</a></p><p class="conn"><b>مرتبط بـ:</b> العقود والمستندات.</p></figcaption>
+    </figure>
+  </div>
+</section>
 <section id="security" class="alt">
   <div class="wrap">
     <span class="eyebrow">7 · الحماية والتشفير</span>
@@ -956,7 +1086,7 @@
       </div>
       <div>
         <h4>أقسام الصفحة</h4>
-        <p class="small"><a href="#arch">المعمارية وقاعدة البيانات</a><br><a href="#flows">مسارات الترابط</a><br><a href="#screens">الواجهات (20 شاشة)</a><br><a href="#security">الحماية والتشفير</a></p>
+        <p class="small"><a href="#arch">المعمارية وقاعدة البيانات</a><br><a href="#flows">مسارات الترابط</a><br><a href="#screens">الواجهات (20 شاشة)</a><br><a href="#experience">الموقع العام وبوابة الموظف</a><br><a href="#security">الحماية والتشفير</a></p>
       </div>
       <div>
         <h4>روابط</h4>
