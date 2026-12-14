@@ -93,8 +93,8 @@
     if (!main) return;
 
     /* 4-أ وسم التوفير بجانب السعر */
+    var pbox = main.querySelector('[data-testid="store-product-price"]');
     try {
-      var pbox = main.querySelector('[data-testid="store-product-price"]');
       if (pbox && !pbox.querySelector(".qg-save")) {
         var cur = num((pbox.querySelector("p, h4") || pbox).textContent);
         var wasEl = pbox.querySelector("del, .line-through, span");
@@ -106,37 +106,27 @@
       }
     } catch (e) {}
 
-    /* 4-ب شريط الثقة + التوصيل + الضمان */
+    /* 4-ب كتلة الثقة + التوصيل + الضمان + شهادات التحليل (تحت السعر مباشرة) */
     try {
-      if (!main.querySelector(".qg-trust")) {
-        var box = el("div", "qg-trust",
+      if (!main.querySelector(".qg-stack")) {
+        var stack = el("div", "qg-stack");
+        stack.appendChild(el("div", "qg-trust",
           '<div class="qg-trust-i">' + I.truck + '<span>شحن ثابت<b>١٥ ريالًا · كل المملكة</b></span></div>' +
           '<div class="qg-trust-i">' + I.clock + '<span>توصيل<b>٣–٥ أيام عمل</b></span></div>' +
           '<div class="qg-trust-i">' + I.shield + '<span>ضمان ذهبي<b>استرداد كامل ٧ أيام</b></span></div>' +
-          '<div class="qg-trust-i">' + I.lock + '<span>دفع آمن<b>مدى · فيزا · Apple Pay</b></span></div>');
-        var eta = el("div", "qg-eta", I.check + "<span>يُجهّز طلبك في ١–٢ يوم عمل، ويوصلك خلال ٣–٥ أيام عمل بعد الشحن.</span>");
-        var note = el("div", "qg-guarantee",
-          "الضمان الذهبي: لو لم ينل المنتج إعجابك، استرداد كامل للمبلغ شاملًا رسوم الشحن خلال ٧ أيام من الاستلام.");
-        var anchor = main.querySelector("salla-rating-stars") || main.querySelector("h1");
-        if (anchor && anchor.parentNode) {
-          anchor.parentNode.insertBefore(box, anchor.nextSibling);
-          anchor.parentNode.insertBefore(eta, box.nextSibling);
-          anchor.parentNode.insertBefore(note, eta.nextSibling);
-        }
-      }
-    } catch (e) {}
-
-    /* 4-ج بطاقة شهادات التحليل */
-    try {
-      if (!main.querySelector(".qg-cert")) {
-        var card = el("a", "qg-cert");
-        card.href = CERT; card.target = "_blank"; card.rel = "noopener";
-        card.innerHTML = '<span class="qg-cert-ic">' + I.flask + '</span>' +
+          '<div class="qg-trust-i">' + I.lock + '<span>دفع آمن<b>مدى · فيزا · Apple Pay</b></span></div>'));
+        stack.appendChild(el("div", "qg-eta", I.check + "<span>يُجهّز طلبك في ١–٢ يوم عمل، ويوصلك خلال ٣–٥ أيام عمل بعد الشحن.</span>"));
+        var cert = el("a", "qg-cert");
+        cert.href = CERT; cert.target = "_blank"; cert.rel = "noopener";
+        cert.innerHTML = '<span class="qg-cert-ic">' + I.flask + '</span>' +
           '<span class="qg-cert-tx"><b>شهادات التحليل المعملية</b><span>نتائج مختبرات التأكيد لكل دفعة — اضغط للاطلاع</span></span>' +
           '<span class="qg-cert-go">' + I.arrow + '<span>عرض</span></span>';
-        var g = main.querySelector(".qg-guarantee");
-        if (g && g.parentNode) g.parentNode.insertBefore(card, g.nextSibling);
-        else main.appendChild(card);
+        stack.appendChild(cert);
+        stack.appendChild(el("div", "qg-guarantee",
+          "الضمان الذهبي: لو لم ينل المنتج إعجابك، استرداد كامل للمبلغ شاملًا رسوم الشحن خلال ٧ أيام من الاستلام."));
+        var anchorEl = pbox || main.querySelector("h1");
+        if (anchorEl && anchorEl.parentNode) anchorEl.parentNode.insertBefore(stack, anchorEl.nextSibling);
+        else main.appendChild(stack);
       }
     } catch (e) {}
 
@@ -163,8 +153,8 @@
           '<details><summary>' + I.lock + 'الدفع والأمان</summary>' +
           '<div class="qg-acc-b">مدى · فيزا · ماستركارد · Apple Pay عبر بوابة دفع مشفّرة، ولا نحتفظ ببيانات البطاقة على المتجر.</div></details>');
         var more = main.querySelector(".qg-more");
-        var after = more ? more.nextSibling : (desc ? desc.nextSibling : null);
-        if (after && after.parentNode) after.parentNode.insertBefore(acc, after);
+        var after = more ? more : desc;
+        if (after && after.parentNode) after.parentNode.insertBefore(acc, after.nextSibling);
         else main.appendChild(acc);
       }
     } catch (e) {}
