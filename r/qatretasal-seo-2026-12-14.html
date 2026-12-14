@@ -1312,6 +1312,88 @@ footer.end{padding:26px 0 60px;color:var(--mut);font-size:13.5px;text-align:cent
 </div>
 
 <div class="sec">
+  <h2>٢.٢ إشارة الشهادات على ١٣ منتجًا — كود جاهز للصق <span class="tag">بدون تعديل الثيم</span></h2>
+  <p>صفحة شهادات التحليل هي أقوى دليل مصداقية عند المتجر، ومع ذلك <b>لا يوجد رابط واحد إليها من أي صفحة منتج</b>: العميل يقرأ السعر والوصف ولا يعرف أن الشهادات موجودة أصلًا. الحل هنا لا يحتاج تعديل قالب ولا GTM: <b>بطاقة صغيرة تُلصق في أول وصف المنتج</b>، فتظهر فوق الوصف على كل المقاسات، والرجوع عنها حذف بلوك واحد.</p>
+  <p>الكود مُختبر داخل ثيم المتجر الحقيقي قبل التسليم. الثيم يفرض <code>a{background:#fdfafa;border:1px solid #eaeaea}</code> على أي رابط داخل الوصف، وده كان بيلغي تنسيق البطاقة؛ لذلك الكود يستخدم <code>!important</code> على الحقول المرئية. القياس بعد التطبيق: خلفية <code>rgb(253,249,242)</code>، حدّ عسلي <code>4px</code> على اليمين، زر <code>rgb(198,134,42)</code> — أي أن ما يُرسم هو التصميم المطلوب، لا مجرد قيم محسوبة.</p>
+
+  <div class="grid2">
+    <figure class="shot" style="margin:0">
+      <img src="/audit/qatretasal/img/cert-1280.jpg" alt="بطاقة الشهادات داخل وصف المنتج — ديسكتوب 1280" loading="lazy">
+      <figcaption><b>١) ديسكتوب ١٢٨٠.</b> البطاقة أعلى الوصف مباشرة: أيقونة شهادة في دائرة عسلية، عنوان «شهادات تحليل معملية لكل تشغيلة»، سطر توضيحي، وزر «شوف الشهادات». المقاس الفعلي ٤٩٤×٧١ بكسل، ولا تغطّي أي عنصر آخر في الصفحة (فحص العناصر الثابتة فوقها: صفر).</figcaption>
+    </figure>
+    <figure class="shot" style="margin:0">
+      <img src="/audit/qatretasal/img/cert-390.jpg" alt="بطاقة الشهادات داخل وصف المنتج — موبايل 390" loading="lazy">
+      <figcaption><b>٢) موبايل ٣٩٠.</b> نفس البطاقة بعرض ٣٧٠ بكسل، والزر يصبح بعرض كامل تحت النص (٣٣٧ بكسل) فيكون هدف ضغط مريح. لا تمرير أفقي (overflowX = false) ولا تراكب مع الشريط الثابت.</figcaption>
+    </figure>
+  </div>
+
+  <h3 style="margin-top:22px">خطوات التركيب — ٥ خطوات لكل منتج</h3>
+  <ol>
+    <li>لوحة سلة ← <b>المنتجات</b> ← افتح المنتج.</li>
+    <li>في خانة <b>الوصف</b> اضغط زر <b>HTML</b> (عرض الكود) وحدّد بداية الوصف.</li>
+    <li>الصق الكود كاملًا في <b>أول الوصف</b>، قبل أي نص موجود.</li>
+    <li>احفظ، ثم افتح صفحة المنتج في المتجر وتأكد أن البطاقة ظاهرة فوق الوصف.</li>
+    <li>كرّر لباقي المنتجات — نفس الكود بالحرف، بلا أي تخصيص لكل منتج.</li>
+  </ol>
+  <p class="note">الوصف الموجود لا يتغيّر: الكود يُضاف قبله فقط. لم يُحذف أي نص من أي منتج.</p>
+
+  <div class="codebar">
+    <b>ملف: بطاقة الشهادات — HTML جاهز للصق في وصف المنتج</b>
+    <button class="btn ghost" onclick="copyCode('certCode')">نسخ الكود</button>
+    <a class="btn ghost" href="qatretasal/assets/cert-card.html" target="_blank" rel="noopener">HTML خام</a>
+  </div>
+<pre id="certCode"><code>&lt;!-- إشارة شهادات التحليل — قطرة عسل · لصق في أول وصف المنتج --&gt;
+&lt;div dir="rtl" style="margin:14px 0 18px;direction:rtl;font-family:inherit"&gt;
+  &lt;a class="qg-cert-a" href="https://qatretasal.com/%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D8%AD%D9%84%D9%8A%D9%84-%D8%B9%D8%B3%D9%84-%D9%82%D8%B7%D8%B1%D8%A9-%D8%B9%D8%B3%D9%84/page-833094119" target="_blank" rel="noopener" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px!important;background:#fdf9f2!important;border:1px solid #ecd9b6!important;border-right:4px solid #c6862a!important;border-radius:12px!important;text-decoration:none!important;box-shadow:none!important;color:#241c12!important"&gt;
+    &lt;span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#c6862a;color:#fff;display:flex;align-items:center;justify-content:center"&gt;&lt;svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M6 2.5h8.5L19 7v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4.5a2 2 0 0 1 2-2z"/&gt;&lt;path d="M14 2.5V7h4.8"/&gt;&lt;path d="M8.6 13.4l2 2 4.2-4.2"/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;span style="flex:1 1 150px;min-width:0;display:block"&gt;
+      &lt;b class="qg-cert-t" style="display:block;font-size:15px;line-height:1.5;font-weight:800;color:#241c12;-webkit-text-fill-color:#241c12"&gt;شهادات تحليل معملية لكل تشغيلة&lt;/b&gt;
+      &lt;i class="qg-cert-s" style="display:block;font-style:normal;font-size:12.5px;line-height:1.6;font-weight:500;color:#6b5a45;-webkit-text-fill-color:#6b5a45;margin-top:2px"&gt;نتائج معمل مستقلة موثّقة — تقدر تشوفها قبل ما تشتري&lt;/i&gt;
+    &lt;/span&gt;
+    &lt;span class="qg-cert-cta" style="flex:0 0 auto;margin-inline-start:auto;background:#c6862a;color:#fff;-webkit-text-fill-color:#fff;font-size:12.5px;font-weight:800;padding:8px 13px;border-radius:9px;white-space:nowrap"&gt;شوف الشهادات&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/div&gt;
+&lt;style&gt;
+@media (max-width:480px){
+ .qg-cert-cta{flex:1 1 100%!important;text-align:center!important;padding:9px 12px!important;font-size:12px!important}
+ .qg-cert-t{font-size:13.5px!important}
+ .qg-cert-s{font-size:11.5px!important}
+ .qg-cert-a{gap:9px!important}
+}
+&lt;/style&gt;
+</code></pre>
+  <p class="note"><b>عن وسم <code>&lt;style&gt;</code> في آخر الكود:</b> وظيفته الوحيدة تحسين الشكل على الموبايل (الزر بعرض كامل). لو محرر الوصف حذفه، البطاقة تعمل وتظهر كما هي — النسخة التي بلا وسم كانت مُختبرة أيضًا وظهرت سليمة، لكن الزر يبقى بجانب النص على الموبايل.</p>
+
+  <h3 style="margin-top:22px">الـ١٣ منتجًا — روابط جاهزة</h3>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th style="width:36px">#</th><th>المنتج</th><th>رابط الصفحة</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>عسل الطلح الأفريقي ٥٠٠ جم</td><td><a href="https://qatretasal.com/african-talh-honey-500g/p463751570" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">african-talh-honey-500g/p463751570</a></td></tr>
+      <tr><td>2</td><td>عسل الغابة السوداء ٥٠٠ جم</td><td><a href="https://qatretasal.com/asal-black-forest-500g/p566726124" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">asal-black-forest-500g/p566726124</a></td></tr>
+      <tr><td>3</td><td>عسل السدر الكشميري ٥٠٠ جم</td><td><a href="https://qatretasal.com/asal-sidr-kashmiri-500g/p181839785" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">asal-sidr-kashmiri-500g/p181839785</a></td></tr>
+      <tr><td>4</td><td>حبوب لقاح النحل</td><td><a href="https://qatretasal.com/bee-pollen/p311487449" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">bee-pollen/p311487449</a></td></tr>
+      <tr><td>5</td><td>عسل حبة البركة ٥٠٠ جم</td><td><a href="https://qatretasal.com/black-seed-honey-500g/p779982334" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">black-seed-honey-500g/p779982334</a></td></tr>
+      <tr><td>6</td><td>مسحوق الجينسنج</td><td><a href="https://qatretasal.com/ginseng-powder/p1280259589" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">ginseng-powder/p1280259589</a></td></tr>
+      <tr><td>7</td><td>كنز قطرة عسل (١ كجم سدر + ٥٠٠ جم طلح)</td><td><a href="https://qatretasal.com/kanz-qatret-asal/p1413226819" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">kanz-qatret-asal/p1413226819</a></td></tr>
+      <tr><td>8</td><td>مسحوق لقاح النخيل</td><td><a href="https://qatretasal.com/palm-pollen-powder/p1911826560" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">palm-pollen-powder/p1911826560</a></td></tr>
+      <tr><td>9</td><td>مسحوق البروبوليس</td><td><a href="https://qatretasal.com/propolis-powder/p357844948" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">propolis-powder/p357844948</a></td></tr>
+      <tr><td>10</td><td>مسحوق غذاء الملكات</td><td><a href="https://qatretasal.com/royal-jelly-powder/p1702768223" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">royal-jelly-powder/p1702768223</a></td></tr>
+      <tr><td>11</td><td>باقة النخبة الثلاثية</td><td><a href="https://qatretasal.com/triple-elite-honey-bundle/p235449861" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">triple-elite-honey-bundle/p235449861</a></td></tr>
+      <tr><td>12</td><td>عسل الزهور البرية</td><td><a href="https://qatretasal.com/wildflower-honey/p625207784" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">wildflower-honey/p625207784</a></td></tr>
+      <tr><td>13</td><td>العسل المجري الأبيض</td><td><a href="https://qatretasal.com/العسل-المجري-الابيض/p181706628" target="_blank" rel="noopener" style="font-size:12.5px;word-break:break-all">العسل-المجري-الابيض/p181706628</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:22px">خطوات الرجوع — ٣ سطور</h3>
+  <p class="note ok"><b>١.</b> افتح المنتج ← خانة الوصف ← زر HTML.<br>
+  <b>٢.</b> امسح البلوك من <code>&lt;div dir="rtl" style="margin:14px…</code> حتى <code>&lt;/style&gt;</code> في آخر الوصف.<br>
+  <b>٣.</b> احفظ. الصفحة ترجع كما كانت بالحرف، ولا يوجد أي أثر آخر — الثيم نفسه لم يُلمس.</p>
+  <p class="note warn"><b>حدود الأمانة:</b> لم أُدخل الكود إلى المتجر بنفسي. لوحة سلة رجعت «المتجر في وضع الصيانة» عند محاولة الدخول، ولا يوجد تسجيل دخول محفوظ للوحة التاجر — وحسب تعليماتك الأكواد تُلصق منك. لذلك التسليم هنا: كود مُختبر بصريًا داخل ثيم المتجر الحقيقي + خطوات + رجوع، لا «منفَّذ على ١٣ منتجًا».</p>
+</div>
+
+<div class="sec">
   <h2>٣. كود التصميم المقترح — v4.0 <span class="tag">CSS + JS · غير مُنفَّذ</span></h2>
   <p>ملفان: واحد للتصميم <code>design.v4.css</code> وواحد للسلوك <code>design.v4.js</code>. يعملان معًا كوسم Custom HTML واحد في GTM، بلا تعديل أي ملف قالب. النسخة v4 تبني على v3 وتضيف عشرة مكوّنات جديدة — كلها ظاهرة في الشاشات أعلاه.</p>
   <div class="codebar">
@@ -3406,3 +3488,5 @@ function copyCode(id){
 </script>
 </body>
 </html>
+
+<!-- deploy-nudge 2026-12-14T16:13 -->
