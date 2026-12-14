@@ -1,0 +1,124 @@
+<!-- ============================================================
+     GTM Tag 02 — SEO · Hierarchy & Alt Fix
+     الترتيب في GTM: 2 من 5  ·  Trigger: All Pages
+     التغييرات عن نسختك:
+     1) الشعار: أبعاد قصوى بدل أبعاد مفروضة — لا يتكسر في أي مقاس شاشة
+        (كان 141×112 بـ!important يفرض حجمًا أكبر من الحجم الحقيقي على الموبايل).
+     2) الـalt الفارغ صار يُملأ بنص سياقي (اسم المنتج/القسم) بدل نص عام واحد لكل الصور.
+     3) حلقة الصور: 10 دورات بدل 20، وتتخطى أي صورة عولجت قبل كده.
+     4) preload الخطوط محفوظ كما هو، وبمسار يمكن تعديله من متغيّر واحد.
+     ============================================================ -->
+<script>
+(function () {
+  "use strict";
+  if (window.__qgTag02) return;
+  window.__qgTag02 = true;
+
+  var head = document.head || document.getElementsByTagName('head')[0];
+
+  /* مسار الخط: متوقف بقرار أحمد (14 ديسمبر) — المسار القديم /fonts/normal.woff2 كان نسبيًا
+     وغالبًا 404 على سلة (خطوطها على cdn.salla.network)، والـpreload لمسار 404 بيضيّع طلب
+     وبيطلّع خطأ كونسول. لو جبت الرابط الصح، حطّه هنا وهيشتغل تلقائيًا. */
+  var FONT_URL = '';
+
+  try {
+    var style = document.createElement('style');
+    style.id = 'qg-tag02-style';
+    style.innerHTML =
+      /* الشعار: حدود قصوى فقط — العرض والارتفاع يتبعان الثيم */
+      'img[alt*="logo"], .navbar-brand img, .header-logo img {' +
+      '  max-width: 141px !important;' +
+      '  max-height: 112px !important;' +
+      '  width: auto !important;' +
+      '  height: auto !important;' +
+      '  object-fit: contain !important;' +
+      '  display: block !important;' +
+      '}' +
+      /* السلايدر: كما في نسختك */
+      'salla-slider#photos-2-slider, .home-slider {' +
+      '  display: block !important; width: 100% !important; height: auto !important;' +
+      '  aspect-ratio: 1200 / 500 !important; background: #f9f9f9 !important; overflow: hidden !important;' +
+      '}' +
+      '.home-slider img.w-full.object-contain.rounded-md {' +
+      '  width: 100% !important; height: auto !important; object-fit: contain !important;' +
+      '}' +
+      '@media (max-width: 768px) {' +
+      '  img[alt*="logo"], .navbar-brand img, .header-logo img { max-width: 100px !important; max-height: 80px !important; }' +
+      '  salla-slider#photos-2-slider { aspect-ratio: 16 / 9 !important; }' +
+      '}';
+    head.appendChild(style);
+  } catch (e) { if (window.console) console.log('Tag02 style:', e); }
+
+  /* preload الخطوط */
+  try {
+    if (FONT_URL) {
+      var f = document.createElement('link');
+      f.rel = 'preload';
+      f.as = 'font';
+      f.type = 'font/woff2';
+      f.href = FONT_URL;
+      f.crossOrigin = 'anonymous';
+      head.appendChild(f);
+    }
+  } catch (e) {}
+
+  function txt(n) { return (n && n.textContent ? n.textContent : '').replace(/\s+/g, ' ').trim(); }
+
+  /* alt سياقي: اسم المنتج، أو عنوان القسم، أو اسم العلامة */
+  function contextualAlt(img) {
+    var brand = 'قطرة عسل Qatret Asal';
+    var ctx = txt(document.querySelector('h1[data-testid="store-product-title"]')) || txt(document.querySelector('h1')) || brand;
+    var card = img.closest('.s-product-card-entry');
+    if (card) {
+      var t = txt(card.querySelector('.s-product-card-content-title'));
+      if (t) return t.slice(0, 110);
+    }
+    var sec = img.closest('section, .s-block');
+    if (sec) {
+      var h = txt(sec.querySelector('h2'));
+      if (h) return (h + ' — ' + brand).slice(0, 110);
+    }
+    return ctx.slice(0, 110);
+  }
+
+  var attempts = 0;
+  var timer = setInterval(function () {
+    attempts++;
+    try {
+      var imgs = document.querySelectorAll('img');
+      for (var j = 0; j < imgs.length; j++) {
+        var img = imgs[j];
+        if (img.dataset.qgImgDone) continue;
+        img.dataset.qgImgDone = '1';
+
+        if (img.closest('.home-slider')) {
+          img.setAttribute('loading', 'eager');
+          img.setAttribute('fetchpriority', 'high');
+        } else if (!img.hasAttribute('loading') && !img.hasAttribute('fetchpriority')) {
+          img.setAttribute('loading', 'lazy');
+          img.setAttribute('decoding', 'async');
+        }
+        if (!img.alt || img.alt.trim() === '') {
+          img.setAttribute('alt', contextualAlt(img));
+        }
+      }
+
+      if (attempts === 1) {
+        var fire = function () {
+          if (window.interacted) return;
+          window.interacted = true;
+          try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'user_interacted' }); } catch (e) {}
+          window.removeEventListener('touchstart', fire);
+          window.removeEventListener('scroll', fire);
+          window.removeEventListener('mousemove', fire);
+        };
+        window.addEventListener('touchstart', fire, { passive: true });
+        window.addEventListener('scroll', fire, { passive: true });
+        window.addEventListener('mousemove', fire, { passive: true });
+      }
+    } catch (e) { if (window.console) console.log('Tag02 loop:', e); }
+
+    if (attempts >= 10) clearInterval(timer);
+  }, 400);
+})();
+</script>
