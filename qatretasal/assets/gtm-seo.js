@@ -87,7 +87,8 @@
       var c = parseInt(ratingEl.getAttribute("reviews") || "0", 10);
       if (v > 0 && c > 0) realRating = { "@type": "AggregateRating", ratingValue: v, reviewCount: c, bestRating: 5, worstRating: 1 };
     }
-    var shortDesc = txt(q('meta[name="description"]'));
+    var md = q('meta[name="description"]');
+    var shortDesc = md ? (md.getAttribute("content") || "") : "";
     each(ldScripts(), function (items) {
       var changed = false;
       items.forEach(function (it) {
@@ -111,6 +112,14 @@
   /* ---------- 4) BreadcrumbList من المسار المرئي الفعلي ---------- */
   function addBreadcrumb() {
     if (document.getElementById("qg-breadcrumb-ld")) return;
+    /* لو القالب أصدر BreadcrumbList بنفسه لا نكرره */
+    var has = ldScripts().some(function (sc) {
+      try {
+        var d = JSON.parse(sc.textContent || "{}");
+        return JSON.stringify(d).indexOf("BreadcrumbList") > -1;
+      } catch (e) { return false; }
+    });
+    if (has) return;
     var items = qa(".s-breadcrumb-item, .breadcrumbs a, nav.breadcrumbs a");
     if (items.length < 2) return;
     var list = [];
