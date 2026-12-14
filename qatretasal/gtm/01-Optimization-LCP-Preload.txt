@@ -1,0 +1,44 @@
+<!-- ============================================================
+     GTM Tag 01 — Optimization · LCP Preload
+     الترتيب في GTM: 1 من 5  ·  Trigger: All Pages · Priority: أعلى رقم
+     يعمل مرة واحدة، مستقل تمامًا عن باقي الأكواد.
+     التغيير عن نسختك: الـpreload للصورة صار على الرئيسية فقط،
+     والـpreconnect للخطوط انتقل هنا (كان مكررًا في كود SEO).
+     ============================================================ -->
+<script>
+(function () {
+  "use strict";
+  if (window.__qgTag01) return;
+  window.__qgTag01 = true;
+  try {
+    var head = document.head || document.getElementsByTagName('head')[0];
+    var isHome = location.pathname === '/' || /^\/(index\.html)?$/.test(location.pathname);
+
+    /* 1) preconnect — المكان الوحيد في الحاوية كلها */
+    [
+      ['https://cdn.files.salla.network', 'anonymous'],
+      ['https://fonts.gstatic.com', 'anonymous'],
+      ['https://cdn.salla.network', 'anonymous']
+    ].forEach(function (p) {
+      if (document.querySelector('link[rel="preconnect"][href="' + p[0] + '"]')) return;
+      var l = document.createElement('link');
+      l.rel = 'preconnect';
+      l.href = p[0];
+      l.crossOrigin = p[1];
+      head.appendChild(l);
+    });
+
+    /* 2) preload لصورة الهيرو — على الرئيسية فقط.
+          على صفحات المنتج كانت تنافس صورة المنتج على أولوية LCP. */
+    if (isHome) {
+      var hero = document.createElement('link');
+      hero.rel = 'preload';
+      hero.as = 'image';
+      hero.type = 'image/webp';
+      hero.href = 'https://cdn.files.salla.network/homepage/601093752/f68afc2e-763b-4745-aa02-1802aba0ce05.webp';
+      hero.setAttribute('fetchpriority', 'high');
+      head.appendChild(hero);
+    }
+  } catch (e) { if (window.console) console.log('Tag01:', e); }
+})();
+</script>
