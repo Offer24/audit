@@ -38,9 +38,15 @@ body.theme-raed header.store-header{background:#fff;border-bottom:1px solid var(
 body.theme-raed .top-navbar{background:var(--qg-cream);border-bottom:1px solid var(--qg-line);font-size:13px}
 body.theme-raed .s-menu-topnav-item{color:var(--qg-mut)}
 body.theme-raed .s-menu-topnav-item:hover{color:var(--qg-honey-d)}
-body.theme-raed .main-nav-container{background:#fff;padding:6px 0}
-body.theme-raed .main-nav-container a{font-weight:600;color:var(--qg-ink-2)}
-body.theme-raed .main-nav-container a:hover{color:var(--qg-honey-d)}
+body.theme-raed .main-nav-container{background:#fff!important;border-top:1px solid var(--qg-line);padding:4px 0;
+  box-shadow:0 6px 18px -14px rgba(36,28,18,.5)!important}
+body.theme-raed .main-nav-container a,body.theme-raed .main-nav-container .s-menu-item,
+body.theme-raed .main-nav-container salla-menu *{font-weight:700;color:var(--qg-ink-2)!important}
+body.theme-raed .main-nav-container a:hover{color:var(--qg-honey-d)!important}
+body.theme-raed .main-nav-container a{border-radius:9px;padding:6px 10px}
+body.theme-raed .main-nav-container a:hover{background:var(--qg-cream)}
+body.theme-raed .top-navbar{background:var(--qg-cream)!important}
+body.theme-raed .top-navbar *{color:var(--qg-mut)!important}
 
 /* ---------- الأزرار ---------- */
 body.theme-raed .s-button-primary-outline,body.theme-raed .s-button-primary,
