@@ -70,9 +70,10 @@
         var imgWrap = card.querySelector(".s-product-card-image") || card.querySelector(".s-product-card-entry > div");
         if (imgWrap && !imgWrap.querySelector(".qg-badge-off")) {
           var priceBox = card.querySelector(".s-product-card-sale-price") || card.querySelector(".s-product-card-price");
-          var del = priceBox ? priceBox.querySelector("del, s, .old-price, .s-product-card-price-before") : null;
+          var del = priceBox ? priceBox.querySelector("del, s, .old-price, span") : null;
+          var nowEl = priceBox ? (priceBox.querySelector("h4, .price-now") || priceBox) : null;
           var nums = function (t) { var m = String(t || "").replace(/[^\d.]/g, ""); return m ? parseFloat(m) : 0; };
-          var now = priceBox ? nums((priceBox.textContent || "").replace(del ? del.textContent : "", "")) : 0;
+          var now = nowEl ? nums(nowEl.textContent) : 0;
           var was = del ? nums(del.textContent) : 0;
           if (now > 0 && was > now) {
             var pct = Math.round((1 - now / was) * 100);
