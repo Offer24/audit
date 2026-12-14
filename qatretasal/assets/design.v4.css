@@ -130,6 +130,10 @@ body.theme-raed .details-slider .s-slider-thumbs .swiper-slide-thumb-active img{
 body.theme-raed .details-slider img{border-radius:16px}
 /* شريط السعر + وسم التوفير */
 body.theme-raed [data-testid="store-product-price"]{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+body.theme-raed [data-testid="store-product-price"] p{color:var(--qg-ink)!important;font-weight:800!important;
+  font-size:26px!important;line-height:1.3}
+body.theme-raed [data-testid="store-product-price"] .line-through,body.theme-raed [data-testid="store-product-price"] del{
+  color:#a89b88!important;font-size:15px!important;font-weight:600!important}
 .qg-save{display:inline-flex;align-items:center;gap:5px;background:#f6e3bf;color:#7a4e0c;border:1px solid #eccf9c;
   font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px}
 .qg-save svg{width:13px;height:13px;stroke:#7a4e0c;fill:none;stroke-width:2}
