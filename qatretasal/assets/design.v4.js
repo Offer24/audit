@@ -94,10 +94,10 @@
 
     /* 4-أ وسم التوفير بجانب السعر */
     try {
-      var pbox = main.querySelector('[data-testid="store-product-price"]') || main.querySelector(".s-product-card-sale-price");
+      var pbox = main.querySelector('[data-testid="store-product-price"]');
       if (pbox && !pbox.querySelector(".qg-save")) {
-        var cur = num((pbox.querySelector("h4") || pbox).textContent);
-        var wasEl = pbox.querySelector("span");
+        var cur = num((pbox.querySelector("p, h4") || pbox).textContent);
+        var wasEl = pbox.querySelector("del, .line-through, span");
         var was = wasEl ? num(wasEl.textContent) : 0;
         if (cur > 0 && was > cur) {
           var pct = Math.round((1 - cur / was) * 100);
