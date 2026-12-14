@@ -3146,11 +3146,11 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
     <div class="grid2" style="margin:0 0 22px">
       <figure class="shot" style="margin:0">
         <img src="/audit/qatretasal/img/desk-before-0.jpg" alt="قبل — موضع التمرير: 0 (أعلى صفحة المنتج)" loading="lazy">
-        <figcaption>قبل — أعلى الصفحة: هيدر، صورة المنتج، السعر 139 مقابل 202. مفيش شريط إعلان، ومفيش أي إشارة ثقة حوالين السعر.</figcaption>
+        <figcaption>قبل — أعلى الصفحة: هيدر بني غامق، أيقونات بيضاء، ولوجو المتجر القديم (مربع بني). مفيش شريط إعلان، ومفيش أي إشارة ثقة حوالين السعر.</figcaption>
       </figure>
       <figure class="shot" style="margin:0">
         <img src="/audit/qatretasal/img/desk-after-0.jpg" alt="بعد — موضع التمرير: 0 (أعلى صفحة المنتج)" loading="lazy">
-        <figcaption>بعد — نفس الموضع: شريط إعلان فوق (شحن ١٠ ريال لكل مناطق المملكة · شهادات تحليل معملية لكل دفعة)، وشارة «وفّر 31٪» جوه بطاقة السعر، وأربع بطاقات ثقة (شحن ثابت · توصيل ٠–٣ أيام · ضمان ذهبي ٧ أيام · دفع آمن مدى/Apple Pay)، وسطر موعد التوصيل، وبطاقة «شهادات التحليل المعملية»، وسطر الضمان الذهبي.</figcaption>
+        <figcaption>بعد — نفس الموضع: هيدر أبيض بأيقونات حبر #241c12 وبادج عسلي برقم أبيض، واللوجو الجديد compact-light (141×85)، وشريط إعلان فوق (شحن ١٠ ريال لكل مناطق المملكة · شهادات تحليل معملية لكل دفعة)، وشارة «وفّر 31٪» جوه بطاقة السعر، وأربع بطاقات ثقة (شحن ثابت · توصيل ٠–٣ أيام · ضمان ذهبي ٧ أيام · دفع آمن مدى/Apple Pay)، وسطر موعد التوصيل، وبطاقة «شهادات التحليل المعملية»، وسطر الضمان الذهبي.</figcaption>
       </figure>
     </div>
     <div style="margin:0 0 6px;font-weight:800;color:var(--ink2);font-size:14px">موضع التمرير: 480 (منطقة الوصف والمواصفات)</div>
@@ -3173,7 +3173,7 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
     <div class="grid2" style="margin:0 0 22px">
       <figure class="shot" style="margin:0">
         <img src="/audit/qatretasal/img/mob-before-0.jpg" alt="قبل — موضع التمرير: 0 (أعلى صفحة المنتج)" loading="lazy">
-        <figcaption>قبل — أعلى الصفحة على الموبايل: هيدر، صورة المنتج، العنوان، السعر، زر الإضافة للسلة. مفيش شريط إعلان.</figcaption>
+        <figcaption>قبل — أعلى الصفحة على الموبايل: هيدر بني، لوجو قديم، صورة المنتج، العنوان، السعر، زر الإضافة للسلة. مفيش شريط إعلان.</figcaption>
       </figure>
       <figure class="shot" style="margin:0">
         <img src="/audit/qatretasal/img/mob-after-0.jpg?v=2" alt="بعد — موضع التمرير: 0 (أعلى صفحة المنتج)" loading="lazy">
@@ -3213,6 +3213,31 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
     </tbody>
   </table>
   </div>
+</div>
+
+<div class="sec">
+  <h2>د) الهيدر: اللوجو الجديد + أيقونات مقروءة + الشريط بسطر واحد</h2>
+  <p>الشريط العلوي بقى أبيض بقرار، فالأيقونات لازم تتظبط عليه. الأرقام دي مقيسة من الصفحة نفسها (computed style + حساب WCAG)، والبادج متأكد منه بالبكسل من اللقطة نفسها.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>العنصر</th><th>قبل</th><th>بعد</th><th>الحد</th></tr></thead>
+    <tbody>
+      <tr><td>أيقونة المستخدم / السلة / القائمة</td><td>أبيض على أبيض = 1.00:1 (مش باينة خالص)</td><td>#241c12 = 16.8:1</td><td>3:1 ✓</td></tr>
+      <tr><td>hover</td><td>—</td><td>#9a6417 = 4.99:1</td><td>3:1 ✓</td></tr>
+      <tr><td>البادج: النص على الخلفية</td><td>#4a3d2c على #991b1b = 1.27:1</td><td>أبيض على #9a6417 = 4.99:1</td><td>4.5:1 ✓</td></tr>
+      <tr><td>مقاس البادج</td><td>20×20</td><td>22×22 · نص 12px/700 · حلقة بيضاء 2px</td><td>يبان ✓</td></tr>
+      <tr><td>شريط الإعلان (موبايل)</td><td>69px بسطرين</td><td>34px بسطر واحد + دوران تلقائي كل ~4 ثواني</td><td>—</td></tr>
+      <tr><td>اللوجو في الهيدر</td><td>مربع بني قديم</td><td>compact-light الجديد: 141×85 ديسكتوب · 100×79 موبايل</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="grid2" style="margin:16px 0 0">
+    <figure class="shot" style="margin:0"><img src="/audit/qatretasal/img/hdr-zoom-before.png" alt="قبل الإصلاح" loading="lazy"><figcaption>قبل الإصلاح (تكبير 4×): يسار الهيدر فاضي — الأيقونات كانت أبيض على أبيض</figcaption></figure>
+    <figure class="shot" style="margin:0"><img src="/audit/qatretasal/img/hdr-zoom-after.png" alt="بعد الإصلاح" loading="lazy"><figcaption>بعد الإصلاح: السلة والمستخدم بالحبر #241c12، والبادج عسلي بالرقم الأبيض</figcaption></figure>
+  </div>
+  <figure class="shot" style="margin:16px 0 0;max-width:240px"><img src="/audit/qatretasal/img/badge-zoom-fixed.png" alt="تكبير البادج" loading="lazy"><figcaption>البادج بتكبير 8× — الرقم أبيض على #9a6417. الـhistogram على مربع 22×22: صفر بكسل غامق (كان 18 قبل).</figcaption></figure>
+  <p class="note"><b>حاجة اتعلمناها:</b> الثيم بيحط <code>-webkit-text-fill-color</code> على البادج، فالـ<code>color</code> لوحده مش كفاية — لازم الاتنين. القياس بالكومبيوتد كان بيقول «أبيض» والصورة بتقول «غامق»؛ الحكم في الآخر للبكسل.</p>
+  <p class="note"><b>اللوجو:</b> الملف الجديد بيتحمّل من لوحة سلة كصورة متجر — <b>مش جزء من كود ٠٥</b>، ومفيش أي كود بيلمس لوجو المتجر.</p>
 </div>
 
 </div></section>
