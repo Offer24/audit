@@ -130,6 +130,8 @@ footer.end{padding:26px 0 60px;color:var(--mut);font-size:13.5px;text-align:cent
   <button data-t="s7">كود SEO الشامل</button>
   <button data-t="s8">كود التصميم</button>
   <button data-t="s11">توافق الأكواد مع GTM</button>
+  <button data-t="s12">الأكواد النهائية ١→٥</button>
+  <button data-t="s13">شكل الصفحة بعد التركيب</button>
   <button data-t="s9">خطة التنفيذ والعرض</button>
 </div><span class="tabs-fade" id="tabsFade" aria-hidden="true"></span></div>
 
@@ -2002,6 +2004,1198 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
   </ul>
   <p class="note" style="margin-top:12px"><b>ملاحظة:</b> كل ما سبق من فحص حي لصفحة المنتج بعد تشغيل الكودين معًا — ولا يوجد أي كود جديد منشور على المتجر.</p>
 </div>
+</div></section>
+
+
+<section class="pane" id="s12"><div class="wrap">
+
+<div class="sec">
+  <h2>١. الخمسة أكواد النهائية — بالترتيب اللي هيتلزقوا بيه <span class="tag">جاهز للنسخ</span></h2>
+  <p>خمسة أكواد مستقلة، كل واحد بيتلزق في <b>وسم Custom HTML واحد</b> في Google Tag Manager. الترتيب مهم:
+  كل كود بيعتمد على اللي قبله. <b>مفيش أي حاجة اتنشرت على الموقع</b> — الأكواد دي نسخ جاهزة، واللزق بإيدك.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>#</th><th>الملف</th><th>بيعمل إيه</th><th>الترigger</th></tr></thead>
+    <tbody>
+      <tr><td>١</td><td><code>01-Optimization-LCP-Preload.txt</code></td><td>preconnect + preload لصورة الهيرو على الرئيسية بس</td><td>All Pages · Initialization</td></tr>
+      <tr><td>٢</td><td><code>02-SEO-Hierarchy-Alt-Fix.txt</code></td><td>أبعاد اللوجو كحدود قصوى + alt سياقي للصور</td><td>All Pages · DOM Ready</td></tr>
+      <tr><td>٣</td><td><code>03-UI-Transformer-Product-Description.txt</code></td><td>وصف المنتج → بطاقات + جدول مواصفات</td><td>صفحات المنتجات فقط · DOM Ready</td></tr>
+      <tr><td>٤</td><td><code>04-SEO-Comprehensive.txt</code></td><td>البيانات المنظمة + H1 واحد + قسم «اقرأ قبل ما تشتري»</td><td>All Pages · DOM Ready</td></tr>
+      <tr><td>٥</td><td><code>05-Design-v4.txt</code></td><td>الشكل النهائي: إعلان، ثقة، توفير، شهادات، أكورديون</td><td>All Pages · DOM Ready (آخر واحد)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><b>ملاحظة على الترتيب:</b> لو GTM بيديك أولوية تنفيذ (Tag Priority)، خلّي الأرقام ١ → ٥ تصاعديًا. الكود ٠٥ لازم يبقى الأخير لأنه بيلبس الشكل فوق اللي الأكواد التانية بتعمله.</p>
+</div>
+
+<div class="sec">
+  <h2>الكود 01 — LCP Preload <span class="tag">1,978 بايت</span></h2>
+  <p>preconnect واحد لـ<code>cdn.files.salla.network</code> و<code>cdn.salla.network</code> و<code>fonts.gstatic.com</code>، وpreload لصورة الهيرو <b>على الرئيسية بس</b>.</p>
+  <p><b>اللي اتغيّر:</b> قبل التعديل كان الـpreload بيشتغل على كل الصفحات، وعلى صفحة المنتج كان بينافس صورة المنتج على أولوية التحميل. دلوقتي الموقع بيقول للمتصفح يبدأ الاتصال بالسيرفرات دي بدري، من غير ما يزاحم صورة المنتج.</p>
+  <div class="codebar"><b>01-Optimization-LCP-Preload.txt</b><button class="btn ghost" onclick="copyCode('gtm01')">نسخ الكود</button></div>
+  <pre id="gtm01"><code>&lt;!-- ============================================================
+     GTM Tag 01 — Optimization · LCP Preload
+     الترتيب في GTM: 1 من 5  ·  Trigger: All Pages · Priority: أعلى رقم
+     يعمل مرة واحدة، مستقل تمامًا عن باقي الأكواد.
+     التغيير عن نسختك: الـpreload للصورة صار على الرئيسية فقط،
+     والـpreconnect للخطوط انتقل هنا (كان مكررًا في كود SEO).
+     ============================================================ --&gt;
+&lt;script&gt;
+(function () {
+  "use strict";
+  if (window.__qgTag01) return;
+  window.__qgTag01 = true;
+  try {
+    var head = document.head || document.getElementsByTagName('head')[0];
+    var isHome = location.pathname === '/' || /^\/(index\.html)?$/.test(location.pathname);
+
+    /* 1) preconnect — المكان الوحيد في الحاوية كلها */
+    [
+      ['https://cdn.files.salla.network', 'anonymous'],
+      ['https://fonts.gstatic.com', 'anonymous'],
+      ['https://cdn.salla.network', 'anonymous']
+    ].forEach(function (p) {
+      if (document.querySelector('link[rel="preconnect"][href="' + p[0] + '"]')) return;
+      var l = document.createElement('link');
+      l.rel = 'preconnect';
+      l.href = p[0];
+      l.crossOrigin = p[1];
+      head.appendChild(l);
+    });
+
+    /* 2) preload لصورة الهيرو — على الرئيسية فقط.
+          على صفحات المنتج كانت تنافس صورة المنتج على أولوية LCP. */
+    if (isHome) {
+      var hero = document.createElement('link');
+      hero.rel = 'preload';
+      hero.as = 'image';
+      hero.type = 'image/webp';
+      hero.href = 'https://cdn.files.salla.network/homepage/601093752/f68afc2e-763b-4745-aa02-1802aba0ce05.webp';
+      hero.setAttribute('fetchpriority', 'high');
+      head.appendChild(hero);
+    }
+  } catch (e) { if (window.console) console.log('Tag01:', e); }
+})();
+&lt;/script&gt;
+</code></pre>
+</div>
+
+<div class="sec">
+  <h2>الكود 02 — Hierarchy &amp; Alt Fix <span class="tag">5,536 بايت</span></h2>
+  <p>أبعاد اللوجو بقت <b>حدود قصوى</b> بدل أبعاد مفروضة، والـ<code>alt</code> الفاضي بيتفل بنص سياقي (اسم المنتج أو عنوان القسم) بدل نص عام واحد.</p>
+  <p><b>اللي اتغيّر:</b> القاعدة القديمة كانت بتفرض 141×112 بـ<code>!important</code> واللوجو الحقيقي على الموبايل بيتعرض 63×50 — يعني كانت بتكبّره للضعف وتكسر الهيدر. وكمان حلقة الصور بقت ١٠ دورات بدل ٢٠، وكل صورة بتتعلم مرة واحدة.</p>
+  <div class="codebar"><b>02-SEO-Hierarchy-Alt-Fix.txt</b><button class="btn ghost" onclick="copyCode('gtm02')">نسخ الكود</button></div>
+  <pre id="gtm02"><code>&lt;!-- ============================================================
+     GTM Tag 02 — SEO · Hierarchy &amp; Alt Fix
+     الترتيب في GTM: 2 من 5  ·  Trigger: All Pages
+     التغييرات عن نسختك:
+     1) الشعار: أبعاد قصوى بدل أبعاد مفروضة — لا يتكسر في أي مقاس شاشة
+        (كان 141×112 بـ!important يفرض حجمًا أكبر من الحجم الحقيقي على الموبايل).
+     2) الـalt الفارغ صار يُملأ بنص سياقي (اسم المنتج/القسم) بدل نص عام واحد لكل الصور.
+     3) حلقة الصور: 10 دورات بدل 20، وتتخطى أي صورة عولجت قبل كده.
+     4) preload الخطوط محفوظ كما هو، وبمسار يمكن تعديله من متغيّر واحد.
+     ============================================================ --&gt;
+&lt;script&gt;
+(function () {
+  "use strict";
+  if (window.__qgTag02) return;
+  window.__qgTag02 = true;
+
+  var head = document.head || document.getElementsByTagName('head')[0];
+
+  /* مسار الخط: متوقف بقرار أحمد (14 ديسمبر) — المسار القديم /fonts/normal.woff2 كان نسبيًا
+     وغالبًا 404 على سلة (خطوطها على cdn.salla.network)، والـpreload لمسار 404 بيضيّع طلب
+     وبيطلّع خطأ كونسول. لو جبت الرابط الصح، حطّه هنا وهيشتغل تلقائيًا. */
+  var FONT_URL = '';
+
+  try {
+    var style = document.createElement('style');
+    style.id = 'qg-tag02-style';
+    style.innerHTML =
+      /* الشعار: حدود قصوى فقط — العرض والارتفاع يتبعان الثيم */
+      'img[alt*="logo"], .navbar-brand img, .header-logo img {' +
+      '  max-width: 141px !important;' +
+      '  max-height: 112px !important;' +
+      '  width: auto !important;' +
+      '  height: auto !important;' +
+      '  object-fit: contain !important;' +
+      '  display: block !important;' +
+      '}' +
+      /* السلايدر: كما في نسختك */
+      'salla-slider#photos-2-slider, .home-slider {' +
+      '  display: block !important; width: 100% !important; height: auto !important;' +
+      '  aspect-ratio: 1200 / 500 !important; background: #f9f9f9 !important; overflow: hidden !important;' +
+      '}' +
+      '.home-slider img.w-full.object-contain.rounded-md {' +
+      '  width: 100% !important; height: auto !important; object-fit: contain !important;' +
+      '}' +
+      '@media (max-width: 768px) {' +
+      '  img[alt*="logo"], .navbar-brand img, .header-logo img { max-width: 100px !important; max-height: 80px !important; }' +
+      '  salla-slider#photos-2-slider { aspect-ratio: 16 / 9 !important; }' +
+      '}';
+    head.appendChild(style);
+  } catch (e) { if (window.console) console.log('Tag02 style:', e); }
+
+  /* preload الخطوط */
+  try {
+    if (FONT_URL) {
+      var f = document.createElement('link');
+      f.rel = 'preload';
+      f.as = 'font';
+      f.type = 'font/woff2';
+      f.href = FONT_URL;
+      f.crossOrigin = 'anonymous';
+      head.appendChild(f);
+    }
+  } catch (e) {}
+
+  function txt(n) { return (n &amp;&amp; n.textContent ? n.textContent : '').replace(/\s+/g, ' ').trim(); }
+
+  /* alt سياقي: اسم المنتج، أو عنوان القسم، أو اسم العلامة */
+  function contextualAlt(img) {
+    var brand = 'قطرة عسل Qatret Asal';
+    var ctx = txt(document.querySelector('h1[data-testid="store-product-title"]')) || txt(document.querySelector('h1')) || brand;
+    var card = img.closest('.s-product-card-entry');
+    if (card) {
+      var t = txt(card.querySelector('.s-product-card-content-title'));
+      if (t) return t.slice(0, 110);
+    }
+    var sec = img.closest('section, .s-block');
+    if (sec) {
+      var h = txt(sec.querySelector('h2'));
+      if (h) return (h + ' — ' + brand).slice(0, 110);
+    }
+    return ctx.slice(0, 110);
+  }
+
+  var attempts = 0;
+  var timer = setInterval(function () {
+    attempts++;
+    try {
+      var imgs = document.querySelectorAll('img');
+      for (var j = 0; j &lt; imgs.length; j++) {
+        var img = imgs[j];
+        if (img.dataset.qgImgDone) continue;
+        img.dataset.qgImgDone = '1';
+
+        if (img.closest('.home-slider')) {
+          img.setAttribute('loading', 'eager');
+          img.setAttribute('fetchpriority', 'high');
+        } else if (!img.hasAttribute('loading') &amp;&amp; !img.hasAttribute('fetchpriority')) {
+          img.setAttribute('loading', 'lazy');
+          img.setAttribute('decoding', 'async');
+        }
+        if (!img.alt || img.alt.trim() === '') {
+          img.setAttribute('alt', contextualAlt(img));
+        }
+      }
+
+      if (attempts === 1) {
+        var fire = function () {
+          if (window.interacted) return;
+          window.interacted = true;
+          try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'user_interacted' }); } catch (e) {}
+          window.removeEventListener('touchstart', fire);
+          window.removeEventListener('scroll', fire);
+          window.removeEventListener('mousemove', fire);
+        };
+        window.addEventListener('touchstart', fire, { passive: true });
+        window.addEventListener('scroll', fire, { passive: true });
+        window.addEventListener('mousemove', fire, { passive: true });
+      }
+    } catch (e) { if (window.console) console.log('Tag02 loop:', e); }
+
+    if (attempts &gt;= 10) clearInterval(timer);
+  }, 400);
+})();
+&lt;/script&gt;
+</code></pre>
+</div>
+
+<div class="sec">
+  <h2>الكود 03 — UI Transformer <span class="tag">2,844 بايت</span></h2>
+  <p>بيحوّل وصف المنتج الطويل إلى <b>بطاقات مواصفات</b> + <b>جدول مواصفات</b> مقروء، بدل نص متراص.</p>
+  <p><b>اللي اتغيّر:</b> نفس المنطق بالظبط، مع تغيير واحد: خلايا «الاسم: القيمة» بقت <code>&lt;th scope="row"&gt;</code> بدل <code>&lt;td&gt;</code> — نفس الشكل، لكن الجدول بقى مفهوم لقارئ الشاشة ولجوجل.</p>
+  <div class="codebar"><b>03-UI-Transformer-Product-Description.txt</b><button class="btn ghost" onclick="copyCode('gtm03')">نسخ الكود</button></div>
+  <pre id="gtm03"><code>&lt;!-- ============================================================
+     GTM Tag 03 — UI Transformer · Product Description
+     الترتيب في GTM: 3 من 5  ·  Trigger: Product pages only
+     التغيير عن نسختك: خلايا «الاسم: القيمة» بقت &lt;th scope="row"&gt;
+     بدل &lt;td&gt; — نفس الشكل بالظبط، لكن الجدول بقى مقروءًا لقارئ الشاشة
+     ولجوجل. منطق الكروت والجدول كما هو.
+     ملاحظة: كود التصميم (Tag 05) يعرف هذا الكود ولا يطوي ما أنتجه.
+     ============================================================ --&gt;
+&lt;script&gt;
+(function () {
+  "use strict";
+  if (window.__qgTag03) return;
+  window.__qgTag03 = true;
+
+  function transform() {
+    var article = document.querySelector('.article--main');
+    if (!article || article.getAttribute('data-transformed') === 'true') return;
+
+    var lists = Array.prototype.slice.call(article.querySelectorAll('ul'));
+    if (lists.length === 0) return;
+
+    lists.forEach(function (list, index) {
+      if (index === 0) {
+        var wrap = document.createElement('div');
+        wrap.className = 'custom-cards-container';
+        Array.prototype.slice.call(list.querySelectorAll('li')).forEach(function (li) {
+          var card = document.createElement('div');
+          card.className = 'custom-card';
+          card.innerHTML = li.innerHTML;
+          wrap.appendChild(card);
+        });
+        list.parentNode.replaceChild(wrap, list);
+      } else if (index === 1) {
+        var table = document.createElement('table');
+        table.className = 'custom-specs-table';
+        Array.prototype.slice.call(list.querySelectorAll('li')).forEach(function (li) {
+          var row = table.insertRow();
+          var content = li.innerHTML;
+          if (content.indexOf(':') !== -1) {
+            var parts = content.split(':');
+            var th = document.createElement('th');
+            th.scope = 'row';
+            th.innerHTML = parts[0].replace(/&lt;\/?strong&gt;/g, '').trim();
+            row.appendChild(th);
+            var td = row.insertCell(1);
+            td.innerHTML = parts.slice(1).join(':').trim();
+          } else {
+            var cell = row.insertCell(0);
+            cell.colSpan = 2;
+            cell.innerHTML = content;
+          }
+        });
+        list.parentNode.replaceChild(table, list);
+      }
+    });
+
+    article.setAttribute('data-transformed', 'true');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', transform);
+  else transform();
+
+  var backup = setInterval(function () {
+    if (document.querySelector('.article--main ul')) {
+      transform();
+      clearInterval(backup);
+    }
+  }, 500);
+  setTimeout(function () { clearInterval(backup); }, 3000);
+})();
+&lt;/script&gt;
+</code></pre>
+</div>
+
+<div class="sec">
+  <h2>الكود 04 — SEO Comprehensive <span class="tag">13,582 بايت</span></h2>
+  <p>البيانات المنظمة: <b>Product · Organization · Breadcrumb · FAQ · ItemList · WebSite+SearchAction</b>، وH1 واحد، وقسم «اقرأ قبل ما تشتري».</p>
+  <p><b>اللي اتغيّر:</b> اتشال منه إصلاح الـalt (بقى في الكود ٠٢) واتشال منه الـpreconnect (بقى في الكود ٠١) — مفيش تكرار بين الأكواد.</p>
+  <div class="codebar"><b>04-SEO-Comprehensive.txt</b><button class="btn ghost" onclick="copyCode('gtm04')">نسخ الكود</button></div>
+  <pre id="gtm04"><code>&lt;!-- ============================================================
+     GTM Tag 04 — SEO · Comprehensive
+     الترتيب في GTM: 4 من 5  ·  Trigger: All Pages
+     ما تغيّر عن نسخة التقرير:
+     1) حُذف منه إصلاح الـalt (انتقل إلى Tag 02) — لا يتكرر.
+     2) حُذف منه preconnect (انتقل إلى Tag 01) — لا يتكرر.
+     3) بقى مسؤولًا عن: H1 واحد، Organization/Product/Breadcrumb/FAQ/ItemList/WebSite،
+        روابط «اقرأ قبل ما تشتري»، وملء alt للمنتجات عبر البيانات المنظمة.
+     مستقل تمامًا: لا يعتمد على أي كود آخر، وكل دالة داخل try/catch.
+     ============================================================ --&gt;
+&lt;script&gt;
+/* ==========================================================================
+   قطرة عسل — كود SEO الشامل (v1.0) — Google Tag Manager
+   يشتغل على الصفحات اللي جوجل بيقراها بعد الريندر (DOM)
+   لا يلمس السلة/الدفع/الأسعار. كل دالة معزولة داخل try/catch.
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (window.__qgTag04) return;
+  window.__qgTag04 = true;
+
+  var SITE = "https://qatretasal.com";
+  var BRAND = "قطرة عسل";
+  var LOG = [];
+
+  /* ---------- أدوات ---------- */
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function txt(n) { return (n &amp;&amp; n.textContent ? n.textContent : "").replace(/\s+/g, " ").trim(); }
+  function addJsonLd(id, obj) {
+    if (document.getElementById(id)) return;
+    var s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.id = id;
+    s.textContent = JSON.stringify(obj);
+    document.head.appendChild(s);
+  }
+  function each(scripts, fn) {
+    scripts.forEach(function (s) {
+      try {
+        var d = JSON.parse(s.textContent || "{}");
+        var items = d["@graph"] ? d["@graph"] : [d];
+        if (fn(items, d, s)) {
+          if (d["@graph"]) d["@graph"] = items; else d = items[0];
+          s.textContent = JSON.stringify(d);
+        }
+      } catch (e) {}
+    });
+  }
+  function ldScripts() { return qa('script[type="application/ld+json"]'); }
+
+  /* ---------- 1) إصلاح تعدد H1: يبقى H1 واحد فقط للمحتوى ---------- */
+  function fixHeadings() {
+    var h1s = qa("h1");
+    if (h1s.length &lt; 2) return;
+    /* أول H1 لو كان اسم المتجر (لوجو) أو "آراء العملاء" نحوّله لعنصر بصري غير دلالي */
+    h1s.slice(0, h1s.length - 1).forEach(function (h) {
+      var t = txt(h);
+      if (/Qatret|قطرة عسل$|آراء العملاء/i.test(t) || h.closest("header, .store-header")) {
+        var d = document.createElement("div");
+        d.className = (h.className || "") + " qg-h1-as-div";
+        d.innerHTML = h.innerHTML;
+        h.parentNode.replaceChild(d, h);
+        LOG.push("h1-&gt;div: " + t.slice(0, 40));
+      }
+    });
+  }
+
+  /* ---------- 2) تصحيح Organization (اسم مختصر + sameAs + logo) ---------- */
+  function fixOrganization() {
+    var social = qa('a[href*="instagram.com"],a[href*="twitter.com"],a[href*="x.com"],a[href*="tiktok.com"],a[href*="snapchat.com"],a[href*="wa.me"],a[href*="whatsapp"]')
+      .map(function (a) { return a.href; })
+      .filter(function (v, i, arr) { return arr.indexOf(v) === i; });
+    var logo = (q('img[alt*="قطرة عسل"]') || {}).src || "";
+    each(ldScripts(), function (items) {
+      var changed = false;
+      items.forEach(function (it) {
+        if (!it || it["@type"] !== "Organization") return;
+        if (it.name &amp;&amp; it.name.length &gt; 20) { it.name = BRAND; it.alternateName = "Qatret Asal"; changed = true; }
+        if (social.length &amp;&amp; !it.sameAs) { it.sameAs = social.slice(0, 6); changed = true; }
+        if (!it.logo &amp;&amp; logo) { it.logo = logo; changed = true; }
+        if (!it.areaServed) { it.areaServed = "SA"; changed = true; }
+        if (!it.contactPoint) {
+          it.contactPoint = { "@type": "ContactPoint", contactType: "customer service", areaServed: "SA", availableLanguage: ["ar"] };
+          changed = true;
+        }
+      });
+      return changed;
+    });
+  }
+
+  /* ---------- 3) Product: brand + rating حقيقي + وصف مختصر ---------- */
+  function fixProduct() {
+    var ratingEl = q("salla-rating-stars");
+    var realRating = null;
+    if (ratingEl) {
+      var v = parseFloat(ratingEl.getAttribute("value") || "");
+      var c = parseInt(ratingEl.getAttribute("reviews") || "0", 10);
+      if (v &gt; 0 &amp;&amp; c &gt; 0) realRating = { "@type": "AggregateRating", ratingValue: v, reviewCount: c, bestRating: 5, worstRating: 1 };
+    }
+    var md = q('meta[name="description"]');
+    var shortDesc = md ? (md.getAttribute("content") || "") : "";
+    each(ldScripts(), function (items) {
+      var changed = false;
+      items.forEach(function (it) {
+        if (!it || it["@type"] !== "Product") return;
+        if (!it.brand) { it.brand = { "@type": "Brand", name: BRAND }; changed = true; }
+        if (realRating &amp;&amp; !it.aggregateRating) { it.aggregateRating = realRating; changed = true; }
+        /* الوصف الحالي يحقن 3000+ حرف داخل البيانات المنظمة — نختصره لوصف الميتا */
+        if (shortDesc &amp;&amp; it.description &amp;&amp; it.description.length &gt; 400) {
+          it.description = shortDesc.slice(0, 320);
+          changed = true;
+        }
+        if (it.offers &amp;&amp; it.offers.url &amp;&amp; !it.offers.seller) {
+          it.offers.seller = { "@type": "Organization", name: BRAND, url: SITE };
+          changed = true;
+        }
+      });
+      return changed;
+    });
+  }
+
+  /* ---------- 4) BreadcrumbList من المسار المرئي الفعلي ---------- */
+  function addBreadcrumb() {
+    if (document.getElementById("qg-breadcrumb-ld")) return;
+    /* لو القالب أصدر BreadcrumbList بنفسه لا نكرره */
+    var has = ldScripts().some(function (sc) {
+      try {
+        var d = JSON.parse(sc.textContent || "{}");
+        return JSON.stringify(d).indexOf("BreadcrumbList") &gt; -1;
+      } catch (e) { return false; }
+    });
+    if (has) return;
+    var items = qa(".s-breadcrumb-item, .breadcrumbs a, nav.breadcrumbs a");
+    if (items.length &lt; 2) return;
+    var list = [];
+    items.forEach(function (n) {
+      var a = n.tagName === "A" ? n : n.querySelector("a");
+      var name = txt(n);
+      if (!name) return;
+      var url = a &amp;&amp; a.href ? a.href : location.href;
+      list.push({ "@type": "ListItem", position: list.length + 1, name: name, item: url });
+    });
+    if (list.length &lt; 2) return;
+    addJsonLd("qg-breadcrumb-ld", { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: list });
+  }
+
+  /* ---------- 5) FAQPage من أسئلة الصفحة الظاهرة (مش من تأليفنا) ---------- */
+  function addFaq() {
+    if (document.getElementById("qg-faq-ld")) return;
+    var qs = qa("h3, h2").filter(function (h) { return /^س\s*:|^هل\s|^ما\s|^كيف\s|^لماذا\s|^متى\s/.test(txt(h)); });
+    if (qs.length &lt; 3) return;
+    var out = [];
+    qs.slice(0, 8).forEach(function (h) {
+      var ans = "";
+      var n = h.nextElementSibling;
+      var hops = 0;
+      while (n &amp;&amp; hops &lt; 3 &amp;&amp; !ans) {
+        var t = txt(n);
+        if (t.length &gt; 40) ans = t;
+        n = n.nextElementSibling; hops++;
+      }
+      if (ans) out.push({ "@type": "Question", name: txt(h).replace(/^س\s*:\s*/, ""), acceptedAnswer: { "@type": "Answer", text: ans.slice(0, 900) } });
+    });
+    if (out.length &lt; 3) return;
+    addJsonLd("qg-faq-ld", { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: out });
+  }
+  /* ---------- 7) روابط داخلية: مقالات ذات صلة لكل منتج ---------- */
+  var BLOG = {
+    sidr: ["https://blog.qatretasal.com/2025/10/local-sidr-honey-benefits.html",
+           "https://blog.qatretasal.com/2025/10/kashmiri-sidr-honey-benefits.html",
+           "https://blog.qatretasal.com/2026/09/difference-between-talh-and-sidr-honey-taste-color-benefits.html"],
+    talh: ["https://blog.qatretasal.com/2026/09/difference-between-talh-and-sidr-honey-taste-color-benefits.html",
+           "https://blog.qatretasal.com/2026/09/sidr-and-talh-honey-mix-benefits-best-time.html"],
+    blackseed: ["https://blog.qatretasal.com/2025/10/black-seed-honey-benefits-and-uses.html",
+                "https://blog.qatretasal.com/2026/09/sidr-honey-royal-jelly-bee-pollen-benefits.html"],
+    blackforest: ["https://blog.qatretasal.com/2025/10/black-forest-honey-benefits-and-features.html",
+                  "https://blog.qatretasal.com/2025/10/difference-between-raw-commercial-honey.html"],
+    wildflower: ["https://blog.qatretasal.com/2025/10/wildflower-honey-benefits-and-taste.html",
+                 "https://blog.qatretasal.com/2026/06/how-bees-choose-flowers-for-nectar.html"],
+    majra: ["https://blog.qatretasal.com/2025/11/al-majra-white-honey.html"],
+    royal: ["https://blog.qatretasal.com/2025/11/royal-jelly-health-benefits.html"],
+    propolis: ["https://blog.qatretasal.com/2025/11/natural-propolis-antibiotic.html"],
+    pollen: ["https://blog.qatretasal.com/2025/11/natural-bee-pollen-supplement.html"],
+    general: ["https://blog.qatretasal.com/2026/05/common-mistakes-buying-natural-honey.html",
+              "https://blog.qatretasal.com/2026/06/how-to-test-honey-quality-in-labs.html",
+              "https://blog.qatretasal.com/2026/05/difference-between-raw-commercial-honey.html"]
+  };
+  var TITLES = {
+    sidr: "عسل السدر: الفوائد والأنواع والفرق بين البيحاني والعصيمي",
+    talh: "عسل الطلح: الطعم والفرق بينه وبين السدر",
+    blackseed: "عسل حبة البركة: الفوائد وطريقة الاستخدام",
+    blackforest: "عسل الغابة السوداء: الخصائص والفوائد",
+    wildflower: "عسل الزهور: الطعم والفوائد وطرق الاختيار",
+    majra: "عسل المجرى الأبيض: ما يميزه",
+    royal: "غذاء ملكات النحل: الفوائد والجرعات",
+    propolis: "العكبر (البروبوليس): الفوائد والاستخدام",
+    pollen: "حبوب اللقاح: الفوائد والاستخدام",
+    general: "كيف تعرف العسل الطبيعي قبل الشراء؟"
+  };
+  function relatedLinks() {
+    if (q(".qg-related")) return;
+    var slug = location.pathname;
+    var key = /sidr/i.test(slug) ? "sidr" : /talh|african/i.test(slug) ? "talh" : /black-seed/i.test(slug) ? "blackseed"
+      : /black-forest/i.test(slug) ? "blackforest" : /wildflower/i.test(slug) ? "wildflower" : /majra|المجري/i.test(slug) ? "majra"
+      : /royal/i.test(slug) ? "royal" : /propolis|العكبر/i.test(slug) ? "propolis" : /pollen|اللقاح/i.test(slug) ? "pollen" : "general";
+    var links = (BLOG[key] || BLOG.general);
+    var host = q(".container--product-details") || q("main");
+    if (!host) return;
+    var box = document.createElement("section");
+    box.className = "qg-related";
+    box.innerHTML = '&lt;h2&gt;اقرأ قبل ما تشتري&lt;/h2&gt;&lt;ul&gt;' + links.map(function (u, i) {
+      var label = TITLES[key] &amp;&amp; i === 0 ? TITLES[key] : "دليل عملي من مدونة قطرة عسل";
+      return '&lt;li&gt;&lt;a href="' + u + '" rel="noopener"&gt;' + label + "&lt;/a&gt;&lt;/li&gt;";
+    }).join("") + "&lt;/ul&gt;";
+    host.parentNode.insertBefore(box, host.nextSibling);
+  }
+
+  /* ---------- 8) ItemList لصفحات التصنيف ---------- */
+  function categoryItemList() {
+    if (document.getElementById("qg-itemlist-ld")) return;
+    if (!/\/c\d+$/.test(location.pathname)) return;
+    var cards = qa(".s-product-card-entry a[href*='/p']").slice(0, 20);
+    if (cards.length &lt; 3) return;
+    var seen = {}, items = [];
+    cards.forEach(function (a) {
+      if (seen[a.href]) return; seen[a.href] = 1;
+      var name = txt(a.closest(".s-product-card-entry").querySelector(".s-product-card-content-title")) || txt(a);
+      items.push({ "@type": "ListItem", position: items.length + 1, url: a.href, name: name });
+    });
+    if (items.length &lt; 3) return;
+    addJsonLd("qg-itemlist-ld", {
+      "@context": "https://schema.org", "@type": "ItemList",
+      name: txt(q("h1")) || document.title, numberOfItems: items.length, itemListElement: items
+    });
+  }
+
+  /* ---------- 9) WebSite + SearchAction (مربع بحث في نتائج جوجل) ---------- */
+  function websiteSearch() {
+    addJsonLd("qg-website-ld", {
+      "@context": "https://schema.org", "@type": "WebSite",
+      name: BRAND, alternateName: "Qatret Asal", url: SITE,
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: SITE + "/search?q={search_term_string}" },
+        "query-input": "required name=search_term_string"
+      }
+    });
+  }
+  function run() {
+    [fixHeadings, fixOrganization, fixProduct, addBreadcrumb, addFaq,
+     relatedLinks, categoryItemList, websiteSearch].forEach(function (fn) {
+      try { fn(); } catch (e) { LOG.push(fn.name + ":ERR"); }
+    });
+    window.__qgTag04Log = LOG;
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  setTimeout(run, 1500);
+  setTimeout(run, 3500);
+})();
+&lt;/script&gt;
+</code></pre>
+</div>
+
+<div class="sec">
+  <h2>الكود 05 — Design v4 <span class="tag">31,751 بايت</span></h2>
+  <p>الشكل النهائي: شريط إعلان، أربع بطاقات ثقة، شارة «وفّر X٪» محسوبة من السعرين، سطر موعد التوصيل، بطاقة <b>شهادات التحليل المعملية</b>، وأكورديون الشحن والضمان.</p>
+  <p><b>اللي اتغيّر:</b> شريط الشراء الثابت على الموبايل اتشال بالكامل بقرار (أغلب ثيمات سلة عندها شريط مشابه، فكانت النتيجة شريطين). وإعادة القياس بقت عند ٣٫٥ ثانية بدل ٣ عشان تيجي بعد ما الكود ٠٣ يخلص.</p>
+  <div class="codebar"><b>05-Design-v4.txt</b><button class="btn ghost" onclick="copyCode('gtm05')">نسخ الكود</button></div>
+  <pre id="gtm05"><code>&lt;!-- ============================================================
+     GTM Tag 05 — Design · v4 (CSS + JS في وسم واحد)
+     الترتيب في GTM: 5 من 5 (آخر كود)  ·  Trigger: All Pages
+     ما تغيّر عن نسخة التقرير:
+     1) الوصف ما يُطوىش لو الكود 03 أنتج كروت/جدول — المواصفات تبقى ظاهرة.
+     2) حد الطي: 600 بكسل على الديسكتوب و500 على الموبايل (كان 300/150).
+        الوصف المتوسط ما يتطوّيش خالص.
+     3) زر «اقرأ الوصف كامل» بقى أوضح (وزن 900 وحجم 15.5 بكسل)، والتدرج الأبيض أخف
+        (90 بالمئة بدل 100 بالمئة) عشان الكلام اللي تحته يفضل مقروء.
+     4) إعادة القياس عند 3.5 ثانية بدل 3، بعد انتهاء نافذة الكود 03.
+     5) شريط الشراء الثابت على الموبايل اتشال بالكامل (CSS + JS) بقرار أحمد
+        14 ديسمبر: أغلب ثيمات سلة عندها شريط مشابه، فكانت النتيجة شريطين ورا بعض.
+     6) يعمل فقط على body.theme-raed، ولا يلمس السلة ولا الأسعار.
+     ============================================================ --&gt;
+&lt;script&gt;
+(function () {
+  "use strict";
+  var CSS = `
+/* ============================================================
+   قطرة عسل — كود التصميم الشامل (v4.0)
+   يعمل عبر Google Tag Manager — لا يعدّل ملفات القالب
+   النطاق: body.theme-raed فقط (لا يمس لوحة تحكم سلة)
+   الجديد في v4: شريط ثقة متحرك · بطاقة شهادات التحليل · وسم التوفير
+   · وصف قابل للطي · أكورديون الشحن والضمان · شريط شراء ثابت ·
+   · إشعار إضافة للسلة · شريط ثقة في السلة والفوتر · تلميح تحميل الصور
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap');
+
+body.theme-raed{
+  --qg-ink:#241c12; --qg-ink-2:#4a3d2c; --qg-mut:#7d6f5c;
+  --qg-honey:#c6862a; --qg-honey-d:#9a6417; --qg-honey-l:#f6e3bf;
+  --qg-cream:#fdf9f2; --qg-line:#eae0cf; --qg-ok:#1f6b4e; --qg-bad:#a53a2c;
+  --qg-r:14px; --qg-shadow:0 1px 2px rgba(36,28,18,.06),0 8px 24px -12px rgba(36,28,18,.18);
+  --qg-font:'Tajawal','El Messiri',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+body.theme-raed,body.theme-raed p,body.theme-raed span,body.theme-raed li,
+body.theme-raed a,body.theme-raed button,body.theme-raed input,body.theme-raed div{
+  font-family:var(--qg-font);
+}
+body.theme-raed{background:var(--qg-cream);color:var(--qg-ink);font-size:16.5px;line-height:1.85}
+body.theme-raed h1,body.theme-raed h2,body.theme-raed h3,body.theme-raed h4{
+  font-family:'El Messiri',var(--qg-font);color:var(--qg-ink);line-height:1.5;letter-spacing:0
+}
+body.theme-raed a{color:var(--qg-honey-d)}
+body.theme-raed a:hover{color:var(--qg-ink)}
+body.theme-raed :focus-visible{outline:3px solid var(--qg-honey);outline-offset:3px;border-radius:6px}
+
+/* ---------- تخطي إلى المحتوى (وصولية) ---------- */
+.qg-skip{position:absolute;inset-inline-start:-9999px;top:8px;z-index:9999;background:var(--qg-ink);
+  color:#fff;padding:10px 16px;border-radius:10px;font-weight:700}
+.qg-skip:focus{inset-inline-start:12px;color:#fff}
+
+/* ---------- شريط الثقة العلوي (رسائل متحركة) ---------- */
+.qg-announce{background:linear-gradient(90deg,var(--qg-ink),#3b2e1d);color:#f7efe2;
+  font-size:13.5px;letter-spacing:.1px;border-bottom:1px solid rgba(255,255,255,.08)}
+.qg-announce .qg-ann-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;
+  justify-content:center;gap:26px;padding:9px 16px;flex-wrap:wrap;min-height:38px}
+.qg-announce .qg-ann-i{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  animation:qgFade .5s ease both}
+.qg-announce .qg-ann-i[hidden]{display:none!important}
+.qg-announce svg{width:15px;height:15px;flex:0 0 15px;stroke:var(--qg-honey-l);fill:none;stroke-width:1.8}
+.qg-announce b{color:#fff;font-weight:700}
+@keyframes qgFade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+
+/* ---------- الهيدر ---------- */
+body.theme-raed header.store-header{background:#fff;border-bottom:1px solid var(--qg-line);box-shadow:none;
+  transition:box-shadow .2s ease}
+body.theme-raed.qg-scrolled header.store-header{box-shadow:0 8px 20px -18px rgba(36,28,18,.55)}
+body.theme-raed .top-navbar{background:var(--qg-cream)!important;border-bottom:1px solid var(--qg-line);font-size:13px}
+body.theme-raed .top-navbar *,body.theme-raed .top-navbar a *{color:var(--qg-mut)!important;
+  -webkit-text-fill-color:var(--qg-mut)!important}
+body.theme-raed .s-menu-topnav-item{color:var(--qg-mut)}
+body.theme-raed .s-menu-topnav-item:hover{color:var(--qg-honey-d)}
+body.theme-raed .main-nav-container{background:#fff!important;border-top:1px solid var(--qg-line);padding:4px 0;
+  box-shadow:0 6px 18px -14px rgba(36,28,18,.5)!important}
+body.theme-raed .main-nav-container a,body.theme-raed .main-nav-container a *,
+body.theme-raed .main-nav-container .s-menu-item,
+body.theme-raed .main-nav-container salla-menu,
+body.theme-raed .main-nav-container salla-menu *{font-weight:700;color:var(--qg-ink-2)!important;
+  -webkit-text-fill-color:var(--qg-ink-2)!important;opacity:1!important}
+body.theme-raed .main-nav-container a{border-radius:9px;padding:6px 10px}
+body.theme-raed .main-nav-container a:hover{color:var(--qg-honey-d)!important;background:var(--qg-cream)}
+
+/* ---------- الأزرار ---------- */
+body.theme-raed .s-button-primary-outline,body.theme-raed .s-button-primary,
+body.theme-raed .s-button-element.s-button-primary-outline{
+  background:var(--qg-ink)!important;color:#fff!important;border:1px solid var(--qg-ink)!important;
+  border-radius:11px!important;font-weight:700;letter-spacing:.1px;transition:.18s ease;
+  box-shadow:0 1px 0 rgba(255,255,255,.15) inset
+}
+body.theme-raed .s-button-primary-outline:hover,body.theme-raed .s-button-primary:hover{
+  background:var(--qg-honey-d)!important;border-color:var(--qg-honey-d)!important;transform:translateY(-1px)}
+body.theme-raed .s-button-outline{border-radius:11px!important;border-color:var(--qg-line)!important;color:var(--qg-ink-2)!important}
+body.theme-raed .s-button-wide{width:100%}
+body.theme-raed salla-add-product-button button,body.theme-raed .s-add-product-button-with-sticky-bar button{
+  min-height:52px;font-size:16px!important;border-radius:12px!important}
+
+/* ---------- بلوكات الصفحة ---------- */
+body.theme-raed .s-block{padding-top:2.4rem;padding-bottom:2.4rem}
+body.theme-raed .s-block__title,body.theme-raed .s-block__title h2{
+  font-size:1.45rem;font-weight:800;position:relative;padding-bottom:12px;margin-bottom:6px}
+body.theme-raed .s-block__title::after,body.theme-raed .s-block__title h2::after{
+  content:"";position:absolute;inset-inline-start:0;bottom:0;width:54px;height:3px;
+  background:linear-gradient(90deg,var(--qg-honey),var(--qg-honey-l));border-radius:3px}
+
+/* ---------- كروت المنتجات ---------- */
+body.theme-raed .s-product-card-entry{background:#fff;border:1px solid var(--qg-line);border-radius:var(--qg-r);
+  overflow:hidden;transition:.2s ease;box-shadow:none}
+body.theme-raed .s-product-card-entry:hover{transform:translateY(-3px);box-shadow:var(--qg-shadow);border-color:#dccfae}
+body.theme-raed .s-product-card-image{background:#fff;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:8px;position:relative}
+body.theme-raed .s-product-card-image img{border-radius:10px;transition:transform .35s ease}
+body.theme-raed .s-product-card-entry:hover .s-product-card-image img{transform:scale(1.04)}
+body.theme-raed .s-product-card-content{padding:14px 14px 16px}
+body.theme-raed .s-product-card-content-title a,body.theme-raed .s-product-card-content-title{
+  font-weight:700!important;font-size:15.5px!important;color:var(--qg-ink)!important;line-height:1.65!important}
+body.theme-raed .s-product-card-content-sub{color:var(--qg-mut)!important;font-size:12.5px!important}
+body.theme-raed .s-product-card-sale-price,body.theme-raed .s-product-card-price{
+  font-weight:800!important;color:var(--qg-ink)!important;font-size:17px!important}
+body.theme-raed .s-product-card-sale-price del,body.theme-raed .s-product-card-price del{
+  color:#b4a894!important;font-weight:500!important;font-size:13px!important}
+body.theme-raed .s-product-card-content-footer{margin-top:10px}
+body.theme-raed .s-product-card-content-footer .s-button-element{width:100%;border-radius:10px!important;font-size:14px}
+body.theme-raed .s-rating-stars-selected svg{fill:#e0a52f}
+body.theme-raed .s-rating-stars-btn-star svg{width:15px;height:15px}
+/* شارة الخصم (v3) */
+.qg-badge-off{position:absolute;inset-inline-start:10px;bottom:10px;z-index:3;background:var(--qg-bad);color:#fff;
+  font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.2px;
+  box-shadow:0 6px 14px -8px rgba(165,58,44,.9)}
+.qg-card{position:relative}
+/* نفاد المخزون (v3) */
+.qg-oos{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(253,249,242,.72);backdrop-filter:blur(1px);z-index:2}
+.qg-oos span{background:#fff;border:1px solid var(--qg-line);color:var(--qg-bad);
+  font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px}
+
+/* ---------- صفحة المنتج ---------- */
+body.theme-raed .container--product-details{gap:2rem}
+body.theme-raed .container--product-details .main-content{background:#fff;border:1px solid var(--qg-line);
+  border-radius:18px;padding:22px 22px 18px}
+body.theme-raed h1[data-testid="store-product-title"]{font-size:1.6rem!important;font-weight:800!important;
+  line-height:1.6!important;margin-bottom:.4rem!important}
+body.theme-raed .product-entry__sub-title{font-size:.92rem!important;color:var(--qg-mut)!important;margin-bottom:.9rem!important}
+body.theme-raed .container--product-details .sidebar img{border-radius:16px}
+body.theme-raed .s-breadcrumb-item,body.theme-raed .s-breadcrumb-item a{font-size:12.5px;color:var(--qg-mut)}
+/* معرض الصور */
+body.theme-raed .details-slider .s-slider-thumbs img{border-radius:9px;border:1px solid var(--qg-line)}
+body.theme-raed .details-slider .s-slider-thumbs .swiper-slide-thumb-active img{border-color:var(--qg-honey)}
+body.theme-raed .details-slider img{border-radius:16px}
+/* شريط السعر + وسم التوفير */
+body.theme-raed [data-testid="store-product-price"]{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+body.theme-raed [data-testid="store-product-price"] p{color:var(--qg-ink)!important;font-weight:800!important;
+  font-size:26px!important;line-height:1.3}
+body.theme-raed [data-testid="store-product-price"] .line-through,body.theme-raed [data-testid="store-product-price"] del{
+  color:#a89b88!important;font-size:15px!important;font-weight:600!important}
+.qg-save{display:inline-flex;align-items:center;gap:5px;background:#f6e3bf;color:#7a4e0c;border:1px solid #eccf9c;
+  font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+.qg-save svg{width:13px;height:13px;stroke:#7a4e0c;fill:none;stroke-width:2}
+
+/* بطاقة شهادات التحليل */
+.qg-cert{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:13px 14px;border-radius:14px;
+  background:linear-gradient(135deg,#f2f8f4,#fbfdfb);border:1px solid #d5e8dc;text-decoration:none!important;
+  transition:.18s ease}
+.qg-cert:hover{border-color:#9dc7ae;box-shadow:0 10px 24px -20px rgba(31,107,78,.8);transform:translateY(-1px)}
+.qg-cert-ic{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#e4f1e9;display:flex;
+  align-items:center;justify-content:center}
+.qg-cert-ic svg{width:20px;height:20px;stroke:var(--qg-ok);fill:none;stroke-width:1.8}
+.qg-cert-tx{flex:1;min-width:0}
+.qg-cert-tx b{display:block;color:#17553d;font-size:14.5px;font-weight:800;line-height:1.5}
+.qg-cert-tx span{display:block;color:#4c6a5b;font-size:12.5px;line-height:1.6}
+.qg-cert-go{color:var(--qg-ok);font-weight:800;font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.qg-cert-go svg{width:14px;height:14px;stroke:var(--qg-ok);fill:none;stroke-width:2}
+
+/* شريط الثقة في صفحة المنتج (v3) */
+.qg-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0 4px}
+@media(min-width:768px){.qg-trust{grid-template-columns:repeat(4,1fr)}}
+.qg-trust-i{display:flex;align-items:center;gap:8px;background:var(--qg-cream);border:1px solid var(--qg-line);
+  border-radius:11px;padding:9px 10px;font-size:12.5px;line-height:1.4;color:var(--qg-ink-2);font-weight:600}
+.qg-trust-i svg{width:17px;height:17px;flex:0 0 17px;stroke:var(--qg-honey-d);fill:none;stroke-width:1.7}
+.qg-trust-i b{display:block;font-size:11.5px;color:var(--qg-mut);font-weight:600}
+.qg-eta{margin:12px 0 2px;font-size:13.5px;color:var(--qg-ink-2);background:#f2f8f4;border:1px solid #d9ebe1;
+  border-radius:10px;padding:9px 12px;display:flex;gap:8px;align-items:center;font-weight:600}
+.qg-eta svg{width:16px;height:16px;stroke:var(--qg-ok);fill:none;stroke-width:1.9;flex:0 0 16px}
+.qg-guarantee{margin-top:10px;font-size:12.5px;color:var(--qg-mut);line-height:1.7;
+  border-inline-start:3px solid var(--qg-honey-l);padding-inline-start:10px}
+
+/* وصف المنتج القابل للطي */
+body.theme-raed .product__description.qg-clamped{position:relative;max-height:600px;overflow:hidden}
+body.theme-raed .product__description.qg-clamped::after{content:"";position:absolute;inset-inline:0;bottom:0;height:58px;
+  background:linear-gradient(to top,rgba(255,255,255,.9),rgba(255,255,255,0))}
+.qg-more{display:inline-flex;align-items:center;gap:7px;margin:8px 0 4px;background:none;border:0;
+  color:var(--qg-honey-d);font-weight:900;font-size:15.5px;cursor:pointer;padding:6px 0;letter-spacing:.1px}
+.qg-more svg{width:16px;height:16px}
+.qg-more svg{width:14px;height:14px;stroke:var(--qg-honey-d);fill:none;stroke-width:2;transition:transform .2s}
+.qg-more.qg-open svg{transform:rotate(180deg)}
+
+/* أكورديون الشحن والضمان */
+.qg-acc{margin:14px 0 6px;border:1px solid var(--qg-line);border-radius:13px;overflow:hidden;background:#fff}
+.qg-acc details{border-bottom:1px solid var(--qg-line)}
+.qg-acc details:last-child{border-bottom:0}
+.qg-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:12px 14px;
+  font-weight:700;font-size:13.5px;color:var(--qg-ink-2)}
+.qg-acc summary::-webkit-details-marker{display:none}
+.qg-acc summary svg{width:17px;height:17px;flex:0 0 17px;stroke:var(--qg-honey-d);fill:none;stroke-width:1.7}
+.qg-stack{margin:2px 0 6px}
+.qg-acc summary::after{content:"+";margin-inline-start:auto;font-weight:800;color:var(--qg-mut);font-size:16px}
+.qg-acc details[open] summary::after{content:"−"}
+.qg-acc .qg-acc-b{padding:0 14px 13px;font-size:13px;color:var(--qg-mut);line-height:1.8}
+
+/* إشعار الإضافة للسلة */
+.qg-toast{position:fixed;inset-inline-start:50%;transform:translate(-50%,20px);bottom:96px;z-index:9998;
+  background:var(--qg-ink);color:#fff;font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:999px;
+  box-shadow:0 18px 40px -20px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s ease;
+  display:flex;align-items:center;gap:8px}
+.qg-toast.qg-show{opacity:1;transform:translate(-50%,0)}
+.qg-toast svg{width:16px;height:16px;stroke:#8fd6ae;fill:none;stroke-width:2.4}
+
+/* ---------- السلة ---------- */
+.qg-cart-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}
+@media(min-width:768px){.qg-cart-trust{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- شريط الفوتر ---------- */
+.qg-footer-trust{background:#1b150e;border-top:1px solid rgba(255,255,255,.07);color:#e8ded0}
+.qg-footer-trust .qg-ft-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);
+  gap:14px;padding:22px 16px}
+@media(min-width:768px){.qg-footer-trust .qg-ft-in{grid-template-columns:repeat(4,1fr)}}
+.qg-ft-i{display:flex;align-items:center;gap:10px;font-size:12.5px;line-height:1.5;color:#d8cdbd}
+.qg-ft-i svg{width:20px;height:20px;flex:0 0 20px;stroke:var(--qg-honey-l);fill:none;stroke-width:1.6}
+.qg-ft-i b{display:block;color:#fff;font-size:13px}
+
+/* ---------- الفوتر ---------- */
+body.theme-raed footer.store-footer{background:var(--qg-ink);color:#e8ded0;margin-top:2.5rem}
+body.theme-raed footer.store-footer a,body.theme-raed footer.store-footer .s-menu-footer-item{color:#e8ded0}
+body.theme-raed footer.store-footer a:hover{color:var(--qg-honey-l)}
+body.theme-raed footer.store-footer h2,body.theme-raed footer.store-footer h3{color:#fff}
+body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
+
+/* ---------- موبايل ---------- */
+@media(max-width:767px){
+  body.theme-raed{font-size:16px}
+  body.theme-raed .qg-announce .qg-ann-in{gap:10px;font-size:12px;padding:7px 10px}
+  body.theme-raed .container--product-details .main-content{padding:16px 14px;border-radius:14px}
+  body.theme-raed h1[data-testid="store-product-title"]{font-size:1.3rem!important}
+  .qg-trust{grid-template-columns:repeat(2,1fr);gap:6px}
+  .qg-trust-i{font-size:11.5px;padding:8px}
+  .qg-cert{padding:11px 12px;gap:10px}
+  .qg-cert-tx b{font-size:13.5px}
+  .qg-cert-tx span{font-size:11.5px}
+  .qg-cert-go span{display:none}
+  body.theme-raed .s-block{padding-top:1.6rem;padding-bottom:1.6rem}
+  body.theme-raed .product__description.qg-clamped{max-height:500px}
+}
+@media(prefers-reduced-motion:reduce){body.theme-raed *{transition:none!important;animation:none!important}}
+`;
+  var JS  = `
+/* ============================================================
+   قطرة عسل — كود التصميم الشامل (v4.0) — طبقة السلوك
+   آمن: يعمل مرة واحدة لكل صفحة، بلا مراقب DOM، وكل خطوة داخل try/catch
+   ============================================================ */
+(function () {
+  "use strict";
+  if (window.__qgDesignV4) return;
+  window.__qgDesignV4 = true;
+
+  var CERT = "https://qatretasal.com/%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D8%AD%D9%84%D9%8A%D9%84-%D8%B9%D8%B3%D9%84-%D9%82%D8%B7%D8%B1%D8%A9-%D8%B9%D8%B3%D9%84/page-833094119";
+
+  var I = {
+    truck: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M3 7h11v9H3z"/&gt;&lt;path d="M14 10h4l3 3v3h-7z"/&gt;&lt;circle cx="7" cy="18" r="1.6"/&gt;&lt;circle cx="17.5" cy="18" r="1.6"/&gt;&lt;/svg&gt;',
+    clock: '&lt;svg viewBox="0 0 24 24"&gt;&lt;circle cx="12" cy="12" r="8.5"/&gt;&lt;path d="M12 7.5V12l3 2"/&gt;&lt;/svg&gt;',
+    shield: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z"/&gt;&lt;path d="M8.8 12.2l2.2 2.2 4.2-4.4"/&gt;&lt;/svg&gt;',
+    lock: '&lt;svg viewBox="0 0 24 24"&gt;&lt;rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/&gt;&lt;path d="M8 10.5V8a4 4 0 018 0v2.5"/&gt;&lt;/svg&gt;',
+    check: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M4.5 12.5l5 5 10-11"/&gt;&lt;/svg&gt;',
+    flask: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M9 3.5h6"/&gt;&lt;path d="M10 3.5v6.2L5.4 17a2.4 2.4 0 002 3.5h9.2a2.4 2.4 0 002-3.5L14 9.7V3.5"/&gt;&lt;path d="M7.6 14.5h8.8"/&gt;&lt;/svg&gt;',
+    arrow: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M14 6l-6 6 6 6"/&gt;&lt;/svg&gt;',
+    tag: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M3.5 12.5l8-8h8v8l-8 8z"/&gt;&lt;circle cx="16" cy="8" r="1.4"/&gt;&lt;/svg&gt;',
+    chev: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M6 9l6 6 6-6"/&gt;&lt;/svg&gt;'
+  };
+  function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+  function isMobile() { return window.matchMedia("(max-width:767px)").matches; }
+
+  /* ---------- 1) شريط الثقة العلوي ---------- */
+  var MSGS = [
+    I.truck + 'شحن &lt;b&gt;١٥ ريالًا&lt;/b&gt; لكل مناطق المملكة',
+    I.clock + 'تجهيز &lt;b&gt;١–٢ يوم عمل&lt;/b&gt; · توصيل &lt;b&gt;٣–٥ أيام&lt;/b&gt;',
+    I.shield + '&lt;b&gt;الضمان الذهبي&lt;/b&gt; — استرداد كامل خلال ٧ أيام',
+    I.flask + 'شهادات &lt;b&gt;تحليل معملية&lt;/b&gt; لكل دفعة'
+  ];
+  var annTimer = null;
+  function announce() {
+    if (document.querySelector(".qg-announce")) return;
+    var bar = el("div", "qg-announce");
+    var inner = el("div", "qg-ann-in");
+    MSGS.forEach(function (m, i) { var s = el("span", "qg-ann-i", m); if (i &gt; 1) s.hidden = true; inner.appendChild(s); });
+    bar.appendChild(inner);
+    var host = document.querySelector("header.store-header");
+    if (host &amp;&amp; host.parentNode) host.parentNode.insertBefore(bar, host);
+    else document.body.insertBefore(bar, document.body.firstChild);
+    /* تدوير الرسائل على الموبايل فقط (الديسكتوب يعرض ثلاثًا معًا) */
+    if (annTimer) clearInterval(annTimer);
+    annTimer = setInterval(function () {
+      try {
+        var items = bar.querySelectorAll(".qg-ann-i");
+        if (!items.length) return;
+        if (isMobile()) {
+          var cur = 0;
+          items.forEach(function (n, i) { if (!n.hidden) cur = i; });
+          items[cur].hidden = true;
+          items[(cur + 1) % items.length].hidden = false;
+        }
+      } catch (e) {}
+    }, 4200);
+  }
+
+  /* ---------- 2) ظل الهيدر عند التمرير ---------- */
+  function headerShadow() {
+    var on = window.scrollY &gt; 12;
+    document.body.classList.toggle("qg-scrolled", on);
+  }
+
+  /* ---------- 3) كروت المنتجات: خصم + نفاد ---------- */
+  function num(t) { var m = String(t || "").replace(/[^\\d.]/g, ""); return m ? parseFloat(m) : 0; }
+  function cards() {
+    document.querySelectorAll(".s-product-card-entry").forEach(function (card) {
+      try {
+        if (card.dataset.qgDone) return;
+        card.dataset.qgDone = "1";
+        var img = card.querySelector(".s-product-card-image");
+        var priceBox = card.querySelector(".s-product-card-sale-price") || card.querySelector(".s-product-card-price");
+        if (img &amp;&amp; priceBox) {
+          var now = num((priceBox.querySelector("h4") || priceBox).textContent);
+          var old = priceBox.querySelector("span");
+          var was = old ? num(old.textContent) : 0;
+          if (now &gt; 0 &amp;&amp; was &gt; now) {
+            var pct = Math.round((1 - now / was) * 100);
+            if (pct &gt;= 3 &amp;&amp; pct &lt;= 80) img.appendChild(el("span", "qg-badge-off", "-" + pct + "%"));
+          }
+        }
+        if (/نفدت الكمية|غير متوفر/i.test(card.textContent || "") &amp;&amp; img &amp;&amp; !card.querySelector(".qg-oos")) {
+          img.appendChild(el("div", "qg-oos", "&lt;span&gt;نفدت الكمية&lt;/span&gt;"));
+        }
+      } catch (e) {}
+    });
+  }
+
+  /* ---------- 4) صفحة المنتج ---------- */
+  function productPage() {
+    var main = document.querySelector(".container--product-details .main-content");
+    if (!main) return;
+
+    /* 4-أ وسم التوفير بجانب السعر */
+    var pbox = main.querySelector('[data-testid="store-product-price"]');
+    try {
+      if (pbox &amp;&amp; !pbox.querySelector(".qg-save")) {
+        var cur = num((pbox.querySelector("p, h4") || pbox).textContent);
+        var wasEl = pbox.querySelector("del, .line-through, span");
+        var was = wasEl ? num(wasEl.textContent) : 0;
+        if (cur &gt; 0 &amp;&amp; was &gt; cur) {
+          var pct = Math.round((1 - cur / was) * 100);
+          if (pct &gt;= 3 &amp;&amp; pct &lt;= 85) pbox.appendChild(el("span", "qg-save", I.tag + "وفّر " + pct + "٪"));
+        }
+      }
+    } catch (e) {}
+
+    /* 4-ب كتلة الثقة + التوصيل + الضمان + شهادات التحليل (تحت السعر مباشرة) */
+    try {
+      if (!main.querySelector(".qg-stack")) {
+        var stack = el("div", "qg-stack");
+        stack.appendChild(el("div", "qg-trust",
+          '&lt;div class="qg-trust-i"&gt;' + I.truck + '&lt;span&gt;شحن ثابت&lt;b&gt;١٥ ريالًا · كل المملكة&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;' +
+          '&lt;div class="qg-trust-i"&gt;' + I.clock + '&lt;span&gt;توصيل&lt;b&gt;٣–٥ أيام عمل&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;' +
+          '&lt;div class="qg-trust-i"&gt;' + I.shield + '&lt;span&gt;ضمان ذهبي&lt;b&gt;استرداد كامل ٧ أيام&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;' +
+          '&lt;div class="qg-trust-i"&gt;' + I.lock + '&lt;span&gt;دفع آمن&lt;b&gt;مدى · فيزا · Apple Pay&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;'));
+        stack.appendChild(el("div", "qg-eta", I.check + "&lt;span&gt;يُجهّز طلبك في ١–٢ يوم عمل، ويوصلك خلال ٣–٥ أيام عمل بعد الشحن.&lt;/span&gt;"));
+        var cert = el("a", "qg-cert");
+        cert.href = CERT; cert.target = "_blank"; cert.rel = "noopener";
+        cert.innerHTML = '&lt;span class="qg-cert-ic"&gt;' + I.flask + '&lt;/span&gt;' +
+          '&lt;span class="qg-cert-tx"&gt;&lt;b&gt;شهادات التحليل المعملية&lt;/b&gt;&lt;span&gt;نتائج مختبرات التأكيد لكل دفعة — اضغط للاطلاع&lt;/span&gt;&lt;/span&gt;' +
+          '&lt;span class="qg-cert-go"&gt;' + I.arrow + '&lt;span&gt;عرض&lt;/span&gt;&lt;/span&gt;';
+        stack.appendChild(cert);
+        stack.appendChild(el("div", "qg-guarantee",
+          "الضمان الذهبي: لو لم ينل المنتج إعجابك، استرداد كامل للمبلغ شاملًا رسوم الشحن خلال ٧ أيام من الاستلام."));
+        var anchorEl = pbox || main.querySelector("h1");
+        if (anchorEl &amp;&amp; anchorEl.parentNode) anchorEl.parentNode.insertBefore(stack, anchorEl.nextSibling);
+        else main.appendChild(stack);
+      }
+    } catch (e) {}
+
+    /* 4-د وصف قابل للطي + أكورديون الشحن والضمان */
+    try {
+      var desc = main.querySelector(".product__description");
+      var transformed = desc &amp;&amp; (desc.querySelector(".custom-cards-container") || desc.querySelector(".custom-specs-table"));
+      if (desc &amp;&amp; !main.querySelector(".qg-more") &amp;&amp; !transformed &amp;&amp; desc.scrollHeight &gt; (isMobile() ? 500 : 600)) {
+        desc.classList.add("qg-clamped");
+        var btn = el("button", "qg-more", "اقرأ الوصف كامل " + I.chev);
+        btn.type = "button";
+        btn.addEventListener("click", function () {
+          var open = desc.classList.toggle("qg-clamped");
+          btn.classList.toggle("qg-open", !open);
+          btn.innerHTML = (open ? "اقرأ الوصف كامل " : "إخفاء الوصف ") + I.chev;
+        });
+        desc.parentNode.insertBefore(btn, desc.nextSibling);
+      }
+      if (!main.querySelector(".qg-acc")) {
+        var acc = el("div", "qg-acc",
+          '&lt;details&gt;&lt;summary&gt;' + I.truck + 'الشحن والتوصيل&lt;/summary&gt;' +
+          '&lt;div class="qg-acc-b"&gt;شحن ثابت ١٥ ريالًا لكل مناطق المملكة. يُجهّز الطلب في ١–٢ يوم عمل، ويصل خلال ٣–٥ أيام عمل بعد الشحن، مع رقم تتبّع يصلك على الجوال.&lt;/div&gt;&lt;/details&gt;' +
+          '&lt;details&gt;&lt;summary&gt;' + I.shield + 'الضمان الذهبي والاسترداد&lt;/summary&gt;' +
+          '&lt;div class="qg-acc-b"&gt;استرداد كامل للمبلغ شاملًا رسوم الشحن خلال ٧ أيام من الاستلام، وفق شروط الضمان وسياسة الاسترداد المعتمدة في المتجر.&lt;/div&gt;&lt;/details&gt;' +
+          '&lt;details&gt;&lt;summary&gt;' + I.lock + 'الدفع والأمان&lt;/summary&gt;' +
+          '&lt;div class="qg-acc-b"&gt;مدى · فيزا · ماستركارد · Apple Pay عبر بوابة دفع مشفّرة، ولا نحتفظ ببيانات البطاقة على المتجر.&lt;/div&gt;&lt;/details&gt;');
+        var more = main.querySelector(".qg-more");
+        var after = more ? more : desc;
+        if (after &amp;&amp; after.parentNode) after.parentNode.insertBefore(acc, after.nextSibling);
+        else main.appendChild(acc);
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- 5) إشعار الإضافة للسلة ---------- */
+  function toast() {
+    if (document.querySelector(".qg-toast")) return;
+    var t = el("div", "qg-toast", I.check + "&lt;span&gt;تمت الإضافة إلى السلة&lt;/span&gt;");
+    document.body.appendChild(t);
+    var hide = null;
+    document.addEventListener("click", function (ev) {
+      try {
+        var b = ev.target &amp;&amp; ev.target.closest ? ev.target.closest("salla-add-product-button, .s-add-product-button-with-sticky-bar") : null;
+        if (!b) return;
+        t.classList.add("qg-show");
+        if (hide) clearTimeout(hide);
+        hide = setTimeout(function () { t.classList.remove("qg-show"); }, 2600);
+      } catch (e) {}
+    }, true);
+  }
+
+  /* ---------- 6) شريط ثقة في السلة ---------- */
+  function cartTrust() {
+    if (!/\\/cart/.test(location.pathname)) return;
+    var host = document.querySelector("main");
+    if (!host || host.querySelector(".qg-cart-trust")) return;
+    var box = el("div", "qg-cart-trust",
+      '&lt;div class="qg-trust-i"&gt;' + I.truck + '&lt;span&gt;شحن ثابت&lt;b&gt;١٥ ريالًا · كل المملكة&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class="qg-trust-i"&gt;' + I.clock + '&lt;span&gt;تجهيز&lt;b&gt;١–٢ يوم عمل&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class="qg-trust-i"&gt;' + I.shield + '&lt;span&gt;ضمان ذهبي&lt;b&gt;٧ أيام&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class="qg-trust-i"&gt;' + I.lock + '&lt;span&gt;دفع آمن&lt;b&gt;مشفّر&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;');
+    host.insertBefore(box, host.firstChild);
+  }
+
+  /* ---------- 7) شريط ثقة قبل الفوتر ---------- */
+  function footerTrust() {
+    if (document.querySelector(".qg-footer-trust")) return;
+    var f = document.querySelector("footer.store-footer");
+    if (!f || !f.parentNode) return;
+    var bar = el("div", "qg-footer-trust",
+      '&lt;div class="qg-ft-in"&gt;' +
+      '&lt;div class="qg-ft-i"&gt;' + I.truck + '&lt;span&gt;&lt;b&gt;توصيل لكل المملكة&lt;/b&gt;شحن ثابت ١٥ ريالًا&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class="qg-ft-i"&gt;' + I.shield + '&lt;span&gt;&lt;b&gt;الضمان الذهبي&lt;/b&gt;استرداد كامل ٧ أيام&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class="qg-ft-i"&gt;' + I.flask + '&lt;span&gt;&lt;b&gt;شهادات تحليل معملية&lt;/b&gt;نتائج مختبرات التأكيد&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class="qg-ft-i"&gt;' + I.lock + '&lt;span&gt;&lt;b&gt;دفع آمن&lt;/b&gt;مدى · فيزا · Apple Pay&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;/div&gt;');
+    f.parentNode.insertBefore(bar, f);
+  }
+
+  /* ---------- 8) رابط التخطي (وصولية) ---------- */
+  function skip() {
+    if (document.querySelector(".qg-skip")) return;
+    var a = el("a", "qg-skip", "تخطَّ إلى المحتوى");
+    a.href = "#main-content";
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+
+  function run() {
+    try { skip(); } catch (e) {}
+    try { announce(); } catch (e) {}
+    try { headerShadow(); } catch (e) {}
+    try { productPage(); } catch (e) {}
+    try { cards(); } catch (e) {}
+    try { cartTrust(); } catch (e) {}
+    try { footerTrust(); } catch (e) {}
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  window.addEventListener("scroll", function () { try { headerShadow(); } catch (e) {} }, { passive: true });
+  setTimeout(run, 1200);
+  setTimeout(run, 3500);
+  toast();
+})();
+`;
+  if (window.__qgTag05) return;
+  window.__qgTag05 = true;
+  try {
+    var st = document.getElementById('qg-design-css');
+    if (!st) { st = document.createElement('style'); st.id = 'qg-design-css'; document.head.appendChild(st); }
+    st.textContent = CSS;
+  } catch (e) {}
+  try {
+    window.__qgDesignV4 = false;
+    var sc = document.createElement('script');
+    sc.textContent = JS;
+    document.body.appendChild(sc);
+  } catch (e) { if (window.console) console.log('Tag05 js:', e); }
+})();
+&lt;/script&gt;
+</code></pre>
+</div>
+
+<div class="sec">
+  <h2>القرارات — اتقررت في ١٤ ديسمبر <span class="tag">٤ قرارات</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>القرار</th><th>اللي اتعمل</th><th>السبب</th></tr></thead>
+    <tbody>
+      <tr><td>preload الخط في الكود ٠٢</td><td><b>اتوقف.</b> <code>FONT_URL = ''</code> والمسار القديم متوثّق في تعليق جنبه</td><td>preload لمسار ٤٠٤ بيضيّع طلب وبيطلّع خطأ في الكونسول. لو جاب الرابط الصح، بيتحط في المتغيّر وخلاص.</td></tr>
+      <tr><td>شريط الشراء الثابت على الموبايل في الكود ٠٥</td><td><b>اتشال بالكامل</b> — CSS والـJS وأي إعادة قياس متعلقه به</td><td>أغلب ثيمات سلة عندها شريط مشابه، فكانت النتيجة شريطين ورا بعض.</td></tr>
+      <tr><td>حدث <code>user_interacted</code> في الكود ٠٢</td><td><b>سايب زي ما هو</b>، بس محمي بـ<code>try/catch</code></td><td>ممكن يكون مربوط بشرط تشغيل لسناب أو فيسبوك، ومش عايزين نكسره.</td></tr>
+      <tr><td>جدول المواصفات في الكود ٠٣</td><td><b>سايب زي ما هو</b></td><td>بيشتغل بعمود واحد أو عمودين حسب وجود «:» في السطر، والشكل شغال.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>إيه اللي اتجرّب فعلًا — وإيه اللي لسه</h2>
+  <p>كل اللي تحت اتحقن على <b>صفحة منتج حقيقية على qatretasal.com</b> في نفس المتصفح، بترتيب ١ → ٥، والنتايج متقاسة من الـDOM
+  بعد الحقن. اللي لسه محتاج خطوة، مكتوب صريح.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>الكود</th><th>إزاي اتجرّب</th><th>النتيجة</th><th>اللي لسه ناقص</th></tr></thead>
+    <tbody>
+      <tr><td>٠١</td><td>حقن حي على صفحة منتج</td><td>اشتغل: <code>__qgTag01 = true</code>، والـpreconnect موجود في الهيد</td><td>الأثر على سرعة التحميل الفعلي (Core Web Vitals) <b>مش مقيس</b> — محتاج PageSpeed قبل وبعد بعد التركيب</td></tr>
+      <tr><td>٠٢</td><td>حقن حي على صفحة منتج</td><td>اشتغل: اللوجو 141×112 على الديسكتوب و100×80 على الموبايل، ومفيش صورة بـalt فاضي على الصفحة</td><td>preload الخط متوقف بقرار — مفيش preload خط دلوقتي</td></tr>
+      <tr><td>٠٣</td><td>حقن حي على ٤ صفحات منتجات مختلفة</td><td>اشتغل: البطاقات والجدول ظاهرين في الأربعة</td><td>—</td></tr>
+      <tr><td>٠٤</td><td>حقن حي على صفحة منتج</td><td>ظهرت <b>٦ بلوكات JSON-LD</b> في الصفحة</td><td><b>لسه ما اتحققش من Google Rich Results Test</b> — الخطوة دي بعد التركيب مباشرة</td></tr>
+      <tr><td>٠٥</td><td>حقن حي على ٤ صفحات منتجات + لقطات قبل/بعد</td><td>شريط الإعلان، ٤ بطاقات ثقة، شارة «وفّر 31٪»، سطر التوصيل، بطاقة الشهادات، الأكورديون — كلهم ظاهرين</td><td>زر «اقرأ الوصف كامل» <b>مش بيظهر على المتجر</b> — التفصيل تحت</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><b>بصراحة على القصّ:</b> زر «اقرأ الوصف كامل» مش بيظهر على صفحات المتجر، والسبب إن
+  <b>كل صفحات المنتجات عندها بطاقات الكود ٠٣ أصلًا</b> (شغّال على المتجر قبل النهارده، ومش من الحقن بتاعنا)،
+  والكود ٠٥ بيوقف القصّ عن قصد لو لقى بطاقات أو جدول — لأن المواصفات ساعتها بتكون ظاهرة والقصّ هيخفيها.
+  يعني تعديل الحدود لـ٦٠٠/٥٠٠ <b>مالوش أثر على الحالة الحالية</b>. القرار المفتوح: يا إما الحارس يتشال فيقصّ الوصف الطويل حتى مع البطاقات،
+  يا إما يتسيب زي ما هو ونعتبر القصّ مش محتاجينه على المتجر ده.</p>
+</div>
+
+</div></section>
+
+
+<section class="pane" id="s13"><div class="wrap">
+
+<div class="sec">
+  <h2>شكل الصفحة بعد التركيب — قبل / بعد <span class="tag">نفس الصفحة · نفس المقاس · نفس موضع التمرير</span></h2>
+  <p>الصفحة: <b>كنز قطرة عسل</b> على qatretasal.com. نفس المتصفح، نفس الجهاز، نفس موضع التمرير بالبكسل، ونفس القص.
+  <b>قبل</b> = المتجر زي ما هو دلوقتي، و<b>بعد</b> = نفس الصفحة بعد حقن كود التصميم ٠٥.
+  التمرير ثابت في اللقطتين، فالفرق اللي بتشوفه هو اللي الكود ضافه بالظبط — حتى لو المحتوى اتحرك لتحت بسبب الشريط الجديد.</p>
+  <p class="note"><b>ملاحظة أمانة:</b> المتجر دلوقتي فيه كود ٠٣ شغّال (اللي بيحوّل الوصف لبطاقات)، فالبطاقات والجدول ظاهرين في «قبل» كمان.
+  الفرق في اللقطات دي هو أثر كود التصميم ٠٥ بس.</p>
+</div>
+
+<div class="sec">
+  <h2>أ) ديسكتوب — 1280×900</h2>
+
+    <div style="margin:0 0 6px;font-weight:800;color:var(--ink2);font-size:14px">موضع التمرير: 0 (أعلى صفحة المنتج)</div>
+    <div class="grid2" style="margin:0 0 22px">
+      <figure class="shot" style="margin:0">
+        <img src="/audit/qatretasal/img/desk-before-0.jpg" alt="قبل — موضع التمرير: 0 (أعلى صفحة المنتج)" loading="lazy">
+        <figcaption>قبل — أعلى الصفحة: هيدر، صورة المنتج، السعر 139 مقابل 202. مفيش شريط إعلان، ومفيش أي إشارة ثقة حوالين السعر.</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="/audit/qatretasal/img/desk-after-0.jpg" alt="بعد — موضع التمرير: 0 (أعلى صفحة المنتج)" loading="lazy">
+        <figcaption>بعد — نفس الموضع: شريط إعلان فوق (شحن ١٠ ريال لكل مناطق المملكة · شهادات تحليل معملية لكل دفعة)، وشارة «وفّر 31٪» جوه بطاقة السعر، وأربع بطاقات ثقة (شحن ثابت · توصيل ٠–٣ أيام · ضمان ذهبي ٧ أيام · دفع آمن مدى/Apple Pay)، وسطر موعد التوصيل، وبطاقة «شهادات التحليل المعملية»، وسطر الضمان الذهبي.</figcaption>
+      </figure>
+    </div>
+    <div style="margin:0 0 6px;font-weight:800;color:var(--ink2);font-size:14px">موضع التمرير: 480 (منطقة الوصف والمواصفات)</div>
+    <div class="grid2" style="margin:0 0 22px">
+      <figure class="shot" style="margin:0">
+        <img src="/audit/qatretasal/img/desk-before-480.jpg" alt="قبل — موضع التمرير: 480 (منطقة الوصف والمواصفات)" loading="lazy">
+        <figcaption>قبل — الوصف: عنوان المنتج ثم نص الوصف ثم «الضمان الذهبي» ثم جدول المحتويات.</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="/audit/qatretasal/img/desk-after-480.jpg" alt="بعد — موضع التمرير: 480 (منطقة الوصف والمواصفات)" loading="lazy">
+        <figcaption>بعد — نفس الموضع: المحتوى اتحرك لتحت بمقدار اللي الكود ضافه فوقه، فبقى ظاهر عنوان الوصف وسطر «الضمان الذهبي» بنفس الترتيب — وده بالظبط الفرق اللي العميل بيحسّه: الثقة والسعر والتوفير بقوا فوق الوصف، مش مدفونين تحته.</figcaption>
+      </figure>
+    </div>
+</div>
+
+<div class="sec">
+  <h2>ب) موبايل — 390×844</h2>
+
+    <div style="margin:0 0 6px;font-weight:800;color:var(--ink2);font-size:14px">موضع التمرير: 0 (أعلى صفحة المنتج)</div>
+    <div class="grid2" style="margin:0 0 22px">
+      <figure class="shot" style="margin:0">
+        <img src="/audit/qatretasal/img/mob-before-0.jpg" alt="قبل — موضع التمرير: 0 (أعلى صفحة المنتج)" loading="lazy">
+        <figcaption>قبل — أعلى الصفحة على الموبايل: هيدر، صورة المنتج، العنوان، السعر، زر الإضافة للسلة. مفيش شريط إعلان.</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="/audit/qatretasal/img/mob-after-0.jpg" alt="بعد — موضع التمرير: 0 (أعلى صفحة المنتج)" loading="lazy">
+        <figcaption>بعد — نفس الموضع: شريط إعلان بسطرين فوق الهيدر، وبطاقة السعر بقت فيها شارة «وفّر 31٪».</figcaption>
+      </figure>
+    </div>
+    <div style="margin:0 0 6px;font-weight:800;color:var(--ink2);font-size:14px">موضع التمرير: 600 (بطاقة السعر ومنطقة الثقة)</div>
+    <div class="grid2" style="margin:0 0 22px">
+      <figure class="shot" style="margin:0">
+        <img src="/audit/qatretasal/img/mob-before-600.jpg" alt="قبل — موضع التمرير: 600 (بطاقة السعر ومنطقة الثقة)" loading="lazy">
+        <figcaption>قبل — بعد تمرير 600 بكسل: الوصف والضمان الذهبي وجدول المحتويات — يعني العميل بيقرأ وصف قبل ما يشوف أي طمأنة.</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="/audit/qatretasal/img/mob-after-600.jpg" alt="بعد — موضع التمرير: 600 (بطاقة السعر ومنطقة الثقة)" loading="lazy">
+        <figcaption>بعد — نفس الموضع: بطاقة السعر مع شارة التوفير، وأربع بطاقات ثقة في صفّين، وسطر التوصيل، وبطاقة شهادات التحليل قبل الوصف — الطمأنة بقت قبل القراءة.</figcaption>
+      </figure>
+    </div>
+</div>
+
+<div class="sec">
+  <h2>ج) إيه اللي ظهر فعلًا في اللقطات — وإيه اللي مش ظاهر</h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>المكوّن</th><th>ظاهر؟</th><th>فين بالظبط</th></tr></thead>
+    <tbody>
+      <tr><td>شريط الإعلان (شحن ١٠ ريال · شهادات معملية)</td><td>✅ ظاهر</td><td>فوق الهيدر، أعلى الصفحة — ديسكتوب وموبايل</td></tr>
+      <tr><td>أربع بطاقات ثقة</td><td>✅ ظاهر</td><td>تحت السعر مباشرة — صف واحد ديسكتوب، صفّين موبايل</td></tr>
+      <tr><td>شارة «وفّر 31٪»</td><td>✅ ظاهر</td><td>جنب السعر 139 — محسوبة من 202 و139</td></tr>
+      <tr><td>سطر موعد التوصيل</td><td>✅ ظاهر</td><td>تحت البطاقات</td></tr>
+      <tr><td>بطاقة شهادات التحليل المعملية</td><td>✅ ظاهر</td><td>تحت سطر التوصيل، قبل الوصف</td></tr>
+      <tr><td>أكورديون الشحن والضمان والدفع</td><td>✅ ظاهر في الـDOM (عنصر واحد)</td><td>مطوي افتراضيًا — محتاج نقرة عشان يتفتح، مش باين في لقطة ثابتة</td></tr>
+      <tr><td>بطاقات وصف المنتج + جدول المواصفات (كود ٠٣)</td><td>✅ ظاهر</td><td>جوه الوصف — موجود في «قبل» كمان لأنه شغّال على المتجر أصلًا</td></tr>
+      <tr><td>زر «اقرأ الوصف كامل» (القصّ)</td><td>❌ مش ظاهر</td><td>الحارس بيمنعه لأن بطاقات ٠٣ موجودة — التفصيل في تبويب «الأكواد النهائية»</td></tr>
+      <tr><td>شريط شراء ثابت على الموبايل</td><td>❌ مش موجود بالتصميم</td><td>اتشال بقرار — سلة عندها شريطها الخاص</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
 </div></section>
 
 <section class="pane" id="s9"><div class="wrap">
