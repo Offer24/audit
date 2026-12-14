@@ -43,6 +43,8 @@ body.theme-raed :focus-visible{outline:3px solid var(--qg-honey);outline-offset:
 .qg-announce svg{width:15px;height:15px;flex:0 0 15px;stroke:var(--qg-honey-l);fill:none;stroke-width:1.8}
 .qg-announce b{color:#fff;font-weight:700}
 @keyframes qgFade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes qgAnnIn{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
+@keyframes qgAnnSlide{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(var(--qg-slide,0))}}
 
 /* ---------- الهيدر ---------- */
 body.theme-raed header.store-header{background:#fff;border-bottom:1px solid var(--qg-line);box-shadow:none;
@@ -219,7 +221,17 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
 /* ---------- موبايل ---------- */
 @media(max-width:767px){
   body.theme-raed{font-size:16px}
-  body.theme-raed .qg-announce .qg-ann-in{gap:10px;font-size:12px;padding:7px 10px}
+  body.theme-raed .qg-announce .qg-ann-in{
+    gap:0;font-size:11.5px;padding:0 12px;flex-wrap:nowrap;white-space:nowrap;
+    overflow:hidden;height:34px;min-height:34px;max-height:34px;justify-content:center;
+    position:relative;line-height:34px
+  }
+  body.theme-raed .qg-announce .qg-ann-i{
+    width:100%;justify-content:center;overflow:hidden;line-height:34px;
+    animation:qgAnnIn .45s ease both
+  }
+  body.theme-raed .qg-announce .qg-ann-i.qg-slide{animation:qgAnnSlide 7s ease-in-out infinite}
+  body.theme-raed .qg-announce svg{width:14px;height:14px;flex:0 0 14px}
   body.theme-raed .container--product-details .main-content{padding:16px 14px;border-radius:14px}
   body.theme-raed h1[data-testid="store-product-title"]{font-size:1.3rem!important}
   .qg-trust{grid-template-columns:repeat(2,1fr);gap:6px}
