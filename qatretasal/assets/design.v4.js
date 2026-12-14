@@ -134,7 +134,7 @@
     try {
       var desc = main.querySelector(".product__description");
       var transformed = desc && (desc.querySelector(".custom-cards-container") || desc.querySelector(".custom-specs-table"));
-      if (desc && !main.querySelector(".qg-more") && !transformed && desc.scrollHeight > 300) {
+      if (desc && !main.querySelector(".qg-more") && !transformed && desc.scrollHeight > (isMobile() ? 500 : 600)) {
         desc.classList.add("qg-clamped");
         var btn = el("button", "qg-more", "اقرأ الوصف كامل " + I.chev);
         btn.type = "button";
