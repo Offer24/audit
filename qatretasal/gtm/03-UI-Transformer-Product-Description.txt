@@ -1,0 +1,71 @@
+<!-- ============================================================
+     GTM Tag 03 — UI Transformer · Product Description
+     الترتيب في GTM: 3 من 5  ·  Trigger: Product pages only
+     التغيير عن نسختك: خلايا «الاسم: القيمة» بقت <th scope="row">
+     بدل <td> — نفس الشكل بالظبط، لكن الجدول بقى مقروءًا لقارئ الشاشة
+     ولجوجل. منطق الكروت والجدول كما هو.
+     ملاحظة: كود التصميم (Tag 05) يعرف هذا الكود ولا يطوي ما أنتجه.
+     ============================================================ -->
+<script>
+(function () {
+  "use strict";
+  if (window.__qgTag03) return;
+  window.__qgTag03 = true;
+
+  function transform() {
+    var article = document.querySelector('.article--main');
+    if (!article || article.getAttribute('data-transformed') === 'true') return;
+
+    var lists = Array.prototype.slice.call(article.querySelectorAll('ul'));
+    if (lists.length === 0) return;
+
+    lists.forEach(function (list, index) {
+      if (index === 0) {
+        var wrap = document.createElement('div');
+        wrap.className = 'custom-cards-container';
+        Array.prototype.slice.call(list.querySelectorAll('li')).forEach(function (li) {
+          var card = document.createElement('div');
+          card.className = 'custom-card';
+          card.innerHTML = li.innerHTML;
+          wrap.appendChild(card);
+        });
+        list.parentNode.replaceChild(wrap, list);
+      } else if (index === 1) {
+        var table = document.createElement('table');
+        table.className = 'custom-specs-table';
+        Array.prototype.slice.call(list.querySelectorAll('li')).forEach(function (li) {
+          var row = table.insertRow();
+          var content = li.innerHTML;
+          if (content.indexOf(':') !== -1) {
+            var parts = content.split(':');
+            var th = document.createElement('th');
+            th.scope = 'row';
+            th.innerHTML = parts[0].replace(/<\/?strong>/g, '').trim();
+            row.appendChild(th);
+            var td = row.insertCell(1);
+            td.innerHTML = parts.slice(1).join(':').trim();
+          } else {
+            var cell = row.insertCell(0);
+            cell.colSpan = 2;
+            cell.innerHTML = content;
+          }
+        });
+        list.parentNode.replaceChild(table, list);
+      }
+    });
+
+    article.setAttribute('data-transformed', 'true');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', transform);
+  else transform();
+
+  var backup = setInterval(function () {
+    if (document.querySelector('.article--main ul')) {
+      transform();
+      clearInterval(backup);
+    }
+  }, 500);
+  setTimeout(function () { clearInterval(backup); }, 3000);
+})();
+</script>
