@@ -113,6 +113,7 @@ footer.end{padding:26px 0 60px;color:var(--mut);font-size:13.5px;text-align:cent
   <button data-t="s4">المحتوى والكلمات</button>
   <button data-t="s5">صفحات المنتجات</button>
   <button data-t="s6">المنافسون</button>
+  <button data-t="s10">الإصلاح بأربع طبقات</button>
   <button data-t="s7">كود SEO الشامل</button>
   <button data-t="s8">كود التصميم</button>
   <button data-t="s9">خطة التنفيذ والعرض</button>
@@ -671,7 +672,121 @@ footer.end{padding:26px 0 60px;color:var(--mut);font-size:13.5px;text-align:cent
 </div>
 </div></section>
 
+
+<section class="pane" id="s10"><div class="wrap">
+<div class="sec">
+  <h2>لماذا أربع طبقات وليس «كود واحد يصلح كل شيء»</h2>
+  <p>المشاكل في هذا المتجر لا تُحل من مكان واحد. بعضها في السيرفر، وبعضها في إعدادات سلة، وبعضها في القالب،
+  وبعضها فقط يمكن حقنه عبر Google Tag Manager. خلطها في سلة واحدة يجعل التشخيص مستحيلًا عند أول خلل.
+  لذلك كل توصية في هذا التقرير مسنودة إلى طبقة واحدة، وكل طبقة لها منفّذها وأداتها وطريقة التحقق منها.</p>
+  <div class="note bad"><b>قاعدة صارمة:</b> كل ما في الطبقة الرابعة (حقن GTM) مكتوب هنا كـ<b>اقتراح غير مُنفَّذ</b>.
+  لا شيء منه مُركّب على المتجر، ولا يُعتبر موافقة على النشر. النشر قرار العميل بعد استيفاء «بوابة النشر» في نهاية هذا التبويب.</div>
+</div>
+
+<div class="sec">
+  <h2>الطبقة ١ — حالة السيرفر وإعادة التوجيه <span class="tag">فحص مباشر للترويسات</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>البند</th><th>النتيجة المقاسة</th><th>الحكم</th><th>الإجراء</th></tr></thead>
+    <tbody>
+      <tr><td>http ← https</td><td>301 إلى <code>https://qatretasal.com/</code></td><td><span class="pill p-lo">سليم</span></td><td>لا شيء</td></tr>
+      <tr><td>www ← بدون www</td><td>301 إلى النطاق الأساسي</td><td><span class="pill p-lo">سليم</span></td><td>لا شيء</td></tr>
+      <tr><td>شرطة زائدة في رابط المنتج</td><td>301 إلى الرابط بدون شرطة</td><td><span class="pill p-lo">سليم</span></td><td>لا شيء</td></tr>
+      <tr><td><code>/index.php</code></td><td>301 إلى <code>/</code></td><td><span class="pill p-lo">سليم</span></td><td>لا شيء</td></tr>
+      <tr><td>HSTS</td><td><code>max-age=15552000; preload</code></td><td><span class="pill p-lo">سليم</span></td><td>لا شيء</td></tr>
+      <tr><td>صفحة غير موجودة</td><td>410 Gone</td><td><span class="pill p-lo">سليم</span></td><td>لا شيء</td></tr>
+      <tr><td>كاش صفحات HTML</td><td><code>no-cache, no-store, private</code></td><td><span class="pill p-md">يستحق مراجعة</span></td><td>يمنع Cloudflare من تقديم نسخة مخزّنة ⇒ كل زيارة تصل للأصل</td></tr>
+      <tr><td>الواجهة الأمامية</td><td>Cloudflare</td><td><span class="pill p-lo">سليم</span></td><td>لا شيء</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note ok"><b>الخلاصة:</b> طبقة السيرفر سليمة تمامًا — لا خطأ واحد في إعادة التوجيه أو الأمان.
+  لا يوجد سبب تقني هنا يمنع الترتيب، ولا حاجة لأي تعديل عاجل.</div>
+</div>
+
+<div class="sec">
+  <h2>الطبقة ٢ — robots.txt وملفات الخريطة <span class="tag">ملفات يُقرأها محرك البحث مباشرة</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>البند</th><th>الوضع الحالي</th><th>الإجراء المقترح</th><th>من ينفّذه</th></tr></thead>
+    <tbody>
+      <tr><td><code>Crawl-delay: 10</code> لكل الزواحف</td><td>موجود</td><td>حذف السطر — يبطّئ Bing وDuckDuckGo فقط، ولا يفيد جوجل</td><td>إعدادات سلة ← robots</td></tr>
+      <tr><td>حجب AhrefsBot / SemrushBot / Mozbolt</td><td>موجود</td><td>قرار تجاري: الحجب يمنعك من قياس موقعك في هذه الأدوات</td><td>قرار العميل</td></tr>
+      <tr><td>حجب Claude-Web</td><td>موجود</td><td>مراجعة: يقلل فرص ذكر المتجر في إجابات الذكاء الاصطناعي</td><td>قرار العميل</td></tr>
+      <tr><td>خريطة المتجر</td><td>٢٢ رابطًا فقط (١٣ منتج + ٣ تصنيفات + ٥ صفحات + الرئيسية)</td><td>مطابقة: عدد المنتجات الحقيقي ١٣ — الخريطة صحيحة، لكن آخر قراءة لها ٦/١٢</td><td>سلة (تلقائي) + إعادة إرسال</td></tr>
+      <tr><td>مدونة سلة داخل المتجر</td><td>٤٢ مقالًا — غير مضمّنة في أي خريطة</td><td>تضمينها في خريطة المتجر أو خريطة منفصلة</td><td>سلة / GTM غير مناسب</td></tr>
+      <tr><td>مدونة بلوجر</td><td>خريطتان مُرسلتان (٥٦ + ٥ روابط)</td><td>الـ٥ صفحات <code>/p/blog-page_XX.html</code> تُستبعد</td><td>بلوجر</td></tr>
+      <tr><td>صفحات الوسوم الـ٤٦</td><td>غير مضمّنة في الخريطة لكنها مفهرسة</td><td>noindex للـ٤٠ غير المفيدة — من إعدادات الوسوم لا من الكود</td><td>سلة</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>الطبقة ٣ — إصلاحات القالب الأصلية (لا تُحقن بالجافاسكريبت) <span class="tag">أساسية</span></h2>
+  <p>هذه البنود <b>لا يصح</b> حلها عبر GTM، لأن جوجل يعتمد فيها على HTML الأولي قبل تشغيل الجافاسكريبت:</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>البند</th><th>لماذا لا يُحقن بـJS</th><th>المكان الصحيح</th></tr></thead>
+    <tbody>
+      <tr><td>عنوان الصفحة <code>&lt;title&gt;</code></td><td>جوجل يقرأه من المصدر، والتغيير بعد الريندر غير موثوق</td><td>سلة ← إعدادات SEO لكل صفحة/منتج</td></tr>
+      <tr><td>وصف الميتا</td><td>نفس السبب</td><td>سلة ← إعدادات SEO</td></tr>
+      <tr><td>الرابط الأساسي <code>canonical</code></td><td>جوجل يوصي صراحةً أن يكون في HTML المصدر</td><td>سلة (تلقائي — سليم حاليًا)</td></tr>
+      <tr><td><code>noindex</code> لصفحات الوسوم</td><td>وسم robots يُقرأ قبل تنفيذ الجافاسكريبت؛ لو ظهر noindex أولًا لن يعمل الكود أصلًا</td><td>سلة ← الوسوم / إعدادات القالب</td></tr>
+      <tr><td>روابط المقالات <code>/blog/-/a-ID</code></td><td>يحتاج تغيير الـSlug وإعادة توجيه 301</td><td>سلة ← المدونة</td></tr>
+      <tr><td>عناوين المنتجات المكررة</td><td>نفس منطق الـtitle</td><td>سلة ← المنتجات</td></tr>
+      <tr><td>حذف/دمج صفحات الوسوم</td><td>قرار بنية موقع لا تعديل DOM</td><td>سلة ← الوسوم</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note warn"><b>عدد البنود:</b> ٨ إعدادات في لوحة سلة، مجموع وقتها التقديري ٢٠–٢٥ دقيقة.
+  هذه البنود وحدها تعالج ٣٦٪ من مشاكل التقرير، ولا تحتاج أي كود.</div>
+</div>
+
+<div class="sec">
+  <h2>الطبقة ٤ — تغييرات GTM المقترحة <span class="tag">غير مُنفَّذة</span></h2>
+  <p>ما يصلح فقط لما يقرأه جوجل <b>بعد</b> الريندر: البيانات المنظمة، بنية العناوين، نص الصور البديل، الروابط الداخلية، وكتل المحتوى المبنية على بيانات موجودة أصلًا في الصفحة.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>التغيير المقترح</th><th>مبني على بيانات ظاهرة في الصفحة؟</th><th>القيد</th></tr></thead>
+    <tbody>
+      <tr><td>تصحيح Organization وProduct (brand + وصف مختصر)</td><td><span class="tick">نعم</span> — من الاسم والوصف والمنتج نفسه</td><td>يحتاج تحققًا بـRich Results</td></tr>
+      <tr><td>FAQPage من الأسئلة الظاهرة</td><td><span class="tick">نعم</span> — ٦ أسئلة في الرئيسية</td><td>ممنوع حقن أسئلة غير ظاهرة</td></tr>
+      <tr><td>BreadcrumbList عند نقصه فقط</td><td><span class="tick">نعم</span> — من المسار المرئي</td><td>يتخطى نفسه لو القالب أصدره</td></tr>
+      <tr><td>روابط داخلية لمنتجات ومقالات حقيقية</td><td><span class="tick">نعم</span> — روابط موجودة ومفحوصة</td><td>لا روابط مخترعة</td></tr>
+      <tr><td>H1 واحد بدل اثنين</td><td><span class="tick">نعم</span> — إعادة تصنيف عنصر موجود</td><td>يحتاج لقطة قبل/بعد</td></tr>
+      <tr><td>alt للصور الناقصة</td><td><span class="tick">نعم</span> — من عنوان المنتج/القسم</td><td>لا حشو كلمات مفتاحية</td></tr>
+      <tr><td>ItemList للتصنيفات · WebSite + SearchAction · preconnect</td><td><span class="tick">نعم</span></td><td>بلا أثر على السلة أو الأسعار</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note bad"><b>ما لا يُقترح حقنه إطلاقًا:</b> <code>title</code> · <code>meta description</code> · <code>canonical</code> ·
+  <code>robots</code> · <code>hreflang</code> · الأسعار · نصوص مخفية. جوجل لا يعتمدها، وبعضها مخالفة صريحة.</div>
+</div>
+
+<div class="sec">
+  <h2>بوابة النشر — قبل أي تفعيل <span class="tag">٥ شروط</span></h2>
+  <ol style="padding-inline-start:20px">
+    <li><b>لقطة قبل/بعد</b> لنفس الصفحة بنفس الجهاز، مع فرق ظاهر.</li>
+    <li><b>فحص عنوان URL في Search Console</b> قبل وبعد، ومقارنة الـHTML الذي يراه جوجل.</li>
+    <li><b>اختبار Rich Results</b> لكل نوع بيانات منظمة جديد: صفر أخطاء حرجة.</li>
+    <li><b>خطة رجوع مكتوبة:</b> الإصدار السابق في GTM جاهز للنشر في دقيقتين.</li>
+    <li><b>فترة مراقبة ١٤ يومًا</b> على تقارير التحسينات في Search Console، وأي خطأ ⇒ رجوع فوري.</li>
+  </ol>
+  <div class="note"><b>المصادر الرسمية المستند إليها في هذه الطبقة:</b><br>
+  <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" target="_blank" rel="noopener">Google: JavaScript SEO basics</a> —
+  يوضح أن جوجل يعتمد HTML الأولي في بعض العناصر، وأن المحتوى المُحقن بالجافاسكريبت له حدود.<br>
+  <a href="https://developers.google.com/search/docs/appearance/structured-data/generate-structured-data-with-javascript" target="_blank" rel="noopener">Google: Generate structured data with JavaScript</a> —
+  يشترط أن تكون البيانات المنظمة المُولّدة بالجافاسكريبت مبنية على محتوى ظاهر للمستخدم، وأن Canonical يجب أن يكون في المصدر، وأن noindex أولي قد يمنع تنفيذ الجافاسكريبت.</div>
+</div>
+</div></section>
+
 <section class="pane" id="s7"><div class="wrap">
+<div class="note bad" style="display:flex;gap:10px;align-items:flex-start">
+<b style="background:var(--bad);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;white-space:nowrap">غير مُنفَّذ</b>
+<div><b>هذا الكود اقتراح، وليس تغييرًا مُركّبًا.</b> لم يُنشر أي وسم على المتجر. الهدف من هذا التبويب أن يكون الكود
+جاهزًا للمراجعة والتركيب <b>بقرار العميل</b> بعد استيفاء بوابة النشر في تبويب «الإصلاح بأربع طبقات».</div></div>
+
 <div class="sec">
   <h2>١. الفكرة قبل الكود: ماذا يستطيع GTM أن يصلح فعلًا؟ <span class="tag">قراءة صادقة</span></h2>
   <p>قالب سلة لا يسمح بتعديل ملفات القالب، فالحقن عبر Google Tag Manager هو الطريق العملي. لكن جوجل لا يتعامل مع كل شيء بنفس الطريقة:</p>
@@ -694,7 +809,7 @@ footer.end{padding:26px 0 60px;color:var(--mut);font-size:13.5px;text-align:cent
 </div>
 
 <div class="sec">
-  <h2>٢. الكود الشامل — جاهز للتركيب <span class="tag">v1.0 · ١٣ ك.ب · بلا مكتبات</span></h2>
+  <h2>٢. الكود المقترح — للمراجعة فقط <span class="tag">v1.0 · ١٣ ك.ب · غير مُنفَّذ</span></h2>
   <div class="codebar">
     <b>ملف: qatretasal-seo.js</b>
     <button class="btn ghost" onclick="copyCode('seoCode')">نسخ الكود</button>
@@ -1034,6 +1149,9 @@ footer.end{padding:26px 0 60px;color:var(--mut);font-size:13.5px;text-align:cent
     <li><b>تحقق من النتيجة:</b> استخدم Rich Results Test على رابط منتج — يجب أن يظهر Product + Breadcrumb + FAQ بلا أخطاء.</li>
     <li><b>انشر:</b> Publish ← اسم الإصدار «Qatret SEO Layer v1.0» — الاسم مهم للرجوع في ٣٠ ثانية.</li>
   </ol>
+  <div class="note"><b>المراجع الرسمية:</b> <a href="https://developers.google.com/search/docs/appearance/structured-data/generate-structured-data-with-javascript" target="_blank" rel="noopener">توليد البيانات المنظمة بالجافاسكريبت</a> ·
+  <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" target="_blank" rel="noopener">أساسيات JavaScript في SEO</a>.
+  الخلاصة من المرجعين: الحقن مسموح <b>بشرط</b> أن يكون مبنيًا على محتوى ظاهر، وأن تُترك العناصر الحرجة (canonical، robots، title) في المصدر.</div>
   <div class="note ok"><b>الرجوع للخلف (Rollback):</b> لو حصل أي خلل، افتح Versions ← اختر الإصدار السابق ← Publish.
   العملية لا تستغرق دقيقتين ولا تحتاج أي تعديل في القالب. هذا أهم مكسب في طريقة الحقن عبر GTM.</div>
 </div>
@@ -1071,6 +1189,11 @@ footer.end{padding:26px 0 60px;color:var(--mut);font-size:13.5px;text-align:cent
 </div></section>
 
 <section class="pane" id="s8"><div class="wrap">
+<div class="note bad" style="display:flex;gap:10px;align-items:flex-start">
+<b style="background:var(--bad);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;white-space:nowrap">غير مُنفَّذ</b>
+<div><b>هذا الكود اقتراح، وليس تغييرًا مُركّبًا.</b> لم يُنشر أي وسم على المتجر. الهدف من هذا التبويب أن يكون الكود
+جاهزًا للمراجعة والتركيب <b>بقرار العميل</b> بعد استيفاء بوابة النشر في تبويب «الإصلاح بأربع طبقات».</div></div>
+
 <div class="sec">
   <h2>١. النتيجة قبل وبعد — لقطات من المتجر نفسه <span class="tag">تشغيل حقيقي للكود</span></h2>
   <p>الكود لم يُصمّم على ورق: تم حقنه فعليًا في صفحات المتجر الحية وتم تصوير النتيجة من متصفح حقيقي.
@@ -1117,7 +1240,7 @@ footer.end{padding:26px 0 60px;color:var(--mut);font-size:13.5px;text-align:cent
 </div>
 
 <div class="sec">
-  <h2>٣. كود التصميم الشامل <span class="tag">CSS + JS · ١٦ ك.ب</span></h2>
+  <h2>٣. كود التصميم المقترح <span class="tag">CSS + JS · غير مُنفَّذ</span></h2>
   <p>ملفان: واحد للتصميم <code>design.css</code> وواحد للسلوك <code>design.js</code>. يعملان معًا كوسم Custom HTML واحد في GTM.</p>
   <div class="codebar">
     <b>ملف: qatretasal-design.html (CSS + JS في وسم واحد)</b>
