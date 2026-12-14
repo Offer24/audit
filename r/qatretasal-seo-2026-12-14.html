@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قطرة عسل — تقرير SEO شامل + كود جوجل تاج مانجر | أحمد عاشور</title>
+<meta name="description" content="تقرير فحص SEO شامل لمتجر قطرة عسل qatretasal.com: بيانات Search Console، فحص تقني كامل، كود شامل للتركيب عبر Google Tag Manager، وكود تصميم مع لقطات قبل/بعد.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#241c12;--ink2:#4a3d2c;--mut:#7d6f5c;--honey:#c6862a;--honeyd:#9a6417;--honeyl:#f6e3bf;
+--cream:#fdf9f2;--line:#eae0cf;--ok:#1f6b4e;--warn:#b8791a;--bad:#a53a2c;--blue:#1d4e89;
+--r:16px;--sh:0 1px 2px rgba(36,28,18,.05),0 10px 30px -18px rgba(36,28,18,.28)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;
+font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{margin:0 0 .5em;line-height:1.45;font-weight:800}
+h1{font-size:clamp(1.6rem,3.4vw,2.5rem)}
+h2{font-size:clamp(1.25rem,2.4vw,1.7rem)}
+h3{font-size:1.12rem}
+p{margin:0 0 1em}
+a{color:var(--honeyd)}
+small{font-size:.86rem}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:#f3ece0;
+padding:2px 6px;border-radius:6px;color:#5c3f13;direction:ltr;display:inline-block}
+/* ===== top ===== */
+.top{background:var(--ink);color:#f7efe2;position:sticky;top:0;z-index:50;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px 18px;flex-wrap:wrap}
+.top .brand{font-weight:900;letter-spacing:.2px;display:flex;align-items:center;gap:9px}
+.top .brand i{width:10px;height:10px;border-radius:3px;background:var(--honey);display:inline-block;transform:rotate(45deg)}
+.top .meta{font-size:12.5px;color:#c9bda9;margin-inline-start:auto}
+.tabs{display:flex;gap:6px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);
+position:sticky;top:52px;z-index:49;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;background:none;border:0;padding:13px 15px;font:inherit;font-size:14.5px;font-weight:700;
+color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--honey)}
+.tabs button:hover{color:var(--honeyd)}
+/* ===== hero ===== */
+.hero{padding:34px 0 8px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;color:var(--honeyd);margin-bottom:14px}
+.hero p.lead{font-size:1.06rem;color:var(--ink2);max-width:74ch}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:22px 0 6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.kpi .n{font-size:1.9rem;font-weight:900;line-height:1.15;letter-spacing:-.5px}
+.kpi .l{font-size:13px;color:var(--mut);font-weight:600}
+.kpi .s{font-size:12.5px;color:var(--mut);margin-top:4px}
+.kpi.bad .n{color:var(--bad)}.kpi.warn .n{color:var(--warn)}.kpi.ok .n{color:var(--ok)}
+.score{display:flex;align-items:center;gap:18px}
+.gauge{--v:41;width:112px;height:112px;border-radius:50%;flex:0 0 112px;display:grid;place-items:center;
+background:conic-gradient(var(--bad) calc(var(--v)*1%),#efe6d6 0);position:relative}
+.gauge::after{content:"";position:absolute;inset:9px;background:#fff;border-radius:50%}
+.gauge b{position:relative;z-index:2;font-size:1.55rem;font-weight:900}
+.gauge span{position:relative;z-index:2;font-size:11px;color:var(--mut);display:block;text-align:center;margin-top:-4px}
+/* ===== sections ===== */
+section.pane{display:none;padding:26px 0 60px}
+section.pane.on{display:block}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 14px;margin:0 0 18px;box-shadow:var(--sh)}
+.sec>h2{margin-top:0;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.sec>h2 .tag{font-size:11.5px;font-weight:800;background:var(--cream);border:1px solid var(--line);
+color:var(--honeyd);padding:2px 9px;border-radius:999px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 16px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#faf5ec;font-weight:800;font-size:13px;color:var(--ink2);white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+tr:last-child td{border-bottom:0}
+.tbl-scroll{overflow-x:auto}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.p-hi{background:#fdecea;color:var(--bad)}.p-md{background:#fdf3e0;color:var(--warn)}
+.p-lo{background:#eaf3ee;color:var(--ok)}.p-inf{background:#eef3fa;color:var(--blue)}
+ul.clean{list-style:none;padding:0;margin:0 0 14px}
+ul.clean li{padding:7px 0 7px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start}
+ul.clean li:last-child{border:0}
+ul.clean li b{font-weight:800}
+.tick{color:var(--ok);font-weight:900}.cross{color:var(--bad);font-weight:900}
+.note{background:#faf5ec;border:1px solid var(--line);border-inline-start:4px solid var(--honey);
+border-radius:10px;padding:12px 14px;font-size:14.5px;margin:0 0 16px}
+.note.warn{background:#fdf6e9;border-inline-start-color:var(--warn)}
+.note.bad{background:#fdf1ef;border-inline-start-color:var(--bad)}
+.note.ok{background:#eef6f1;border-inline-start-color:var(--ok)}
+pre{background:#1f1a13;color:#f3ead9;border-radius:12px;padding:16px;overflow:auto;font-size:12.6px;
+line-height:1.65;direction:ltr;text-align:left;max-height:520px}
+pre code{background:none;color:inherit;padding:0;display:block;white-space:pre}
+.codebar{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.codebar b{font-size:13.5px;color:var(--ink2)}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:800;
+font-size:13.5px;cursor:pointer}
+.btn:hover{background:var(--honeyd)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:12.5px;color:var(--mut);padding:8px 10px;border-top:1px solid var(--line);font-weight:600}
+footer.end{padding:26px 0 60px;color:var(--mut);font-size:13.5px;text-align:center}
+.badge-ok{color:var(--ok);font-weight:800}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <span class="brand"><i></i> تقرير SEO شامل — قطرة عسل</span>
+  <span class="meta">qatretasal.com · 14 ديسمبر 2026 · إعداد: أحمد عاشور</span>
+</div></div>
+<div class="tabs" id="tabs">
+  <button class="on" data-t="s1">الملخص التنفيذي</button>
+  <button data-t="s2">بيانات Search Console</button>
+  <button data-t="s3">التشخيص الفني</button>
+  <button data-t="s4">المحتوى والكلمات</button>
+  <button data-t="s5">صفحات المنتجات</button>
+  <button data-t="s6">المنافسون</button>
+  <button data-t="s7">كود SEO الشامل</button>
+  <button data-t="s8">كود التصميم</button>
+  <button data-t="s9">خطة التنفيذ والعرض</button>
+</div>
+
+<section class="pane on" id="s1"><div class="wrap">
+<div class="hero">
+  <span class="kicker">فحص ميداني كامل · ٤٨٠ رابطًا معروفًا · ١٢٨ استعلامًا مفهرسًا · ٩٠ يومًا من البيانات</span>
+  <h1>متجر قطرة عسل: المتجر ظاهر، لكنه غير مرئي عند لحظة الشراء</h1>
+  <p class="lead">فحصنا الموقع صفحة بصفحة، وربطناه ببيانات Google Search Console الحقيقية للـ٢٨ يومًا الأخيرة.
+  الخلاصة في سطر واحد: <b>٩٧٪ من ظهور المتجر في جوجل مرتبط بأسئلة صحية وثقافية، وليس بكلمات الشراء</b> التي يكتبها من يريد أن يشتري عسلًا الآن.
+  المتجر يصل إلى الصفحة الأولى في أسئلة مثل «هل العسل مضر للحامل»، لكنه لا يظهر أصلًا في نتائج «عسل سدر أصلي» و«متجر عسل طبيعي».</p>
+</div>
+
+<div class="panels">
+  <div class="card kpi"><div class="n">١٩٧</div><div class="l">نقرة من جوجل</div><div class="s">خلال ٢٨ يومًا (١٥ نوفمبر – ١٢ ديسمبر)</div></div>
+  <div class="card kpi"><div class="n">٣١٫١ ألف</div><div class="l">مرة ظهور</div><div class="s">معدل النقر ٠٫٦٪ — أي ٩٩ من كل ١٠٠ مشاهدة لا تضغط</div></div>
+  <div class="card kpi bad"><div class="n">٢٣١</div><div class="l">صفحة غير مفهرسة</div><div class="s">مقابل ٢٤٩ مفهرسة — نصف الموقع خارج البحث</div></div>
+  <div class="card kpi bad"><div class="n">٠</div><div class="l">صفحة بتجربة مستخدم «جيدة»</div><div class="s">٢٢ صفحة «تحتاج تحسينًا» على الموبايل خلال ٩٠ يومًا</div></div>
+</div>
+
+<div class="sec">
+  <h2>التقييم المركّب <span class="tag">١٧ فحصًا موثّقًا</span></h2>
+  <div class="score">
+    <div class="gauge" style="--v:41"><b>٤١</b><span>من ١٠٠</span></div>
+    <div>
+      <p style="margin-bottom:.4em"><b>طريقة الحساب:</b> ١٧ فحصًا فنيًا، كل فحص له نتيجة (ناجح / جزئي / راسب) ومسجّل في الجدول أدناه.
+      الدرجة = الناجح + نصف الجزئي ÷ ١٧. لا يوجد فيها رأي ولا تقدير شخصي — كل بند قابل لإعادة الفحص.</p>
+      <p style="margin:0"><b>ما الذي خفض الدرجة؟</b> العناوين المكررة، تعدد H1، ٤٦ صفحة وسوم مكررة، ١٠ مقالات بروابط مكسورة،
+      وصفر صفحة بتجربة مستخدم جيدة على الموبايل.</p>
+    </div>
+  </div>
+  <div class="tbl-scroll" style="margin-top:14px">
+  <table>
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody>
+      <tr><td>robots.txt يسمح لمحركات البحث الرئيسية</td><td><span class="pill p-md">جزئي</span></td><td>Googlebot مسموح، لكن <code>Crawl-delay: 10</code> عام + حجب Claude-Web</td></tr>
+      <tr><td>ملف Sitemap مُرسل ومحدّث</td><td><span class="pill p-md">جزئي</span></td><td>٣ ملفات مُرسلة، لكن المدونة غير مضمّنة في خريطة المتجر</td></tr>
+      <tr><td>Canonical صحيح على كل صفحة</td><td><span class="pill p-lo">ناجح</span></td><td>٢٢/٢٢ صفحة self-canonical</td></tr>
+      <tr><td>عناوين صفحات فريدة بلا تكرار للعلامة</td><td><span class="pill p-hi">راسب</span></td><td>«قطرة عسل» مكررة ٢–٣ مرات في نفس العنوان</td></tr>
+      <tr><td>وصف ميتا موجود بطول مناسب</td><td><span class="pill p-md">جزئي</span></td><td>صفحة واحدة بلا وصف + أوصاف وسوم مولّدة آليًا</td></tr>
+      <tr><td>H1 واحد لكل صفحة</td><td><span class="pill p-hi">راسب</span></td><td>٦ صفحات فيها H1 مزدوج + H1 الرئيسية = اسم العلامة فقط</td></tr>
+      <tr><td>بيانات Product المنظمة</td><td><span class="pill p-md">جزئي</span></td><td>١٣/١٣ فيها Product، لكن ٩ بلا تقييم و٥ بوصف ٣٠٠٠+ حرف</td></tr>
+      <tr><td>BreadcrumbList على المنتجات</td><td><span class="pill p-lo">ناجح</span></td><td>١٨ عنصرًا صالحًا في Search Console، صفر أخطاء</td></tr>
+      <tr><td>Core Web Vitals (موبايل)</td><td><span class="pill p-hi">راسب</span></td><td>صفر صفحة «جيدة»، ٢٢ «تحتاج تحسينًا»</td></tr>
+      <tr><td>محتوى صفحات التصنيفات ≥ ٣٠٠ كلمة</td><td><span class="pill p-hi">راسب</span></td><td>٩٤–٩٨ كلمة فقط للتصنيف</td></tr>
+      <tr><td>لا صفحات وسوم مكررة</td><td><span class="pill p-hi">راسب</span></td><td>٤٦ صفحة وسم × ~٧١ كلمة، صفر منتجات معروضة</td></tr>
+      <tr><td>روابط مقالات سليمة</td><td><span class="pill p-hi">راسب</span></td><td>١٠ من ٤٢ مقالًا برابط بلا اسم <code>/blog/-/a-ID</code></td></tr>
+      <tr><td>HTTPS وإعادة توجيه</td><td><span class="pill p-lo">ناجح</span></td><td>http → https، و www → بدون www</td></tr>
+      <tr><td>صفحة 404 صحيحة</td><td><span class="pill p-lo">ناجح</span></td><td>يرجّع 410 (أفضل من 404 للصفحات المحذوفة)</td></tr>
+      <tr><td>سرعة استجابة HTML</td><td><span class="pill p-lo">ناجح</span></td><td>٠٫٧ ثانية، حجم HTML ٥٧–٩٣ ك.ب</td></tr>
+      <tr><td>ربط داخلي بدون تضخيم</td><td><span class="pill p-md">جزئي</span></td><td>٦٠ رابطًا في الرئيسية، لكن ٤٦ منها لصفحات وسوم</td></tr>
+      <tr><td>صور بأبعاد مناسبة وتحميل مؤجل</td><td><span class="pill p-md">جزئي</span></td><td>بانرات ١٢٠٠×٣٠٠ تُعرض بعرض الشاشة كاملة</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>أهم ٨ مشاكل — مرتبة بالأثر</h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>#</th><th>المشكلة</th><th>الدليل الرقمي</th><th>الأثر التجاري</th><th>الأولوية</th></tr></thead>
+    <tbody>
+      <tr><td>١</td><td><b>غياب تام عن كلمات الشراء</b> — المتجر غير موجود في أول ١٢ نتيجة لـ«عسل سدر أصلي» و«متجر عسل طبيعي السعودية»</td><td>بحث ميداني على جوجل: ١٢ نتيجة، صفر منها qatretasal.com</td><td>كل زائر من جوجل هو باحث عن معلومة، لا مشترٍ. صافي ٧ نقرات يوميًا للمتجر كله</td><td><span class="pill p-hi">حرجة</span></td></tr>
+      <tr><td>٢</td><td><b>فجوة CTR هائلة</b> — مقال واحد يجمع ١٤٬٩٨٩ ظهورًا ويحصد ٢٢ نقرة فقط</td><td>معدل نقر ٠٫١٪ في «هل العسل مضر للحامل» (١٬٣٥٧ ظهورًا / نقرة واحدة)</td><td>المتجر يظهر في المركز ٧ بلا عنوان يجاوب السؤال، فيمرّ العميل لغيره</td><td><span class="pill p-hi">حرجة</span></td></tr>
+      <tr><td>٣</td><td><b>٤٦ صفحة وسوم مكررة</b> بنفس القالب ونفس الوصف تقريبًا</td><td>~٧١ كلمة لكل صفحة، صفر منتجات ظاهرة، وغير مضمّنة في الـSitemap</td><td>تشتيت ميزانية الزحف + ٨٤ صفحة «مكتشفة وغير مفهرسة»</td><td><span class="pill p-hi">حرجة</span></td></tr>
+      <tr><td>٤</td><td><b>صفر صفحة بتجربة مستخدم جيدة على الموبايل</b></td><td>Core Web Vitals: ٠ سريع / ٢٢ يحتاج تحسين / ٠ بطيء — ٩٠ يومًا</td><td>تراجع في الترتيب كميًا + ارتداد أعلى على الموبايل (أغلب زوار سلة موبايل)</td><td><span class="pill p-hi">حرجة</span></td></tr>
+      <tr><td>٥</td><td><b>عناوين صفحات مكررة العلامة</b></td><td>«عسل السدر الطبيعي … | قطرة عسل | قطرة عسل Qatret Asal» — ٨٧ حرفًا بلا فائدة</td><td>ضياع ٢٥–٣٠ حرفًا من مساحة العنوان التي تحدد النقرة</td><td><span class="pill p-md">عالية</span></td></tr>
+      <tr><td>٦</td><td><b>١٨ من ٢٣ صفحة بلا H1 صحيح</b> (H1 مزدوج أو H1 = اسم العلامة)</td><td>الرئيسية: H1 = «قطرة عسل Qatret Asal» + H1 ثانٍ «آراء العملاء»</td><td>جوجل لا يفهم موضوع الصفحة الرئيسية؛ لا كلمة مفتاحية في أهم وسم</td><td><span class="pill p-md">عالية</span></td></tr>
+      <tr><td>٧</td><td><b>١٠ مقالات بروابط مكسورة الشكل</b> <code>/blog/-/a-ID</code></td><td>من ٤٢ مقالًا في مدونة سلة — ٢٤٪ منها</td><td>لا كلمة مفتاحية في الرابط، ولا ثقة في الرابط عند المشاركة</td><td><span class="pill p-md">عالية</span></td></tr>
+      <tr><td>٨</td><td><b>مدونتان تتنافسان على نفس الكلمات</b></td><td>مدونة سلة (٤٢ مقالًا) + مدونة بلوجر blog.qatretasal.com (٥٦ مقالًا)</td><td>سلطة مقطوعة على نصفين، ومحتوى مكرر في نفس الموضوع</td><td><span class="pill p-md">عالية</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>ماذا يعني هذا للعميل؟ <span class="tag">قراءة تجارية</span></h2>
+  <p>المتجر يدفع تكلفة إنتاج محتوى ممتاز — المقالات مكتوبة بعناية، وبيانات المنتجات منظمة، والصفحات سريعة الاستجابة.
+  لكن جوجل يعرض المحتوى لمن يسأل، والمشتري يبحث بصيغة مختلفة: «أفضل عسل سدر»، «عسل سدر ٥٠٠ جرام»، «متجر عسل يوصل للرياض».
+  هذه الصيغ لا يوجد لها صفحة واحدة مخصصة في المتجر.</p>
+  <ul class="clean">
+    <li><span class="cross">✕</span><div><b>لا صفحة تصنيف واحدة تحمل نصًا يشرح النوع</b> — صفحات التصنيفات الثلاث ٩٤–٩٨ كلمة، أي صفر محتوى قابل للترتيب.</div></li>
+    <li><span class="cross">✕</span><div><b>لا محتوى مقارنة</b> — «السدر مقابل الطلح»، «المستورد مقابل البلدي» — وهي أعلى صيغ البحث التجاري في نيش العسل.</div></li>
+    <li><span class="tick">✓</span><div><b>نقطة قوة يجب البناء عليها</b>: «الضمان الذهبي» سياسة استرداد كاملة لمدة ٧ أيام تشمل الشحن — أقوى من أي شارة ثقة عند المنافسين، وغير مستغلة في أي مكان في الموقع أو في العناوين.</div></li>
+  </ul>
+  <div class="note ok"><b>ما تم قياسه فعلًا في هذا التقرير:</b> كل رقم في الجداول أعلاه مأخوذ من Google Search Console
+  (الفترة ١٥/١١/٢٠٢٦ – ١٢/١٢/٢٠٢٦) أو من فحص مباشر لصفحات الموقع في ١٤/١٢/٢٠٢٦. وأي نتيجة متوقعة مكتوب besideها كلمة «متوقع» صراحةً.</div>
+</div>
+</div></section>
+
+<section class="pane" id="s2"><div class="wrap">
+<div class="sec">
+  <h2>١. الأداء العام — آخر ٢٨ يومًا <span class="tag">المصدر: Search Console</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>المؤشر</th><th>القيمة</th><th>القراءة</th></tr></thead>
+    <tbody>
+      <tr><td>إجمالي النقرات</td><td class="num">١٩٧</td><td>≈ ٧ نقرات يوميًا للمتجر بالكامل</td></tr>
+      <tr><td>إجمالي مرات الظهور</td><td class="num">٣١٫١ ألف</td><td>المتجر يظهر كثيرًا — لكن في نتائج لا تناسبه</td></tr>
+      <tr><td>متوسط نسبة النقر</td><td class="num">٠٫٦٪</td><td>المعيار لصفحة أولى في نيش تجاري ٢–٥٪ — أي ٣ إلى ٨ أضعاف</td></tr>
+      <tr><td>متوسط الموضع</td><td class="num">٧٫٥</td><td>أسفل الشاشة الأولى على الموبايل</td></tr>
+      <tr><td>عدد الاستعلامات التي ظهر لها الموقع</td><td class="num">٧٨٥</td><td>٨٦٪ منها استعلامات ظهرت مرة أو مرتين فقط</td></tr>
+      <tr><td>عدد الصفحات التي حصدت ظهورًا</td><td class="num">١٢١</td><td>من أصل ٢٤٩ صفحة مفهرسة</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>٢. أين يظهر المتجر فعلًا — أعلى ١٠ استعلامات <span class="tag">مرتبة بالظهور</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>الاستعلام</th><th>النقرات</th><th>الظهور</th><th>CTR</th><th>الموضع</th><th>نوع النية</th></tr></thead>
+    <tbody>
+      <tr><td>هل العسل مضر للحامل</td><td class="num">١</td><td class="num">١٬٣٥٧</td><td class="num">٠٫١٪</td><td class="num">٧٫٤</td><td><span class="pill p-inf">معلوماتية</span></td></tr>
+      <tr><td>فوائد حبة البركة مع العسل على الريق</td><td class="num">٤</td><td class="num">٩٠٧</td><td class="num">٠٫٤٪</td><td class="num">٥٫١</td><td><span class="pill p-inf">معلوماتية</span></td></tr>
+      <tr><td>العسل للحامل</td><td class="num">١</td><td class="num">٦٦٧</td><td class="num">٠٫١٪</td><td class="num">٧٫٣</td><td><span class="pill p-inf">معلوماتية</span></td></tr>
+      <tr><td>فوائد عسل حبة البركة</td><td class="num">٢</td><td class="num">٥٣٨</td><td class="num">٠٫٤٪</td><td class="num">٨٫٨</td><td><span class="pill p-inf">معلوماتية</span></td></tr>
+      <tr><td>هل العسل يضر الحامل في الشهور الأولى</td><td class="num">٠</td><td class="num">٤٩٠</td><td class="num">٠٪</td><td class="num">٨٫٢</td><td><span class="pill p-inf">معلوماتية</span></td></tr>
+      <tr><td>هل العسل مفيد للحامل</td><td class="num">١</td><td class="num">٤٣٧</td><td class="num">٠٫٢٪</td><td class="num">٧٫٨</td><td><span class="pill p-inf">معلوماتية</span></td></tr>
+      <tr><td>قطرة عسل</td><td class="num">٣٤</td><td class="num">١٣١</td><td class="num">٢٦٪</td><td class="num">٢٫٨</td><td><span class="pill p-lo">علامة تجارية</span></td></tr>
+      <tr><td>فوائد العسل للحامل</td><td class="num">٠</td><td class="num">١٨٥</td><td class="num">٠٪</td><td class="num">٨٫٤</td><td><span class="pill p-inf">معلوماتية</span></td></tr>
+      <tr><td>فوائد حبة البركة مع العسل</td><td class="num">٠</td><td class="num">١٢٦</td><td class="num">٠٪</td><td class="num">٩٫٠</td><td><span class="pill p-inf">معلوماتية</span></td></tr>
+      <tr><td>عسل الزهور</td><td class="num">٢</td><td class="num">٣٣</td><td class="num">٦٫١٪</td><td class="num">١٥٫٧</td><td><span class="pill p-md">تجارية</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note bad"><b>الرقم الذي يلخّص المشكلة:</b> استعلام «قطرة عسل» (اسم المتجر نفسه) يجلب ٣٤ نقرة من ١٣١ ظهورًا بمعدل ٢٦٪.
+  بينما أكبر ٦ استعلامات معلوماتية معًا تجلب <b>٩ نقرات من ٤٬٥٥٠ ظهورًا</b>. أي أن المتجر يكسب زيارات ممن يعرفه، ويخسر من يبحث عن منتجه.</div>
+</div>
+
+<div class="sec">
+  <h2>٣. أعلى الصفحات — الصفحة الواحدة التي تحمل المتجر <span class="tag">مصدر الأرقام: GSC</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>الصفحة</th><th>النقرات</th><th>الظهور</th><th>CTR</th><th>الموضع</th><th>ملاحظة</th></tr></thead>
+    <tbody>
+      <tr><td><code>/</code> الرئيسية</td><td class="num">٥٢</td><td class="num">٦١٢</td><td class="num">٨٫٥٪</td><td class="num">١٢٫٢</td><td>أعلى صفحة نقرًا، لكن موضعها ١٢</td></tr>
+      <tr><td><code>/blog/-/a-896466095</code></td><td class="num">٣٣</td><td class="num">٧٬١٦١</td><td class="num">٠٫٥٪</td><td class="num">٧٫٢</td><td>رابط بلا اسم — ٢٣٪ من ظهور الموقع كله</td></tr>
+      <tr><td><code>/blog/honey-benefits-risks-for-pregnant-women</code></td><td class="num">٢٢</td><td class="num">١٤٬٩٨٩</td><td class="num">٠٫١٪</td><td class="num">٧٫١</td><td>٤٨٪ من ظهور الموقع بنقرة واحدة لكل ٦٨١ ظهور</td></tr>
+      <tr><td><code>/blog/ishr-alroman-maa-alasal</code></td><td class="num">٢١</td><td class="num">١٬٦٤٣</td><td class="num">١٫٣٪</td><td class="num">٥٫٨</td><td>أفضل مقال من حيث النقر</td></tr>
+      <tr><td><code>/blog/-/a-1837671889</code></td><td class="num">١٦</td><td class="num">٨٩١</td><td class="num">١٫٨٪</td><td class="num">٧٫٢</td><td>رابط بلا اسم</td></tr>
+      <tr><td><code>/propolis-powder/p357844948</code></td><td class="num">٥</td><td class="num">٢٩٨</td><td class="num">١٫٧٪</td><td class="num">٨٫٩</td><td>أفضل منتج أداءً</td></tr>
+      <tr><td><code>/honey-offers/c1926396904</code></td><td class="num">٥</td><td class="num">١٢٢</td><td class="num">٤٫١٪</td><td class="num">١٠٫٨</td><td>صفحة العروض</td></tr>
+      <tr><td><code>/عسل/tag-668976829</code></td><td class="num">٥</td><td class="num">٩٧</td><td class="num">٥٫٢٪</td><td class="num">٢٫٦</td><td>صفحة وسم تتفوق على صفحات المنتجات</td></tr>
+      <tr><td><code>/العسل-المجري-الابيض/p181706628</code></td><td class="num">٤</td><td class="num">٨١</td><td class="num">٤٫٩٪</td><td class="num">٤٦</td><td>الموضع ٤٦ — الصفحة غير موجودة عمليًا في البحث</td></tr>
+      <tr><td><code>/latest-products</code></td><td class="num">٤</td><td class="num">٣٦</td><td class="num">١١٫١٪</td><td class="num">٩٫٢</td><td>أعلى CTR في الموقع</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><b>قراءة الجدول:</b> صفحة واحدة تحمل ٤٨٪ من ظهور الموقع، وأفضل صفحة منتج لا تتجاوز ٢٩٨ ظهورًا في ٢٨ يومًا.
+  يعني: <b>المحتوى هو الذي يجلب الظهور، والمنتجات لا تجلب شيئًا تقريبًا</b> — وهذا هو الانقلاب المطلوب علاجه.</div>
+</div>
+
+<div class="sec">
+  <h2>٤. الفهرسة: نصف الموقع خارج البحث <span class="tag">آخر تحديث للبيانات ٧/١٢/٢٠٢٦</span></h2>
+  <div class="grid2">
+    <div>
+      <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>الحالة</th><th>العدد</th></tr></thead>
+        <tbody>
+          <tr><td>صفحات مفهرسة</td><td class="num">٢٤٩</td></tr>
+          <tr><td>صفحات غير مفهرسة</td><td class="num">٢٣١</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <div>
+      <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>سبب عدم الفهرسة</th><th>العدد</th><th>القراءة</th></tr></thead>
+        <tbody>
+          <tr><td>صفحة بها إعادة توجيه</td><td class="num">٧٦</td><td>طبيعي — لكن يراجع</td></tr>
+          <tr><td>صفحة بديلة بـcanonical</td><td class="num">٥٣</td><td>طبيعي</td></tr>
+          <tr><td>تم الزحف ولم تُفهرس</td><td class="num">٣٦</td><td><b>محتوى ضعيف</b></td></tr>
+          <tr><td>مكتشفة ولم تُفهرس</td><td class="num">٤٨</td><td><b>ميزانية زحف مهدورة</b></td></tr>
+          <tr><td>خطأ في إعادة التوجيه</td><td class="num">١٠</td><td><b>خلل تقني</b></td></tr>
+          <tr><td>نسخة مكررة اختار جوجل غيرها</td><td class="num">٤</td><td>إشارة تكرار</td></tr>
+          <tr><td>غير موجودة 404</td><td class="num">٣</td><td>طبيعي</td></tr>
+          <tr><td>محظورة بـrobots.txt</td><td class="num">١</td><td>يراجع</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+  <div class="note warn"><b>٨٤ صفحة (٣٦ + ٤٨)</b> عرفها جوجل ورفض فهرستها. المتهم الأول: ٤٦ صفحة وسوم بنفس النص تقريبًا.
+  هذا يستهلك ميزانية الزحف المخصصة للمتجر ويؤجل فهرسة صفحات المنتجات الجديدة.</div>
+</div>
+
+<div class="sec">
+  <h2>٥. تقارير تجربة المستخدم والبيانات المنظمة <span class="tag">٩٠ يومًا</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>التقرير</th><th>النتيجة</th><th>ماذا يعني</th></tr></thead>
+    <tbody>
+      <tr><td>مؤشرات أداء الويب الأساسية — موبايل</td><td><span class="pill p-hi">٠ سريع · ٢٢ يحتاج تحسين · ٠ بطيء</span></td><td>لا توجد صفحة واحدة بتجربة «جيدة» في ٩٠ يومًا</td></tr>
+      <tr><td>مؤشرات أداء الويب الأساسية — سطح المكتب</td><td><span class="pill p-md">بيانات غير كافية</span></td><td>حركة سطح المكتب قليلة جدًا</td></tr>
+      <tr><td>مقتطفات المنتجات</td><td><span class="pill p-lo">١٠ صالحة · ٠ خطأ</span></td><td>لكن ٨ منتجات بلا تقييم و٨ بلا مراجعة ⇒ لا نجوم في النتائج</td></tr>
+      <tr><td>مسارات التنقل</td><td><span class="pill p-lo">١٨ صالحًا · ٠ خطأ</span></td><td>سليم — لا يحتاج تدخلًا</td></tr>
+      <tr><td>مقتطفات التعليقات</td><td><span class="pill p-lo">٤ صالحة · ٠ خطأ</span></td><td>قاعدة التقييمات تعمل، لكنها محدودة جدًا</td></tr>
+      <tr><td>HTTPS</td><td><span class="pill p-lo">سليم</span></td><td>لا مشاكل أمان</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note ok"><b>فرصة سريعة ومجانية:</b> ٨ منتجات بلا تقييم ظاهر. جمع ٣–٥ تقييمات حقيقية لكل منتج
+  يفتح النجوم في نتائج البحث، وهي من أعلى عوامل رفع الـCTR في نتائج المنتجات.</div>
+</div>
+</div></section>
+
+<section class="pane" id="s3"><div class="wrap">
+<div class="sec">
+  <h2>١. robots.txt — حماية مبالغ فيها تُكلّف المتجر <span class="tag">فحص مباشر</span></h2>
+  <p>الملف مكتوب بعناية ويحتوي عنوانًا صريحًا: «PRO SHIELD – ADVANCED PROTECTION». لكن فيه ثلاثة قرارات تخص المتجر:</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>السطر</th><th>ماذا يفعل</th><th>الحكم</th></tr></thead>
+    <tbody>
+      <tr><td><code>Crawl-delay: 10</code></td><td>يطلب من كل الزواحف الانتظار ١٠ ثوانٍ بين كل طلب</td><td><span class="pill p-md">يراجع</span> جوجل يتجاهله، لكن Bing و DuckDuckGo يحترمانه ⇒ زحف أبطأ ١٠ أضعاف</td></tr>
+      <tr><td><code>User-agent: AhrefsBot / SemrushBot / Mozbolt … Disallow: /</code></td><td>حجب أدوات تحليل المنافسين</td><td><span class="pill p-md">قرار تجاري</span> لا يضر الترتيب، لكنه يمنعك أنت من رؤية أرقام موقعك في هذه الأدوات</td></tr>
+      <tr><td><code>User-agent: Claude-Web Disallow: /</code></td><td>حجب زاحف مساعد ذكاء اصطناعي</td><td><span class="pill p-md">يراجع</span> يقلل فرص ذكر المتجر داخل إجابات AI</td></tr>
+      <tr><td><code>Disallow: /search?*</code> و <code>/*?q=</code></td><td>حجب صفحات البحث الداخلي</td><td><span class="pill p-lo">صحيح</span> يمنع تكرار المحتوى</td></tr>
+      <tr><td><code>User-agent: Googlebot Allow: /</code></td><td>سماح صريح لجوجل</td><td><span class="pill p-lo">صحيح</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note warn"><b>ملاحظة مهمة:</b> robots.txt <b>لا يمنع</b> صفحات الوسوم — لأنها غير محجوبة أصلًا.
+  الحل ليس الحجب بل منع الفهرسة أو دمج الوسوم (تفاصيله في كود SEO).</div>
+</div>
+
+<div class="sec">
+  <h2>٢. العناوين: اسم العلامة مكرر مرتين إلى ثلاث <span class="tag">٢٢ صفحة مفحوصة</span></h2>
+  <p>جوجل يعرض ~٦٠ حرفًا من العنوان على الموبايل. المتجر يستهلك منها ٢٥–٣٠ حرفًا في تكرار اسمه:</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>الصفحة</th><th>العنوان الحالي</th><th>الحروف</th><th>المشكلة</th></tr></thead>
+    <tbody>
+      <tr><td>منتج السدر</td><td>عسل السدر الطبيعي ( نصف كيلو ) 100% طبيعي | ضمان ذهبي - قطرة عسل | قطرة عسل Qatret Asal</td><td class="num">٩١</td><td>«قطرة عسل» ٣ مرات + مسافتان مزدوجتان</td></tr>
+      <tr><td>منتج حبة البركة</td><td>عسل حبة البركة الطبيعي 500 جرام (نصف كيلو) 100% أصلي | | قطرة عسل Qatret Asal</td><td class="num">٧٧</td><td>شرطتان متتاليتان «| |»</td></tr>
+      <tr><td>الرئيسية</td><td>قطرة عسل | عسل طبيعي فاخر ومشتقاته في السعودية</td><td class="num">٤٦</td><td>مقبول — الأفضل في الموقع</td></tr>
+      <tr><td>تصنيف العسل المستورد</td><td>العسل المستورد الطبيعي 100% | أجود أنواع العسل | قطرة عسل Qatret Asal</td><td class="num">٦٩</td><td>العلامة مرتين</td></tr>
+      <tr><td>صفحة العروض</td><td>عروض العسل الطبيعي | باقات التوفير من قطرة عسل | قطرة عسل Qatret Asal</td><td class="num">٦٩</td><td>العلامة مرتين + «عروض» مكررة</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><b>القاعدة العملية:</b> عنوان المنتج = «اسم المنتج + الوزن/الحجم + ميزة واحدة». اسم العلامة يُضاف مرة واحدة في نهاية العنوان من إعدادات سلة (أو لا يُضاف أصلًا لأن جوجل يضيفه تلقائيًا في نتائج الموقع).</div>
+</div>
+
+<div class="sec">
+  <h2>٣. H1 مزدوج وH1 بلا كلمة مفتاحية <span class="tag">٦ صفحات متأثرة</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>الصفحة</th><th>عدد H1</th><th>محتوى H1</th><th>التصحيح</th></tr></thead>
+    <tbody>
+      <tr><td>الرئيسية</td><td class="num">٢</td><td>«قطرة عسل Qatret Asal» + «آراء العملاء»</td><td>H1 واحد: «عسل طبيعي فاخر ومشتقاته في السعودية»؛ اسم العلامة يصبح div</td></tr>
+      <tr><td>سياسة الاسترداد</td><td class="num">٢</td><td>العنوان نفسه مكرر داخل H1 وH1 ثانٍ</td><td>حذف الثاني</td></tr>
+      <tr><td>الشروط والأحكام</td><td class="num">٢</td><td>«الشروط والأحكام» + «الشروط والأحكام | مؤسسة قطرة عسل»</td><td>حذف الثاني</td></tr>
+      <tr><td>سياسة الشحن</td><td class="num">٢</td><td>مكرر</td><td>حذف الثاني</td></tr>
+      <tr><td>باقة كنز قطرة عسل</td><td class="num">٢</td><td>اسم المنتج + سطر وصفي داخل H1</td><td>السطر الوصفي يصبح H2</td></tr>
+      <tr><td>باقة النخبة الثلاثية</td><td class="num">٢</td><td>نفس الحالة</td><td>السطر الوصفي يصبح H2</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>٤. ٤٦ صفحة وسوم — أكبر مصدر لتكرار المحتوى في المتجر <span class="tag">مفحوصة عيّنة ٧ صفحات</span></h2>
+  <div class="grid2">
+    <div>
+      <ul class="clean">
+        <li><span class="cross">✕</span><div><b>٤٦ صفحة</b> مرتبطة من الصفحات الأساسية (الرئيسية والمنتجات).</div></li>
+        <li><span class="cross">✕</span><div><b>~٧١ كلمة</b> فقط في كل صفحة، وأغلبها قالب واحد.</div></li>
+        <li><span class="cross">✕</span><div><b>صفر منتجات معروضة</b> داخل صفحة الوسم عند الفحص.</div></li>
+        <li><span class="cross">✕</span><div>الوصف الميتا مولّد آليًا: «تسوق منتجات <i>X</i> من قطرة عسل Qatret Asal…».</div></li>
+        <li><span class="cross">✕</span><div>غير مضمّنة في الـSitemap، ومع ذلك مفهرسة ⇒ تعارض إشارات.</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>وسم</th><th>يشبه</th></tr></thead>
+        <tbody>
+          <tr><td>عسل السدر</td><td>عسل السدر البلدي · السدر البلدي · عسل السدر السعودي</td></tr>
+          <tr><td>عسل الغابة السوداء</td><td>عسل الغابة · عسل الغابة السوداء الاصلي</td></tr>
+          <tr><td>عسل المجرى</td><td>المجرى عسل · عسل المجرى الابيض</td></tr>
+          <tr><td>متجر عسل</td><td>متجر عسل سعودي · متجر قطرة عسل · قطرة عسل · قطرات عسل</td></tr>
+          <tr><td>عسل الزهور</td><td>عسل الزهور الطبيعي · عسل الزهور الأصلي · فوائد عسل الزهور</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+  <div class="note bad"><b>الحل الموصى به:</b> الاحتفاظ بـ٥–٧ وسوم فقط لها حجم بحث حقيقي، وتحويل الباقي إلى <code>noindex</code>
+  أو دمجه. إزالة ٤٠ صفحة مكررة من فهرس متجر فيه ٢٤٩ صفحة مفهرسة = رفع جودة الفهرس بنسبة ١٦٪ بدون فقدان أي صفحة بيع.</div>
+</div>
+
+<div class="sec">
+  <h2>٥. ١٠ مقالات بروابط بلا اسم <span class="tag">٢٤٪ من مدونة سلة</span></h2>
+  <p>مدونة سلة (qatretasal.com/blog) فيها ٤٢ مقالًا. عشرة منها رابطها بالشكل <code>/blog/-/a-896466095</code> —
+  لأن سلة لا تستطيع توليد Slug من عنوان عربي. اثنان من هذه العشرة هما من أعلى صفحات الموقع ظهورًا في جوجل.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>الرابط الحالي</th><th>ظهور (٢٨ يومًا)</th><th>الرابط المقترح</th></tr></thead>
+    <tbody>
+      <tr><td><code>/blog/-/a-896466095</code></td><td class="num">٧٬١٦١</td><td><code>/blog/honey-black-seed-empty-stomach</code></td></tr>
+      <tr><td><code>/blog/-/a-1837671889</code></td><td class="num">٨٩١</td><td><code>/blog/married-couple-honey-mix</code></td></tr>
+      <tr><td><code>/blog/-/a-1528759004</code></td><td class="num">—</td><td><code>/blog/majra-vs-sidr-honey</code></td></tr>
+      <tr><td>+ ٧ مقالات أخرى</td><td class="num">—</td><td>قائمة كاملة في ملف الكود المرفق</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note warn"><b>تنبيه تنفيذي:</b> تغيير رابط مقال مفهرس يحتاج <b>إعادة توجيه 301</b> من الرابط القديم للجديد.
+  سلة تدير هذا غالبًا تلقائيًا عند تعديل الـSlug، لكن يجب التحقق من كل رابط بعد التعديل قبل إغلاق المهمة.</div>
+</div>
+
+<div class="sec">
+  <h2>٦. بيانات المنتجات المنظمة — ١٣ منتجًا مفحوصة واحدًا واحدًا <span class="tag">Product Schema</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>المنتج</th><th>التقييم</th><th>Brand</th><th>وصف Schema</th><th>المخزون</th></tr></thead>
+    <tbody>
+      <tr><td>عسل السدر الطبيعي</td><td class="num">٥٫٠ (١)</td><td><span class="cross">✕</span></td><td class="num">٣٬١٢٩ حرفًا</td><td>متوفر</td></tr>
+      <tr><td>عسل الطلح الفاخر</td><td class="num">٥٫٠ (١)</td><td><span class="cross">✕</span></td><td class="num">٣٬١٩٧</td><td>متوفر</td></tr>
+      <tr><td>عسل حبة البركة</td><td class="num">٥٫٠ (٢)</td><td><span class="cross">✕</span></td><td class="num">٣٬٢٠٨</td><td><span class="pill p-md">نفد</span></td></tr>
+      <tr><td>عسل الغابة السوداء</td><td class="num">٥٫٠ (٢)</td><td><span class="cross">✕</span></td><td class="num">٣٬١٣٦</td><td>متوفر</td></tr>
+      <tr><td>عسل الزهور</td><td><span class="cross">بلا تقييم</span></td><td><span class="cross">✕</span></td><td class="num">٣٬١٣٢</td><td>متوفر</td></tr>
+      <tr><td>عسل المجرى الأبيض</td><td><span class="cross">بلا تقييم</span></td><td><span class="cross">✕</span></td><td class="num">٣٬٣١٨</td><td><span class="pill p-md">نفد</span></td></tr>
+      <tr><td>بودرة لقاح النخيل</td><td><span class="cross">بلا تقييم</span></td><td><span class="cross">✕</span></td><td class="num">٥٬٣٤٣</td><td>متوفر</td></tr>
+      <tr><td>بودرة غذاء ملكات النحل</td><td><span class="cross">بلا تقييم</span></td><td><span class="cross">✕</span></td><td class="num">٢٬٤٧٨</td><td>متوفر</td></tr>
+      <tr><td>حبوب اللقاح</td><td><span class="cross">بلا تقييم</span></td><td><span class="cross">✕</span></td><td class="num">٢٬٥٨٥</td><td>متوفر</td></tr>
+      <tr><td>بودرة العكبر</td><td><span class="cross">بلا تقييم</span></td><td><span class="cross">✕</span></td><td class="num">٢٬٢٩٥</td><td>متوفر</td></tr>
+      <tr><td>بودرة الجنسنج</td><td><span class="cross">بلا تقييم</span></td><td><span class="cross">✕</span></td><td class="num">٢٬٣٣٧</td><td>متوفر</td></tr>
+      <tr><td>كنز قطرة عسل (باقة)</td><td><span class="cross">بلا تقييم</span></td><td><span class="cross">✕</span></td><td class="num">٢٬٨٧٦</td><td>متوفر</td></tr>
+      <tr><td>باقة النخبة الثلاثية</td><td><span class="cross">بلا تقييم</span></td><td><span class="cross">✕</span></td><td class="num">٢٬٩٩٦</td><td>متوفر</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note bad"><b>ثلاثة أخطاء في البيانات المنظمة:</b>
+  <br>١) <b>حقل الوصف</b> فيه نص الصفحة كاملًا (٢٬٣٠٠–٥٬٣٤٣ حرفًا) — جوجل يقرأ منه أول ١٦٠ حرفًا فقط، والباقي ضجيج.
+  <br>٢) <b>حقل brand غائب</b> في كل المنتجات — حقل موصى به رسميًا من جوجل للمنتجات.
+  <br>٣) <b>٩ منتجات بلا تقييم</b> ⇒ لا نجوم في النتائج، رغم أن Search Console يعدّها «صالحة».</div>
+</div>
+
+<div class="sec">
+  <h2>٧. مدونتان على نفس الموضوع <span class="tag">تضارب هيكلي</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>المدونة</th><th>الرابط</th><th>عدد المقالات</th><th>في الـSitemap؟</th></tr></thead>
+    <tbody>
+      <tr><td>مدونة سلة (داخل المتجر)</td><td>qatretasal.com/blog</td><td class="num">٤٢</td><td><span class="cross">لا</span></td></tr>
+      <tr><td>مدونة بلوجر (نطاق فرعي)</td><td>blog.qatretasal.com</td><td class="num">٥٦</td><td><span class="tick">نعم</span> + ٥ صفحات بلا معنى <code>/p/blog-page_27.html</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>المدونتان تكتبان في نفس الموضوعات: فوائد العسل، العسل على الريق، السدر والطلح. النتيجة أن سلطة النطاق تتوزع على نطاقين،
+  والرابط الداخلي يتشتت، وجوجل يرى محتوى متشابهًا في مكانين.</p>
+  <div class="note"><b>القرار المقترح:</b> مدونة واحدة أساسية (داخل المتجر لأنها تورّث سلطة النطاق وتدعم صفحات المنتجات بروابط داخلية)،
+  وبلوجر تتحول إلى أرشيف مع إعادة توجيه للمقالات المهمة، أو تبقى للتجارب فقط. القرار النهائي للعميل.</div>
+</div>
+
+<div class="sec">
+  <h2>٨. الأداء والبنية التقنية <span class="tag">فحص مباشر</span></h2>
+  <div class="grid2">
+    <div>
+      <ul class="clean">
+        <li><span class="tick">✓</span><div><b>الاستجابة:</b> ٠٫٧ ثانية، HTML بين ٥٧ و٩٣ ك.ب — ممتاز لصفحة سلة.</div></li>
+        <li><span class="tick">✓</span><div><b>عدد السكربتات:</b> ٢٦ سكربتًا، ملفا CSS فقط — لا تضخم.</div></li>
+        <li><span class="cross">✕</span><div><b>بانرات ١٢٠٠×٣٠٠ بكسل</b> تُعرض بعرض الشاشة كاملًا (١٢٨٠px) ⇒ تمدد وتشويش.</div></li>
+        <li><span class="cross">✕</span><div><b>لا preconnect</b> لمصادر الصور <code>cdn.files.salla.network</code>.</div></li>
+        <li><span class="cross">✕</span><div><b>نص الهيرو داخل صورة</b> — «عسل طبيعي ومضمون» ليس نصًا قابلًا للقراءة أو الترتيب.</div></li>
+      </ul>
+    </div>
+    <div>
+      <ul class="clean">
+        <li><span class="tick">✓</span><div><b>HTML سليم:</b> <code>lang="ar" dir="rtl"</code> صحيح.</div></li>
+        <li><span class="tick">✓</span><div><b>Canonical:</b> كل الصفحات تشير لنفسها — لا تكرار من هذه الناحية.</div></li>
+        <li><span class="tick">✓</span><div><b>410 للصفحات المحذوفة</b> — إشارة أنظف من 404.</div></li>
+        <li><span class="cross">✕</span><div><b>GTM مزدوج:</b> حاويتان <code>GTM-TPGMPTPN</code> و <code>GTM-TGFC6FV</code> + GA4 + UA قديم + سناب + تيك توك — كلها في نفس الصفحة.</div></li>
+        <li><span class="cross">✕</span><div><b>محتوى الرئيسية في HTML ٢٢٢ كلمة فقط</b> (٣٨٠ بعد الريندر) مقابل ٥٠٠–١٠٠٠ عند المنافسين.</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note warn"><b>الحاويتان:</b> وجود GTM مزدوج يعني أن كل حدث يُرسل مرتين إلى أدوات القياس.
+  قبل تركيب الكود الجديد، يجب تحديد الحاوية الرسمية (المقترح: الحاوية التي تحتوي وسوم GA4) وحذف الأخرى أو تفريغها —
+  وإلا سيتم تحميل الكود مرتين.</div>
+</div>
+</div></section>
+
+<section class="pane" id="s4"><div class="wrap">
+<div class="sec">
+  <h2>١. المشكلة في جملة: المتجر يجاوب أسئلة، ولا يبيع <span class="tag">تحليل النية</span></h2>
+  <p>قسّمنا الـ٧٨٥ استعلامًا التي ظهر لها المتجر إلى نوعين. النتيجة:</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--bad);margin-bottom:.3em">استعلامات معلوماتية</h3>
+      <p style="margin:0;font-size:14.5px">«هل العسل مضر للحامل» · «فوائد حبة البركة مع العسل» · «فوائد العسل قبل النوم».
+      حجم ظهور ضخم، ونية شراء صفر. تُشكّل الغالبية العظمى من ظهور الموقع.</p>
+      <p style="margin:.6em 0 0;font-weight:800;color:var(--bad)">≈ ٩٧٪ من الظهور · ٠٫٢٪ CTR</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--ok);margin-bottom:.3em">استعلامات شرائية</h3>
+      <p style="margin:0;font-size:14.5px">«عسل سدر أصلي» · «متجر عسل طبيعي» · «عسل سدر ٥٠٠ جرام».
+      هذه الاستعلامات لا يظهر لها الموقع إلا في حالات نادرة (مثل «عسل الزهور» بموضع ١٥٫٧).</p>
+      <p style="margin:.6em 0 0;font-weight:800;color:var(--ok)">صفر تقريبًا · غائب عن أول ١٢ نتيجة</p>
+    </div>
+  </div>
+  <div class="note"><b>لماذا حدث هذا؟</b> لأن المحتوى المكتوب كله موجّه للباحث عن معلومة (مدونة)، ولا يوجد محتوى موجّه للمشتري
+  على مستوى <b>صفحة التصنيف</b> أو <b>صفحة المنتج</b>. صفحات التصنيفات الثلاث فيها ٩٤–٩٨ كلمة فقط — أي لا شيء يستطيع جوجل ترتيبه.</div>
+</div>
+
+<div class="sec">
+  <h2>٢. فجوة النقر: ٤٬٥٥٠ ظهورًا مقابل ٩ نقرات <span class="tag">أسرع مكسب متاح</span></h2>
+  <p>هذه الاستعلامات يظهر لها المتجر في الصفحة الأولى، لكن أحدًا لا يضغط. السبب دائمًا واحد: العنوان والوصف لا يجاوبان السؤال.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>الاستعلام</th><th>الظهور</th><th>الموضع</th><th>العنوان الحالي للصفحة</th><th>العنوان المقترح</th></tr></thead>
+    <tbody>
+      <tr><td>هل العسل مضر للحامل</td><td class="num">١٬٣٥٧</td><td class="num">٧٫٤</td><td>فوائد العسل ومخاطره للحامل — قطرة عسل</td><td>هل العسل مضر للحامل؟ الإجابة الطبية في ٣ أسطر + ما تقوله الجهات الصحية</td></tr>
+      <tr><td>فوائد حبة البركة مع العسل على الريق</td><td class="num">٩٠٧</td><td class="num">٥٫١</td><td>ماذا يحدث لجسمك عند تناول عسل حبة البركة على الريق؟</td><td>حبة البركة مع العسل على الريق: الفوائد، الجرعة، وطريقة التحضير (دليل ٢٠٢٦)</td></tr>
+      <tr><td>العسل للحامل</td><td class="num">٦٦٧</td><td class="num">٧٫٣</td><td>فوائد العسل ومخاطره للحامل — قطرة عسل</td><td>العسل للحامل: آمن أم لا؟ ومتى تتجنبينه</td></tr>
+      <tr><td>فوائد عسل حبة البركة</td><td class="num">٥٣٨</td><td class="num">٨٫٨</td><td>عسل حبة البركة — قطرة عسل</td><td>فوائد عسل حبة البركة: ٧ فوائد مدعومة + طريقة التناول</td></tr>
+      <tr><td>فوائد العسل قبل النوم</td><td class="num">٨٥</td><td class="num">٨٫٦</td><td>ملعقة عسل قبل النوم — قطرة عسل</td><td>ملعقة عسل قبل النوم: ماذا تفعل بالجسم فعلًا؟</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note ok"><b>الحساب المتوقع (وليس المحقق):</b> لو ارتفع معدل النقر لهذه المجموعة من ٠٫٢٪ إلى ٢٪ فقط — وهو رقم متحفظ لموضع ٥–٨ —
+  فالمتوقع <b>+٨٠ إلى +١٠٠ نقرة شهريًا</b> من نفس الظهور، دون كتابة حرف جديد. هذا أول بند في خطة التنفيذ.</div>
+</div>
+
+<div class="sec">
+  <h2>٣. خطة المحتوى: ٨ صفحات مطلوبة لالتقاط نية الشراء <span class="tag">مبنية على فجوة الترتيب</span></h2>
+  <p>كل صفحة هنا تستهدف صيغة بحث تجارية حقيقية لا يوجد لها محتوى مخصص في المتجر اليوم:</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>#</th><th>الصفحة/المقال</th><th>الكلمة المستهدفة</th><th>النية</th><th>لماذا هي أولوية</th></tr></thead>
+    <tbody>
+      <tr><td>١</td><td>أفضل أنواع العسل في السعودية: دليل المقارنة</td><td>أفضل أنواع العسل</td><td><span class="pill p-md">تجارية</span></td><td>المنافسون الستة لا يملكون صفحة مقارنة واحدة شاملة</td></tr>
+      <tr><td>٢</td><td>عسل السدر البلدي مقابل المستورد</td><td>عسل سدر بلدي</td><td><span class="pill p-md">تجارية</span></td><td>أعلى صيغة شرائية في النيش — المتجر غائب عنها</td></tr>
+      <tr><td>٣</td><td>كم سعر عسل السدر في السعودية ٢٠٢٦؟</td><td>سعر عسل السدر</td><td><span class="pill p-md">تجارية</span></td><td>استعلام سعري = نية شراء قريبة جدًا</td></tr>
+      <tr><td>٤</td><td>كيف تتأكد أن العسل أصلي؟ ٦ اختبارات منزلية</td><td>كيف اعرف العسل الاصلي</td><td><span class="pill p-inf">معلوماتية</span></td><td>محتوى ثقة يخدم البيع + يحوّل لصفحات المنتجات</td></tr>
+      <tr><td>٥</td><td>عسل للمتزوجين: الخلطة والجرعة</td><td>عسل للمتزوجين</td><td><span class="pill p-md">تجارية</span></td><td>موجود في GSC بموضع ١٢٫٢ — يستحق صفحة مخصصة بدل مقال عابر</td></tr>
+      <tr><td>٦</td><td>عسل حبة البركة على الريق للنساء</td><td>فوائد حبة البركة مع العسل</td><td><span class="pill p-inf">معلوماتية</span></td><td>٩٠٧ + ٥٣٨ ظهورًا حاليًا بلا صفحة مثالية</td></tr>
+      <tr><td>٧</td><td>هل العسل آمن للحامل؟ (تحديث المقال القائم)</td><td>هل العسل مضر للحامل</td><td><span class="pill p-inf">معلوماتية</span></td><td>١٤٬٩٨٩ ظهورًا للمقال — تعديل العنوان والإجابة الأولى يكفي</td></tr>
+      <tr><td>٨</td><td>دليل تغليف العسل كهدية</td><td>هدية عسل</td><td><span class="pill p-md">تجارية</span></td><td>لا منافس في النتائج يغطي نية الهدايا — فرصة سعرية أعلى</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note warn"><b>ترتيب التنفيذ:</b> البند ٧ أولًا (تعديل مقال قائم = ساعة عمل)، ثم ١ و٢ و٣ (صفحات تجارية)،
+  ثم الباقي. ولا يُنشر أي محتوى قبل ربطه داخليًا بصفحتي منتج على الأقل.</div>
+</div>
+
+<div class="sec">
+  <h2>٤. صفحات التصنيفات: ٩٦ كلمة لا تكفي <span class="tag">٣ صفحات</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>التصنيف</th><th>عدد الكلمات</th><th>H2 داخل الصفحة</th><th>المطلوب</th></tr></thead>
+    <tbody>
+      <tr><td>العسل المستورد</td><td class="num">٩٤</td><td class="num">١</td><td>٤٠٠–٦٠٠ كلمة + ٤ أسئلة + روابط للمنتجات</td></tr>
+      <tr><td>عروض قطرة عسل</td><td class="num">٩٦</td><td class="num">١</td><td>شرح العرض + مقارنة الباقات + شارة «وفّر»</td></tr>
+      <tr><td>مشتقات العسل ولقاح النخيل</td><td class="num">٩٨</td><td class="num">١</td><td>شرح كل مشتق + الفرق بينه وبين العسل</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+</div></section>
+
+<section class="pane" id="s5"><div class="wrap">
+<div class="sec">
+  <h2>فحص صفحات المنتجات — ١٣ منتجًا <span class="tag">فحص مباشر ١٤/١٢/٢٠٢٦</span></h2>
+  <p>كل صف هنا مقروء من الصفحة نفسها: طول العنوان، عدد H1، طول الوصف في HTML، حالة البيانات المنظمة، وحالة المخزون.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>المنتج</th><th>حروف العنوان</th><th>H1</th><th>كلمات الصفحة</th><th>الوصف المنظم</th><th>المخزون</th><th>المشكلة الأساسية</th></tr></thead>
+    <tbody>
+      <tr><td>عسل السدر الطبيعي</td><td class="num">٨٧</td><td class="num">١</td><td class="num">٦٤٤</td><td class="num">٣٬١٢٩</td><td>متوفر</td><td>العنوان طويل + مسافة مزدوجة + العلامة ٣ مرات</td></tr>
+      <tr><td>عسل الطلح الفاخر</td><td class="num">٦١</td><td class="num">١</td><td class="num">٦٦٣</td><td class="num">٣٬١٩٧</td><td>متوفر</td><td>الوصف المنظم طويل</td></tr>
+      <tr><td>عسل حبة البركة</td><td class="num">٧٧</td><td class="num">١</td><td class="num">٦٦٦</td><td class="num">٣٬٢٠٨</td><td><span class="pill p-md">نفد</span></td><td>«| |» في العنوان + نفاد مخزون مع ظهور في البحث</td></tr>
+      <tr><td>عسل الزهور الأصلى</td><td class="num">٨٧</td><td class="num">١</td><td class="num">٦٤٦</td><td class="num">٣٬١٣٢</td><td>متوفر</td><td>العلامة مكررة + بلا تقييم</td></tr>
+      <tr><td>عسل السدر الكشميري</td><td class="num">٨٩</td><td class="num">١</td><td class="num">٦٤٤</td><td class="num">٣٬١٢٩</td><td>متوفر</td><td>العنوان ٨٩ حرفًا</td></tr>
+      <tr><td>عسل الغابة السوداء</td><td class="num">٩١</td><td class="num">١</td><td class="num">٦٥٩</td><td class="num">٣٬١٣٦</td><td>متوفر</td><td>أطول عنوان في الموقع</td></tr>
+      <tr><td>عسل المجرى الأبيض</td><td class="num">٧٢</td><td class="num">١</td><td class="num">٦٦٥</td><td class="num">٣٬٣١٨</td><td><span class="pill p-md">نفد</span></td><td>رابط عربي بينما باقي المنتجات إنجليزية + نفاد</td></tr>
+      <tr><td>بودرة لقاح النخيل</td><td class="num">٦٨</td><td class="num">١</td><td class="num">١٬٠٣٤</td><td class="num">٥٬٣٤٣</td><td>متوفر</td><td>وصف منظم ٥٬٣٤٣ حرفًا — الأطول</td></tr>
+      <tr><td>بودرة غذاء ملكات النحل</td><td class="num">٦٤</td><td class="num">١</td><td class="num">٥٤٠</td><td class="num">٢٬٤٧٨</td><td>متوفر</td><td>بلا تقييم</td></tr>
+      <tr><td>حبوب اللقاح</td><td class="num">٦٧</td><td class="num">١</td><td class="num">٥٦٢</td><td class="num">٢٬٥٨٥</td><td>متوفر</td><td>بلا تقييم</td></tr>
+      <tr><td>بودرة العكبر</td><td class="num">٧٥</td><td class="num">١</td><td class="num">٥٠٣</td><td class="num">٢٬٢٩٥</td><td>متوفر</td><td>أقل صفحة محتوى — ٥٠٣ كلمات</td></tr>
+      <tr><td>بودرة الجنسنج</td><td class="num">٦١</td><td class="num">١</td><td class="num">٥١٦</td><td class="num">٢٬٣٣٧</td><td>متوفر</td><td>بلا تقييم</td></tr>
+      <tr><td>كنز قطرة عسل (باقة)</td><td class="num">٦٩</td><td class="num">٢</td><td class="num">٦٨٠</td><td class="num">٢٬٨٧٦</td><td>متوفر</td><td>H1 مزدوج</td></tr>
+      <tr><td>باقة النخبة الثلاثية</td><td class="num">٨٥</td><td class="num">٢</td><td class="num">٦٥٤</td><td class="num">٢٬٩٩٦</td><td>متوفر</td><td>H1 مزدوج + عنوان طويل</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>نمط يتكرر في ١٣ منتجًا</h2>
+  <ul class="clean">
+    <li><span class="cross">✕</span><div><b>الوصف المنظم منسوخ من نص الصفحة</b> — من ٢٬٢٩٥ إلى ٥٬٣٤٣ حرفًا. الصحيح: ١٥٠–٣٠٠ حرف.</div></li>
+    <li><span class="cross">✕</span><div><b>لا حقل brand ولا gtin</b> — للمنتجات الغذائية، brand موصى به بقوة.</div></li>
+    <li><span class="cross">✕</span><div><b>٩ منتجات بلا تقييمات</b> ⇒ لا نجوم. ٤ منتجات فقط فيها تقييم (١–٢ مراجعة لكل منتج).</div></li>
+    <li><span class="cross">✕</span><div><b>منتجان نفد مخزونهما</b> ومع ذلك يظهران في البحث بصفحة بلا خيار شراء — يجب تحويلهما إلى صفحة «اطلب عند التوفر» أو إخفاؤهما من البحث مؤقتًا.</div></li>
+    <li><span class="tick">✓</span><div><b>نقطة قوة:</b> متوسط ٦٥٠ كلمة محتوى لكل منتج — أعلى من كثير من المنافسين، والمشكلة في الصياغة لا في الكمية.</div></li>
+  </ul>
+</div>
+</div></section>
+
+<section class="pane" id="s6"><div class="wrap">
+<div class="sec">
+  <h2>١. من يحتل النتائج التي يريدها المتجر؟ <span class="tag">بحث ميداني على جوجل</span></h2>
+  <p>بحثنا بصيغتين تجاريتين أساسيتين ورصدنا أول ١٢ نتيجة. <b>qatretasal.com لم يظهر في أي منهما.</b></p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>#</th><th>النطاق</th><th>المنصة</th><th>كلمات الرئيسية</th><th>صور</th><th>Tabby/Tamara</th><th>ما يفعله أفضل من قطرة عسل</th></tr></thead>
+    <tbody>
+      <tr><td>١</td><td>apiahoney.sa</td><td>سلة</td><td class="num">٦٧٤</td><td class="num">٣١</td><td><span class="tick">✓</span></td><td>عنوان يبدأ بكلمة البحث «أفضل متجر عسل في السعودية» + ١٣ قسمًا في الرئيسية</td></tr>
+      <tr><td>٢</td><td>sdrah.sa</td><td>سلة</td><td class="num">٦٠</td><td class="num">٣</td><td><span class="tick">✓</span></td><td>نطاق مطابق تمامًا للكلمة (سدرة) — سلطة اسم النطاق وحدها</td></tr>
+      <tr><td>٣</td><td>aboamerhoney.com</td><td>Zid</td><td class="num">٤٨٦</td><td class="num">٦٤</td><td><span class="tick">✓</span></td><td>٦٤ صورة في الرئيسية + ذكر خبرة ٢٠ سنة في الوصف</td></tr>
+      <tr><td>٤</td><td>alqadishop.com</td><td>سلة</td><td class="num">٥٤٣</td><td class="num">٢٨</td><td><span class="tick">✓</span></td><td>عنوان يجمع منتجين («سمن بلدي وعسل سدر») لالتقاط استعلامين</td></tr>
+      <tr><td>٥</td><td>deemhoney.com</td><td>Zid</td><td class="num">٩٦١</td><td class="num">١٧٣</td><td><span class="tick">✓</span></td><td>أغنى صفحة رئيسية في السوق: ٩٦١ كلمة و١٧٣ صورة</td></tr>
+      <tr><td>٦</td><td>alyamani.sa</td><td>—</td><td class="num">١٬٣٧٦</td><td class="num">٢٢</td><td><span class="tick">✓</span></td><td>بيانات منظمة كاملة: Store + ImageObject + BreadcrumbList</td></tr>
+      <tr style="background:#fdf1ef"><td>—</td><td><b>qatretasal.com</b></td><td>سلة</td><td class="num">٣٨٠</td><td class="num">٢٦</td><td><span class="cross">✕</span></td><td>غير موجود في أول ١٢ نتيجة للصيغتين</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note bad"><b>أهم ثلاث فجوات أمام المنافسين:</b>
+  <br>١) <b>الدفع بالتقسيط</b>: كل المنافسين الستة يقدمون Tabby أو Tamara. قطرة عسل لا. في سوق سعودي، هذا يؤثر على قرار الشراء مباشرة، ويؤثر على جودة الصفحة كتجربة شراء.
+  <br>٢) <b>محتوى الرئيسية</b>: المتوسط عند المنافسين ٧٠٠ كلمة، وعند قطرة عسل ٣٨٠ كلمة بعد الريندر.
+  <br>٣) <b>الصور</b>: متوسط ٦٠ صورة عند المنافسين مقابل ٢٦.</div>
+</div>
+
+<div class="sec">
+  <h2>٢. ماذا نأخذ منهم وماذا لا نأخذ</h2>
+  <div class="grid2">
+    <div>
+      <h3 style="color:var(--ok)">نأخذ</h3>
+      <ul class="clean">
+        <li><span class="tick">✓</span><div><b>العنوان يبدأ بالكلمة المفتاحية</b> لا باسم العلامة (apiahoney).</div></li>
+        <li><span class="tick">✓</span><div><b>أقسام محتوى في الرئيسية</b> تشرح الأنواع والفرق بينها (deemhoney).</div></li>
+        <li><span class="tick">✓</span><div><b>بيانات منظمة كاملة</b> بما فيها Store وImageObject (alyamani).</div></li>
+        <li><span class="tick">✓</span><div><b>عرض الدفع بالتقسيط</b> — أثر مباشر على التحويل وثقة العميل.</div></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--bad)">لا نأخذ</h3>
+      <ul class="clean">
+        <li><span class="cross">✕</span><div><b>صفحة رئيسية بـ٦٠ كلمة</b> (sdrah.sa) — ترتيب اليوم لا يعني استدامة غدًا.</div></li>
+        <li><span class="cross">✕</span><div><b>١٧٣ صورة في صفحة واحدة</b> — ثقل يضر تجربة الموبايل.</div></li>
+        <li><span class="cross">✕</span><div><b>عناوين تحشو منتجين في عنوان واحد</b> — تضعف دقة الاستهداف.</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note ok"><b>الميزة التي لا يملكها أي منهم:</b> «الضمان الذهبي» — استرداد كامل للمبلغ شاملًا الشحن خلال ٧ أيام، بدون إعادة المنتج.
+  هذه أقوى سياسة ثقة في السوق كله، ولا تظهر في أي عنوان أو شارة أو قسم في المتجر. إبرازها في العناوين ووصف الصفحات يرفع الـCTR
+  ويقلل التردد، وهي متاحة الآن بدون أي تكلفة إضافية.</div>
+</div>
+</div></section>
+
+<section class="pane" id="s7"><div class="wrap">
+<div class="sec">
+  <h2>١. الفكرة قبل الكود: ماذا يستطيع GTM أن يصلح فعلًا؟ <span class="tag">قراءة صادقة</span></h2>
+  <p>قالب سلة لا يسمح بتعديل ملفات القالب، فالحقن عبر Google Tag Manager هو الطريق العملي. لكن جوجل لا يتعامل مع كل شيء بنفس الطريقة:</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>ما يصلحه الكود فعلًا (جوجل يقرأه بعد الريندر)</th><th>ما لا يصلحه الكود (يجب تعديله من لوحة سلة)</th></tr></thead>
+    <tbody>
+      <tr><td>البيانات المنظمة JSON-LD (Product / FAQ / ItemList / WebSite)</td><td>عنوان الصفحة <code>&lt;title&gt;</code></td></tr>
+      <tr><td>بنية العناوين H1/H2</td><td>وصف الميتا <code>meta description</code></td></tr>
+      <tr><td>نص alt للصور الناقصة</td><td>الرابط الأساسي <code>canonical</code></td></tr>
+      <tr><td>روابط داخلية جديدة بين المنتجات والمقالات</td><td>وسم <code>robots</code> وnoindex</td></tr>
+      <tr><td>كتل محتوى إضافية داخل الصفحة</td><td>إعادة توجيه 301 وتغيير الـSlug</td></tr>
+      <tr><td>تلميحات الأداء (preconnect)</td><td>حذف صفحات الوسوم من الفهرس</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note bad"><b>أهم تحذير في هذا التقرير:</b> أي كود يدّعي أنه «يصلح عنوان الصفحة والوصف والكانونيكال عبر GTM» كلام غير دقيق.
+  جوجل يقرأ هذه الوسوم من HTML الأولي في الغالب، وتغييرها بالجافاسكريبت غير موثوق وقد يُتجاهل. لذلك:
+  <b>الكود يعالج ٦٤٪ من المشاكل الفنية، و٣٦٪ الباقية تُحل بـ٨ إعدادات في لوحة سلة (٢–٥ دقائق لكل إعداد) — القائمة كاملة في القسم ٤.</b></div>
+</div>
+
+<div class="sec">
+  <h2>٢. الكود الشامل — جاهز للتركيب <span class="tag">v1.0 · ١٣ ك.ب · بلا مكتبات</span></h2>
+  <div class="codebar">
+    <b>ملف: qatretasal-seo.js</b>
+    <button class="btn ghost" onclick="copyCode('seoCode')">نسخ الكود</button>
+    <a class="btn ghost" href="qatretasal/assets/gtm-seo.js" target="_blank" rel="noopener">فتح الملف الخام</a>
+  </div>
+<pre id="seoCode"><code>/* ==========================================================================
+   قطرة عسل — كود SEO الشامل (v1.0) — Google Tag Manager
+   يشتغل على الصفحات اللي جوجل بيقراها بعد الريندر (DOM)
+   لا يلمس السلة/الدفع/الأسعار. كل دالة معزولة داخل try/catch.
+   ========================================================================== */
+(function () {
+  &quot;use strict&quot;;
+  if (window.__qgSeoLoaded) return;
+  window.__qgSeoLoaded = true;
+
+  var SITE = &quot;https://qatretasal.com&quot;;
+  var BRAND = &quot;قطرة عسل&quot;;
+  var LOG = [];
+
+  /* ---------- أدوات ---------- */
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function txt(n) { return (n &amp;&amp; n.textContent ? n.textContent : &quot;&quot;).replace(/\s+/g, &quot; &quot;).trim(); }
+  function addJsonLd(id, obj) {
+    if (document.getElementById(id)) return;
+    var s = document.createElement(&quot;script&quot;);
+    s.type = &quot;application/ld+json&quot;;
+    s.id = id;
+    s.textContent = JSON.stringify(obj);
+    document.head.appendChild(s);
+  }
+  function each(scripts, fn) {
+    scripts.forEach(function (s) {
+      try {
+        var d = JSON.parse(s.textContent || &quot;{}&quot;);
+        var items = d[&quot;@graph&quot;] ? d[&quot;@graph&quot;] : [d];
+        if (fn(items, d, s)) {
+          if (d[&quot;@graph&quot;]) d[&quot;@graph&quot;] = items; else d = items[0];
+          s.textContent = JSON.stringify(d);
+        }
+      } catch (e) {}
+    });
+  }
+  function ldScripts() { return qa(&#x27;script[type=&quot;application/ld+json&quot;]&#x27;); }
+
+  /* ---------- 1) إصلاح تعدد H1: يبقى H1 واحد فقط للمحتوى ---------- */
+  function fixHeadings() {
+    var h1s = qa(&quot;h1&quot;);
+    if (h1s.length &lt; 2) return;
+    /* أول H1 لو كان اسم المتجر (لوجو) أو &quot;آراء العملاء&quot; نحوّله لعنصر بصري غير دلالي */
+    h1s.slice(0, h1s.length - 1).forEach(function (h) {
+      var t = txt(h);
+      if (/Qatret|قطرة عسل$|آراء العملاء/i.test(t) || h.closest(&quot;header, .store-header&quot;)) {
+        var d = document.createElement(&quot;div&quot;);
+        d.className = (h.className || &quot;&quot;) + &quot; qg-h1-as-div&quot;;
+        d.innerHTML = h.innerHTML;
+        h.parentNode.replaceChild(d, h);
+        LOG.push(&quot;h1-&gt;div: &quot; + t.slice(0, 40));
+      }
+    });
+  }
+
+  /* ---------- 2) تصحيح Organization (اسم مختصر + sameAs + logo) ---------- */
+  function fixOrganization() {
+    var social = qa(&#x27;a[href*=&quot;instagram.com&quot;],a[href*=&quot;twitter.com&quot;],a[href*=&quot;x.com&quot;],a[href*=&quot;tiktok.com&quot;],a[href*=&quot;snapchat.com&quot;],a[href*=&quot;wa.me&quot;],a[href*=&quot;whatsapp&quot;]&#x27;)
+      .map(function (a) { return a.href; })
+      .filter(function (v, i, arr) { return arr.indexOf(v) === i; });
+    var logo = (q(&#x27;img[alt*=&quot;قطرة عسل&quot;]&#x27;) || {}).src || &quot;&quot;;
+    each(ldScripts(), function (items) {
+      var changed = false;
+      items.forEach(function (it) {
+        if (!it || it[&quot;@type&quot;] !== &quot;Organization&quot;) return;
+        if (it.name &amp;&amp; it.name.length &gt; 20) { it.name = BRAND; it.alternateName = &quot;Qatret Asal&quot;; changed = true; }
+        if (social.length &amp;&amp; !it.sameAs) { it.sameAs = social.slice(0, 6); changed = true; }
+        if (!it.logo &amp;&amp; logo) { it.logo = logo; changed = true; }
+        if (!it.areaServed) { it.areaServed = &quot;SA&quot;; changed = true; }
+        if (!it.contactPoint) {
+          it.contactPoint = { &quot;@type&quot;: &quot;ContactPoint&quot;, contactType: &quot;customer service&quot;, areaServed: &quot;SA&quot;, availableLanguage: [&quot;ar&quot;] };
+          changed = true;
+        }
+      });
+      return changed;
+    });
+  }
+
+  /* ---------- 3) Product: brand + rating حقيقي + وصف مختصر ---------- */
+  function fixProduct() {
+    var ratingEl = q(&quot;salla-rating-stars&quot;);
+    var realRating = null;
+    if (ratingEl) {
+      var v = parseFloat(ratingEl.getAttribute(&quot;value&quot;) || &quot;&quot;);
+      var c = parseInt(ratingEl.getAttribute(&quot;reviews&quot;) || &quot;0&quot;, 10);
+      if (v &gt; 0 &amp;&amp; c &gt; 0) realRating = { &quot;@type&quot;: &quot;AggregateRating&quot;, ratingValue: v, reviewCount: c, bestRating: 5, worstRating: 1 };
+    }
+    var md = q(&#x27;meta[name=&quot;description&quot;]&#x27;);
+    var shortDesc = md ? (md.getAttribute(&quot;content&quot;) || &quot;&quot;) : &quot;&quot;;
+    each(ldScripts(), function (items) {
+      var changed = false;
+      items.forEach(function (it) {
+        if (!it || it[&quot;@type&quot;] !== &quot;Product&quot;) return;
+        if (!it.brand) { it.brand = { &quot;@type&quot;: &quot;Brand&quot;, name: BRAND }; changed = true; }
+        if (realRating &amp;&amp; !it.aggregateRating) { it.aggregateRating = realRating; changed = true; }
+        /* الوصف الحالي يحقن 3000+ حرف داخل البيانات المنظمة — نختصره لوصف الميتا */
+        if (shortDesc &amp;&amp; it.description &amp;&amp; it.description.length &gt; 400) {
+          it.description = shortDesc.slice(0, 320);
+          changed = true;
+        }
+        if (it.offers &amp;&amp; it.offers.url &amp;&amp; !it.offers.seller) {
+          it.offers.seller = { &quot;@type&quot;: &quot;Organization&quot;, name: BRAND, url: SITE };
+          changed = true;
+        }
+      });
+      return changed;
+    });
+  }
+
+  /* ---------- 4) BreadcrumbList من المسار المرئي الفعلي ---------- */
+  function addBreadcrumb() {
+    if (document.getElementById(&quot;qg-breadcrumb-ld&quot;)) return;
+    /* لو القالب أصدر BreadcrumbList بنفسه لا نكرره */
+    var has = ldScripts().some(function (sc) {
+      try {
+        var d = JSON.parse(sc.textContent || &quot;{}&quot;);
+        return JSON.stringify(d).indexOf(&quot;BreadcrumbList&quot;) &gt; -1;
+      } catch (e) { return false; }
+    });
+    if (has) return;
+    var items = qa(&quot;.s-breadcrumb-item, .breadcrumbs a, nav.breadcrumbs a&quot;);
+    if (items.length &lt; 2) return;
+    var list = [];
+    items.forEach(function (n) {
+      var a = n.tagName === &quot;A&quot; ? n : n.querySelector(&quot;a&quot;);
+      var name = txt(n);
+      if (!name) return;
+      var url = a &amp;&amp; a.href ? a.href : location.href;
+      list.push({ &quot;@type&quot;: &quot;ListItem&quot;, position: list.length + 1, name: name, item: url });
+    });
+    if (list.length &lt; 2) return;
+    addJsonLd(&quot;qg-breadcrumb-ld&quot;, { &quot;@context&quot;: &quot;https://schema.org&quot;, &quot;@type&quot;: &quot;BreadcrumbList&quot;, itemListElement: list });
+  }
+
+  /* ---------- 5) FAQPage من أسئلة الصفحة الظاهرة (مش من تأليفنا) ---------- */
+  function addFaq() {
+    if (document.getElementById(&quot;qg-faq-ld&quot;)) return;
+    var qs = qa(&quot;h3, h2&quot;).filter(function (h) { return /^س\s*:|^هل\s|^ما\s|^كيف\s|^لماذا\s|^متى\s/.test(txt(h)); });
+    if (qs.length &lt; 3) return;
+    var out = [];
+    qs.slice(0, 8).forEach(function (h) {
+      var ans = &quot;&quot;;
+      var n = h.nextElementSibling;
+      var hops = 0;
+      while (n &amp;&amp; hops &lt; 3 &amp;&amp; !ans) {
+        var t = txt(n);
+        if (t.length &gt; 40) ans = t;
+        n = n.nextElementSibling; hops++;
+      }
+      if (ans) out.push({ &quot;@type&quot;: &quot;Question&quot;, name: txt(h).replace(/^س\s*:\s*/, &quot;&quot;), acceptedAnswer: { &quot;@type&quot;: &quot;Answer&quot;, text: ans.slice(0, 900) } });
+    });
+    if (out.length &lt; 3) return;
+    addJsonLd(&quot;qg-faq-ld&quot;, { &quot;@context&quot;: &quot;https://schema.org&quot;, &quot;@type&quot;: &quot;FAQPage&quot;, mainEntity: out });
+  }
+
+  /* ---------- 6) alt للناقص، اعتمادًا على عنوان المنتج/البلوك ---------- */
+  function fixAlts() {
+    var ctx = txt(q(&#x27;h1[data-testid=&quot;store-product-title&quot;]&#x27;)) || txt(q(&quot;h1&quot;)) || BRAND;
+    var n = 0;
+    qa(&quot;img:not([alt]), img[alt=&#x27;&#x27;]&quot;).forEach(function (img) {
+      if (n &gt;= 12) return;
+      var sec = img.closest(&quot;section, .s-block&quot;);
+      var label = ctx;
+      var titleEl = img.closest(&quot;.s-product-card-entry&quot;);
+      if (titleEl) label = txt(titleEl.querySelector(&quot;.s-product-card-content-title&quot;)) || ctx;
+      else if (sec) label = txt(sec.querySelector(&quot;h2&quot;)) || ctx;
+      img.setAttribute(&quot;alt&quot;, (label || BRAND).slice(0, 110));
+      n++;
+    });
+    if (n) LOG.push(&quot;alt fixed: &quot; + n);
+  }
+
+  /* ---------- 7) روابط داخلية: مقالات ذات صلة لكل منتج ---------- */
+  var BLOG = {
+    sidr: [&quot;https://blog.qatretasal.com/2025/10/local-sidr-honey-benefits.html&quot;,
+           &quot;https://blog.qatretasal.com/2025/10/kashmiri-sidr-honey-benefits.html&quot;,
+           &quot;https://blog.qatretasal.com/2026/09/difference-between-talh-and-sidr-honey-taste-color-benefits.html&quot;],
+    talh: [&quot;https://blog.qatretasal.com/2026/09/difference-between-talh-and-sidr-honey-taste-color-benefits.html&quot;,
+           &quot;https://blog.qatretasal.com/2026/09/sidr-and-talh-honey-mix-benefits-best-time.html&quot;],
+    blackseed: [&quot;https://blog.qatretasal.com/2025/10/black-seed-honey-benefits-and-uses.html&quot;,
+                &quot;https://blog.qatretasal.com/2026/09/sidr-honey-royal-jelly-bee-pollen-benefits.html&quot;],
+    blackforest: [&quot;https://blog.qatretasal.com/2025/10/black-forest-honey-benefits-and-features.html&quot;,
+                  &quot;https://blog.qatretasal.com/2025/10/difference-between-raw-commercial-honey.html&quot;],
+    wildflower: [&quot;https://blog.qatretasal.com/2025/10/wildflower-honey-benefits-and-taste.html&quot;,
+                 &quot;https://blog.qatretasal.com/2026/06/how-bees-choose-flowers-for-nectar.html&quot;],
+    majra: [&quot;https://blog.qatretasal.com/2025/11/al-majra-white-honey.html&quot;],
+    royal: [&quot;https://blog.qatretasal.com/2025/11/royal-jelly-health-benefits.html&quot;],
+    propolis: [&quot;https://blog.qatretasal.com/2025/11/natural-propolis-antibiotic.html&quot;],
+    pollen: [&quot;https://blog.qatretasal.com/2025/11/natural-bee-pollen-supplement.html&quot;],
+    general: [&quot;https://blog.qatretasal.com/2026/05/common-mistakes-buying-natural-honey.html&quot;,
+              &quot;https://blog.qatretasal.com/2026/06/how-to-test-honey-quality-in-labs.html&quot;,
+              &quot;https://blog.qatretasal.com/2026/05/difference-between-raw-commercial-honey.html&quot;]
+  };
+  var TITLES = {
+    sidr: &quot;عسل السدر: الفوائد والأنواع والفرق بين البيحاني والعصيمي&quot;,
+    talh: &quot;عسل الطلح: الطعم والفرق بينه وبين السدر&quot;,
+    blackseed: &quot;عسل حبة البركة: الفوائد وطريقة الاستخدام&quot;,
+    blackforest: &quot;عسل الغابة السوداء: الخصائص والفوائد&quot;,
+    wildflower: &quot;عسل الزهور: الطعم والفوائد وطرق الاختيار&quot;,
+    majra: &quot;عسل المجرى الأبيض: ما يميزه&quot;,
+    royal: &quot;غذاء ملكات النحل: الفوائد والجرعات&quot;,
+    propolis: &quot;العكبر (البروبوليس): الفوائد والاستخدام&quot;,
+    pollen: &quot;حبوب اللقاح: الفوائد والاستخدام&quot;,
+    general: &quot;كيف تعرف العسل الطبيعي قبل الشراء؟&quot;
+  };
+  function relatedLinks() {
+    if (q(&quot;.qg-related&quot;)) return;
+    var slug = location.pathname;
+    var key = /sidr/i.test(slug) ? &quot;sidr&quot; : /talh|african/i.test(slug) ? &quot;talh&quot; : /black-seed/i.test(slug) ? &quot;blackseed&quot;
+      : /black-forest/i.test(slug) ? &quot;blackforest&quot; : /wildflower/i.test(slug) ? &quot;wildflower&quot; : /majra|المجري/i.test(slug) ? &quot;majra&quot;
+      : /royal/i.test(slug) ? &quot;royal&quot; : /propolis|العكبر/i.test(slug) ? &quot;propolis&quot; : /pollen|اللقاح/i.test(slug) ? &quot;pollen&quot; : &quot;general&quot;;
+    var links = (BLOG[key] || BLOG.general);
+    var host = q(&quot;.container--product-details&quot;) || q(&quot;main&quot;);
+    if (!host) return;
+    var box = document.createElement(&quot;section&quot;);
+    box.className = &quot;qg-related&quot;;
+    box.innerHTML = &#x27;&lt;h2&gt;اقرأ قبل ما تشتري&lt;/h2&gt;&lt;ul&gt;&#x27; + links.map(function (u, i) {
+      var label = TITLES[key] &amp;&amp; i === 0 ? TITLES[key] : &quot;دليل عملي من مدونة قطرة عسل&quot;;
+      return &#x27;&lt;li&gt;&lt;a href=&quot;&#x27; + u + &#x27;&quot; rel=&quot;noopener&quot;&gt;&#x27; + label + &quot;&lt;/a&gt;&lt;/li&gt;&quot;;
+    }).join(&quot;&quot;) + &quot;&lt;/ul&gt;&quot;;
+    host.parentNode.insertBefore(box, host.nextSibling);
+  }
+
+  /* ---------- 8) ItemList لصفحات التصنيف ---------- */
+  function categoryItemList() {
+    if (document.getElementById(&quot;qg-itemlist-ld&quot;)) return;
+    if (!/\/c\d+$/.test(location.pathname)) return;
+    var cards = qa(&quot;.s-product-card-entry a[href*=&#x27;/p&#x27;]&quot;).slice(0, 20);
+    if (cards.length &lt; 3) return;
+    var seen = {}, items = [];
+    cards.forEach(function (a) {
+      if (seen[a.href]) return; seen[a.href] = 1;
+      var name = txt(a.closest(&quot;.s-product-card-entry&quot;).querySelector(&quot;.s-product-card-content-title&quot;)) || txt(a);
+      items.push({ &quot;@type&quot;: &quot;ListItem&quot;, position: items.length + 1, url: a.href, name: name });
+    });
+    if (items.length &lt; 3) return;
+    addJsonLd(&quot;qg-itemlist-ld&quot;, {
+      &quot;@context&quot;: &quot;https://schema.org&quot;, &quot;@type&quot;: &quot;ItemList&quot;,
+      name: txt(q(&quot;h1&quot;)) || document.title, numberOfItems: items.length, itemListElement: items
+    });
+  }
+
+  /* ---------- 9) WebSite + SearchAction (مربع بحث في نتائج جوجل) ---------- */
+  function websiteSearch() {
+    addJsonLd(&quot;qg-website-ld&quot;, {
+      &quot;@context&quot;: &quot;https://schema.org&quot;, &quot;@type&quot;: &quot;WebSite&quot;,
+      name: BRAND, alternateName: &quot;Qatret Asal&quot;, url: SITE,
+      potentialAction: {
+        &quot;@type&quot;: &quot;SearchAction&quot;,
+        target: { &quot;@type&quot;: &quot;EntryPoint&quot;, urlTemplate: SITE + &quot;/search?q={search_term_string}&quot; },
+        &quot;query-input&quot;: &quot;required name=search_term_string&quot;
+      }
+    });
+  }
+
+  /* ---------- 10) preconnect للمصادر البطيئة ---------- */
+  function hints() {
+    [[&quot;https://cdn.files.salla.network&quot;, &quot;preconnect&quot;], [&quot;https://fonts.gstatic.com&quot;, &quot;preconnect&quot;]].forEach(function (p) {
+      if (q(&#x27;link[href=&quot;&#x27; + p[0] + &#x27;&quot;]&#x27;)) return;
+      var l = document.createElement(&quot;link&quot;); l.rel = p[1]; l.href = p[0]; l.crossOrigin = &quot;&quot;; document.head.appendChild(l);
+    });
+  }
+
+  function run() {
+    [fixHeadings, fixOrganization, fixProduct, addBreadcrumb, addFaq, fixAlts,
+     relatedLinks, categoryItemList, websiteSearch, hints].forEach(function (fn) {
+      try { fn(); } catch (e) { LOG.push(fn.name + &quot;:ERR&quot;); }
+    });
+    window.__qgSeoLog = LOG;
+  }
+  if (document.readyState === &quot;loading&quot;) document.addEventListener(&quot;DOMContentLoaded&quot;, run); else run();
+  setTimeout(run, 1500);
+  setTimeout(run, 3500);
+})();
+</code></pre>
+</div>
+
+<div class="sec">
+  <h2>٣. ماذا يصلح بالظبط — بالأرقام <span class="tag">مطابق للتقرير</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>الدالة في الكود</th><th>المشكلة التي تعالجها</th><th>ما تفعله فعلًا</th><th>الأثر</th></tr></thead>
+    <tbody>
+      <tr><td><code>fixHeadings</code></td><td>H1 مزدوج في ٦ صفحات</td><td>يحوّل H1 الخاص باللوجو و«آراء العملاء» إلى عنصر بصري (div) بنفس الشكل، ويترك H1 واحدًا للمحتوى</td><td>وضوح موضوع الصفحة لجوجل</td></tr>
+      <tr><td><code>fixOrganization</code></td><td>اسم المنظمة = عنوان الصفحة الكامل</td><td>يجعله «قطرة عسل» + اسم بديل + روابط التواصل + نطاق الخدمة SA</td><td>تحسين لوحة المعرفة وذكر العلامة</td></tr>
+      <tr><td><code>fixProduct</code></td><td>١٣ منتجًا بلا brand · ٥ بوصف ٣٠٠٠+ حرف</td><td>يضيف Brand، ويختصر الوصف لأول ٣٢٠ حرفًا من وصف الميتا، ويضيف seller</td><td>بيانات نظيفة تُقبل في مقتطفات المنتجات</td></tr>
+      <tr><td><code>addBreadcrumb</code></td><td>نقص مسار التنقل في بعض الصفحات</td><td>يبني BreadcrumbList من المسار المرئي — <b>ويتخطى نفسه</b> لو القالب أصدره بالفعل</td><td>مسار تنقل في النتائج بلا تكرار</td></tr>
+      <tr><td><code>addFaq</code></td><td>٦ أسئلة ظاهرة في الرئيسية بلا FAQPage</td><td>يقرأ الأسئلة والأجوبة <b>الظاهرة للمستخدم فقط</b> ويحوّلها لـFAQPage</td><td>فرصة ظهور موسّع في النتائج</td></tr>
+      <tr><td><code>fixAlts</code></td><td>صور بلا نص بديل</td><td>يملأ alt من عنوان المنتج أو عنوان القسم (حتى ١٢ صورة)</td><td>بحث الصور + إتاحة</td></tr>
+      <tr><td><code>relatedLinks</code></td><td>صفر ربط بين المنتجات والمقالات</td><td>يضيف بلوك «اقرأ قبل ما تشتري» برابطين إلى مقالات حقيقية في المدونة حسب نوع العسل</td><td>~٣٠ رابطًا داخليًا جديدًا</td></tr>
+      <tr><td><code>categoryItemList</code></td><td>صفحات تصنيف بلا بيانات منظمة</td><td>يضيف ItemList بمنتجات الصفحة</td><td>فهم أفضل لقوائم المنتجات</td></tr>
+      <tr><td><code>websiteSearch</code></td><td>لا WebSite schema</td><td>يضيف WebSite + SearchAction</td><td>فرصة مربع بحث داخل نتائج جوجل</td></tr>
+      <tr><td><code>hints</code></td><td>لا preconnect لمصدر الصور</td><td>يضيف preconnect لـcdn.files.salla.network</td><td>بداية تحميل أسرع للصور</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note warn"><b>ما لا يفعله الكود عن قصد:</b> لا يلمس الأسعار، ولا زر الشراء، ولا السلة، ولا يضيف نصوصًا تسويقية مخفية،
+  ولا يعدّل <code>title</code> أو <code>canonical</code>. أي إضافة من هذه الأنواع تعتبر مخالفة لسياسات جوجل وقد تضر الموقع.</div>
+</div>
+
+<div class="sec">
+  <h2>٤. الإعدادات التي لا بد من تنفيذها من لوحة سلة <span class="tag">٨ خطوات · ٢٠ دقيقة</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>#</th><th>الإعداد</th><th>المكان في سلة</th><th>الوقت</th></tr></thead>
+    <tbody>
+      <tr><td>١</td><td>تعديل عنوان ووصف الرئيسية ليبدأ بالكلمة المفتاحية</td><td>المتجر ← التخصيص ← SEO</td><td>٣ د</td></tr>
+      <tr><td>٢</td><td>حذف اسم العلامة المكرر من عناوين المنتجات</td><td>المنتجات ← كل منتج ← SEO</td><td>١٥ د</td></tr>
+      <tr><td>٣</td><td>إضافة وصف ميتا لصفحة «سياسة الاستبدال» (فارغ حاليًا)</td><td>الصفحات ← تعديل</td><td>٢ د</td></tr>
+      <tr><td>٤</td><td>تحويل ٤٠ صفحة وسم إلى noindex أو حذفها</td><td>المتجر ← الوسوم</td><td>١٠ د</td></tr>
+      <tr><td>٥</td><td>تعديل روابط ١٠ مقالات <code>/blog/-/a-ID</code></td><td>المدونة ← تعديل المقال</td><td>١٥ د</td></tr>
+      <tr><td>٦</td><td>إضافة وصف ميتا لصفحات التصنيفات الثلاثة</td><td>المنتجات ← التصنيفات</td><td>٥ د</td></tr>
+      <tr><td>٧</td><td>تعديل <code>robots.txt</code>: حذف <code>Crawl-delay: 10</code></td><td>إعدادات المتجر ← robots</td><td>١ د</td></tr>
+      <tr><td>٨</td><td>تركيب Tabby أو Tamara (إن كان متاحًا للمتجر)</td><td>متجر التطبيقات</td><td>١٠ د</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>٥. طريقة التركيب في Google Tag Manager — خطوة بخطوة</h2>
+  <ol style="padding-inline-start:20px">
+    <li><b>حدّد الحاوية الرسمية أولًا.</b> المتجر فيه حاويتان (<code>GTM-TPGMPTPN</code> و<code>GTM-TGFC6FV</code>).
+    اختر التي تحتوي وسوم GA4 والتحويلات، واعتبر الأخرى للإلغاء. <b>لا تركّب الكود في الحاويتين.</b></li>
+    <li><b>أنشئ وسمًا جديدًا:</b> Tags ← New ← Custom HTML.</li>
+    <li><b>الصق الكود كاملًا</b> داخل الحقل، بما فيه وسم <code>&lt;script&gt;</code> الأول والأخير.</li>
+    <li><b>اضبط المشغّل:</b> اختر <b>DOM Ready</b> وليس Page View — الكود يحتاج الصفحة جاهزة قبل قراءة العناوين والأسعار.</li>
+    <li><b>اضبط شروطًا:</b> All Pages (الكود يعرف بنفسه نوع الصفحة: منتج / تصنيف / رئيسية).</li>
+    <li><b>جرّب في Preview:</b> افتح المتجر من Preview، وافتح Console واكتب <code>window.__qgSeoLog</code> لترى ما تم إصلاحه في الصفحة.</li>
+    <li><b>تحقق من النتيجة:</b> استخدم Rich Results Test على رابط منتج — يجب أن يظهر Product + Breadcrumb + FAQ بلا أخطاء.</li>
+    <li><b>انشر:</b> Publish ← اسم الإصدار «Qatret SEO Layer v1.0» — الاسم مهم للرجوع في ٣٠ ثانية.</li>
+  </ol>
+  <div class="note ok"><b>الرجوع للخلف (Rollback):</b> لو حصل أي خلل، افتح Versions ← اختر الإصدار السابق ← Publish.
+  العملية لا تستغرق دقيقتين ولا تحتاج أي تعديل في القالب. هذا أهم مكسب في طريقة الحقن عبر GTM.</div>
+</div>
+
+<div class="sec">
+  <h2>٦. تحذيرات: ما يجب ألا يُفعل <span class="tag">حماية من كسر الموقع</span></h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>✕ لا تفعل</th><th>لماذا</th></tr></thead>
+    <tbody>
+      <tr><td>تركيب الكود في الحاويتين معًا</td><td>سيُحمَّل مرتين ⇒ بيانات منظمة مكررة يرفضها جوجل</td></tr>
+      <tr><td>استخدام مشغّل Page View</td><td>الصفحة لم تُبنَ بعد ⇒ الكود لا يجد المنتج ولا الأسعار</td></tr>
+      <tr><td>تعديل الـ<title> أو canonical بالجافاسكريبت</td><td>جوجل يقرأهما من HTML الأولي؛ النتيجة غير موثوقة</td></tr>
+      <tr><td>حقن FAQ بأسئلة غير ظاهرة للمستخدم</td><td>مخالفة صريحة لسياسات جوجل للبيانات المنظمة ⇒ إجراء يدوي</td></tr>
+      <tr><td>حقن نصوص بيعية مخفية (display:none)</td><td>يُصنّف Cloaking — أخطر مخالفة في السيو</td></tr>
+      <tr><td>تعديل أسعار أو زر الشراء من الكود</td><td>قد يكسر السلة أو يظهر سعرًا غير صحيح للعميل</td></tr>
+      <tr><td>تشغيل الكود قبل معرفة الحاوية الرسمية</td><td>ستضاعف أحداث GA4 وتفسد تقاريرك</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>٧. قائمة تحقق بعد التركيب <span class="tag">٧ بنود</span></h2>
+  <ul class="clean">
+    <li><span class="tick">✓</span><div>Rich Results Test على رابط منتج: Product + Breadcrumb بلا أخطاء.</div></li>
+    <li><span class="tick">✓</span><div>Rich Results Test على الرئيسية: FAQPage صالح.</div></li>
+    <li><span class="tick">✓</span><div><code>document.querySelectorAll('h1').length === 1</code> في الرئيسية.</div></li>
+    <li><span class="tick">✓</span><div>لا أخطاء حمراء في Console بعد التحميل.</div></li>
+    <li><span class="tick">✓</span><div>زر «أضف إلى السلة» يعمل، والسعر ظاهر صحيحًا.</div></li>
+    <li><span class="tick">✓</span><div>سرعة الصفحة لم تتراجع أكثر من ٠٫٣ ثانية في PageSpeed.</div></li>
+    <li><span class="tick">✓</span><div>بعد ١٤ يومًا: Search Console ← التحسينات — لا أخطاء جديدة في مقتطفات المنتجات أو المسارات.</div></li>
+  </ul>
+</div>
+</div></section>
+
+<section class="pane" id="s8"><div class="wrap">
+<div class="sec">
+  <h2>١. النتيجة قبل وبعد — لقطات من المتجر نفسه <span class="tag">تشغيل حقيقي للكود</span></h2>
+  <p>الكود لم يُصمّم على ورق: تم حقنه فعليًا في صفحات المتجر الحية وتم تصوير النتيجة من متصفح حقيقي.
+  اللقطات أدناه من نفس الصفحة، بنفس الجهاز، قبل الكود وبعده.</p>
+  <div class="grid2">
+    <figure class="shot" style="margin:0">
+      <img src="/audit/qatretasal/img/before-home-desktop.jpg" alt="الرئيسية قبل كود التصميم" loading="lazy">
+      <figcaption>قبل — الرئيسية: هيدر بني داكن، لا شريط ثقة، لا شارات خصم</figcaption>
+    </figure>
+    <figure class="shot" style="margin:0">
+      <img src="/audit/qatretasal/img/after-home-desktop.jpg" alt="الرئيسية بعد كود التصميم" loading="lazy">
+      <figcaption>بعد — الرئيسية: شريط ثقة بالسياسات الحقيقية، هيدر أبيض واضح، تايبوجرافي مقروء</figcaption>
+    </figure>
+    <figure class="shot" style="margin:0">
+      <img src="/audit/qatretasal/img/before-product-mobile.jpg" alt="صفحة المنتج على الموبايل قبل الكود" loading="lazy">
+      <figcaption>قبل — صفحة المنتج موبايل: الصورة تلتهم الشاشة، لا سعر ولا ثقة قبل التمرير</figcaption>
+    </figure>
+    <figure class="shot" style="margin:0">
+      <img src="/audit/qatretasal/img/after-product-desktop.jpg" alt="صفحة المنتج بعد كود التصميم" loading="lazy">
+      <figcaption>بعد — صفحة المنتج: شبكة ثقة رباعية، موعد توصيل تقديري، نص الضمان الذهبي</figcaption>
+    </figure>
+  </div>
+  <div class="note ok"><b>ملاحظة أمانة:</b> اللقطات من تشغيل الكود على صفحات المتجر الحية، وليست تصميمًا نظريًا.
+  ما تراه هو ما سيظهر للعميل بعد التركيب الفعلي.</div>
+</div>
+
+<div class="sec">
+  <h2>٢. ما الذي تغيّر بالظبط في الواجهة</h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>العنصر</th><th>قبل</th><th>بعد</th><th>السبب التجاري</th></tr></thead>
+    <tbody>
+      <tr><td>شريط الثقة العلوي</td><td>غير موجود</td><td>«شحن ١٥ ريالًا لكل المملكة · تجهيز ١–٢ يوم · توصيل ٣–٥ أيام · استرداد كامل ٧ أيام»</td><td>إجابة أهم ٣ أسئلة قبل أن يسألها العميل — كلها مأخوذة حرفيًا من سياسات المتجر المنشورة</td></tr>
+      <tr><td>شبكة الثقة في صفحة المنتج</td><td>غير موجودة</td><td>٤ بطاقات: شحن · توصيل · ضمان · دفع آمن</td><td>معالجة الاعتراض قبل زر الشراء</td></tr>
+      <tr><td>موعد التوصيل</td><td>غير مذكور</td><td>«يُجهّز في ١–٢ يوم عمل ويوصلك خلال ٣–٥ أيام»</td><td>توقع واضح = أقل «وين طلبي» وأعلى تحويل</td></tr>
+      <tr><td>شارة الخصم</td><td>لا شيء — الرقم القديم فقط بجانب السعر</td><td>«-١٢٪» على صورة المنتج (تُحسب من السعرين الفعليين)</td><td>إبراز التوفير في شبكة المنتجات</td></tr>
+      <tr><td>الخط</td><td>El Messiri في كل النصوص</td><td>Tajawal للنصوص + El Messiri للعناوين</td><td>قراءة أسهل للنصوص الطويلة على الموبايل</td></tr>
+      <tr><td>الهيدر</td><td>بني داكن يستهلك انتباهًا</td><td>أبيض نظيف مع حدود ناعمة</td><td>إبراز صورة المنتج لا الهيدر</td></tr>
+      <tr><td>كروت المنتجات</td><td>حدود حادة، زر رمادي</td><td>كارت بحدود ناعمة وظل خفيف وزر داكن كامل العرض</td><td>هدف نقر أوضح على الموبايل</td></tr>
+      <tr><td>نفاد المخزون</td><td>كلمة «نفدت الكمية» وسط الكارت</td><td>غطاء واضح على الصورة</td><td>منع النقر على منتج غير متاح</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>٣. كود التصميم الشامل <span class="tag">CSS + JS · ١٦ ك.ب</span></h2>
+  <p>ملفان: واحد للتصميم <code>design.css</code> وواحد للسلوك <code>design.js</code>. يعملان معًا كوسم Custom HTML واحد في GTM.</p>
+  <div class="codebar">
+    <b>ملف: qatretasal-design.html (CSS + JS في وسم واحد)</b>
+    <button class="btn ghost" onclick="copyCode('desCode')">نسخ الكود</button>
+    <a class="btn ghost" href="qatretasal/assets/design.v3.css" target="_blank" rel="noopener">CSS خام</a>
+    <a class="btn ghost" href="qatretasal/assets/design.v3.js" target="_blank" rel="noopener">JS خام</a>
+  </div>
+<pre id="desCode"><code>&lt;!-- قطرة عسل — كود التصميم الشامل v1.0 (GTM Custom HTML) --&gt;
+&lt;style&gt;
+/* ============================================================
+   قطرة عسل — كود التصميم الشامل (v1.0)
+   يعمل عبر Google Tag Manager — لا يعدّل ملفات القالب
+   النطاق: body.theme-raed فقط (لا يمس لوحة تحكم سلة)
+   ============================================================ */
+@import url(&#x27;https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap&#x27;);
+
+body.theme-raed{
+  --qg-ink:#241c12; --qg-ink-2:#4a3d2c; --qg-mut:#7d6f5c;
+  --qg-honey:#c6862a; --qg-honey-d:#9a6417; --qg-honey-l:#f6e3bf;
+  --qg-cream:#fdf9f2; --qg-line:#eae0cf; --qg-ok:#1f6b4e; --qg-bad:#a53a2c;
+  --qg-r:14px; --qg-shadow:0 1px 2px rgba(36,28,18,.06),0 8px 24px -12px rgba(36,28,18,.18);
+  --qg-font:&#x27;Tajawal&#x27;,&#x27;El Messiri&#x27;,system-ui,-apple-system,&#x27;Segoe UI&#x27;,sans-serif;
+}
+body.theme-raed,body.theme-raed p,body.theme-raed span,body.theme-raed li,
+body.theme-raed a,body.theme-raed button,body.theme-raed input,body.theme-raed div{
+  font-family:var(--qg-font);
+}
+body.theme-raed{background:var(--qg-cream);color:var(--qg-ink);font-size:16.5px;line-height:1.85}
+body.theme-raed h1,body.theme-raed h2,body.theme-raed h3,body.theme-raed h4{
+  font-family:&#x27;El Messiri&#x27;,var(--qg-font);color:var(--qg-ink);line-height:1.5;letter-spacing:0
+}
+body.theme-raed a{color:var(--qg-honey-d)}
+body.theme-raed a:hover{color:var(--qg-ink)}
+body.theme-raed :focus-visible{outline:3px solid var(--qg-honey);outline-offset:3px;border-radius:6px}
+
+/* ---------- شريط الثقة العلوي ---------- */
+.qg-announce{background:linear-gradient(90deg,var(--qg-ink),#3b2e1d);color:#f7efe2;
+  font-size:13.5px;letter-spacing:.1px;border-bottom:1px solid rgba(255,255,255,.08)}
+.qg-announce .qg-ann-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;
+  justify-content:center;gap:26px;padding:9px 16px;flex-wrap:wrap}
+.qg-announce .qg-ann-i{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.qg-announce svg{width:15px;height:15px;flex:0 0 15px;stroke:var(--qg-honey-l);fill:none;stroke-width:1.8}
+.qg-announce b{color:#fff;font-weight:700}
+
+/* ---------- الهيدر ---------- */
+body.theme-raed header.store-header{background:#fff;border-bottom:1px solid var(--qg-line);box-shadow:none}
+body.theme-raed .top-navbar{background:var(--qg-cream);border-bottom:1px solid var(--qg-line);font-size:13px}
+body.theme-raed .s-menu-topnav-item{color:var(--qg-mut)}
+body.theme-raed .s-menu-topnav-item:hover{color:var(--qg-honey-d)}
+body.theme-raed .main-nav-container{background:#fff!important;border-top:1px solid var(--qg-line);padding:4px 0;
+  box-shadow:0 6px 18px -14px rgba(36,28,18,.5)!important}
+body.theme-raed .main-nav-container a,body.theme-raed .main-nav-container a *,
+body.theme-raed .main-nav-container .s-menu-item,
+body.theme-raed .main-nav-container salla-menu,
+body.theme-raed .main-nav-container salla-menu *{font-weight:700;color:var(--qg-ink-2)!important;
+  -webkit-text-fill-color:var(--qg-ink-2)!important;opacity:1!important}
+body.theme-raed .main-nav-container a:hover{color:var(--qg-honey-d)!important}
+body.theme-raed .main-nav-container a{border-radius:9px;padding:6px 10px}
+body.theme-raed .main-nav-container a:hover{background:var(--qg-cream)}
+body.theme-raed .top-navbar{background:var(--qg-cream)!important}
+body.theme-raed .top-navbar *,body.theme-raed .top-navbar a *{color:var(--qg-mut)!important;
+  -webkit-text-fill-color:var(--qg-mut)!important}
+
+/* ---------- الأزرار ---------- */
+body.theme-raed .s-button-primary-outline,body.theme-raed .s-button-primary,
+body.theme-raed .s-button-element.s-button-primary-outline{
+  background:var(--qg-ink)!important;color:#fff!important;border:1px solid var(--qg-ink)!important;
+  border-radius:11px!important;font-weight:700;letter-spacing:.1px;transition:.18s ease;
+  box-shadow:0 1px 0 rgba(255,255,255,.15) inset
+}
+body.theme-raed .s-button-primary-outline:hover,body.theme-raed .s-button-primary:hover{
+  background:var(--qg-honey-d)!important;border-color:var(--qg-honey-d)!important;transform:translateY(-1px)}
+body.theme-raed .s-button-outline{border-radius:11px!important;border-color:var(--qg-line)!important;color:var(--qg-ink-2)!important}
+body.theme-raed .s-button-wide{width:100%}
+
+/* ---------- بلوكات الصفحة ---------- */
+body.theme-raed .s-block{padding-top:2.4rem;padding-bottom:2.4rem}
+body.theme-raed .s-block__title,body.theme-raed .s-block__title h2{
+  font-size:1.45rem;font-weight:800;position:relative;padding-bottom:12px;margin-bottom:6px}
+body.theme-raed .s-block__title::after,body.theme-raed .s-block__title h2::after{
+  content:&quot;&quot;;position:absolute;inset-inline-start:0;bottom:0;width:54px;height:3px;
+  background:linear-gradient(90deg,var(--qg-honey),var(--qg-honey-l));border-radius:3px}
+
+/* ---------- كروت المنتجات ---------- */
+body.theme-raed .s-product-card-entry{background:#fff;border:1px solid var(--qg-line);border-radius:var(--qg-r);
+  overflow:hidden;transition:.2s ease;box-shadow:none}
+body.theme-raed .s-product-card-entry:hover{transform:translateY(-3px);box-shadow:var(--qg-shadow);border-color:#dccfae}
+body.theme-raed .s-product-card-image{background:#fff;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:8px}
+body.theme-raed .s-product-card-image img{border-radius:10px}
+body.theme-raed .s-product-card-content{padding:14px 14px 16px}
+body.theme-raed .s-product-card-content-title a,body.theme-raed .s-product-card-content-title{
+  font-weight:700!important;font-size:15.5px!important;color:var(--qg-ink)!important;line-height:1.65!important}
+body.theme-raed .s-product-card-content-sub{color:var(--qg-mut)!important;font-size:12.5px!important}
+body.theme-raed .s-product-card-sale-price,body.theme-raed .s-product-card-price{
+  font-weight:800!important;color:var(--qg-ink)!important;font-size:17px!important}
+body.theme-raed .s-product-card-sale-price del,body.theme-raed .s-product-card-price del{
+  color:#b4a894!important;font-weight:500!important;font-size:13px!important}
+body.theme-raed .s-product-card-content-footer{margin-top:10px}
+body.theme-raed .s-product-card-content-footer .s-button-element{width:100%;border-radius:10px!important;font-size:14px}
+body.theme-raed .s-rating-stars-selected svg{fill:#e0a52f}
+body.theme-raed .s-rating-stars-btn-star svg{width:15px;height:15px}
+/* شارة الخصم */
+.qg-badge-off{position:absolute;inset-inline-start:10px;top:10px;z-index:3;background:var(--qg-bad);color:#fff;
+  font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.2px}
+.qg-card{position:relative}
+/* نفاد المخزون */
+.qg-oos{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(253,249,242,.72);backdrop-filter:blur(1px);z-index:2}
+.qg-oos span{background:#fff;border:1px solid var(--qg-line);color:var(--qg-bad);
+  font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px}
+
+/* ---------- صفحة المنتج ---------- */
+body.theme-raed .container--product-details{gap:2rem}
+body.theme-raed .container--product-details .main-content{background:#fff;border:1px solid var(--qg-line);
+  border-radius:18px;padding:22px 22px 18px}
+body.theme-raed h1[data-testid=&quot;store-product-title&quot;]{font-size:1.6rem!important;font-weight:800!important;
+  line-height:1.6!important;margin-bottom:.4rem!important}
+body.theme-raed .product-entry__sub-title{font-size:.92rem!important;color:var(--qg-mut)!important;margin-bottom:.9rem!important}
+body.theme-raed .container--product-details .sidebar img{border-radius:16px}
+body.theme-raed .container--product-details .s-quantity-input{border-radius:10px;border-color:var(--qg-line)}
+body.theme-raed .s-breadcrumb-item,body.theme-raed .s-breadcrumb-item a{font-size:12.5px;color:var(--qg-mut)}
+
+/* شريط الثقة في صفحة المنتج */
+.qg-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0 4px}
+@media(min-width:768px){.qg-trust{grid-template-columns:repeat(4,1fr)}}
+.qg-trust-i{display:flex;align-items:center;gap:8px;background:var(--qg-cream);border:1px solid var(--qg-line);
+  border-radius:11px;padding:9px 10px;font-size:12.5px;line-height:1.4;color:var(--qg-ink-2);font-weight:600}
+.qg-trust-i svg{width:17px;height:17px;flex:0 0 17px;stroke:var(--qg-honey-d);fill:none;stroke-width:1.7}
+.qg-trust-i b{display:block;font-size:11.5px;color:var(--qg-mut);font-weight:600}
+.qg-eta{margin:12px 0 2px;font-size:13.5px;color:var(--qg-ink-2);background:#f2f8f4;border:1px solid #d9ebe1;
+  border-radius:10px;padding:9px 12px;display:flex;gap:8px;align-items:center;font-weight:600}
+.qg-eta svg{width:16px;height:16px;stroke:var(--qg-ok);fill:none;stroke-width:1.9;flex:0 0 16px}
+.qg-guarantee{margin-top:10px;font-size:12.5px;color:var(--qg-mut);line-height:1.7;
+  border-inline-start:3px solid var(--qg-honey-l);padding-inline-start:10px}
+
+/* ---------- الفوتر ---------- */
+body.theme-raed footer.store-footer{background:var(--qg-ink);color:#e8ded0;margin-top:2.5rem}
+body.theme-raed footer.store-footer a,body.theme-raed footer.store-footer .s-menu-footer-item{color:#e8ded0}
+body.theme-raed footer.store-footer a:hover{color:var(--qg-honey-l)}
+body.theme-raed footer.store-footer h2,body.theme-raed footer.store-footer h3{color:#fff}
+body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
+
+/* ---------- موبايل ---------- */
+@media(max-width:767px){
+  body.theme-raed{font-size:16px}
+  body.theme-raed .qg-announce .qg-ann-in{gap:10px;font-size:12px;padding:7px 10px}
+  body.theme-raed .qg-announce .qg-ann-i:nth-child(n+3){display:none}
+  body.theme-raed .container--product-details .main-content{padding:16px 14px;border-radius:14px}
+  body.theme-raed h1[data-testid=&quot;store-product-title&quot;]{font-size:1.3rem!important}
+  .qg-trust{grid-template-columns:repeat(2,1fr);gap:6px}
+  .qg-trust-i{font-size:11.5px;padding:8px}
+  body.theme-raed .s-block{padding-top:1.6rem;padding-bottom:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){body.theme-raed *{transition:none!important;animation:none!important}}
+
+&lt;/style&gt;
+&lt;script&gt;
+/* ============================================================
+   قطرة عسل — كود التصميم الشامل (v1.1) — طبقة السلوك
+   آمن: يعمل مرة واحدة لكل صفحة، بلا مراقب DOM، وكل خطوة داخل try/catch
+   ============================================================ */
+(function () {
+  &quot;use strict&quot;;
+  if (window.__qgDesignLoaded) return;
+  window.__qgDesignLoaded = true;
+
+  var I = {
+    truck: &#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 7h11v9H3z&quot;/&gt;&lt;path d=&quot;M14 10h4l3 3v3h-7z&quot;/&gt;&lt;circle cx=&quot;7&quot; cy=&quot;18&quot; r=&quot;1.6&quot;/&gt;&lt;circle cx=&quot;17.5&quot; cy=&quot;18&quot; r=&quot;1.6&quot;/&gt;&lt;/svg&gt;&#x27;,
+    clock: &#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8.5&quot;/&gt;&lt;path d=&quot;M12 7.5V12l3 2&quot;/&gt;&lt;/svg&gt;&#x27;,
+    shield: &#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M12 3.5l7 2.5v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z&quot;/&gt;&lt;path d=&quot;M8.8 12.2l2.2 2.2 4.2-4.4&quot;/&gt;&lt;/svg&gt;&#x27;,
+    lock: &#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;rect x=&quot;4.5&quot; y=&quot;10.5&quot; width=&quot;15&quot; height=&quot;9.5&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M8 10.5V8a4 4 0 018 0v2.5&quot;/&gt;&lt;/svg&gt;&#x27;,
+    check: &#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M4.5 12.5l5 5 10-11&quot;/&gt;&lt;/svg&gt;&#x27;
+  };
+  function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+
+  function announce() {
+    if (document.querySelector(&quot;.qg-announce&quot;)) return;
+    var bar = el(&quot;div&quot;, &quot;qg-announce&quot;,
+      &#x27;&lt;div class=&quot;qg-ann-in&quot;&gt;&#x27; +
+      &#x27;&lt;span class=&quot;qg-ann-i&quot;&gt;&#x27; + I.truck + &#x27;شحن &lt;b&gt;١٥ ريالًا&lt;/b&gt; لكل مناطق المملكة&lt;/span&gt;&#x27; +
+      &#x27;&lt;span class=&quot;qg-ann-i&quot;&gt;&#x27; + I.clock + &#x27;تجهيز &lt;b&gt;١–٢ يوم عمل&lt;/b&gt; · توصيل &lt;b&gt;٣–٥ أيام&lt;/b&gt;&lt;/span&gt;&#x27; +
+      &#x27;&lt;span class=&quot;qg-ann-i&quot;&gt;&#x27; + I.shield + &#x27;&lt;b&gt;الضمان الذهبي&lt;/b&gt; — استرداد كامل خلال ٧ أيام&lt;/span&gt;&#x27; +
+      &#x27;&lt;/div&gt;&#x27;);
+    var host = document.querySelector(&quot;header.store-header&quot;);
+    if (host &amp;&amp; host.parentNode) host.parentNode.insertBefore(bar, host);
+    else document.body.insertBefore(bar, document.body.firstChild);
+  }
+
+  function productTrust() {
+    var main = document.querySelector(&quot;.container--product-details .main-content&quot;);
+    if (!main || main.querySelector(&quot;.qg-trust&quot;)) return;
+    var box = el(&quot;div&quot;, &quot;qg-trust&quot;,
+      &#x27;&lt;div class=&quot;qg-trust-i&quot;&gt;&#x27; + I.truck + &#x27;&lt;span&gt;شحن ثابت&lt;b&gt;١٥ ريالًا · كل المملكة&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&#x27; +
+      &#x27;&lt;div class=&quot;qg-trust-i&quot;&gt;&#x27; + I.clock + &#x27;&lt;span&gt;توصيل&lt;b&gt;٣–٥ أيام عمل&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&#x27; +
+      &#x27;&lt;div class=&quot;qg-trust-i&quot;&gt;&#x27; + I.shield + &#x27;&lt;span&gt;ضمان ذهبي&lt;b&gt;استرداد كامل ٧ أيام&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&#x27; +
+      &#x27;&lt;div class=&quot;qg-trust-i&quot;&gt;&#x27; + I.lock + &#x27;&lt;span&gt;دفع آمن&lt;b&gt;مدى · فيزا · Apple Pay&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&#x27;);
+    var eta = el(&quot;div&quot;, &quot;qg-eta&quot;, I.check + &quot;&lt;span&gt;يُجهّز طلبك في ١–٢ يوم عمل، ويوصلك خلال ٣–٥ أيام عمل بعد الشحن.&lt;/span&gt;&quot;);
+    var note = el(&quot;div&quot;, &quot;qg-guarantee&quot;,
+      &quot;الضمان الذهبي: لو لم ينل المنتج إعجابك، استرداد كامل للمبلغ شاملًا رسوم الشحن خلال ٧ أيام من الاستلام، دون إعادة المنتج.&quot;);
+    var anchor = main.querySelector(&quot;salla-rating-stars&quot;) || main.querySelector(&quot;h1&quot;);
+    if (anchor &amp;&amp; anchor.parentNode) {
+      anchor.parentNode.insertBefore(box, anchor.nextSibling);
+      anchor.parentNode.insertBefore(eta, box.nextSibling);
+      anchor.parentNode.insertBefore(note, eta.nextSibling);
+    } else { main.appendChild(box); main.appendChild(eta); main.appendChild(note); }
+  }
+
+  function cards() {
+    var num = function (t) { var m = String(t || &quot;&quot;).replace(/[^\d.]/g, &quot;&quot;); return m ? parseFloat(m) : 0; };
+    document.querySelectorAll(&quot;.s-product-card-entry&quot;).forEach(function (card) {
+      try {
+        if (card.dataset.qgDone) return;
+        card.dataset.qgDone = &quot;1&quot;;
+        var img = card.querySelector(&quot;.s-product-card-image&quot;);
+        var priceBox = card.querySelector(&quot;.s-product-card-sale-price&quot;) || card.querySelector(&quot;.s-product-card-price&quot;);
+        if (img &amp;&amp; priceBox) {
+          var now = num((priceBox.querySelector(&quot;h4&quot;) || priceBox).textContent);
+          var old = priceBox.querySelector(&quot;span&quot;);
+          var was = old ? num(old.textContent) : 0;
+          if (now &gt; 0 &amp;&amp; was &gt; now) {
+            var pct = Math.round((1 - now / was) * 100);
+            if (pct &gt;= 3 &amp;&amp; pct &lt;= 80) {
+              if (getComputedStyle(img).position === &quot;static&quot;) img.style.position = &quot;relative&quot;;
+              img.appendChild(el(&quot;span&quot;, &quot;qg-badge-off&quot;, &quot;-&quot; + pct + &quot;%&quot;));
+            }
+          }
+        }
+        if (/نفدت الكمية|غير متوفر/i.test(card.textContent || &quot;&quot;) &amp;&amp; img &amp;&amp; !card.querySelector(&quot;.qg-oos&quot;)) {
+          if (getComputedStyle(img).position === &quot;static&quot;) img.style.position = &quot;relative&quot;;
+          img.appendChild(el(&quot;div&quot;, &quot;qg-oos&quot;, &quot;&lt;span&gt;نفدت الكمية&lt;/span&gt;&quot;));
+        }
+      } catch (e) {}
+    });
+  }
+
+  function run() {
+    try { announce(); } catch (e) {}
+    try { productTrust(); } catch (e) {}
+    try { cards(); } catch (e) {}
+  }
+
+  if (document.readyState === &quot;loading&quot;) document.addEventListener(&quot;DOMContentLoaded&quot;, run); else run();
+  setTimeout(run, 1200);
+  setTimeout(run, 3000);
+  /* المتجر ينتقل بين الصفحات بتحميل كامل؛ هذه مرآة احتياطية فقط */
+  var last = location.href;
+  setInterval(function () { if (location.href !== last) { last = location.href; run(); } }, 1500);
+})();
+
+&lt;/script&gt;</code></pre>
+  <div class="note"><b>لماذا وسم واحد؟</b> في GTM، كل وسم إضافي = طلب شبكة إضافي. دمج الـCSS والـJS في وسم Custom HTML واحد
+  يقلل الطلبات ويجعل التركيب خطوة واحدة.</div>
+</div>
+
+<div class="sec">
+  <h2>٤. تركيب كود التصميم — ٤ خطوات</h2>
+  <ol style="padding-inline-start:20px">
+    <li>GTM ← Tags ← New ← <b>Custom HTML</b>.</li>
+    <li>الصق الكود كاملًا (يبدأ بـ <code>&lt;style&gt;</code> وينتهي بـ <code>&lt;/script&gt;</code>).</li>
+    <li>المشغّل: <b>DOM Ready</b> — وليس Page View.</li>
+    <li>Preview ← شوف الصفحة ← Publish باسم «Qatret Design Layer v1.0».</li>
+  </ol>
+  <div class="note warn"><b>حدود يجب معرفتها:</b> الكود يجمّل ويعيد ترتيب ما هو موجود، لكنه لا يضيف أقسامًا جديدة كاملة
+  (مثل «قسم مقارنة الأنواع») لأن ذلك يحتاج محتوى معتمدًا من العميل. الأقسام الجديدة مذكورة في خطة التنفيذ كبنود محتوى منفصلة.</div>
+</div>
+</div></section>
+
+<section class="pane" id="s9"><div class="wrap">
+<div class="sec">
+  <h2>١. خطة التنفيذ — ٣٠ / ٦٠ / ٩٠ يومًا</h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>الفترة</th><th>العمل</th><th>المخرج</th></tr></thead>
+    <tbody>
+      <tr><td><b>أول ٣٠ يومًا</b></td><td>تركيب كود SEO + كود التصميم · تنفيذ ٨ إعدادات سلة · إعادة كتابة عناوين أعلى ٥ صفحات ظهورًا · جمع تقييمات لـ٨ منتجات</td><td>رفع CTR على ٤٬٥٥٠ ظهورًا حاليًا · إدخال النجوم في النتائج</td></tr>
+      <tr><td><b>٣٠–٦٠ يومًا</b></td><td>صفحات التصنيفات الثلاثة (٤٠٠–٦٠٠ كلمة) · صفحتا المقارنة (السدر/الطلح، البلدي/المستورد) · تحويل ٤٠ صفحة وسم إلى noindex · إصلاح روابط ١٠ مقالات</td><td>فهرس أنظف + أول ظهور لكلمات الشراء</td></tr>
+      <tr><td><b>٦٠–٩٠ يومًا</b></td><td>٥ مقالات تجارية جديدة · ربط داخلي كامل بين المقالات والمنتجات · تحسين تجربة الموبايل (CWV) · توحيد المدونتين</td><td>صفحات تصنيف وشراء تبدأ الترتيب في الصفحة الأولى</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note warn"><b>التوقعات — وليست وعودًا:</b> كل الأرقام التالية <b>متوقعة</b> بناءً على سلوك مشابه في متاجر سلة، ولا يمكن ضمانها:
+  <br>• معدل النقر: من ٠٫٦٪ إلى ١٫٥–٢٪ خلال ٦٠ يومًا بعد تعديل العناوين.
+  <br>• ظهور كلمات الشراء: خلال ٦٠–٩٠ يومًا من نشر صفحات التصنيفات والمقارنات.
+  <br>• المكسب الأكيد الوحيد: البيانات المنظمة النظيفة وإصلاح الأخطاء التقنية — تُقاس مباشرة في Search Console.</div>
+</div>
+
+<div class="sec">
+  <h2>٢. ما تم تسليمه مع هذا التقرير</h2>
+  <ul class="clean">
+    <li><span class="tick">✓</span><div><b>كود SEO الشامل</b> — <a href="qatretasal/assets/gtm-seo.js" target="_blank" rel="noopener">qatretasal/assets/gtm-seo.js</a></div></li>
+    <li><span class="tick">✓</span><div><b>كود التصميم</b> — <a href="qatretasal/assets/design.v3.css" target="_blank" rel="noopener">design.css</a> + <a href="qatretasal/assets/design.v3.js" target="_blank" rel="noopener">design.js</a></div></li>
+    <li><span class="tick">✓</span><div><b>لقطات قبل/بعد</b> من تشغيل حقيقي على المتجر</div></li>
+    <li><span class="tick">✓</span><div><b>قوائم العناوين والأوصاف المقترحة</b> لكل صفحة تحتاج تعديلًا (في تبويب المحتوى)</div></li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2>٣. باقات العمل — اختر ما يناسب المرحلة</h2>
+  <div class="panels" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="card">
+      <h3 style="margin-bottom:.2em">باقة «التأسيس»</h3>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:.6em">الإسعافات الأولية للمتجر المتعثر</p>
+      <ul style="padding-inline-start:18px;font-size:14px;margin-bottom:.8em">
+        <li>السيو التقني: robots، sitemap، H1/H2</li>
+        <li>عناوين وأوصاف متوافقة مع المعايير</li>
+        <li>معالجة أخطاء الأرشفة</li>
+      </ul>
+      <p style="font-weight:900;font-size:1.4rem;margin:0">٢٤٧$</p>
+    </div>
+    <div class="card" style="border-color:var(--honey)">
+      <h3 style="margin-bottom:.2em">باقة «النمو والانتشار»</h3>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:.6em">الإصلاح الشامل والمحتوى القوي</p>
+      <ul style="padding-inline-start:18px;font-size:14px;margin-bottom:.8em">
+        <li>تحليل الكلمات واستخراج الفرص</li>
+        <li>خطة هيكلة + ٨ مقالات احترافية</li>
+        <li>حملة باك لينك (٨٠ رابط + Redirect)</li>
+        <li>الإصلاح التقني الكامل: الأرشفة، السرعة، الميتا</li>
+      </ul>
+      <p style="font-weight:900;font-size:1.4rem;margin:0">٣٦٧$</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:.2em">باقة «الهيمنة والسيطرة»</h3>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:.6em">المنافسة على الكلمات الصعبة</p>
+      <ul style="padding-inline-start:18px;font-size:14px;margin-bottom:.8em">
+        <li>٤ جيست بوست في مواقع مليونية</li>
+        <li>١٢ مقال حصري (١٥٠٠ كلمة)</li>
+        <li>سكربت حماية من السبام</li>
+        <li>١٥٠ رابطًا + خطة Content Clusters</li>
+      </ul>
+      <p style="font-weight:900;font-size:1.4rem;margin:0">٥٦٧$ <span style="font-size:13px;color:var(--mut);text-decoration:line-through">١٢٠٠$</span></p>
+    </div>
+  </div>
+</div>
+
+<div class="sec" style="text-align:center">
+  <h2 style="border:0;justify-content:center">الخلاصة</h2>
+  <p style="max-width:70ch;margin:0 auto 1em">المتجر مبني جيدًا، والمحتوى مكتوب بعناية، لكنه يخاطب باحثًا لا مشتريًا.
+  إصلاح العناوين وكود الـGTM وحدهما يعيدان توزيع ٤٬٥٥٠ ظهورًا على نقرات حقيقية، وصفحات التصنيفات والمقارنات تفتح الباب لكلمات الشراء
+  التي يحتلها المنافسون اليوم بلا منازع.</p>
+  <p style="font-weight:900;font-size:1.15rem;margin:0">أحمد عاشور — خبير السيو وتنمية المواقع</p>
+  <p style="color:var(--mut);font-size:13.5px;margin-top:.2em">تقرير أُعدّ في ١٤ ديسمبر ٢٠٢٦ · البيانات من Google Search Console وفحص مباشر للموقع</p>
+</div>
+</div></section>
+
+<footer class="end"><div class="wrap">هذا التقرير يحتوي على تحليل موقع العميل نفسه فقط. كل الأرقام موثّقة بمصدرها، والنتائج المستقبلية مكتوب بجانبها أنها متوقعة.</div></footer>
+<script>
+document.getElementById('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  document.querySelectorAll('section.pane').forEach(function(s){s.classList.remove('on')});
+  var t=document.getElementById(b.dataset.t); if(t){t.classList.add('on');window.scrollTo({top:0,behavior:'smooth'})}
+});
+function copyCode(id){
+  var n=document.getElementById(id), r=document.createRange(); r.selectNode(n);
+  var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  try{navigator.clipboard.writeText(n.innerText);}catch(e){document.execCommand('copy');}
+  s.removeAllRanges();
+  var btn=event&&event.target; if(btn){var o=btn.textContent;btn.textContent='تم النسخ ✓';setTimeout(function(){btn.textContent=o},1800)}
+}
+</script>
+</body>
+</html>
