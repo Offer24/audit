@@ -31,15 +31,31 @@
     I.flask + 'شهادات <b>تحليل معملية</b> لكل دفعة'
   ];
   var annTimer = null;
+  /* موبايل: رسالة واحدة في سطر واحد — لو أطول من العرض تتزحلق بهدوء بدل ما تتقطع */
+  function fitAnn(item, inner) {
+    try {
+      item.classList.remove("qg-slide");
+      item.style.removeProperty("--qg-slide");
+      if (!isMobile()) return;
+      var room = inner.clientWidth - 24;
+      var need = item.scrollWidth;
+      if (need > room) {
+        item.style.setProperty("--qg-slide", (-(need - room)) + "px");
+        item.classList.add("qg-slide");
+      }
+    } catch (e) {}
+  }
   function announce() {
     if (document.querySelector(".qg-announce")) return;
     var bar = el("div", "qg-announce");
     var inner = el("div", "qg-ann-in");
-    MSGS.forEach(function (m, i) { var s = el("span", "qg-ann-i", m); if (i > 1) s.hidden = true; inner.appendChild(s); });
+    var mob = isMobile();
+    MSGS.forEach(function (m, i) { var s = el("span", "qg-ann-i", m); s.hidden = mob ? i > 0 : i > 1; inner.appendChild(s); });
     bar.appendChild(inner);
     var host = document.querySelector("header.store-header");
     if (host && host.parentNode) host.parentNode.insertBefore(bar, host);
     else document.body.insertBefore(bar, document.body.firstChild);
+    if (isMobile()) { var firstI = inner.querySelector(".qg-ann-i:not([hidden])"); if (firstI) fitAnn(firstI, inner); }
     /* تدوير الرسائل على الموبايل فقط (الديسكتوب يعرض ثلاثًا معًا) */
     if (annTimer) clearInterval(annTimer);
     annTimer = setInterval(function () {
@@ -50,7 +66,12 @@
           var cur = 0;
           items.forEach(function (n, i) { if (!n.hidden) cur = i; });
           items[cur].hidden = true;
-          items[(cur + 1) % items.length].hidden = false;
+          items[cur].classList.remove("qg-slide");
+          var nx = items[(cur + 1) % items.length];
+          nx.hidden = false;
+          fitAnn(nx, inner);
+        } else {
+          items.forEach(function (n, i) { n.hidden = i > 1; n.classList.remove("qg-slide"); });
         }
       } catch (e) {}
     }, 4200);
