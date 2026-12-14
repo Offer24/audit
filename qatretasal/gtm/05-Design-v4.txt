@@ -236,6 +236,49 @@ body.theme-raed footer.store-footer a:hover{color:var(--qg-honey-l)}
 body.theme-raed footer.store-footer h2,body.theme-raed footer.store-footer h3{color:#fff}
 body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
 
+/* ---------- أيقونات الهيدر: تباين على الشريط الأبيض ---------- */
+body.theme-raed header.store-header .s-cart-summary-wrapper,
+body.theme-raed header.store-header .s-cart-summary-wrapper b,
+body.theme-raed header.store-header .s-cart-summary-wrapper p,
+body.theme-raed header.store-header .s-cart-summary-wrapper i,
+body.theme-raed header.store-header i.sicon-menu,
+body.theme-raed header.store-header .s-user-menu-login-btn,
+body.theme-raed header.store-header .s-user-menu-login-btn svg,
+body.theme-raed header.store-header .s-user-menu-login-btn svg path,
+body.theme-raed header.store-header .s-search-icon,
+body.theme-raed header.store-header .s-search-icon svg,
+body.theme-raed header.store-header .s-search-icon svg path,
+body.theme-raed header.store-header a[href*="wishlist"] i,
+body.theme-raed header.store-header a[href*="wishlist"] svg{
+  color:var(--qg-ink,#241c12)!important
+}
+body.theme-raed header.store-header .s-user-menu-login-btn svg,
+body.theme-raed header.store-header .s-user-menu-login-btn svg path,
+body.theme-raed header.store-header .s-search-icon svg,
+body.theme-raed header.store-header .s-search-icon svg path{
+  fill:currentColor!important
+}
+body.theme-raed header.store-header .s-cart-summary-wrapper:hover,
+body.theme-raed header.store-header .s-cart-summary-wrapper:hover b,
+body.theme-raed header.store-header .s-cart-summary-wrapper:hover p,
+body.theme-raed header.store-header .s-cart-summary-wrapper:hover i,
+body.theme-raed header.store-header .s-user-menu-login-btn:hover,
+body.theme-raed header.store-header .s-user-menu-login-btn:hover svg,
+body.theme-raed header.store-header .s-user-menu-login-btn:hover svg path,
+body.theme-raed header.store-header i.sicon-menu:hover,
+body.theme-raed header.store-header a[href*="wishlist"]:hover i,
+body.theme-raed header.store-header a[href*="wishlist"]:hover svg{
+  color:var(--qg-honey,#9a6417)!important;fill:currentColor!important
+}
+body.theme-raed header.store-header .s-cart-summary-count{
+  background:var(--qg-honey,#9a6417)!important;color:#fff!important;
+  border:2px solid #fff;border-radius:999px;box-sizing:border-box;
+  min-width:22px;height:22px;padding:0 5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;line-height:1;
+  box-shadow:0 0 0 1px rgba(36,28,18,.12)
+}
+
 /* ---------- موبايل ---------- */
 @media(max-width:767px){
   body.theme-raed{font-size:16px}
