@@ -133,7 +133,8 @@
     /* 4-د وصف قابل للطي + أكورديون الشحن والضمان */
     try {
       var desc = main.querySelector(".product__description");
-      if (desc && !main.querySelector(".qg-more") && desc.scrollHeight > 300) {
+      var transformed = desc && (desc.querySelector(".custom-cards-container") || desc.querySelector(".custom-specs-table"));
+      if (desc && !main.querySelector(".qg-more") && !transformed && desc.scrollHeight > 300) {
         desc.classList.add("qg-clamped");
         var btn = el("button", "qg-more", "اقرأ الوصف كامل " + I.chev);
         btn.type = "button";
@@ -231,6 +232,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
   window.addEventListener("scroll", function () { try { headerShadow(); } catch (e) {} }, { passive: true });
   setTimeout(run, 1200);
-  setTimeout(run, 3000);
+  setTimeout(run, 3500);
   toast();
 })();
