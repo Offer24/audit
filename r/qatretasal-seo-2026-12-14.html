@@ -33,9 +33,22 @@ padding:2px 6px;border-radius:6px;color:#5c3f13;direction:ltr;display:inline-blo
 .top .brand{font-weight:900;letter-spacing:.2px;display:flex;align-items:center;gap:9px}
 .top .brand i{width:10px;height:10px;border-radius:3px;background:var(--honey);display:inline-block;transform:rotate(45deg)}
 .top .meta{font-size:12.5px;color:#c9bda9;margin-inline-start:auto}
-.tabs{display:flex;gap:6px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);
-position:sticky;top:52px;z-index:49;scrollbar-width:none}
+.tabsbar{position:sticky;top:52px;z-index:49;background:#fff;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;background:#fff;position:relative;
+scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;
+cursor:grab;padding-inline-end:52px;scroll-padding-inline:24px}
 .tabs::-webkit-scrollbar{display:none}
+.tabs.dragging{cursor:grabbing;scroll-behavior:auto;-webkit-user-select:none;user-select:none}
+.tabs.dragging button{pointer-events:none}
+.tabs-fade{position:absolute;inset-block:0;inset-inline-end:0;width:58px;pointer-events:none;
+display:none;align-items:center;justify-content:flex-end;padding-inline-end:10px;
+background:linear-gradient(to left,rgba(255,255,255,.99) 35%,rgba(255,255,255,0));
+color:var(--honeyd);font-size:15px;font-weight:900}
+.tabs-fade.on{display:flex}
+.tabs-fade::after{content:"‹";display:inline-flex;align-items:center;justify-content:center;
+width:26px;height:26px;border-radius:999px;background:#fff;border:1px solid var(--line);
+box-shadow:0 2px 8px -4px rgba(0,0,0,.35);font-size:16px;line-height:1}
+@media(max-width:520px){.tabs button{padding:12px 12px;font-size:13.5px}}
 .tabs button{flex:0 0 auto;background:none;border:0;padding:13px 15px;font:inherit;font-size:14.5px;font-weight:700;
 color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--honey)}
@@ -106,7 +119,7 @@ footer.end{padding:26px 0 60px;color:var(--mut);font-size:13.5px;text-align:cent
   <span class="brand"><i></i> تقرير SEO شامل — قطرة عسل</span>
   <span class="meta">qatretasal.com · 14 ديسمبر 2026 · إعداد: أحمد عاشور</span>
 </div></div>
-<div class="tabs" id="tabs">
+<div class="tabsbar"><div class="tabs" id="tabs">
   <button class="on" data-t="s1">الملخص التنفيذي</button>
   <button data-t="s2">بيانات Search Console</button>
   <button data-t="s3">التشخيص الفني</button>
@@ -118,7 +131,7 @@ footer.end{padding:26px 0 60px;color:var(--mut);font-size:13.5px;text-align:cent
   <button data-t="s8">كود التصميم</button>
   <button data-t="s11">توافق الأكواد مع GTM</button>
   <button data-t="s9">خطة التنفيذ والعرض</button>
-</div>
+</div><span class="tabs-fade" id="tabsFade" aria-hidden="true"></span></div>
 
 <section class="pane on" id="s1"><div class="wrap">
 <div class="hero">
@@ -1918,6 +1931,77 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
   كل ما سبق مبني على نصوص الأكواد الثلاثة كما وصلت، وعلى سلوك الصفحة الحية: الكود ٣ يعمل فعلًا
   (<code>.custom-cards-container</code> موجود في الصفحة)، وحلقة الـalt تعمل، وأبعاد اللوجو المفروضة لا تظهر على الموبايل.</p>
 </div>
+
+<div class="sec">
+  <h2>٧. مقارنة عنصر بعنصر: الكود التجميلي (كود ٣) وكود التصميم v4 <span class="tag">نفس الصفحة، نفس العناصر</span></h2>
+  <p>الكودان يعملان على <b>صفحة المنتج نفسها</b>، لكن كل واحد يلمس منطقة مختلفة. الجدول أدناه من فحص حي للصفحة
+  بعد تشغيل الكودين: عناصر الكود ٣ موجودة فعلًا في DOM المتجر الآن، وv4 تم حقنه فوقها وتصويره.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>العنصر في صفحة المنتج</th><th>كود ٣ (التجميلي)</th><th>كود التصميم v4</th><th>النتيجة</th></tr></thead>
+    <tbody>
+      <tr><td><b>حاوية الوصف</b> <code>.product__description</code> / <code>.article--main</code></td>
+        <td>يستبدل أول <code>&lt;ul&gt;</code> بـ<code>div.custom-cards-container</code>، ويحقن <code>table.custom-specs-table</code> مكان القائمة الثانية</td>
+        <td>يطوي الحاوية عند ١٩٠ بكسل (١٥٠ على الموبايل) بتدرج أبيض + زر «اقرأ الوصف كامل»</td>
+        <td class="bad"><b>تعارض حقيقي</b></td></tr>
+      <tr><td><b>كروت المواصفات</b> <code>.custom-card</code></td>
+        <td>٦ كروت بيضاء (حشو ٢٠ بكسل، حدود ١ بكسل، نصف قطر ١٢) داخل حاوية flex</td>
+        <td>لا يلمسها — لكنه يضيف كروت ثقة بأربع بطاقات <code>.qg-trust-i</code> فوقها</td>
+        <td class="warn">نظامان للكروت في صفحة واحدة</td></tr>
+      <tr><td><b>جدول المواصفات</b> <code>.custom-specs-table</code></td>
+        <td>جدول بعمود واحد فعليًا: كل صف خلية واحدة <code>colspan="2"</code>، بلا <code>thead</code> ولا <code>th</code></td>
+        <td>لا يلمسه. لكن أكورديون «الشحن والضمان والدفع» يكرر نفس نوع المعلومة تحته</td>
+        <td class="warn">تكرار محتوى + جدول بلا رؤوس</td></tr>
+      <tr><td><b>الوصف القابل للطي</b></td>
+        <td>لا يعرفه — يعدّل DOM قبل أن يقيسه v4 أو بعده حسب توقيت التحميل</td>
+        <td>يقيس <code>scrollHeight</code> ثم يطوي؛ لو قاس قبل تحويل الكود ٣ فالقياس على DOM قديم</td>
+        <td class="bad"><b>سباق توقيت</b></td></tr>
+      <tr><td><b>أكورديون الشحن والضمان</b> <code>.qg-acc</code></td>
+        <td>لا يلمسه</td><td>يضيفه بعد الوصف مباشرة (٣ صفوف: الشحن · الضمان · الدفع)</td>
+        <td class="ok">لا تعارض</td></tr>
+      <tr><td><b>بطاقة شهادات التحليل</b> <code>.qg-cert</code></td>
+        <td>لا يلمسها</td><td>تحت السعر مباشرة، قبل الوصف</td>
+        <td class="ok">لا تعارض</td></tr>
+      <tr><td><b>شريط الشراء الثابت</b> <code>.sticky-product-bar</code></td>
+        <td>لا يلمسه</td><td>يثبّته أسفل الشاشة على الموبايل ويزيح حشو الصفحة ٨٦ بكسل</td>
+        <td class="ok">لا تعارض</td></tr>
+      <tr><td><b>العنوان H1 والسعر</b></td>
+        <td>لا يلمس العنوان — يحوّل قوائم الوصف فقط</td>
+        <td>يضيف وسم «وفّر X٪» بجانب السعر (قراءة فقط، لا يغيّر رقمًا)</td>
+        <td class="ok">لا تعارض</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:22px">أين يتخانقان بالظبط</h3>
+  <ul>
+    <li><b>الطيّ فوق الكروت:</b> كروت الكود ٣ وجدوله داخل نفس الحاوية التي يطويها v4. على الموبايل يرى المستخدم كرتًا أو كرتين
+    ثم تدرجًا أبيض وزر «اقرأ الوصف كامل» — أي أن أهم محتوى (المواصفات) يبقى مخفيًا. الطي كان معالجًا لنص طويل،
+    والآن يخفي عناصر صُمّمت لتُقرأ سريعًا.</li>
+    <li><b>سباق القياس:</b> الكود ٣ ينهي عمله في نافذة تصل إلى ٣ ثوانٍ، وv4 يقيس ويعيد المحاولة عند ١٫٢ و٣ ثوانٍ.
+    عند ٣ ثوانٍ قد يقع القياس قبل التحويل أو بعده — سلوك الطي غير حتمي من زيارة لأخرى.</li>
+    <li><b>تكرار الرسالة:</b> الكود ٣ يحوّل قوائم الشحن/الضمان إلى كروت وجدول، وv4 يضيف أكورديون للشحن والضمان والدفع —
+    نفس المعلومة مرتين بأساليب عرض مختلفة.</li>
+    <li><b>دلالة HTML:</b> الكود ٣ يستبدل <code>&lt;ul&gt;&lt;li&gt;</code> بـ<code>&lt;div&gt;</code>، وجدولًا بلا رؤوس.
+    يفيد الشكل ويضر البنية التي يقرأها جوجل وقارئ الشاشة.</li>
+  </ul>
+
+  <h3 style="margin-top:22px">الترتيب الصحيح إن بقي الاثنان</h3>
+  <ol>
+    <li><b>كود ٣</b> أولًا على DOM Ready — يبني الكروت والجدول.</li>
+    <li><b>كود التصميم v4</b> بعده، وألا يقيس الوصف قبل انتهاء نافذة الكود ٣ (٣ ثوانٍ) — أي إعادة قياس عند ٣٫٥ ثانية.</li>
+  </ol>
+
+  <h3 style="margin-top:22px">ماذا يُشال لو بقي الاثنان</h3>
+  <ul>
+    <li><b>الأفضل:</b> يبقى الكود ٣، ويُستثنى ما أنشأه من الطي — يطوي v4 الفقرات فقط ويترك
+    <code>.custom-cards-container</code> و<code>.custom-specs-table</code> ظاهرين. تبقى المواصفات مقروءة ويبقى النص مطويًا.</li>
+    <li><b>البديل:</b> يُلغى الطي من v4 على صفحات فيها كروت/جدول، ويُعتمد على الأكورديون وحده.</li>
+    <li><b>يُشال من الكود ٣:</b> الجدول <code>custom-specs-table</code> — بعمود واحد وبلا رؤوس ومحتواه مكرر مع أكورديون v4.
+    الأنظف أن يحمل الأكورديون الشحن/الضمان، ويبقى الجدول للمواصفات الفنية الحقيقية فقط (وزن، عبوات، تصنيف) مع <code>&lt;th&gt;</code>.</li>
+  </ul>
+  <p class="note" style="margin-top:12px"><b>ملاحظة:</b> كل ما سبق من فحص حي لصفحة المنتج بعد تشغيل الكودين معًا — ولا يوجد أي كود جديد منشور على المتجر.</p>
+</div>
 </div></section>
 
 <section class="pane" id="s9"><div class="wrap">
@@ -1999,6 +2083,43 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
 
 <footer class="end"><div class="wrap">هذا التقرير يحتوي على تحليل موقع العميل نفسه فقط. كل الأرقام موثّقة بمصدرها، والنتائج المستقبلية مكتوب بجانبها أنها متوقعة.</div></footer>
 <script>
+(function(){
+  var bar=document.getElementById('tabs'), fade=document.getElementById('tabsFade');
+  if(!bar) return;
+  function overflow(){ return bar.scrollWidth - bar.clientWidth > 4; }
+  function atEnd(){ return Math.abs(bar.scrollLeft) >= (bar.scrollWidth - bar.clientWidth - 4); }
+  function syncFade(){ if(fade) fade.classList.toggle('on', overflow() && !atEnd()); }
+  bar.addEventListener('scroll', syncFade, {passive:true});
+  window.addEventListener('resize', syncFade);
+  syncFade();
+  var down=false, startX=0, startScroll=0, moved=false;
+  bar.addEventListener('mousedown', function(e){
+    if(e.button!==0) return;
+    down=true; moved=false; startX=e.clientX; startScroll=bar.scrollLeft;
+  });
+  window.addEventListener('mousemove', function(e){
+    if(!down) return;
+    var dx=e.clientX-startX;
+    if(Math.abs(dx)>3){ moved=true; bar.classList.add('dragging'); }
+    if(moved){ bar.scrollLeft = startScroll - dx; e.preventDefault(); }
+  });
+  window.addEventListener('mouseup', function(){
+    if(!down) return; down=false;
+    setTimeout(function(){ bar.classList.remove('dragging'); }, 0);
+  });
+  bar.addEventListener('click', function(e){
+    if(moved){ e.stopPropagation(); e.preventDefault(); moved=false; }
+  }, true);
+  function center(btn){
+    if(!btn) return;
+    var target = btn.offsetLeft - (bar.clientWidth - btn.offsetWidth)/2;
+    try{ bar.scrollTo({left:target, behavior:'smooth'}); }catch(err){ bar.scrollLeft = target; }
+  }
+  bar.addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(b) setTimeout(function(){ center(b); syncFade(); }, 30);
+  });
+  var on=bar.querySelector('button.on'); if(on) setTimeout(function(){ center(on); syncFade(); }, 60);
+})();
 document.getElementById('tabs').addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b) return;
   document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});
