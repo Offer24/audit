@@ -61,6 +61,8 @@ body.theme-raed :focus-visible{outline:3px solid var(--qg-honey);outline-offset:
 .qg-announce svg{width:15px;height:15px;flex:0 0 15px;stroke:var(--qg-honey-l);fill:none;stroke-width:1.8}
 .qg-announce b{color:#fff;font-weight:700}
 @keyframes qgFade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes qgAnnIn{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
+@keyframes qgAnnSlide{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(var(--qg-slide,0))}}
 
 /* ---------- الهيدر ---------- */
 body.theme-raed header.store-header{background:#fff;border-bottom:1px solid var(--qg-line);box-shadow:none;
@@ -237,7 +239,17 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
 /* ---------- موبايل ---------- */
 @media(max-width:767px){
   body.theme-raed{font-size:16px}
-  body.theme-raed .qg-announce .qg-ann-in{gap:10px;font-size:12px;padding:7px 10px}
+  body.theme-raed .qg-announce .qg-ann-in{
+    gap:0;font-size:11.5px;padding:0 12px;flex-wrap:nowrap;white-space:nowrap;
+    overflow:hidden;height:34px;min-height:34px;max-height:34px;justify-content:center;
+    position:relative;line-height:34px
+  }
+  body.theme-raed .qg-announce .qg-ann-i{
+    width:100%;justify-content:center;overflow:hidden;line-height:34px;
+    animation:qgAnnIn .45s ease both
+  }
+  body.theme-raed .qg-announce .qg-ann-i.qg-slide{animation:qgAnnSlide 7s ease-in-out infinite}
+  body.theme-raed .qg-announce svg{width:14px;height:14px;flex:0 0 14px}
   body.theme-raed .container--product-details .main-content{padding:16px 14px;border-radius:14px}
   body.theme-raed h1[data-testid="store-product-title"]{font-size:1.3rem!important}
   .qg-trust{grid-template-columns:repeat(2,1fr);gap:6px}
@@ -285,15 +297,31 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
     I.flask + 'شهادات <b>تحليل معملية</b> لكل دفعة'
   ];
   var annTimer = null;
+  /* موبايل: رسالة واحدة في سطر واحد — لو أطول من العرض تتزحلق بهدوء بدل ما تتقطع */
+  function fitAnn(item, inner) {
+    try {
+      item.classList.remove("qg-slide");
+      item.style.removeProperty("--qg-slide");
+      if (!isMobile()) return;
+      var room = inner.clientWidth - 24;
+      var need = item.scrollWidth;
+      if (need > room) {
+        item.style.setProperty("--qg-slide", (-(need - room)) + "px");
+        item.classList.add("qg-slide");
+      }
+    } catch (e) {}
+  }
   function announce() {
     if (document.querySelector(".qg-announce")) return;
     var bar = el("div", "qg-announce");
     var inner = el("div", "qg-ann-in");
-    MSGS.forEach(function (m, i) { var s = el("span", "qg-ann-i", m); if (i > 1) s.hidden = true; inner.appendChild(s); });
+    var mob = isMobile();
+    MSGS.forEach(function (m, i) { var s = el("span", "qg-ann-i", m); s.hidden = mob ? i > 0 : i > 1; inner.appendChild(s); });
     bar.appendChild(inner);
     var host = document.querySelector("header.store-header");
     if (host && host.parentNode) host.parentNode.insertBefore(bar, host);
     else document.body.insertBefore(bar, document.body.firstChild);
+    if (isMobile()) { var firstI = inner.querySelector(".qg-ann-i:not([hidden])"); if (firstI) fitAnn(firstI, inner); }
     /* تدوير الرسائل على الموبايل فقط (الديسكتوب يعرض ثلاثًا معًا) */
     if (annTimer) clearInterval(annTimer);
     annTimer = setInterval(function () {
@@ -304,7 +332,12 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
           var cur = 0;
           items.forEach(function (n, i) { if (!n.hidden) cur = i; });
           items[cur].hidden = true;
-          items[(cur + 1) % items.length].hidden = false;
+          items[cur].classList.remove("qg-slide");
+          var nx = items[(cur + 1) % items.length];
+          nx.hidden = false;
+          fitAnn(nx, inner);
+        } else {
+          items.forEach(function (n, i) { n.hidden = i > 1; n.classList.remove("qg-slide"); });
         }
       } catch (e) {}
     }, 4200);
