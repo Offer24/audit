@@ -3238,6 +3238,20 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
   <figure class="shot" style="margin:16px 0 0;max-width:240px"><img src="/audit/qatretasal/img/badge-zoom-fixed.png" alt="تكبير البادج" loading="lazy"><figcaption>البادج بتكبير 8× — الرقم أبيض على #9a6417. الـhistogram على مربع 22×22: صفر بكسل غامق (كان 18 قبل).</figcaption></figure>
   <p class="note"><b>حاجة اتعلمناها:</b> الثيم بيحط <code>-webkit-text-fill-color</code> على البادج، فالـ<code>color</code> لوحده مش كفاية — لازم الاتنين. القياس بالكومبيوتد كان بيقول «أبيض» والصورة بتقول «غامق»؛ الحكم في الآخر للبكسل.</p>
   <p class="note"><b>اللوجو:</b> صورة المتجر بتتحمّل من لوحة سلة — <b>مش جزء من كود ٠٥</b>، ومفيش أي كود بيلمس اللوجو. الأصل 260×260 WebP من غير شفافية، واتعملت منه نسختين (ألوان البالِت / النص جانب الأيقونة) للاختيار؛ إعادة رسم اللوجو مرفوضة — الهوية الأصلية تفضل زي ما هي.</p>
+  <h3 style="margin:22px 0 8px">اللوجو: نسختين من الأصل نفسه — للاختيار</h3>
+  <p>الأصل على CDN سلة: <code>cdn.files.salla.network/theme/601093752/565617a9-…-…webp</code> — <b>260×260 WebP، RGB من غير شفافية</b> (خلفية بني #472b22). مفيش نسخة أكبر: <code>?width=800</code> بيرجّع نفس الملف، و<code>.png/.jpg</code> بيرجّعوا 404، ومفيش SVG في الثيم. يعني 1600 = تكبير 6.15×، ناعم بطبيعته.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>النسخة</th><th>إيه اللي اتغيّر</th><th>المقاس الطبيعي</th><th>المقاسات المحفوظة</th></tr></thead>
+    <tbody>
+      <tr><td>أ) ألوان البالِت</td><td>إعادة تلوين على نفس البكسلات: الخلايا عسلي #c6862a بتدرّجها، النص حبر #241c12، الخلفية البنية اتشالت (شفاف)</td><td>243×200</td><td>native + 400 + 800 + 1600 + نسخة غامقة</td></tr>
+      <tr><td>ب) النص جانب الأيقونة</td><td>نفس بكسلات النص العربي واللاتيني زي ما هي، اتحركت جانب الهيكساجون — نفس الخط والنسب بالحرف</td><td>354×108</td><td>native + 400 + 800 + 1600 + نسخة غامقة</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure class="shot" style="margin:16px 0 0"><img src="/audit/qatretasal/img/logo-orig/headers-sheet.png" alt="الهيدر بالأصل والنسختين" loading="lazy"><figcaption>الهيدر نفسه، نفس المنطقة: الأصل ← أ) ألوان البالِت ← ب) النص جانب الأيقونة (فوق ديسكتوب 1280، تحت موبايل 390)</figcaption></figure>
+  <figure class="shot" style="margin:16px 0 0"><img src="/audit/qatretasal/img/logo-orig/sheet.png" alt="ورقة الأصول" loading="lazy"><figcaption>النسخ على أبيض وعلى غامق: الأصل، أ فاتح/غامق، ب فاتح/غامق</figcaption></figure>
+  <p class="note"><b>حدود الجودة (بصراحة):</b> التدرّج جوه الخلايا بقى عسلي بدرجات — الشكل محفوظ والعمق أقل من الأصل. حواف الحروف نضيفة من غير هالة برتقالي (أول محاولة كان فيها هالة واترمت). واللي <b>مش</b> ممكن: نسخة 1600 نضيفة — محتاجة ملف مصدر (AI/EPS/SVG) من أحمد. وفي كل الأحوال مفيش كود بيلمس اللوجو: التغيير بيتم برفع صورة من لوحة سلة.</p>
 </div>
 
 </div></section>
