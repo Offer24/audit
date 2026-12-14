@@ -1367,6 +1367,8 @@ body.theme-raed :focus-visible{outline:3px solid var(--qg-honey);outline-offset:
 .qg-announce svg{width:15px;height:15px;flex:0 0 15px;stroke:var(--qg-honey-l);fill:none;stroke-width:1.8}
 .qg-announce b{color:#fff;font-weight:700}
 @keyframes qgFade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes qgAnnIn{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
+@keyframes qgAnnSlide{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(var(--qg-slide,0))}}
 
 /* ---------- الهيدر ---------- */
 body.theme-raed header.store-header{background:#fff;border-bottom:1px solid var(--qg-line);box-shadow:none;
@@ -1490,11 +1492,12 @@ body.theme-raed [data-testid="store-product-price"] .line-through,body.theme-rae
   border-inline-start:3px solid var(--qg-honey-l);padding-inline-start:10px}
 
 /* وصف المنتج القابل للطي */
-body.theme-raed .product__description.qg-clamped{position:relative;max-height:190px;overflow:hidden}
-body.theme-raed .product__description.qg-clamped::after{content:"";position:absolute;inset-inline:0;bottom:0;height:70px;
-  background:linear-gradient(to top,rgba(255,255,255,1),rgba(255,255,255,0))}
-.qg-more{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;background:none;border:0;
-  color:var(--qg-honey-d);font-weight:800;font-size:13.5px;cursor:pointer;padding:4px 0}
+body.theme-raed .product__description.qg-clamped{position:relative;max-height:600px;overflow:hidden}
+body.theme-raed .product__description.qg-clamped::after{content:"";position:absolute;inset-inline:0;bottom:0;height:58px;
+  background:linear-gradient(to top,rgba(255,255,255,.9),rgba(255,255,255,0))}
+.qg-more{display:inline-flex;align-items:center;gap:7px;margin:8px 0 4px;background:none;border:0;
+  color:var(--qg-honey-d);font-weight:900;font-size:15.5px;cursor:pointer;padding:6px 0;letter-spacing:.1px}
+.qg-more svg{width:16px;height:16px}
 .qg-more svg{width:14px;height:14px;stroke:var(--qg-honey-d);fill:none;stroke-width:2;transition:transform .2s}
 .qg-more.qg-open svg{transform:rotate(180deg)}
 
@@ -1510,19 +1513,6 @@ body.theme-raed .product__description.qg-clamped::after{content:"";position:abso
 .qg-acc summary::after{content:"+";margin-inline-start:auto;font-weight:800;color:var(--qg-mut);font-size:16px}
 .qg-acc details[open] summary::after{content:"−"}
 .qg-acc .qg-acc-b{padding:0 14px 13px;font-size:13px;color:var(--qg-mut);line-height:1.8}
-
-/* شريط الشراء الثابت (موبايل) */
-body.theme-raed .sticky-product-bar{background:#fff!important;border:1px solid var(--qg-line)!important;
-  border-radius:14px!important;box-shadow:0 -10px 30px -22px rgba(36,28,18,.8)!important}
-body.theme-raed .sticky-product-bar__quantity{font-size:13px;color:var(--qg-mut)}
-@media(max-width:767px){
-  body.theme-raed .sticky-product-bar{position:fixed!important;inset-inline:0;bottom:0;z-index:60;
-    border-radius:14px 14px 0 0!important;border-bottom:0!important;
-    padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important}
-  body.theme-raed .sticky-product-bar__quantity{display:none}
-  body.theme-raed .sticky-product-bar .s-add-product-button-with-sticky-bar{margin-top:0!important}
-  body.theme-raed.qg-sticky-on{padding-bottom:86px}
-}
 
 /* إشعار الإضافة للسلة */
 .qg-toast{position:fixed;inset-inline-start:50%;transform:translate(-50%,20px);bottom:96px;z-index:9998;
@@ -1555,7 +1545,17 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
 /* ---------- موبايل ---------- */
 @media(max-width:767px){
   body.theme-raed{font-size:16px}
-  body.theme-raed .qg-announce .qg-ann-in{gap:10px;font-size:12px;padding:7px 10px}
+  body.theme-raed .qg-announce .qg-ann-in{
+    gap:0;font-size:11.5px;padding:0 12px;flex-wrap:nowrap;white-space:nowrap;
+    overflow:hidden;height:34px;min-height:34px;max-height:34px;justify-content:center;
+    position:relative;line-height:34px
+  }
+  body.theme-raed .qg-announce .qg-ann-i{
+    width:100%;justify-content:center;overflow:hidden;line-height:34px;
+    animation:qgAnnIn .45s ease both
+  }
+  body.theme-raed .qg-announce .qg-ann-i.qg-slide{animation:qgAnnSlide 7s ease-in-out infinite}
+  body.theme-raed .qg-announce svg{width:14px;height:14px;flex:0 0 14px}
   body.theme-raed .container--product-details .main-content{padding:16px 14px;border-radius:14px}
   body.theme-raed h1[data-testid="store-product-title"]{font-size:1.3rem!important}
   .qg-trust{grid-template-columns:repeat(2,1fr);gap:6px}
@@ -1565,7 +1565,7 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
   .qg-cert-tx span{font-size:11.5px}
   .qg-cert-go span{display:none}
   body.theme-raed .s-block{padding-top:1.6rem;padding-bottom:1.6rem}
-  body.theme-raed .product__description.qg-clamped{max-height:150px}
+  body.theme-raed .product__description.qg-clamped{max-height:500px}
 }
 @media(prefers-reduced-motion:reduce){body.theme-raed *{transition:none!important;animation:none!important}}
 &lt;/style&gt;
@@ -1604,15 +1604,31 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
     I.flask + 'شهادات &lt;b&gt;تحليل معملية&lt;/b&gt; لكل دفعة'
   ];
   var annTimer = null;
+  /* موبايل: رسالة واحدة في سطر واحد — لو أطول من العرض تتزحلق بهدوء بدل ما تتقطع */
+  function fitAnn(item, inner) {
+    try {
+      item.classList.remove("qg-slide");
+      item.style.removeProperty("--qg-slide");
+      if (!isMobile()) return;
+      var room = inner.clientWidth - 24;
+      var need = item.scrollWidth;
+      if (need &gt; room) {
+        item.style.setProperty("--qg-slide", (-(need - room)) + "px");
+        item.classList.add("qg-slide");
+      }
+    } catch (e) {}
+  }
   function announce() {
     if (document.querySelector(".qg-announce")) return;
     var bar = el("div", "qg-announce");
     var inner = el("div", "qg-ann-in");
-    MSGS.forEach(function (m, i) { var s = el("span", "qg-ann-i", m); if (i &gt; 1) s.hidden = true; inner.appendChild(s); });
+    var mob = isMobile();
+    MSGS.forEach(function (m, i) { var s = el("span", "qg-ann-i", m); s.hidden = mob ? i &gt; 0 : i &gt; 1; inner.appendChild(s); });
     bar.appendChild(inner);
     var host = document.querySelector("header.store-header");
     if (host &amp;&amp; host.parentNode) host.parentNode.insertBefore(bar, host);
     else document.body.insertBefore(bar, document.body.firstChild);
+    if (isMobile()) { var firstI = inner.querySelector(".qg-ann-i:not([hidden])"); if (firstI) fitAnn(firstI, inner); }
     /* تدوير الرسائل على الموبايل فقط (الديسكتوب يعرض ثلاثًا معًا) */
     if (annTimer) clearInterval(annTimer);
     annTimer = setInterval(function () {
@@ -1623,7 +1639,12 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
           var cur = 0;
           items.forEach(function (n, i) { if (!n.hidden) cur = i; });
           items[cur].hidden = true;
-          items[(cur + 1) % items.length].hidden = false;
+          items[cur].classList.remove("qg-slide");
+          var nx = items[(cur + 1) % items.length];
+          nx.hidden = false;
+          fitAnn(nx, inner);
+        } else {
+          items.forEach(function (n, i) { n.hidden = i &gt; 1; n.classList.remove("qg-slide"); });
         }
       } catch (e) {}
     }, 4200);
@@ -1706,7 +1727,8 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
     /* 4-د وصف قابل للطي + أكورديون الشحن والضمان */
     try {
       var desc = main.querySelector(".product__description");
-      if (desc &amp;&amp; !main.querySelector(".qg-more") &amp;&amp; desc.scrollHeight &gt; 300) {
+      var transformed = desc &amp;&amp; (desc.querySelector(".custom-cards-container") || desc.querySelector(".custom-specs-table"));
+      if (desc &amp;&amp; !main.querySelector(".qg-more") &amp;&amp; !transformed &amp;&amp; desc.scrollHeight &gt; (isMobile() ? 500 : 600)) {
         desc.classList.add("qg-clamped");
         var btn = el("button", "qg-more", "اقرأ الوصف كامل " + I.chev);
         btn.type = "button";
@@ -1730,11 +1752,6 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
         if (after &amp;&amp; after.parentNode) after.parentNode.insertBefore(acc, after.nextSibling);
         else main.appendChild(acc);
       }
-    } catch (e) {}
-
-    /* 4-هـ شريط الشراء الثابت على الموبايل */
-    try {
-      if (isMobile() &amp;&amp; document.querySelector(".sticky-product-bar")) document.body.classList.add("qg-sticky-on");
     } catch (e) {}
   }
 
@@ -1804,7 +1821,7 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
   window.addEventListener("scroll", function () { try { headerShadow(); } catch (e) {} }, { passive: true });
   setTimeout(run, 1200);
-  setTimeout(run, 3000);
+  setTimeout(run, 3500);
   toast();
 })();
 &lt;/script&gt;
@@ -3159,8 +3176,8 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
         <figcaption>قبل — أعلى الصفحة على الموبايل: هيدر، صورة المنتج، العنوان، السعر، زر الإضافة للسلة. مفيش شريط إعلان.</figcaption>
       </figure>
       <figure class="shot" style="margin:0">
-        <img src="/audit/qatretasal/img/mob-after-0.jpg" alt="بعد — موضع التمرير: 0 (أعلى صفحة المنتج)" loading="lazy">
-        <figcaption>بعد — نفس الموضع: شريط إعلان بسطرين فوق الهيدر، وبطاقة السعر بقت فيها شارة «وفّر 31٪».</figcaption>
+        <img src="/audit/qatretasal/img/mob-after-0.jpg?v=2" alt="بعد — موضع التمرير: 0 (أعلى صفحة المنتج)" loading="lazy">
+        <figcaption>بعد — نفس الموضع: شريط إعلان بسطر واحد فوق الهيدر (الرسايل بتتبدل لوحدها كل ~٤ ثواني)، وبطاقة السعر بقت فيها شارة «وفّر 31٪».</figcaption>
       </figure>
     </div>
     <div style="margin:0 0 6px;font-weight:800;color:var(--ink2);font-size:14px">موضع التمرير: 600 (بطاقة السعر ومنطقة الثقة)</div>
@@ -3175,6 +3192,8 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
       </figure>
     </div>
 </div>
+
+<p class="note" style="margin-top:2px"><b>قياس فعلي على 390 بكسل:</b> شريط الإعلان بقى <b>سطر واحد بارتفاع 35 بكسل</b> بعد التعديل، مقابل <b>69 بكسل بسطرين</b> قبل التعديل — يعني الشريط وفّر 34 بكسل من أول شاشة الموبايل. والرسايل بتتبدل لوحدها كل ~٤ ثواني، ورسالة واحدة بس ظاهرة في أي لحظة.</p>
 
 <div class="sec">
   <h2>ج) إيه اللي ظهر فعلًا في اللقطات — وإيه اللي مش ظاهر</h2>
