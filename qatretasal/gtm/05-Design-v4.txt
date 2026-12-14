@@ -271,7 +271,8 @@ body.theme-raed header.store-header a[href*="wishlist"]:hover svg{
   color:var(--qg-honey-d,#9a6417)!important;fill:currentColor!important
 }
 body.theme-raed header.store-header .s-cart-summary-count{
-  background:var(--qg-honey-d,#9a6417)!important;color:#fff!important;
+  background:var(--qg-honey-d,#9a6417)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;
   border:2px solid #fff;border-radius:999px;box-sizing:border-box;
   min-width:22px;height:22px;padding:0 5px;
   display:flex;align-items:center;justify-content:center;
