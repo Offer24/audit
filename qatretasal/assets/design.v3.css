@@ -1,0 +1,145 @@
+/* ============================================================
+   قطرة عسل — كود التصميم الشامل (v1.0)
+   يعمل عبر Google Tag Manager — لا يعدّل ملفات القالب
+   النطاق: body.theme-raed فقط (لا يمس لوحة تحكم سلة)
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+body.theme-raed{
+  --qg-ink:#241c12; --qg-ink-2:#4a3d2c; --qg-mut:#7d6f5c;
+  --qg-honey:#c6862a; --qg-honey-d:#9a6417; --qg-honey-l:#f6e3bf;
+  --qg-cream:#fdf9f2; --qg-line:#eae0cf; --qg-ok:#1f6b4e; --qg-bad:#a53a2c;
+  --qg-r:14px; --qg-shadow:0 1px 2px rgba(36,28,18,.06),0 8px 24px -12px rgba(36,28,18,.18);
+  --qg-font:'Tajawal','El Messiri',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+body.theme-raed,body.theme-raed p,body.theme-raed span,body.theme-raed li,
+body.theme-raed a,body.theme-raed button,body.theme-raed input,body.theme-raed div{
+  font-family:var(--qg-font);
+}
+body.theme-raed{background:var(--qg-cream);color:var(--qg-ink);font-size:16.5px;line-height:1.85}
+body.theme-raed h1,body.theme-raed h2,body.theme-raed h3,body.theme-raed h4{
+  font-family:'El Messiri',var(--qg-font);color:var(--qg-ink);line-height:1.5;letter-spacing:0
+}
+body.theme-raed a{color:var(--qg-honey-d)}
+body.theme-raed a:hover{color:var(--qg-ink)}
+body.theme-raed :focus-visible{outline:3px solid var(--qg-honey);outline-offset:3px;border-radius:6px}
+
+/* ---------- شريط الثقة العلوي ---------- */
+.qg-announce{background:linear-gradient(90deg,var(--qg-ink),#3b2e1d);color:#f7efe2;
+  font-size:13.5px;letter-spacing:.1px;border-bottom:1px solid rgba(255,255,255,.08)}
+.qg-announce .qg-ann-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;
+  justify-content:center;gap:26px;padding:9px 16px;flex-wrap:wrap}
+.qg-announce .qg-ann-i{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.qg-announce svg{width:15px;height:15px;flex:0 0 15px;stroke:var(--qg-honey-l);fill:none;stroke-width:1.8}
+.qg-announce b{color:#fff;font-weight:700}
+
+/* ---------- الهيدر ---------- */
+body.theme-raed header.store-header{background:#fff;border-bottom:1px solid var(--qg-line);box-shadow:none}
+body.theme-raed .top-navbar{background:var(--qg-cream);border-bottom:1px solid var(--qg-line);font-size:13px}
+body.theme-raed .s-menu-topnav-item{color:var(--qg-mut)}
+body.theme-raed .s-menu-topnav-item:hover{color:var(--qg-honey-d)}
+body.theme-raed .main-nav-container{background:#fff!important;border-top:1px solid var(--qg-line);padding:4px 0;
+  box-shadow:0 6px 18px -14px rgba(36,28,18,.5)!important}
+body.theme-raed .main-nav-container a,body.theme-raed .main-nav-container a *,
+body.theme-raed .main-nav-container .s-menu-item,
+body.theme-raed .main-nav-container salla-menu,
+body.theme-raed .main-nav-container salla-menu *{font-weight:700;color:var(--qg-ink-2)!important;
+  -webkit-text-fill-color:var(--qg-ink-2)!important;opacity:1!important}
+body.theme-raed .main-nav-container a:hover{color:var(--qg-honey-d)!important}
+body.theme-raed .main-nav-container a{border-radius:9px;padding:6px 10px}
+body.theme-raed .main-nav-container a:hover{background:var(--qg-cream)}
+body.theme-raed .top-navbar{background:var(--qg-cream)!important}
+body.theme-raed .top-navbar *,body.theme-raed .top-navbar a *{color:var(--qg-mut)!important;
+  -webkit-text-fill-color:var(--qg-mut)!important}
+
+/* ---------- الأزرار ---------- */
+body.theme-raed .s-button-primary-outline,body.theme-raed .s-button-primary,
+body.theme-raed .s-button-element.s-button-primary-outline{
+  background:var(--qg-ink)!important;color:#fff!important;border:1px solid var(--qg-ink)!important;
+  border-radius:11px!important;font-weight:700;letter-spacing:.1px;transition:.18s ease;
+  box-shadow:0 1px 0 rgba(255,255,255,.15) inset
+}
+body.theme-raed .s-button-primary-outline:hover,body.theme-raed .s-button-primary:hover{
+  background:var(--qg-honey-d)!important;border-color:var(--qg-honey-d)!important;transform:translateY(-1px)}
+body.theme-raed .s-button-outline{border-radius:11px!important;border-color:var(--qg-line)!important;color:var(--qg-ink-2)!important}
+body.theme-raed .s-button-wide{width:100%}
+
+/* ---------- بلوكات الصفحة ---------- */
+body.theme-raed .s-block{padding-top:2.4rem;padding-bottom:2.4rem}
+body.theme-raed .s-block__title,body.theme-raed .s-block__title h2{
+  font-size:1.45rem;font-weight:800;position:relative;padding-bottom:12px;margin-bottom:6px}
+body.theme-raed .s-block__title::after,body.theme-raed .s-block__title h2::after{
+  content:"";position:absolute;inset-inline-start:0;bottom:0;width:54px;height:3px;
+  background:linear-gradient(90deg,var(--qg-honey),var(--qg-honey-l));border-radius:3px}
+
+/* ---------- كروت المنتجات ---------- */
+body.theme-raed .s-product-card-entry{background:#fff;border:1px solid var(--qg-line);border-radius:var(--qg-r);
+  overflow:hidden;transition:.2s ease;box-shadow:none}
+body.theme-raed .s-product-card-entry:hover{transform:translateY(-3px);box-shadow:var(--qg-shadow);border-color:#dccfae}
+body.theme-raed .s-product-card-image{background:#fff;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:8px}
+body.theme-raed .s-product-card-image img{border-radius:10px}
+body.theme-raed .s-product-card-content{padding:14px 14px 16px}
+body.theme-raed .s-product-card-content-title a,body.theme-raed .s-product-card-content-title{
+  font-weight:700!important;font-size:15.5px!important;color:var(--qg-ink)!important;line-height:1.65!important}
+body.theme-raed .s-product-card-content-sub{color:var(--qg-mut)!important;font-size:12.5px!important}
+body.theme-raed .s-product-card-sale-price,body.theme-raed .s-product-card-price{
+  font-weight:800!important;color:var(--qg-ink)!important;font-size:17px!important}
+body.theme-raed .s-product-card-sale-price del,body.theme-raed .s-product-card-price del{
+  color:#b4a894!important;font-weight:500!important;font-size:13px!important}
+body.theme-raed .s-product-card-content-footer{margin-top:10px}
+body.theme-raed .s-product-card-content-footer .s-button-element{width:100%;border-radius:10px!important;font-size:14px}
+body.theme-raed .s-rating-stars-selected svg{fill:#e0a52f}
+body.theme-raed .s-rating-stars-btn-star svg{width:15px;height:15px}
+/* شارة الخصم */
+.qg-badge-off{position:absolute;inset-inline-start:10px;top:10px;z-index:3;background:var(--qg-bad);color:#fff;
+  font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.2px}
+.qg-card{position:relative}
+/* نفاد المخزون */
+.qg-oos{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(253,249,242,.72);backdrop-filter:blur(1px);z-index:2}
+.qg-oos span{background:#fff;border:1px solid var(--qg-line);color:var(--qg-bad);
+  font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px}
+
+/* ---------- صفحة المنتج ---------- */
+body.theme-raed .container--product-details{gap:2rem}
+body.theme-raed .container--product-details .main-content{background:#fff;border:1px solid var(--qg-line);
+  border-radius:18px;padding:22px 22px 18px}
+body.theme-raed h1[data-testid="store-product-title"]{font-size:1.6rem!important;font-weight:800!important;
+  line-height:1.6!important;margin-bottom:.4rem!important}
+body.theme-raed .product-entry__sub-title{font-size:.92rem!important;color:var(--qg-mut)!important;margin-bottom:.9rem!important}
+body.theme-raed .container--product-details .sidebar img{border-radius:16px}
+body.theme-raed .container--product-details .s-quantity-input{border-radius:10px;border-color:var(--qg-line)}
+body.theme-raed .s-breadcrumb-item,body.theme-raed .s-breadcrumb-item a{font-size:12.5px;color:var(--qg-mut)}
+
+/* شريط الثقة في صفحة المنتج */
+.qg-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0 4px}
+@media(min-width:768px){.qg-trust{grid-template-columns:repeat(4,1fr)}}
+.qg-trust-i{display:flex;align-items:center;gap:8px;background:var(--qg-cream);border:1px solid var(--qg-line);
+  border-radius:11px;padding:9px 10px;font-size:12.5px;line-height:1.4;color:var(--qg-ink-2);font-weight:600}
+.qg-trust-i svg{width:17px;height:17px;flex:0 0 17px;stroke:var(--qg-honey-d);fill:none;stroke-width:1.7}
+.qg-trust-i b{display:block;font-size:11.5px;color:var(--qg-mut);font-weight:600}
+.qg-eta{margin:12px 0 2px;font-size:13.5px;color:var(--qg-ink-2);background:#f2f8f4;border:1px solid #d9ebe1;
+  border-radius:10px;padding:9px 12px;display:flex;gap:8px;align-items:center;font-weight:600}
+.qg-eta svg{width:16px;height:16px;stroke:var(--qg-ok);fill:none;stroke-width:1.9;flex:0 0 16px}
+.qg-guarantee{margin-top:10px;font-size:12.5px;color:var(--qg-mut);line-height:1.7;
+  border-inline-start:3px solid var(--qg-honey-l);padding-inline-start:10px}
+
+/* ---------- الفوتر ---------- */
+body.theme-raed footer.store-footer{background:var(--qg-ink);color:#e8ded0;margin-top:2.5rem}
+body.theme-raed footer.store-footer a,body.theme-raed footer.store-footer .s-menu-footer-item{color:#e8ded0}
+body.theme-raed footer.store-footer a:hover{color:var(--qg-honey-l)}
+body.theme-raed footer.store-footer h2,body.theme-raed footer.store-footer h3{color:#fff}
+body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
+
+/* ---------- موبايل ---------- */
+@media(max-width:767px){
+  body.theme-raed{font-size:16px}
+  body.theme-raed .qg-announce .qg-ann-in{gap:10px;font-size:12px;padding:7px 10px}
+  body.theme-raed .qg-announce .qg-ann-i:nth-child(n+3){display:none}
+  body.theme-raed .container--product-details .main-content{padding:16px 14px;border-radius:14px}
+  body.theme-raed h1[data-testid="store-product-title"]{font-size:1.3rem!important}
+  .qg-trust{grid-template-columns:repeat(2,1fr);gap:6px}
+  .qg-trust-i{font-size:11.5px;padding:8px}
+  body.theme-raed .s-block{padding-top:1.6rem;padding-bottom:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){body.theme-raed *{transition:none!important;animation:none!important}}
