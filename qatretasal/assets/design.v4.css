@@ -188,19 +188,6 @@ body.theme-raed .product__description.qg-clamped::after{content:"";position:abso
 .qg-acc details[open] summary::after{content:"−"}
 .qg-acc .qg-acc-b{padding:0 14px 13px;font-size:13px;color:var(--qg-mut);line-height:1.8}
 
-/* شريط الشراء الثابت (موبايل) */
-body.theme-raed .sticky-product-bar{background:#fff!important;border:1px solid var(--qg-line)!important;
-  border-radius:14px!important;box-shadow:0 -10px 30px -22px rgba(36,28,18,.8)!important}
-body.theme-raed .sticky-product-bar__quantity{font-size:13px;color:var(--qg-mut)}
-@media(max-width:767px){
-  body.theme-raed .sticky-product-bar{position:fixed!important;inset-inline:0;bottom:0;z-index:60;
-    border-radius:14px 14px 0 0!important;border-bottom:0!important;
-    padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important}
-  body.theme-raed .sticky-product-bar__quantity{display:none}
-  body.theme-raed .sticky-product-bar .s-add-product-button-with-sticky-bar{margin-top:0!important}
-  body.theme-raed.qg-sticky-on{padding-bottom:86px}
-}
-
 /* إشعار الإضافة للسلة */
 .qg-toast{position:fixed;inset-inline-start:50%;transform:translate(-50%,20px);bottom:96px;z-index:9998;
   background:var(--qg-ink);color:#fff;font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:999px;
