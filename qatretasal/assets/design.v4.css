@@ -181,7 +181,8 @@ body.theme-raed .product__description.qg-clamped::after{content:"";position:abso
 .qg-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:12px 14px;
   font-weight:700;font-size:13.5px;color:var(--qg-ink-2)}
 .qg-acc summary::-webkit-details-marker{display:none}
-.qg-acc summary svg.qg-acc-ic{width:17px;height:17px;stroke:var(--qg-honey-d);fill:none;stroke-width:1.7;flex:0 0 17px}
+.qg-acc summary svg{width:17px;height:17px;flex:0 0 17px;stroke:var(--qg-honey-d);fill:none;stroke-width:1.7}
+.qg-stack{margin:2px 0 6px}
 .qg-acc summary::after{content:"+";margin-inline-start:auto;font-weight:800;color:var(--qg-mut);font-size:16px}
 .qg-acc details[open] summary::after{content:"−"}
 .qg-acc .qg-acc-b{padding:0 14px 13px;font-size:13px;color:var(--qg-mut);line-height:1.8}
