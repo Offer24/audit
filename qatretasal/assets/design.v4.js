@@ -159,11 +159,6 @@
         else main.appendChild(acc);
       }
     } catch (e) {}
-
-    /* 4-هـ شريط الشراء الثابت على الموبايل */
-    try {
-      if (isMobile() && document.querySelector(".sticky-product-bar")) document.body.classList.add("qg-sticky-on");
-    } catch (e) {}
   }
 
   /* ---------- 5) إشعار الإضافة للسلة ---------- */
