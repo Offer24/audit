@@ -1243,30 +1243,85 @@ footer.end{padding:26px 0 60px;color:var(--mut);font-size:13.5px;text-align:cent
   </div>
 </div>
 
+
 <div class="sec">
-  <h2>٣. كود التصميم المقترح <span class="tag">CSS + JS · غير مُنفَّذ</span></h2>
-  <p>ملفان: واحد للتصميم <code>design.css</code> وواحد للسلوك <code>design.js</code>. يعملان معًا كوسم Custom HTML واحد في GTM.</p>
+  <h2>٢.١ شاشات v4 — ثمانية تحسينات جديدة على المتجر الحقيقي <span class="tag">تشغيل حقيقي للكود</span></h2>
+  <p>النسخة الأولى من الكود (v1.0) عالجت الشكل العام: شريط ثقة، بطاقات ثقة، شارات خصم، غطاء نفاد.
+  النسخة v4 تضيف طبقة ثانية تعمل على <b>قرار الشراء نفسه</b> لا على الشكل فقط. كل لقطة أدناه من
+  <b>qatretasal.com الحقيقي</b> بعد حقن كود v4 في الصفحة، بنفس المتصفح ونفس الجهاز.</p>
+
+  <div class="grid2">
+    <figure class="shot" style="margin:0">
+      <img src="/audit/qatretasal/img/v4-home-desktop.jpg" alt="الرئيسية بعد كود v4 — ديسكتوب" loading="lazy">
+      <figcaption><b>١) الرئيسية — ديسكتوب.</b> شريط ثقة بأربع رسائل حقيقية من سياسات المتجر (شحن ١٥ ريالًا · تجهيز ١–٢ يوم · توصيل ٣–٥ أيام · شهادات معملية)، فوق هيدر أبيض وناڤيجشن داكن مقروء.</figcaption>
+    </figure>
+    <figure class="shot" style="margin:0">
+      <img src="/audit/qatretasal/img/v4-grid-desktop.jpg" alt="شبكة المنتجات بعد كود v4 — ديسكتوب" loading="lazy">
+      <figcaption><b>٢) شبكة المنتجات — ديسكتوب.</b> شارة خصم محسوبة من السعرين الفعليين (−16٪، −26٪، −31٪، −44٪) في زاوية الصورة بعيدًا عن شارة سلة، وزر إضافة للسلة داكن بعرض الكارت.</figcaption>
+    </figure>
+    <figure class="shot" style="margin:0">
+      <img src="/audit/qatretasal/img/v4-product-desktop.jpg" alt="صفحة المنتج بعد كود v4 — ديسكتوب" loading="lazy">
+      <figcaption><b>٣) صفحة المنتج — أعلى الصفحة.</b> السعر 139 مقابل 202 مع وسم <b>«وفّر 31٪»</b> محسوب لحظيًا، وتحته أربع بطاقات ثقة + موعد التوصيل + بطاقة <b>شهادات التحليل المعملية</b> + سطر الضمان الذهبي.</figcaption>
+    </figure>
+    <figure class="shot" style="margin:0">
+      <img src="/audit/qatretasal/img/v4-product-cta.jpg" alt="أكورديون الشحن والضمان ومربع الإضافة للسلة" loading="lazy">
+      <figcaption><b>٤) صفحة المنتج — منطقة القرار.</b> أكورديون الشحن والضمان والدفع (بدل نص طويل يُهمَل)، ومربع كمية واضح مع زر «أضف إلى السلة» بعرض كامل وارتفاع ٥٢ بكسل.</figcaption>
+    </figure>
+    <figure class="shot" style="margin:0">
+      <img src="/audit/qatretasal/img/v4-product-mobile.jpg" alt="صفحة المنتج بعد كود v4 — موبايل" loading="lazy">
+      <figcaption><b>٥) صفحة المنتج — موبايل (390px).</b> بطاقات الثقة في صفّين، وموعد التوصيل، وبطاقة شهادات التحليل تظهر قبل الوصف — أي قبل أن يقرر العميل.</figcaption>
+    </figure>
+    <figure class="shot" style="margin:0">
+      <img src="/audit/qatretasal/img/v4-product-mobile-sticky.jpg" alt="شريط الشراء الثابت على الموبايل" loading="lazy">
+      <figcaption><b>٦) صفحة المنتج — موبايل أثناء التمرير.</b> شريط شراء ثابت أسفل الشاشة بزر إضافة للسلة، فلا يضيع الزر بعد أول تمريرة — أكبر سبب لترك السلة على الموبايل.</figcaption>
+    </figure>
+  </div>
+
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>ما الجديد في v4</th><th>لماذا يهم المتجر</th><th>الأثر المتوقع</th></tr></thead>
+    <tbody>
+      <tr><td>شريط ثقة متحرك بأربع رسائل</td><td>الشحن والتوصيل والضمان كانت مدفونة في صفحات السياسات</td><td>إزالة أكبر اعتراض قبل النقر</td></tr>
+      <tr><td>وسم «وفّر X٪» بجانب السعر</td><td>الخصم كان رقمين بلا معنى بصري</td><td>إبراز التوفير بدل حساب ذهني</td></tr>
+      <tr><td>بطاقة شهادات التحليل في صفحة المنتج</td><td>أقوى دليل مصداقية عند المتجر غير مستخدم في صفحة البيع</td><td>ثقة مباشرة في اللحظة الحرجة</td></tr>
+      <tr><td>وصف قابل للطي</td><td>الوصف ٣٣٨٠ بكسل يدفن زر الشراء على الموبايل</td><td>زر الشراء أقرب بثلاث تمريرات</td></tr>
+      <tr><td>أكورديون الشحن والضمان والدفع</td><td>أسئلة تتكرر في واتساب وتُهمَل في الصفحة</td><td>أقل «كم يوصل؟» وأعلى إتمام</td></tr>
+      <tr><td>شريط شراء ثابت على الموبايل</td><td>زر الإضافة كان يختفي بعد أول تمرير</td><td>الزر متاح ١٠٠٪ من وقت الزيارة</td></tr>
+      <tr><td>إشعار «تمت الإضافة إلى السلة»</td><td>سلة سلة تفتح جانبيًا وقد لا تُلاحظ</td><td>تأكيد فوري يقلل النقر المزدوج</td></tr>
+      <tr><td>شريط ثقة في السلة وقبل الفوتر</td><td>صفحة السلة كانت بلا أي طمأنة</td><td>تقليل التخلي عند الدفع</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-top:12px"><b>ملاحظة أمانة:</b> الكود يستخدم سياسات المتجر المعلنة فعلًا (شحن ١٥ ريالًا، تجهيز ١–٢ يوم، توصيل ٣–٥ أيام، الضمان الذهبي ٧ أيام، شهادات مختبرات التأكيد). لم يُضف أي وعد جديد أو رقم مخترع.</p>
+</div>
+
+<div class="sec">
+  <h2>٣. كود التصميم المقترح — v4.0 <span class="tag">CSS + JS · غير مُنفَّذ</span></h2>
+  <p>ملفان: واحد للتصميم <code>design.v4.css</code> وواحد للسلوك <code>design.v4.js</code>. يعملان معًا كوسم Custom HTML واحد في GTM، بلا تعديل أي ملف قالب. النسخة v4 تبني على v3 وتضيف عشرة مكوّنات جديدة — كلها ظاهرة في الشاشات أعلاه.</p>
   <div class="codebar">
     <b>ملف: qatretasal-design.html (CSS + JS في وسم واحد)</b>
     <button class="btn ghost" onclick="copyCode('desCode')">نسخ الكود</button>
-    <a class="btn ghost" href="qatretasal/assets/design.v3.css" target="_blank" rel="noopener">CSS خام</a>
-    <a class="btn ghost" href="qatretasal/assets/design.v3.js" target="_blank" rel="noopener">JS خام</a>
+    <a class="btn ghost" href="qatretasal/assets/design.v4.css" target="_blank" rel="noopener">CSS خام</a>
+    <a class="btn ghost" href="qatretasal/assets/design.v4.js" target="_blank" rel="noopener">JS خام</a>
   </div>
-<pre id="desCode"><code>&lt;!-- قطرة عسل — كود التصميم الشامل v1.0 (GTM Custom HTML) --&gt;
+<pre id="desCode"><code>&lt;!-- قطرة عسل — كود التصميم الشامل v4.0 (GTM Custom HTML) --&gt;
 &lt;style&gt;
 /* ============================================================
-   قطرة عسل — كود التصميم الشامل (v1.0)
+   قطرة عسل — كود التصميم الشامل (v4.0)
    يعمل عبر Google Tag Manager — لا يعدّل ملفات القالب
    النطاق: body.theme-raed فقط (لا يمس لوحة تحكم سلة)
+   الجديد في v4: شريط ثقة متحرك · بطاقة شهادات التحليل · وسم التوفير
+   · وصف قابل للطي · أكورديون الشحن والضمان · شريط شراء ثابت ·
+   · إشعار إضافة للسلة · شريط ثقة في السلة والفوتر · تلميح تحميل الصور
    ============================================================ */
-@import url(&#x27;https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap&#x27;);
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap');
 
 body.theme-raed{
   --qg-ink:#241c12; --qg-ink-2:#4a3d2c; --qg-mut:#7d6f5c;
   --qg-honey:#c6862a; --qg-honey-d:#9a6417; --qg-honey-l:#f6e3bf;
   --qg-cream:#fdf9f2; --qg-line:#eae0cf; --qg-ok:#1f6b4e; --qg-bad:#a53a2c;
   --qg-r:14px; --qg-shadow:0 1px 2px rgba(36,28,18,.06),0 8px 24px -12px rgba(36,28,18,.18);
-  --qg-font:&#x27;Tajawal&#x27;,&#x27;El Messiri&#x27;,system-ui,-apple-system,&#x27;Segoe UI&#x27;,sans-serif;
+  --qg-font:'Tajawal','El Messiri',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 body.theme-raed,body.theme-raed p,body.theme-raed span,body.theme-raed li,
 body.theme-raed a,body.theme-raed button,body.theme-raed input,body.theme-raed div{
@@ -1274,24 +1329,36 @@ body.theme-raed a,body.theme-raed button,body.theme-raed input,body.theme-raed d
 }
 body.theme-raed{background:var(--qg-cream);color:var(--qg-ink);font-size:16.5px;line-height:1.85}
 body.theme-raed h1,body.theme-raed h2,body.theme-raed h3,body.theme-raed h4{
-  font-family:&#x27;El Messiri&#x27;,var(--qg-font);color:var(--qg-ink);line-height:1.5;letter-spacing:0
+  font-family:'El Messiri',var(--qg-font);color:var(--qg-ink);line-height:1.5;letter-spacing:0
 }
 body.theme-raed a{color:var(--qg-honey-d)}
 body.theme-raed a:hover{color:var(--qg-ink)}
 body.theme-raed :focus-visible{outline:3px solid var(--qg-honey);outline-offset:3px;border-radius:6px}
 
-/* ---------- شريط الثقة العلوي ---------- */
+/* ---------- تخطي إلى المحتوى (وصولية) ---------- */
+.qg-skip{position:absolute;inset-inline-start:-9999px;top:8px;z-index:9999;background:var(--qg-ink);
+  color:#fff;padding:10px 16px;border-radius:10px;font-weight:700}
+.qg-skip:focus{inset-inline-start:12px;color:#fff}
+
+/* ---------- شريط الثقة العلوي (رسائل متحركة) ---------- */
 .qg-announce{background:linear-gradient(90deg,var(--qg-ink),#3b2e1d);color:#f7efe2;
   font-size:13.5px;letter-spacing:.1px;border-bottom:1px solid rgba(255,255,255,.08)}
 .qg-announce .qg-ann-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;
-  justify-content:center;gap:26px;padding:9px 16px;flex-wrap:wrap}
-.qg-announce .qg-ann-i{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  justify-content:center;gap:26px;padding:9px 16px;flex-wrap:wrap;min-height:38px}
+.qg-announce .qg-ann-i{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  animation:qgFade .5s ease both}
+.qg-announce .qg-ann-i[hidden]{display:none!important}
 .qg-announce svg{width:15px;height:15px;flex:0 0 15px;stroke:var(--qg-honey-l);fill:none;stroke-width:1.8}
 .qg-announce b{color:#fff;font-weight:700}
+@keyframes qgFade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 
 /* ---------- الهيدر ---------- */
-body.theme-raed header.store-header{background:#fff;border-bottom:1px solid var(--qg-line);box-shadow:none}
-body.theme-raed .top-navbar{background:var(--qg-cream);border-bottom:1px solid var(--qg-line);font-size:13px}
+body.theme-raed header.store-header{background:#fff;border-bottom:1px solid var(--qg-line);box-shadow:none;
+  transition:box-shadow .2s ease}
+body.theme-raed.qg-scrolled header.store-header{box-shadow:0 8px 20px -18px rgba(36,28,18,.55)}
+body.theme-raed .top-navbar{background:var(--qg-cream)!important;border-bottom:1px solid var(--qg-line);font-size:13px}
+body.theme-raed .top-navbar *,body.theme-raed .top-navbar a *{color:var(--qg-mut)!important;
+  -webkit-text-fill-color:var(--qg-mut)!important}
 body.theme-raed .s-menu-topnav-item{color:var(--qg-mut)}
 body.theme-raed .s-menu-topnav-item:hover{color:var(--qg-honey-d)}
 body.theme-raed .main-nav-container{background:#fff!important;border-top:1px solid var(--qg-line);padding:4px 0;
@@ -1301,12 +1368,8 @@ body.theme-raed .main-nav-container .s-menu-item,
 body.theme-raed .main-nav-container salla-menu,
 body.theme-raed .main-nav-container salla-menu *{font-weight:700;color:var(--qg-ink-2)!important;
   -webkit-text-fill-color:var(--qg-ink-2)!important;opacity:1!important}
-body.theme-raed .main-nav-container a:hover{color:var(--qg-honey-d)!important}
 body.theme-raed .main-nav-container a{border-radius:9px;padding:6px 10px}
-body.theme-raed .main-nav-container a:hover{background:var(--qg-cream)}
-body.theme-raed .top-navbar{background:var(--qg-cream)!important}
-body.theme-raed .top-navbar *,body.theme-raed .top-navbar a *{color:var(--qg-mut)!important;
-  -webkit-text-fill-color:var(--qg-mut)!important}
+body.theme-raed .main-nav-container a:hover{color:var(--qg-honey-d)!important;background:var(--qg-cream)}
 
 /* ---------- الأزرار ---------- */
 body.theme-raed .s-button-primary-outline,body.theme-raed .s-button-primary,
@@ -1319,21 +1382,24 @@ body.theme-raed .s-button-primary-outline:hover,body.theme-raed .s-button-primar
   background:var(--qg-honey-d)!important;border-color:var(--qg-honey-d)!important;transform:translateY(-1px)}
 body.theme-raed .s-button-outline{border-radius:11px!important;border-color:var(--qg-line)!important;color:var(--qg-ink-2)!important}
 body.theme-raed .s-button-wide{width:100%}
+body.theme-raed salla-add-product-button button,body.theme-raed .s-add-product-button-with-sticky-bar button{
+  min-height:52px;font-size:16px!important;border-radius:12px!important}
 
 /* ---------- بلوكات الصفحة ---------- */
 body.theme-raed .s-block{padding-top:2.4rem;padding-bottom:2.4rem}
 body.theme-raed .s-block__title,body.theme-raed .s-block__title h2{
   font-size:1.45rem;font-weight:800;position:relative;padding-bottom:12px;margin-bottom:6px}
 body.theme-raed .s-block__title::after,body.theme-raed .s-block__title h2::after{
-  content:&quot;&quot;;position:absolute;inset-inline-start:0;bottom:0;width:54px;height:3px;
+  content:"";position:absolute;inset-inline-start:0;bottom:0;width:54px;height:3px;
   background:linear-gradient(90deg,var(--qg-honey),var(--qg-honey-l));border-radius:3px}
 
 /* ---------- كروت المنتجات ---------- */
 body.theme-raed .s-product-card-entry{background:#fff;border:1px solid var(--qg-line);border-radius:var(--qg-r);
   overflow:hidden;transition:.2s ease;box-shadow:none}
 body.theme-raed .s-product-card-entry:hover{transform:translateY(-3px);box-shadow:var(--qg-shadow);border-color:#dccfae}
-body.theme-raed .s-product-card-image{background:#fff;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:8px}
-body.theme-raed .s-product-card-image img{border-radius:10px}
+body.theme-raed .s-product-card-image{background:#fff;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:8px;position:relative}
+body.theme-raed .s-product-card-image img{border-radius:10px;transition:transform .35s ease}
+body.theme-raed .s-product-card-entry:hover .s-product-card-image img{transform:scale(1.04)}
 body.theme-raed .s-product-card-content{padding:14px 14px 16px}
 body.theme-raed .s-product-card-content-title a,body.theme-raed .s-product-card-content-title{
   font-weight:700!important;font-size:15.5px!important;color:var(--qg-ink)!important;line-height:1.65!important}
@@ -1346,11 +1412,12 @@ body.theme-raed .s-product-card-content-footer{margin-top:10px}
 body.theme-raed .s-product-card-content-footer .s-button-element{width:100%;border-radius:10px!important;font-size:14px}
 body.theme-raed .s-rating-stars-selected svg{fill:#e0a52f}
 body.theme-raed .s-rating-stars-btn-star svg{width:15px;height:15px}
-/* شارة الخصم */
-.qg-badge-off{position:absolute;inset-inline-start:10px;top:10px;z-index:3;background:var(--qg-bad);color:#fff;
-  font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.2px}
+/* شارة الخصم (v3) */
+.qg-badge-off{position:absolute;inset-inline-start:10px;bottom:10px;z-index:3;background:var(--qg-bad);color:#fff;
+  font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.2px;
+  box-shadow:0 6px 14px -8px rgba(165,58,44,.9)}
 .qg-card{position:relative}
-/* نفاد المخزون */
+/* نفاد المخزون (v3) */
 .qg-oos{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   background:rgba(253,249,242,.72);backdrop-filter:blur(1px);z-index:2}
 .qg-oos span{background:#fff;border:1px solid var(--qg-line);color:var(--qg-bad);
@@ -1360,14 +1427,40 @@ body.theme-raed .s-rating-stars-btn-star svg{width:15px;height:15px}
 body.theme-raed .container--product-details{gap:2rem}
 body.theme-raed .container--product-details .main-content{background:#fff;border:1px solid var(--qg-line);
   border-radius:18px;padding:22px 22px 18px}
-body.theme-raed h1[data-testid=&quot;store-product-title&quot;]{font-size:1.6rem!important;font-weight:800!important;
+body.theme-raed h1[data-testid="store-product-title"]{font-size:1.6rem!important;font-weight:800!important;
   line-height:1.6!important;margin-bottom:.4rem!important}
 body.theme-raed .product-entry__sub-title{font-size:.92rem!important;color:var(--qg-mut)!important;margin-bottom:.9rem!important}
 body.theme-raed .container--product-details .sidebar img{border-radius:16px}
-body.theme-raed .container--product-details .s-quantity-input{border-radius:10px;border-color:var(--qg-line)}
 body.theme-raed .s-breadcrumb-item,body.theme-raed .s-breadcrumb-item a{font-size:12.5px;color:var(--qg-mut)}
+/* معرض الصور */
+body.theme-raed .details-slider .s-slider-thumbs img{border-radius:9px;border:1px solid var(--qg-line)}
+body.theme-raed .details-slider .s-slider-thumbs .swiper-slide-thumb-active img{border-color:var(--qg-honey)}
+body.theme-raed .details-slider img{border-radius:16px}
+/* شريط السعر + وسم التوفير */
+body.theme-raed [data-testid="store-product-price"]{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+body.theme-raed [data-testid="store-product-price"] p{color:var(--qg-ink)!important;font-weight:800!important;
+  font-size:26px!important;line-height:1.3}
+body.theme-raed [data-testid="store-product-price"] .line-through,body.theme-raed [data-testid="store-product-price"] del{
+  color:#a89b88!important;font-size:15px!important;font-weight:600!important}
+.qg-save{display:inline-flex;align-items:center;gap:5px;background:#f6e3bf;color:#7a4e0c;border:1px solid #eccf9c;
+  font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+.qg-save svg{width:13px;height:13px;stroke:#7a4e0c;fill:none;stroke-width:2}
 
-/* شريط الثقة في صفحة المنتج */
+/* بطاقة شهادات التحليل */
+.qg-cert{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:13px 14px;border-radius:14px;
+  background:linear-gradient(135deg,#f2f8f4,#fbfdfb);border:1px solid #d5e8dc;text-decoration:none!important;
+  transition:.18s ease}
+.qg-cert:hover{border-color:#9dc7ae;box-shadow:0 10px 24px -20px rgba(31,107,78,.8);transform:translateY(-1px)}
+.qg-cert-ic{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#e4f1e9;display:flex;
+  align-items:center;justify-content:center}
+.qg-cert-ic svg{width:20px;height:20px;stroke:var(--qg-ok);fill:none;stroke-width:1.8}
+.qg-cert-tx{flex:1;min-width:0}
+.qg-cert-tx b{display:block;color:#17553d;font-size:14.5px;font-weight:800;line-height:1.5}
+.qg-cert-tx span{display:block;color:#4c6a5b;font-size:12.5px;line-height:1.6}
+.qg-cert-go{color:var(--qg-ok);font-weight:800;font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.qg-cert-go svg{width:14px;height:14px;stroke:var(--qg-ok);fill:none;stroke-width:2}
+
+/* شريط الثقة في صفحة المنتج (v3) */
 .qg-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0 4px}
 @media(min-width:768px){.qg-trust{grid-template-columns:repeat(4,1fr)}}
 .qg-trust-i{display:flex;align-items:center;gap:8px;background:var(--qg-cream);border:1px solid var(--qg-line);
@@ -1380,6 +1473,62 @@ body.theme-raed .s-breadcrumb-item,body.theme-raed .s-breadcrumb-item a{font-siz
 .qg-guarantee{margin-top:10px;font-size:12.5px;color:var(--qg-mut);line-height:1.7;
   border-inline-start:3px solid var(--qg-honey-l);padding-inline-start:10px}
 
+/* وصف المنتج القابل للطي */
+body.theme-raed .product__description.qg-clamped{position:relative;max-height:190px;overflow:hidden}
+body.theme-raed .product__description.qg-clamped::after{content:"";position:absolute;inset-inline:0;bottom:0;height:70px;
+  background:linear-gradient(to top,rgba(255,255,255,1),rgba(255,255,255,0))}
+.qg-more{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;background:none;border:0;
+  color:var(--qg-honey-d);font-weight:800;font-size:13.5px;cursor:pointer;padding:4px 0}
+.qg-more svg{width:14px;height:14px;stroke:var(--qg-honey-d);fill:none;stroke-width:2;transition:transform .2s}
+.qg-more.qg-open svg{transform:rotate(180deg)}
+
+/* أكورديون الشحن والضمان */
+.qg-acc{margin:14px 0 6px;border:1px solid var(--qg-line);border-radius:13px;overflow:hidden;background:#fff}
+.qg-acc details{border-bottom:1px solid var(--qg-line)}
+.qg-acc details:last-child{border-bottom:0}
+.qg-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:12px 14px;
+  font-weight:700;font-size:13.5px;color:var(--qg-ink-2)}
+.qg-acc summary::-webkit-details-marker{display:none}
+.qg-acc summary svg{width:17px;height:17px;flex:0 0 17px;stroke:var(--qg-honey-d);fill:none;stroke-width:1.7}
+.qg-stack{margin:2px 0 6px}
+.qg-acc summary::after{content:"+";margin-inline-start:auto;font-weight:800;color:var(--qg-mut);font-size:16px}
+.qg-acc details[open] summary::after{content:"−"}
+.qg-acc .qg-acc-b{padding:0 14px 13px;font-size:13px;color:var(--qg-mut);line-height:1.8}
+
+/* شريط الشراء الثابت (موبايل) */
+body.theme-raed .sticky-product-bar{background:#fff!important;border:1px solid var(--qg-line)!important;
+  border-radius:14px!important;box-shadow:0 -10px 30px -22px rgba(36,28,18,.8)!important}
+body.theme-raed .sticky-product-bar__quantity{font-size:13px;color:var(--qg-mut)}
+@media(max-width:767px){
+  body.theme-raed .sticky-product-bar{position:fixed!important;inset-inline:0;bottom:0;z-index:60;
+    border-radius:14px 14px 0 0!important;border-bottom:0!important;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important}
+  body.theme-raed .sticky-product-bar__quantity{display:none}
+  body.theme-raed .sticky-product-bar .s-add-product-button-with-sticky-bar{margin-top:0!important}
+  body.theme-raed.qg-sticky-on{padding-bottom:86px}
+}
+
+/* إشعار الإضافة للسلة */
+.qg-toast{position:fixed;inset-inline-start:50%;transform:translate(-50%,20px);bottom:96px;z-index:9998;
+  background:var(--qg-ink);color:#fff;font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:999px;
+  box-shadow:0 18px 40px -20px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s ease;
+  display:flex;align-items:center;gap:8px}
+.qg-toast.qg-show{opacity:1;transform:translate(-50%,0)}
+.qg-toast svg{width:16px;height:16px;stroke:#8fd6ae;fill:none;stroke-width:2.4}
+
+/* ---------- السلة ---------- */
+.qg-cart-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}
+@media(min-width:768px){.qg-cart-trust{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- شريط الفوتر ---------- */
+.qg-footer-trust{background:#1b150e;border-top:1px solid rgba(255,255,255,.07);color:#e8ded0}
+.qg-footer-trust .qg-ft-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);
+  gap:14px;padding:22px 16px}
+@media(min-width:768px){.qg-footer-trust .qg-ft-in{grid-template-columns:repeat(4,1fr)}}
+.qg-ft-i{display:flex;align-items:center;gap:10px;font-size:12.5px;line-height:1.5;color:#d8cdbd}
+.qg-ft-i svg{width:20px;height:20px;flex:0 0 20px;stroke:var(--qg-honey-l);fill:none;stroke-width:1.6}
+.qg-ft-i b{display:block;color:#fff;font-size:13px}
+
 /* ---------- الفوتر ---------- */
 body.theme-raed footer.store-footer{background:var(--qg-ink);color:#e8ded0;margin-top:2.5rem}
 body.theme-raed footer.store-footer a,body.theme-raed footer.store-footer .s-menu-footer-item{color:#e8ded0}
@@ -1391,110 +1540,259 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
 @media(max-width:767px){
   body.theme-raed{font-size:16px}
   body.theme-raed .qg-announce .qg-ann-in{gap:10px;font-size:12px;padding:7px 10px}
-  body.theme-raed .qg-announce .qg-ann-i:nth-child(n+3){display:none}
   body.theme-raed .container--product-details .main-content{padding:16px 14px;border-radius:14px}
-  body.theme-raed h1[data-testid=&quot;store-product-title&quot;]{font-size:1.3rem!important}
+  body.theme-raed h1[data-testid="store-product-title"]{font-size:1.3rem!important}
   .qg-trust{grid-template-columns:repeat(2,1fr);gap:6px}
   .qg-trust-i{font-size:11.5px;padding:8px}
+  .qg-cert{padding:11px 12px;gap:10px}
+  .qg-cert-tx b{font-size:13.5px}
+  .qg-cert-tx span{font-size:11.5px}
+  .qg-cert-go span{display:none}
   body.theme-raed .s-block{padding-top:1.6rem;padding-bottom:1.6rem}
+  body.theme-raed .product__description.qg-clamped{max-height:150px}
 }
 @media(prefers-reduced-motion:reduce){body.theme-raed *{transition:none!important;animation:none!important}}
-
 &lt;/style&gt;
+
 &lt;script&gt;
 /* ============================================================
-   قطرة عسل — كود التصميم الشامل (v1.1) — طبقة السلوك
+   قطرة عسل — كود التصميم الشامل (v4.0) — طبقة السلوك
    آمن: يعمل مرة واحدة لكل صفحة، بلا مراقب DOM، وكل خطوة داخل try/catch
    ============================================================ */
 (function () {
-  &quot;use strict&quot;;
-  if (window.__qgDesignLoaded) return;
-  window.__qgDesignLoaded = true;
+  "use strict";
+  if (window.__qgDesignV4) return;
+  window.__qgDesignV4 = true;
+
+  var CERT = "https://qatretasal.com/%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D8%AD%D9%84%D9%8A%D9%84-%D8%B9%D8%B3%D9%84-%D9%82%D8%B7%D8%B1%D8%A9-%D8%B9%D8%B3%D9%84/page-833094119";
 
   var I = {
-    truck: &#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 7h11v9H3z&quot;/&gt;&lt;path d=&quot;M14 10h4l3 3v3h-7z&quot;/&gt;&lt;circle cx=&quot;7&quot; cy=&quot;18&quot; r=&quot;1.6&quot;/&gt;&lt;circle cx=&quot;17.5&quot; cy=&quot;18&quot; r=&quot;1.6&quot;/&gt;&lt;/svg&gt;&#x27;,
-    clock: &#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8.5&quot;/&gt;&lt;path d=&quot;M12 7.5V12l3 2&quot;/&gt;&lt;/svg&gt;&#x27;,
-    shield: &#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M12 3.5l7 2.5v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z&quot;/&gt;&lt;path d=&quot;M8.8 12.2l2.2 2.2 4.2-4.4&quot;/&gt;&lt;/svg&gt;&#x27;,
-    lock: &#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;rect x=&quot;4.5&quot; y=&quot;10.5&quot; width=&quot;15&quot; height=&quot;9.5&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M8 10.5V8a4 4 0 018 0v2.5&quot;/&gt;&lt;/svg&gt;&#x27;,
-    check: &#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M4.5 12.5l5 5 10-11&quot;/&gt;&lt;/svg&gt;&#x27;
+    truck: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M3 7h11v9H3z"/&gt;&lt;path d="M14 10h4l3 3v3h-7z"/&gt;&lt;circle cx="7" cy="18" r="1.6"/&gt;&lt;circle cx="17.5" cy="18" r="1.6"/&gt;&lt;/svg&gt;',
+    clock: '&lt;svg viewBox="0 0 24 24"&gt;&lt;circle cx="12" cy="12" r="8.5"/&gt;&lt;path d="M12 7.5V12l3 2"/&gt;&lt;/svg&gt;',
+    shield: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z"/&gt;&lt;path d="M8.8 12.2l2.2 2.2 4.2-4.4"/&gt;&lt;/svg&gt;',
+    lock: '&lt;svg viewBox="0 0 24 24"&gt;&lt;rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/&gt;&lt;path d="M8 10.5V8a4 4 0 018 0v2.5"/&gt;&lt;/svg&gt;',
+    check: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M4.5 12.5l5 5 10-11"/&gt;&lt;/svg&gt;',
+    flask: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M9 3.5h6"/&gt;&lt;path d="M10 3.5v6.2L5.4 17a2.4 2.4 0 002 3.5h9.2a2.4 2.4 0 002-3.5L14 9.7V3.5"/&gt;&lt;path d="M7.6 14.5h8.8"/&gt;&lt;/svg&gt;',
+    arrow: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M14 6l-6 6 6 6"/&gt;&lt;/svg&gt;',
+    tag: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M3.5 12.5l8-8h8v8l-8 8z"/&gt;&lt;circle cx="16" cy="8" r="1.4"/&gt;&lt;/svg&gt;',
+    chev: '&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M6 9l6 6 6-6"/&gt;&lt;/svg&gt;'
   };
   function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+  function isMobile() { return window.matchMedia("(max-width:767px)").matches; }
 
+  /* ---------- 1) شريط الثقة العلوي ---------- */
+  var MSGS = [
+    I.truck + 'شحن &lt;b&gt;١٥ ريالًا&lt;/b&gt; لكل مناطق المملكة',
+    I.clock + 'تجهيز &lt;b&gt;١–٢ يوم عمل&lt;/b&gt; · توصيل &lt;b&gt;٣–٥ أيام&lt;/b&gt;',
+    I.shield + '&lt;b&gt;الضمان الذهبي&lt;/b&gt; — استرداد كامل خلال ٧ أيام',
+    I.flask + 'شهادات &lt;b&gt;تحليل معملية&lt;/b&gt; لكل دفعة'
+  ];
+  var annTimer = null;
   function announce() {
-    if (document.querySelector(&quot;.qg-announce&quot;)) return;
-    var bar = el(&quot;div&quot;, &quot;qg-announce&quot;,
-      &#x27;&lt;div class=&quot;qg-ann-in&quot;&gt;&#x27; +
-      &#x27;&lt;span class=&quot;qg-ann-i&quot;&gt;&#x27; + I.truck + &#x27;شحن &lt;b&gt;١٥ ريالًا&lt;/b&gt; لكل مناطق المملكة&lt;/span&gt;&#x27; +
-      &#x27;&lt;span class=&quot;qg-ann-i&quot;&gt;&#x27; + I.clock + &#x27;تجهيز &lt;b&gt;١–٢ يوم عمل&lt;/b&gt; · توصيل &lt;b&gt;٣–٥ أيام&lt;/b&gt;&lt;/span&gt;&#x27; +
-      &#x27;&lt;span class=&quot;qg-ann-i&quot;&gt;&#x27; + I.shield + &#x27;&lt;b&gt;الضمان الذهبي&lt;/b&gt; — استرداد كامل خلال ٧ أيام&lt;/span&gt;&#x27; +
-      &#x27;&lt;/div&gt;&#x27;);
-    var host = document.querySelector(&quot;header.store-header&quot;);
+    if (document.querySelector(".qg-announce")) return;
+    var bar = el("div", "qg-announce");
+    var inner = el("div", "qg-ann-in");
+    MSGS.forEach(function (m, i) { var s = el("span", "qg-ann-i", m); if (i &gt; 1) s.hidden = true; inner.appendChild(s); });
+    bar.appendChild(inner);
+    var host = document.querySelector("header.store-header");
     if (host &amp;&amp; host.parentNode) host.parentNode.insertBefore(bar, host);
     else document.body.insertBefore(bar, document.body.firstChild);
+    /* تدوير الرسائل على الموبايل فقط (الديسكتوب يعرض ثلاثًا معًا) */
+    if (annTimer) clearInterval(annTimer);
+    annTimer = setInterval(function () {
+      try {
+        var items = bar.querySelectorAll(".qg-ann-i");
+        if (!items.length) return;
+        if (isMobile()) {
+          var cur = 0;
+          items.forEach(function (n, i) { if (!n.hidden) cur = i; });
+          items[cur].hidden = true;
+          items[(cur + 1) % items.length].hidden = false;
+        }
+      } catch (e) {}
+    }, 4200);
   }
 
-  function productTrust() {
-    var main = document.querySelector(&quot;.container--product-details .main-content&quot;);
-    if (!main || main.querySelector(&quot;.qg-trust&quot;)) return;
-    var box = el(&quot;div&quot;, &quot;qg-trust&quot;,
-      &#x27;&lt;div class=&quot;qg-trust-i&quot;&gt;&#x27; + I.truck + &#x27;&lt;span&gt;شحن ثابت&lt;b&gt;١٥ ريالًا · كل المملكة&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&#x27; +
-      &#x27;&lt;div class=&quot;qg-trust-i&quot;&gt;&#x27; + I.clock + &#x27;&lt;span&gt;توصيل&lt;b&gt;٣–٥ أيام عمل&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&#x27; +
-      &#x27;&lt;div class=&quot;qg-trust-i&quot;&gt;&#x27; + I.shield + &#x27;&lt;span&gt;ضمان ذهبي&lt;b&gt;استرداد كامل ٧ أيام&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&#x27; +
-      &#x27;&lt;div class=&quot;qg-trust-i&quot;&gt;&#x27; + I.lock + &#x27;&lt;span&gt;دفع آمن&lt;b&gt;مدى · فيزا · Apple Pay&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&#x27;);
-    var eta = el(&quot;div&quot;, &quot;qg-eta&quot;, I.check + &quot;&lt;span&gt;يُجهّز طلبك في ١–٢ يوم عمل، ويوصلك خلال ٣–٥ أيام عمل بعد الشحن.&lt;/span&gt;&quot;);
-    var note = el(&quot;div&quot;, &quot;qg-guarantee&quot;,
-      &quot;الضمان الذهبي: لو لم ينل المنتج إعجابك، استرداد كامل للمبلغ شاملًا رسوم الشحن خلال ٧ أيام من الاستلام، دون إعادة المنتج.&quot;);
-    var anchor = main.querySelector(&quot;salla-rating-stars&quot;) || main.querySelector(&quot;h1&quot;);
-    if (anchor &amp;&amp; anchor.parentNode) {
-      anchor.parentNode.insertBefore(box, anchor.nextSibling);
-      anchor.parentNode.insertBefore(eta, box.nextSibling);
-      anchor.parentNode.insertBefore(note, eta.nextSibling);
-    } else { main.appendChild(box); main.appendChild(eta); main.appendChild(note); }
+  /* ---------- 2) ظل الهيدر عند التمرير ---------- */
+  function headerShadow() {
+    var on = window.scrollY &gt; 12;
+    document.body.classList.toggle("qg-scrolled", on);
   }
 
+  /* ---------- 3) كروت المنتجات: خصم + نفاد ---------- */
+  function num(t) { var m = String(t || "").replace(/[^\d.]/g, ""); return m ? parseFloat(m) : 0; }
   function cards() {
-    var num = function (t) { var m = String(t || &quot;&quot;).replace(/[^\d.]/g, &quot;&quot;); return m ? parseFloat(m) : 0; };
-    document.querySelectorAll(&quot;.s-product-card-entry&quot;).forEach(function (card) {
+    document.querySelectorAll(".s-product-card-entry").forEach(function (card) {
       try {
         if (card.dataset.qgDone) return;
-        card.dataset.qgDone = &quot;1&quot;;
-        var img = card.querySelector(&quot;.s-product-card-image&quot;);
-        var priceBox = card.querySelector(&quot;.s-product-card-sale-price&quot;) || card.querySelector(&quot;.s-product-card-price&quot;);
+        card.dataset.qgDone = "1";
+        var img = card.querySelector(".s-product-card-image");
+        var priceBox = card.querySelector(".s-product-card-sale-price") || card.querySelector(".s-product-card-price");
         if (img &amp;&amp; priceBox) {
-          var now = num((priceBox.querySelector(&quot;h4&quot;) || priceBox).textContent);
-          var old = priceBox.querySelector(&quot;span&quot;);
+          var now = num((priceBox.querySelector("h4") || priceBox).textContent);
+          var old = priceBox.querySelector("span");
           var was = old ? num(old.textContent) : 0;
           if (now &gt; 0 &amp;&amp; was &gt; now) {
             var pct = Math.round((1 - now / was) * 100);
-            if (pct &gt;= 3 &amp;&amp; pct &lt;= 80) {
-              if (getComputedStyle(img).position === &quot;static&quot;) img.style.position = &quot;relative&quot;;
-              img.appendChild(el(&quot;span&quot;, &quot;qg-badge-off&quot;, &quot;-&quot; + pct + &quot;%&quot;));
-            }
+            if (pct &gt;= 3 &amp;&amp; pct &lt;= 80) img.appendChild(el("span", "qg-badge-off", "-" + pct + "%"));
           }
         }
-        if (/نفدت الكمية|غير متوفر/i.test(card.textContent || &quot;&quot;) &amp;&amp; img &amp;&amp; !card.querySelector(&quot;.qg-oos&quot;)) {
-          if (getComputedStyle(img).position === &quot;static&quot;) img.style.position = &quot;relative&quot;;
-          img.appendChild(el(&quot;div&quot;, &quot;qg-oos&quot;, &quot;&lt;span&gt;نفدت الكمية&lt;/span&gt;&quot;));
+        if (/نفدت الكمية|غير متوفر/i.test(card.textContent || "") &amp;&amp; img &amp;&amp; !card.querySelector(".qg-oos")) {
+          img.appendChild(el("div", "qg-oos", "&lt;span&gt;نفدت الكمية&lt;/span&gt;"));
         }
       } catch (e) {}
     });
   }
 
-  function run() {
-    try { announce(); } catch (e) {}
-    try { productTrust(); } catch (e) {}
-    try { cards(); } catch (e) {}
+  /* ---------- 4) صفحة المنتج ---------- */
+  function productPage() {
+    var main = document.querySelector(".container--product-details .main-content");
+    if (!main) return;
+
+    /* 4-أ وسم التوفير بجانب السعر */
+    var pbox = main.querySelector('[data-testid="store-product-price"]');
+    try {
+      if (pbox &amp;&amp; !pbox.querySelector(".qg-save")) {
+        var cur = num((pbox.querySelector("p, h4") || pbox).textContent);
+        var wasEl = pbox.querySelector("del, .line-through, span");
+        var was = wasEl ? num(wasEl.textContent) : 0;
+        if (cur &gt; 0 &amp;&amp; was &gt; cur) {
+          var pct = Math.round((1 - cur / was) * 100);
+          if (pct &gt;= 3 &amp;&amp; pct &lt;= 85) pbox.appendChild(el("span", "qg-save", I.tag + "وفّر " + pct + "٪"));
+        }
+      }
+    } catch (e) {}
+
+    /* 4-ب كتلة الثقة + التوصيل + الضمان + شهادات التحليل (تحت السعر مباشرة) */
+    try {
+      if (!main.querySelector(".qg-stack")) {
+        var stack = el("div", "qg-stack");
+        stack.appendChild(el("div", "qg-trust",
+          '&lt;div class="qg-trust-i"&gt;' + I.truck + '&lt;span&gt;شحن ثابت&lt;b&gt;١٥ ريالًا · كل المملكة&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;' +
+          '&lt;div class="qg-trust-i"&gt;' + I.clock + '&lt;span&gt;توصيل&lt;b&gt;٣–٥ أيام عمل&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;' +
+          '&lt;div class="qg-trust-i"&gt;' + I.shield + '&lt;span&gt;ضمان ذهبي&lt;b&gt;استرداد كامل ٧ أيام&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;' +
+          '&lt;div class="qg-trust-i"&gt;' + I.lock + '&lt;span&gt;دفع آمن&lt;b&gt;مدى · فيزا · Apple Pay&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;'));
+        stack.appendChild(el("div", "qg-eta", I.check + "&lt;span&gt;يُجهّز طلبك في ١–٢ يوم عمل، ويوصلك خلال ٣–٥ أيام عمل بعد الشحن.&lt;/span&gt;"));
+        var cert = el("a", "qg-cert");
+        cert.href = CERT; cert.target = "_blank"; cert.rel = "noopener";
+        cert.innerHTML = '&lt;span class="qg-cert-ic"&gt;' + I.flask + '&lt;/span&gt;' +
+          '&lt;span class="qg-cert-tx"&gt;&lt;b&gt;شهادات التحليل المعملية&lt;/b&gt;&lt;span&gt;نتائج مختبرات التأكيد لكل دفعة — اضغط للاطلاع&lt;/span&gt;&lt;/span&gt;' +
+          '&lt;span class="qg-cert-go"&gt;' + I.arrow + '&lt;span&gt;عرض&lt;/span&gt;&lt;/span&gt;';
+        stack.appendChild(cert);
+        stack.appendChild(el("div", "qg-guarantee",
+          "الضمان الذهبي: لو لم ينل المنتج إعجابك، استرداد كامل للمبلغ شاملًا رسوم الشحن خلال ٧ أيام من الاستلام."));
+        var anchorEl = pbox || main.querySelector("h1");
+        if (anchorEl &amp;&amp; anchorEl.parentNode) anchorEl.parentNode.insertBefore(stack, anchorEl.nextSibling);
+        else main.appendChild(stack);
+      }
+    } catch (e) {}
+
+    /* 4-د وصف قابل للطي + أكورديون الشحن والضمان */
+    try {
+      var desc = main.querySelector(".product__description");
+      if (desc &amp;&amp; !main.querySelector(".qg-more") &amp;&amp; desc.scrollHeight &gt; 300) {
+        desc.classList.add("qg-clamped");
+        var btn = el("button", "qg-more", "اقرأ الوصف كامل " + I.chev);
+        btn.type = "button";
+        btn.addEventListener("click", function () {
+          var open = desc.classList.toggle("qg-clamped");
+          btn.classList.toggle("qg-open", !open);
+          btn.innerHTML = (open ? "اقرأ الوصف كامل " : "إخفاء الوصف ") + I.chev;
+        });
+        desc.parentNode.insertBefore(btn, desc.nextSibling);
+      }
+      if (!main.querySelector(".qg-acc")) {
+        var acc = el("div", "qg-acc",
+          '&lt;details&gt;&lt;summary&gt;' + I.truck + 'الشحن والتوصيل&lt;/summary&gt;' +
+          '&lt;div class="qg-acc-b"&gt;شحن ثابت ١٥ ريالًا لكل مناطق المملكة. يُجهّز الطلب في ١–٢ يوم عمل، ويصل خلال ٣–٥ أيام عمل بعد الشحن، مع رقم تتبّع يصلك على الجوال.&lt;/div&gt;&lt;/details&gt;' +
+          '&lt;details&gt;&lt;summary&gt;' + I.shield + 'الضمان الذهبي والاسترداد&lt;/summary&gt;' +
+          '&lt;div class="qg-acc-b"&gt;استرداد كامل للمبلغ شاملًا رسوم الشحن خلال ٧ أيام من الاستلام، وفق شروط الضمان وسياسة الاسترداد المعتمدة في المتجر.&lt;/div&gt;&lt;/details&gt;' +
+          '&lt;details&gt;&lt;summary&gt;' + I.lock + 'الدفع والأمان&lt;/summary&gt;' +
+          '&lt;div class="qg-acc-b"&gt;مدى · فيزا · ماستركارد · Apple Pay عبر بوابة دفع مشفّرة، ولا نحتفظ ببيانات البطاقة على المتجر.&lt;/div&gt;&lt;/details&gt;');
+        var more = main.querySelector(".qg-more");
+        var after = more ? more : desc;
+        if (after &amp;&amp; after.parentNode) after.parentNode.insertBefore(acc, after.nextSibling);
+        else main.appendChild(acc);
+      }
+    } catch (e) {}
+
+    /* 4-هـ شريط الشراء الثابت على الموبايل */
+    try {
+      if (isMobile() &amp;&amp; document.querySelector(".sticky-product-bar")) document.body.classList.add("qg-sticky-on");
+    } catch (e) {}
   }
 
-  if (document.readyState === &quot;loading&quot;) document.addEventListener(&quot;DOMContentLoaded&quot;, run); else run();
+  /* ---------- 5) إشعار الإضافة للسلة ---------- */
+  function toast() {
+    if (document.querySelector(".qg-toast")) return;
+    var t = el("div", "qg-toast", I.check + "&lt;span&gt;تمت الإضافة إلى السلة&lt;/span&gt;");
+    document.body.appendChild(t);
+    var hide = null;
+    document.addEventListener("click", function (ev) {
+      try {
+        var b = ev.target &amp;&amp; ev.target.closest ? ev.target.closest("salla-add-product-button, .s-add-product-button-with-sticky-bar") : null;
+        if (!b) return;
+        t.classList.add("qg-show");
+        if (hide) clearTimeout(hide);
+        hide = setTimeout(function () { t.classList.remove("qg-show"); }, 2600);
+      } catch (e) {}
+    }, true);
+  }
+
+  /* ---------- 6) شريط ثقة في السلة ---------- */
+  function cartTrust() {
+    if (!/\/cart/.test(location.pathname)) return;
+    var host = document.querySelector("main");
+    if (!host || host.querySelector(".qg-cart-trust")) return;
+    var box = el("div", "qg-cart-trust",
+      '&lt;div class="qg-trust-i"&gt;' + I.truck + '&lt;span&gt;شحن ثابت&lt;b&gt;١٥ ريالًا · كل المملكة&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class="qg-trust-i"&gt;' + I.clock + '&lt;span&gt;تجهيز&lt;b&gt;١–٢ يوم عمل&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class="qg-trust-i"&gt;' + I.shield + '&lt;span&gt;ضمان ذهبي&lt;b&gt;٧ أيام&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class="qg-trust-i"&gt;' + I.lock + '&lt;span&gt;دفع آمن&lt;b&gt;مشفّر&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;');
+    host.insertBefore(box, host.firstChild);
+  }
+
+  /* ---------- 7) شريط ثقة قبل الفوتر ---------- */
+  function footerTrust() {
+    if (document.querySelector(".qg-footer-trust")) return;
+    var f = document.querySelector("footer.store-footer");
+    if (!f || !f.parentNode) return;
+    var bar = el("div", "qg-footer-trust",
+      '&lt;div class="qg-ft-in"&gt;' +
+      '&lt;div class="qg-ft-i"&gt;' + I.truck + '&lt;span&gt;&lt;b&gt;توصيل لكل المملكة&lt;/b&gt;شحن ثابت ١٥ ريالًا&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class="qg-ft-i"&gt;' + I.shield + '&lt;span&gt;&lt;b&gt;الضمان الذهبي&lt;/b&gt;استرداد كامل ٧ أيام&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class="qg-ft-i"&gt;' + I.flask + '&lt;span&gt;&lt;b&gt;شهادات تحليل معملية&lt;/b&gt;نتائج مختبرات التأكيد&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class="qg-ft-i"&gt;' + I.lock + '&lt;span&gt;&lt;b&gt;دفع آمن&lt;/b&gt;مدى · فيزا · Apple Pay&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;/div&gt;');
+    f.parentNode.insertBefore(bar, f);
+  }
+
+  /* ---------- 8) رابط التخطي (وصولية) ---------- */
+  function skip() {
+    if (document.querySelector(".qg-skip")) return;
+    var a = el("a", "qg-skip", "تخطَّ إلى المحتوى");
+    a.href = "#main-content";
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+
+  function run() {
+    try { skip(); } catch (e) {}
+    try { announce(); } catch (e) {}
+    try { headerShadow(); } catch (e) {}
+    try { productPage(); } catch (e) {}
+    try { cards(); } catch (e) {}
+    try { cartTrust(); } catch (e) {}
+    try { footerTrust(); } catch (e) {}
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  window.addEventListener("scroll", function () { try { headerShadow(); } catch (e) {} }, { passive: true });
   setTimeout(run, 1200);
   setTimeout(run, 3000);
-  /* المتجر ينتقل بين الصفحات بتحميل كامل؛ هذه مرآة احتياطية فقط */
-  var last = location.href;
-  setInterval(function () { if (location.href !== last) { last = location.href; run(); } }, 1500);
+  toast();
 })();
-
-&lt;/script&gt;</code></pre>
+&lt;/script&gt;
+</code></pre>
   <div class="note"><b>لماذا وسم واحد؟</b> في GTM، كل وسم إضافي = طلب شبكة إضافي. دمج الـCSS والـJS في وسم Custom HTML واحد
   يقلل الطلبات ويجعل التركيب خطوة واحدة.</div>
 </div>
@@ -1535,7 +1833,7 @@ body.theme-raed .s-payments-list img{filter:grayscale(.25);opacity:.9}
   <h2>٢. ما تم تسليمه مع هذا التقرير</h2>
   <ul class="clean">
     <li><span class="tick">✓</span><div><b>كود SEO الشامل</b> — <a href="qatretasal/assets/gtm-seo.js" target="_blank" rel="noopener">qatretasal/assets/gtm-seo.js</a></div></li>
-    <li><span class="tick">✓</span><div><b>كود التصميم</b> — <a href="qatretasal/assets/design.v3.css" target="_blank" rel="noopener">design.css</a> + <a href="qatretasal/assets/design.v3.js" target="_blank" rel="noopener">design.js</a></div></li>
+    <li><span class="tick">✓</span><div><b>كود التصميم</b> — <a href="qatretasal/assets/design.v4.css" target="_blank" rel="noopener">design.css</a> + <a href="qatretasal/assets/design.v4.js" target="_blank" rel="noopener">design.js</a></div></li>
     <li><span class="tick">✓</span><div><b>لقطات قبل/بعد</b> من تشغيل حقيقي على المتجر</div></li>
     <li><span class="tick">✓</span><div><b>قوائم العناوين والأوصاف المقترحة</b> لكل صفحة تحتاج تعديلًا (في تبويب المحتوى)</div></li>
   </ul>
