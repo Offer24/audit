@@ -21,6 +21,7 @@ export function renderHtml(data) {
     const usableCats = cats.filter((c) => products.some((p) => p.category === c.id));
     const liveCount = products.filter((p) => p.available !== false).length;
     const external = (data.external || []).filter((x) => x && x.url && x.name);
+    const tees = (data.tees || []).filter((x) => x && x.url && x.name && x.image);
 
     const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -77,6 +78,7 @@ h2{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:clamp
 .sheet-item[aria-pressed="true"]{color:var(--teal);font-weight:600}
 .sheet-item .tick{color:var(--teal);font-weight:700}
 @media(max-width:639px){
+.frame{height:180px}
 }
 @media(max-width:576px){
 .wrap{padding:18px 16px 44px}
@@ -100,8 +102,8 @@ h2{margin:0 0 10px}
 @media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
 .card{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:#fff}
 .card.off{opacity:.72}
-.frame{background:var(--frame);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.frame img{width:100%;height:auto;object-fit:contain;object-position:center center;display:block}
+.frame{background:var(--frame);height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:contain;object-position:center center;display:block}
 .badge{position:absolute;inset-block-start:10px;inset-inline-start:10px;background:#8a3b2e;color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
 .body{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;flex:1}
 .type{margin:0;font-size:12px;color:var(--ink2)}
@@ -148,6 +150,18 @@ h2{margin:0 0 10px}
         </div>
       </article>`).join("")}
     </div>
+    ${tees.length ? `<h3 class="subh">تصاميم تيشيرتات لايف (${tees.length})</h3>
+    <div class="grid">
+      ${tees.map((x) => `<article class="card">
+        <div class="frame"><img src="${esc(x.image || "")}" alt="${esc(x.name)}" loading="lazy" width="600" height="720"></div>
+        <div class="body">
+          <p class="type">${esc(x.kind || "تيشيرت")}</p>
+          <h3 class="name">${esc(x.name)}</h3>
+          <p class="meta"><span class="platform">${esc(x.store || "")}</span></p>
+          <a class="open" href="${esc(x.url)}" target="_blank" rel="noopener">افتح التصميم</a>
+        </div>
+      </article>`).join("")}
+    </div>` : ""}
   </section>` : ""}
   <div class="sheet-bg" id="sbg" hidden></div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" hidden>
