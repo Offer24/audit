@@ -76,7 +76,7 @@ function card(p) {
             <span class="pr"><b>${esc(money(p.price))}</b> يبدأ من</span>
           </div>
           <div class="cells">
-            <div class="cell wide"><h4>ليه اتختار</h4><p>${esc(p.why)}</p></div>
+            <div class="cell wide"><h4>ليه اتختار</h4><p>${esc(ar(p.why))}</p></div>
             <div class="cell"><h4>زاوية الفيديو</h4><p>${esc(p.hook)}</p></div>
             <div class="cell"><h4>لمين</h4><p>${esc(p.buyer)}</p></div>
             <div class="cell wide price"><h4>سعر البيع المقترح</h4>
@@ -160,8 +160,8 @@ select.sort{padding:11px 10px;border:1px solid var(--hair);border-radius:12px;ba
 .chip.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
 .prod{background:#fff;border:1px solid var(--hair);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.media{position:relative;background:#f6f2ee;aspect-ratio:16/10;overflow:hidden}
-.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media{position:relative;background:#fff;aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--frame)}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
 .rank{position:absolute;inset-inline-start:10px;top:10px;background:var(--teal);color:#fff;border-radius:10px;padding:3px 10px;font-weight:800;font-size:14px}
 .score{position:absolute;inset-inline-end:10px;top:10px;background:rgba(255,255,255,.94);color:var(--gold);border:1px solid #eadfc8;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800}
 .body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:10px}
