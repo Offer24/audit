@@ -52,6 +52,7 @@ p{margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
 .grid.cats{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
 /* book card */
+.card,.card:visited{color:var(--ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease;color:inherit}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(21,33,30,.10)}
 .cover{position:relative;aspect-ratio:3/4;background:#e9e2d3;overflow:hidden;display:block}
@@ -60,7 +61,7 @@ p{margin:0 0 14px}
 .cover.gen b{font-family:Kufi;color:#f7f2e6;font-size:17px;line-height:1.5}
 .cover.gen small{display:block;color:#cfe2da;font-size:13px;margin-top:8px}
 .cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.cbody h3{font-size:17px;line-height:1.45;margin:0}
+.cbody h3{font-size:17px;line-height:1.45;margin:0;color:var(--ink)}
 .cbody .au{font-size:14px;color:var(--muted);margin:0}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
 .tag{font-size:12px;padding:3px 9px;border-radius:999px;background:#efe8d9;color:#5a4a2c;font-family:Kufi}
