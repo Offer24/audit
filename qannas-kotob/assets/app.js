@@ -4,10 +4,11 @@ const NORM = s => (s||'').toString().toLowerCase()
   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
   .replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
 let DATA=[], state={q:'',cat:'',lang:'',sort:'pop'};
+const BASE=(window.DATA_URL||'').replace(/data\/books\.json.*$/,'');
 const $=s=>document.querySelector(s);
 function card(b){
   const cover = b.cover
-    ? `<img src="${b.cover}" alt="غلاف ${b.title}" loading="lazy" decoding="async" width="300" height="400">`
+    ? `<img src="${BASE+b.cover}" alt="غلاف ${b.title}" loading="lazy" decoding="async" width="300" height="400">`
     : `<b>${b.title}</b><small>${b.author||''}</small>`;
   return `<a class="card" href="${b.url}">
     <span class="cover ${b.cover?'':'gen'}">${cover}</span>
