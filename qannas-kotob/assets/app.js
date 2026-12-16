@@ -5,6 +5,8 @@ const NORM = s => (s||'').toString().toLowerCase()
   .replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
 let DATA=[], state={q:'',cat:'',lang:'',sort:'pop'};
 const BASE=(window.DATA_URL||'').replace(/data\/books\.json.*$/,'');
+const BUILD='20261217';
+const AR=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 function card(b){
   const cover = b.cover
@@ -29,7 +31,7 @@ function render(){
   if(state.sort==='pop') list.sort((a,b)=>b.downloads-a.downloads);
   else if(state.sort==='new') list.sort((a,b)=>(b.added||'').localeCompare(a.added||'')||b.downloads-a.downloads);
   else list.sort((a,b)=>a.title.localeCompare(b.title,'ar'));
-  $('#count').textContent = list.length? `${list.length} عنوانًا` : '';
+  $('#count').textContent = list.length? `${AR(list.length)} عنوانًا` : '';
   $('#grid').innerHTML = list.map(card).join('');
   $('#empty').hidden = list.length>0;
   document.querySelectorAll('.chip[data-cat]').forEach(c=>c.setAttribute('aria-pressed', String(c.dataset.cat===state.cat)));
@@ -41,7 +43,7 @@ function sync(){
   const s=p.toString(); history.replaceState(null,'',location.pathname+(s?'?'+s:''));
 }
 async function boot(){
-  DATA = await (await fetch(window.DATA_URL)).json();
+  DATA = await (await fetch(window.DATA_URL+'?v='+BUILD)).json();
   const p=new URLSearchParams(location.search);
   state.q=p.get('q')||''; state.cat=p.get('cat')||''; state.lang=p.get('lang')||''; state.sort=p.get('sort')||'pop';
   $('#q').value=state.q;
