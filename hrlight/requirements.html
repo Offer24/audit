@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>متطلبات المشروع ومدة التنفيذ — HRlight</title>
-<meta name="description" content="كل ما يلزم توفيره لتنفيذ HRlight: حسابات ووصول، بيانات قانونية، قرارات تشغيلية، جهات مراجعة، ومدة التنفيذ بالمراحل ومخرجات ومعايير قبول كل مرحلة.">
+<title>المتطلبات والصلاحيات ومدة التنفيذ — HRlight</title>
+<meta name="description" content="ما يلزم توفيره لتنفيذ HRlight قبل كل مرحلة: حسابات ووصول، بيانات قانونية، قرارات تشغيلية، جهات مراجعة. ومصفوفة الصلاحيات الكاملة للأدوار الستة، ومدة التنفيذ لكل مرحلة بمخرجاتها ومعايير قبولها. بلا أسعار.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://offer24.github.io/audit/hrlight/requirements.html">
 <meta name="theme-color" content="#0B2E45">
@@ -17,6 +17,36 @@
  {"@type":"ListItem","position":1,"name":"HRlight — عرض المشروع","item":"https://offer24.github.io/audit/hrlight/"},
  {"@type":"ListItem","position":2,"name":"المتطلبات ومدة التنفيذ","item":"https://offer24.github.io/audit/hrlight/requirements.html"}]}
 </script>
+
+<style>
+/* ---- matrix ---- */
+.mx{font-size:13.5px}
+.mx th,.mx td{white-space:nowrap;padding:8px 10px}
+.mx th.pm,.mx td.pm{white-space:normal;min-width:236px;max-width:300px;font-weight:600;color:var(--ink);
+  position:sticky;inset-inline-start:0;background:#fff;z-index:2;box-shadow:1px 0 0 var(--line)}
+.mx th.pm{background:var(--soft);z-index:3}
+.mx tbody tr:hover td{background:#FAFCFD}
+.mx tbody tr:hover td.pm{background:#F1F6FA}
+.mx .badge{font-size:11px;font-weight:700;padding:2px 8px}
+.b-full{background:var(--green-bg);color:var(--green)}
+.b-edit{background:#E0F2FE;color:#075985}
+.b-appr{background:var(--blue-bg);color:var(--blue)}
+.b-read{background:#EEF2F6;color:#475569}
+.b-self{background:var(--amber-bg);color:var(--amber)}
+.b-no{background:var(--red-bg);color:var(--red)}
+.mx .dash{color:#A9B7C6}
+.modh{display:flex;align-items:center;gap:10px;margin:26px 0 8px;font-size:15.5px}
+.modh i{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--teal-soft);border:1px solid #CDEEE8;
+  color:var(--teal-d);display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:700;font-family:'Noto Sans Arabic'}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.legend span{font-size:12px}
+.scrollhint{display:none}
+@media(max-width:820px){
+  .mx{font-size:12.5px}
+  .mx th.pm,.mx td.pm{min-width:190px;max-width:220px}
+  .scrollhint{display:block;font-size:12.5px;color:var(--muted);margin:6px 0 0}
+}
+</style>
 </head>
 <body>
 
@@ -29,6 +59,7 @@
       <a href="pricing.html">المراحل والأسعار</a>
       <a href="#need">ما نحتاجه منك</a>
       <a href="#access">الصلاحيات</a>
+      <a href="#matrix">المصفوفة</a>
       <a href="#decisions">القرارات</a>
       <a href="#timeline">مدة التنفيذ</a>
       <a href="#delivery">طريقة التسليم</a>
@@ -39,9 +70,9 @@
 <main>
 <section class="hero" style="padding:44px 0 36px">
   <div class="wrap">
-    <span class="eyebrow">صفحة مستقلة · متطلبات ومدة التنفيذ</span>
-    <h1>ما نحتاجه منك، ومدة التنفيذ بالمراحل</h1>
-    <p class="lead">هذه الصفحة هي الجزء العملي: ما يجب أن توفّره قبل بدء أي مرحلة، والصلاحيات التي تُمنح للمطور، والقرارات التي لا يصح أن يتخذها بدلًا عنك، ومدة كل مرحلة ومخرجاتها ومعايير قبولها. لا توجد أسعار في هذه الصفحة؛ السعر والمراحل في <a href="pricing.html">صفحة المراحل والأسعار</a>.</p>
+    <span class="eyebrow">صفحة مستقلة · المتطلبات والصلاحيات ومدة التنفيذ</span>
+    <h1>ما نحتاجه منك، ومصفوفة الصلاحيات، ومدة كل مرحلة</h1>
+    <p class="lead">هذه الصفحة هي الجزء العملي من العرض: ما يجب أن توفّره قبل بدء أي مرحلة، والصلاحيات التي تُمنح للمطوّر وكيف تُلغى، وأدوار النظام الستة ومصفوفة صلاحياتهم كاملة، والقرارات التي لا يصح أن يتخذها المطوّر بدلًا عنك، ومدة كل مرحلة ومخرجاتها ومعايير قبولها. لا تحتوي هذه الصفحة على أي سعر؛ التكلفة لكل مرحلة تُتفق منفصلة.</p>
   </div>
 </section>
 
@@ -122,7 +153,10 @@
 <section id="access" class="alt">
   <div class="wrap">
     <span class="eyebrow">2 · الصلاحيات</span>
-    <h2>الصلاحيات التي تُمنح للمطور، ومدتها، وكيف تُلغى</h2>
+    <h2>ما يُمنح للمطوّر، وأدوار النظام، ومصفوفة الصلاحيات الكاملة</h2>
+    <p class="lead">ثلاث طبقات منفصلة: وصول المطوّر إلى أنظمتك (مؤقت ويُلغى)، وأدوار مستخدمي النظام ومداها، ثم المصفوفة الكاملة التي تحدد ما يفعله كل دور في كل وحدة.</p>
+
+    <h3 style="margin-top:26px">أ · ما يُمنح للمطوّر، ومدته، وكيف يُلغى</h3>
     <p class="small">المبدأ: أقل صلاحية تُنجز العمل، ووصول بمدة محددة، وإلغاء يُنفَّذ عند التسليم. كل وصول إداري يُسجَّل باسم من يملكه.</p>
     <div class="tablewrap" style="margin-top:12px">
       <table>
@@ -140,6 +174,234 @@
       </table>
     </div>
     <p class="small" style="margin-top:10px">ما لا نطلبه ولا نحتاجه: كلمة مرور حسابك البنكي، أو بريدك الشخصي، أو وصول كامل لحسابك في GitHub، أو صلاحية إنتاج على بوابة الدفع. أي طلب من هذا النوع ليس من ضمن هذا المشروع.</p>
+
+    <h3 style="margin-top:34px">ب · أدوار النظام الستة ومداها</h3>
+    <p class="small">الأدوار ثابتة في التصميم، والصلاحيات داخل كل دور قابلة للتعديل من شاشة «الأدوار والصلاحيات» بلا تعديل كود. الأدوار الإضافية (سكرتارية، أمين مخزون، مسؤول أسطول، مدقق) تُنشأ كأدوار مخصصة من نفس المصفوفة.</p>
+    <div class="tablewrap" style="margin-top:12px"><table>
+      <thead><tr><th style="width:190px">الدور</th><th style="width:170px">من يشغله عادة</th><th style="width:180px">نطاقه</th><th>ما يميّزه</th></tr></thead><tbody>
+      <tr><td><b>مالك المنصة</b></td><td>أنت أو فريق المنصة</td><td>كل الشركات (Tenant)</td><td>ينشئ الشركات والباقات والحدود. لا يعتمد رواتب العملاء، ودخوله للدعم مؤقت ومسجَّل.</td></tr>
+      <tr><td><b>المدير العام<br><span class="small">مسؤول الشركة</span></b></td><td>مالك الشركة أو مديرها</td><td>الشركة وفروعها</td><td>أعلى سلطة داخل الشركة: يعتمد المسير والرواتب، يعدّل الأدوار والمصفوفة، ولا يرى بيانات شركة أخرى.</td></tr>
+      <tr><td><b>مسؤول الموارد البشرية</b></td><td>إدارة HR</td><td>الشركة والفروع المصرَّح بها</td><td>يدير الملفات والعقود والطلبات والحضور والإجازات. لا يعدّل الراتب الأساسي ولا يعتمد صرف المسير.</td></tr>
+      <tr><td><b>المدير المالي</b></td><td>الإدارة المالية</td><td>الشركة والفروع</td><td>المسير والمشتريات والعهد والتقارير المالية. يعتمد ما لا يعتمده المدير العام، ويُعدّ ما يعتمده.</td></tr>
+      <tr><td><b>مدير القسم</b></td><td>المدير المباشر</td><td>قسمه وموظفوه فقط</td><td>يعتمد المستوى الأول لطلبات قسمه، ويرى بيانات قسمه بلا رواتب ولا بيانات حساسة.</td></tr>
+      <tr><td><b>الموظف</b></td><td>كل موظف</td><td>سجله الشخصي فقط</td><td>يقدّم الطلبات ويتابعها، ويرى رصيده وقسيمة راتبه ومستنداته.</td></tr>
+      </tbody></table></div>
+
+    <h3 id="matrix" style="margin-top:34px">ج · مصفوفة الصلاحيات الكاملة: 6 أدوار × 14 وحدة</h3>
+    <p class="small">كل صف صلاحية واحدة، وكل عمود دور. الخلية تقول ما يستطيعه الدور فعلًا: كامل، أو تعديل، أو اعتماد، أو قراءة، أو على سجله فقط، أو ممنوع صراحةً.</p>
+    
+      <div class="legend">
+        <span class="badge b-full">كامل</span><span class="small">إنشاء وتعديل وحذف داخل النطاق</span>
+        <span class="badge b-edit">تعديل</span><span class="small">تعديل بلا إنشاء أو اعتماد</span>
+        <span class="badge b-appr">اعتماد</span><span class="small">قرار نهائي في مرحلته</span>
+        <span class="badge b-read">قراءة</span><span class="small">عرض بلا تعديل</span>
+        <span class="badge b-self">طلب / سجله</span><span class="small">على سجله أو طلبه فقط</span>
+        <span class="badge b-no">غير مسموح</span><span class="small">ممنوع صراحةً ولو كان يرى الشاشة</span>
+        <span class="dash">—</span><span class="small">لا وصول</span>
+      </div>
+      <p class="small">«قسمه» تعني أن الصلاحية محصورة في إدارته وموظفيها. المصفوفة 6 أدوار × 14 وحدة و93 صلاحية، وكل خلية قابلة للتعديل من شاشة الأدوار والصلاحيات بلا تعديل كود.</p>
+      <p class="scrollhint">على الجوال: اسحب الجدول أفقيًا لرؤية بقية الأدوار.</p>
+
+    <h4 class="modh"><i>1</i> المنصة والشركات والاشتراكات</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">إنشاء شركة أو فرع وتعليقه</td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تحديد الباقة والحدود والفترة التجريبية</td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">إصدار فواتير الاشتراك وتحصيلها</td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تعديل البيانات القانونية للشركة (سجل، رقم ضريبي، رقم موحد)</td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">إعدادات الشركة (شعار، لغة، تقويم، عملة)</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">الدخول كدعم لحساب عميل</td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">إغلاق شركة وتصدير بياناتها</td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>2</i> المستخدمون والأدوار</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">دعوة مستخدم وتفعيل حسابه</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="badge b-self">طلب</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تعطيل حساب أو إنهاء جلساته</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">إسناد الأدوار وتغييرها</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تعديل مصفوفة الصلاحيات</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">إلزام التحقق بخطوتين وسياسة كلمة المرور</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تفويض مؤقت بتاريخ انتهاء</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">عرض سجل دخول المستخدمين</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>3</i> الهيكل التنظيمي</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">إنشاء إدارة أو وحدة وتعديلها</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="badge b-self">طلب</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تعيين مدير الإدارة ومركز التكلفة</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">نقل موظف بين إدارات</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="badge b-self">طلب</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">عرض شجرة الهيكل</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة قسمه</span></td><td><span class="badge b-read">قراءة</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>4</i> ملفات الموظفين</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">إنشاء ملف موظف جديد</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تعديل البيانات الشخصية والوظيفية</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">عرض الملف الكامل</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة قسمه</span></td><td><span class="badge b-self">سجله</span></td></tr>
+      <tr><td class="pm">عرض الحقول الحساسة (هوية، آيبان، إقامة)</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة مقيدة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تعديل الراتب الأساسي</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-no">غير مسموح</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">أرشفة ملف منتهي الخدمة</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">حذف ملف نهائيًا</td><td><span class="badge b-no">لا يُحذف</span></td><td><span class="badge b-no">لا يُحذف</span></td><td><span class="badge b-no">لا يُحذف</span></td><td><span class="badge b-no">لا يُحذف</span></td><td><span class="badge b-no">لا يُحذف</span></td><td><span class="badge b-no">لا يُحذف</span></td></tr>
+      <tr><td class="pm">استيراد ملفات جماعية من Excel</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تصدير قائمة الموظفين</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة قسمه</span></td><td><span class="dash">—</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>5</i> العقود والمستندات</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">إنشاء عقد أو تجديده</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تعديل قيمة العقد أو بدلاته</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-no">غير مسموح</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">اعتماد تجديد عقد</td><td><span class="dash">—</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="badge b-self">طلب</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">رفع مستند وتفعيل تنبيه الانتهاء</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-self">مستنداته</span></td></tr>
+      <tr><td class="pm">تحميل مستند موظف</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-self">مستنداته</span></td></tr>
+      <tr><td class="pm">طباعة نموذج عقد</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>6</i> الطلبات والموافقات</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">إنشاء طلب (إجازة، سلفة، شراء، سفر)</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-self">طلب</span></td><td><span class="badge b-self">طلب</span></td><td><span class="badge b-self">طلب</span></td><td><span class="badge b-self">طلب</span></td></tr>
+      <tr><td class="pm">اعتماد المستوى الأول (المدير المباشر)</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">اعتماد قسمه</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">اعتماد مستوى الموارد البشرية</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">الاعتماد المالي</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">الاعتماد النهائي أو الاستثنائي</td><td><span class="dash">—</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">الرفض أو الإعادة بطلب توضيح</td><td><span class="dash">—</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="badge b-read">اعتماد قسمه</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تعديل مسار الموافقة (Workflow)</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">متابعة الطلبات المعلقة</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة قسمه</span></td><td><span class="badge b-self">طلباته</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>7</i> الإجازات والأرصدة</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">تعريف أنواع الإجازات والاستحقاق السنوي</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">ترحيل الأرصدة بين السنين</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تعديل رصيد موظف يدويًا بسبب مكتوب</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">عرض الأرصدة</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة قسمه</span></td><td><span class="badge b-self">رصيده</span></td></tr>
+      <tr><td class="pm">إقفال سنة الإجازات</td><td><span class="dash">—</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>8</i> الحضور والانصراف</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">عرض سجل الحضور</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة قسمه</span></td><td><span class="badge b-self">سجله</span></td></tr>
+      <tr><td class="pm">تصحيح سجل حضور بسبب مكتوب</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="badge b-self">طلب</span></td><td><span class="badge b-self">طلب</span></td></tr>
+      <tr><td class="pm">إدخال بصمة أو إجازة يدوية</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">إعداد مصادر الحضور (أجهزة أو تطبيق)</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تصدير كشف الحضور</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة قسمه</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">ربط ساعات العمل بمشروع</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">تعديل قسمه</span></td><td><span class="badge b-self">طلبه</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>9</i> الرواتب والسلف وحماية الأجور</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">إنشاء مسير الرواتب</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تعديل قسيمة قبل الاعتماد</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-no">غير مسموح</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">المراجعة المالية للمسير واعتماده</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-no">غير مسموح</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">الاعتماد النهائي للصرف</td><td><span class="dash">—</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="badge b-no">غير مسموح</span></td><td><span class="badge b-no">غير مسموح</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">عرض قسائم الرواتب</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="badge b-self">قسيمه</span></td></tr>
+      <tr><td class="pm">تسجيل التحويل أو الصرف</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">رفع ملف حماية الأجور (WPS)</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تعديل مسير معتمد</td><td><span class="badge b-no">مقفل</span></td><td><span class="badge b-no">مقفل</span></td><td><span class="badge b-no">مقفل</span></td><td><span class="badge b-no">مقفل</span></td><td><span class="badge b-no">مقفل</span></td><td><span class="badge b-no">مقفل</span></td></tr>
+      <tr><td class="pm">طلب سلفة واعتمادها</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="badge b-read">اعتماد قسمه</span></td><td><span class="badge b-self">طلب</span></td></tr>
+      <tr><td class="pm">إدارة أقساط السلف وخصمها</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تصدير تقرير رواتب</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>10</i> المشاريع وتوزيع العمالة</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">إنشاء مشروع وتعديله</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-self">طلب</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">إسناد موظفين لمشروع</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="badge b-self">طلب</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تسجيل ساعات العمل على مشروع</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">تعديل قسمه</span></td><td><span class="badge b-self">طلبه</span></td></tr>
+      <tr><td class="pm">تعديل تكلفة ساعة العامل</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تقرير تكلفة المشروع</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة مشاريعه</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">إقفال مشروع</td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>11</i> السكن والسفر والأسطول</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">إدارة المساكن والغرف والإشغال</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة قسمه</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">طلب سكن أو صيانة</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="badge b-self">طلب</span></td><td><span class="badge b-self">طلب</span></td></tr>
+      <tr><td class="pm">طلب سفر وتذكرة وتأشيرة</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">اعتماد قسمه</span></td><td><span class="badge b-self">طلب</span></td></tr>
+      <tr><td class="pm">اعتماد تكلفة سفر</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">إدارة السيارات والصيانة والتأمين والاستمارة</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تنبيه انتهاء إقامة أو تأمين أو استمارة</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>12</i> العهد والمشتريات والمخزون</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">إنشاء طلب شراء</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-self">طلب</span></td><td><span class="badge b-self">طلب</span></td><td><span class="badge b-self">طلب</span></td><td><span class="badge b-self">طلب</span></td></tr>
+      <tr><td class="pm">اعتماد شراء ضمن الحد المالي</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="badge b-read">اعتماد حتى حد</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">اعتماد شراء يتجاوز الحد</td><td><span class="dash">—</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="dash">—</span></td><td><span class="badge b-appr">اعتماد</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">إصدار أمر شراء</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">استلام الأصناف وتحديث المخزون</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">صرف عهدة وتسجيل إرجاعها</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-self">طلب</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تصفية عهدة موظف منتهي الخدمة</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">عرض المخزون والحد الأدنى</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة قسمه</span></td><td><span class="dash">—</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>13</i> التقارير والتنبيهات</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">لوحة الإدارة العليا (تكلفة، التزام، موافقات)</td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تقارير الموظفين والحضور والإجازات</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة قسمه</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تقارير مالية (رواتب، تكاليف، مشتريات)</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="badge b-full">كامل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تصدير Excel وPDF</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-full">كامل</span></td><td><span class="badge b-read">قراءة قسمه</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">إعداد التنبيهات ومستلميها</td><td><span class="dash">—</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="badge b-edit">تعديل</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">لوحة الموظف (رصيده، طلباته، قسيمه)</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="badge b-self">كامل</span></td></tr>
+      </tbody></table></div>
+
+      <h4 class="modh"><i>14</i> سجل التدقيق</h4>
+      <div class="tablewrap"><table class="mx">
+      <thead><tr><th class="pm">الصلاحية</th><th>مالك المنصة</th><th>المدير العام</th><th>مسؤول الموارد البشرية</th><th>المدير المالي</th><th>مدير القسم</th><th>الموظف</th></tr></thead>
+      <tbody>
+      <tr><td class="pm">عرض سجل التدقيق</td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-no">غير مسموح</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-no">غير مسموح</span></td><td><span class="badge b-no">غير مسموح</span></td></tr>
+      <tr><td class="pm">تصدير السجل</td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">عرض محاولات الوصول المرفوضة</td><td><span class="badge b-read">قراءة</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="badge b-read">قراءة</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+      <tr><td class="pm">تعديل أو حذف سجل</td><td><span class="badge b-no">ممنوع</span></td><td><span class="badge b-no">ممنوع</span></td><td><span class="badge b-no">ممنوع</span></td><td><span class="badge b-no">ممنوع</span></td><td><span class="badge b-no">ممنوع</span></td><td><span class="badge b-no">ممنوع</span></td></tr>
+      </tbody></table></div>
+
+    <h3 style="margin-top:34px">د · قواعد تسري على المصفوفة كلها</h3>
+    <p class="small">المصفوفة تقول «من يملك الصلاحية»، وهذه القواعد تقول «متى تُرفض الصلاحية حتى لو كانت موجودة».</p>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><h3>النطاق قبل الصلاحية</h3><p class="small" style="margin:0">كل صلاحية تُقرأ داخل نطاق: المنصة، أو الشركة، أو الفرع، أو القسم، أو السجل الشخصي. مدير القسم لا يرى خارج قسمه ولو كانت صلاحيته «قراءة»، والعزل مفروض في قاعدة البيانات لا في الواجهة.</p></div>
+      <div class="card"><h3>فصل المهام</h3><p class="small" style="margin:0">من يقدّم الطلب لا يعتمده، ومن يعدّل راتبًا لا يملك الاعتماد النهائي لصرفه. صرف المسير يحتاج اعتمادين: مالي ثم نهائي. النظام يرفض أن يكون المعتمِد هو مقدّم الطلب.</p></div>
+      <div class="card"><h3>لا حذف في السجل</h3><p class="small" style="margin:0">سجل التدقيق إلحاقي: لا تعديل ولا حذف لأي دور، ولا لمالك المنصة. كل سجل يحمل تجزئة السجل السابق، وأي محاولة تعديل تكسر السلسلة وتظهر في فحص دوري.</p></div>
+      <div class="card"><h3>كل صلاحية حساسة تُسجَّل</h3><p class="small" style="margin:0">تعديل راتب أو رصيد أو صلاحية يظهر في السجل بمن نفّذه، والوقت، والقيمة قبل وبعد، والسبب المكتوب. لا تعديل صامت.</p></div>
+      <div class="card"><h3>التفويض بتاريخ انتهاء</h3><p class="small" style="margin:0">التفويض المؤقت ينتهي تلقائيًا في تاريخه، ويظهر في السجل بمن فوض ولمن ومتى. لا تفويض مفتوح.</p></div>
+      <div class="card"><h3>الدعم لا يتجاوز الحد</h3><p class="small" style="margin:0">دخول مالك المنصة لحساب عميل للدعم مؤقت ومسجَّل، وممنوع عليه تعديل رواتب أو صلاحيات داخل حساب العميل.</p></div>
+      <div class="card"><h3>الصفحة والزر والصف</h3><p class="small" style="margin:0">إخفاء الزر ليس حماية. كل طلب يُتحقق من صلاحيته وملكيته في الخادم، وأي وصول لرابط مباشر بلا صلاحية يُرفض ويُسجَّل.</p></div>
+      <div class="card"><h3>تغيير المصفوفة فوري ومسجَّل</h3><p class="small" style="margin:0">أي تعديل في الصلاحيات يسري على الجلسات الجديدة فورًا، ويُكتب في السجل مع القيمة قبل وبعد.</p></div>
+      </div>
+
+    <h3 style="margin-top:34px">هـ · ما نحتاجه منك في الصلاحيات</h3>
+    <p class="small">هذه البنود تُحدَّد قبل المرحلة الثانية، لأنها تُبنى في محرك الموافقات نفسه. الافتراضات المكتوبة هي ما ستنفَّذ إن لم تُحدَّد غيرها.</p>
+    <ul class="clean" style="margin-top:12px">
+      <li><b>من يعتمد كل نوع طلب وبأي ترتيب</b> — <span class="small">إجازة، سلفة، شراء، سفر، تعديل راتب: من المستوى الأول ومن النهائي.</span></li>
+      <li><b>الحدود المالية لكل مستوى اعتماد</b> — <span class="small">حتى أي مبلغ يعتمد مدير القسم، ومن فوقه المدير المالي، ومن فوقه المدير العام.</span></li>
+      <li><b>هل يرى مدير القسم رواتب قسمه؟</b> — <span class="small">الافتراضي في المصفوفة: لا. إن احتجت خلاف ذلك نضيف صلاحية قراءة رواتب القسم له.</span></li>
+      <li><b>هل يعدّل مسؤول HR الراتب الأساسي؟</b> — <span class="small">الافتراضي: لا، يقدّم طلب تعديل يعتمده المدير العام ويُسجَّل بالقيمة قبل وبعد.</span></li>
+      <li><b>من يملك حساب مالك المنصة ومن يملك صلاحية الدعم؟</b> — <span class="small">أسماء محددة، وعددها، وهل يُسمح بالدخول للدعم من داخل فريقك.</span></li>
+      <li><b>أدوار إضافية من البداية؟</b> — <span class="small">سكرتارية، أمين مخزون، مسؤول أسطول، مدقق: تُنشأ كأدوار مخصصة من نفس المصفوفة بلا كود، ونحتاج تسميتها وصلاحياتها.</span></li>
+      </ul>
   </div>
 </section>
 
@@ -168,8 +430,21 @@
 <section id="timeline" class="alt">
   <div class="wrap">
     <span class="eyebrow">4 · مدة التنفيذ</span>
-    <h2>تسع مراحل، مخرجات ومعايير قبول لكل مرحلة</h2>
+    <h2>تسع مراحل، مدة كل مرحلة منفصلة، ومخرجاتها ومعايير قبولها</h2>
     <p class="small">المدد تقديرية بأسابيع عمل، مبنية على النطاق المكتوب في مواصفاتك. مجموع العمل 36 أسبوعًا، ويمكن أن يقصر التقويم مع تداخل جزئي بين تصميم مرحلة وتطوير سابقتها. لا تبدأ مرحلة قبل اعتماد سابقتها.</p>
+      <div class="tablewrap" style="margin-top:12px"><table>
+      <thead><tr><th style="width:44px">#</th><th>المرحلة</th><th style="width:120px">المدة</th><th style="width:130px">أسابيع العمل</th></tr></thead><tbody>
+      <tr><td>1</td><td>تحليل النظام وتصميم المعمارية وقاعدة البيانات</td><td><b>3 أسابيع</b></td><td><span dir="ltr" style="display:inline-block">1 – 3</span></td></tr>
+      <tr><td>2</td><td>المنصة والاشتراكات والشركات والصلاحيات</td><td><b>4 أسابيع</b></td><td><span dir="ltr" style="display:inline-block">4 – 7</span></td></tr>
+      <tr><td>3</td><td>الهيكل التنظيمي والموظفون والعقود والمستندات</td><td><b>5 أسابيع</b></td><td><span dir="ltr" style="display:inline-block">8 – 12</span></td></tr>
+      <tr><td>4</td><td>الطلبات والإجازات والموافقات</td><td><b>4 أسابيع</b></td><td><span dir="ltr" style="display:inline-block">13 – 16</span></td></tr>
+      <tr><td>5</td><td>الحضور والرواتب والسلف وتكاليف المشاريع</td><td><b>6 أسابيع</b></td><td><span dir="ltr" style="display:inline-block">17 – 22</span></td></tr>
+      <tr><td>6</td><td>السكن والسفر والسيارات والمعدات</td><td><b>4 أسابيع</b></td><td><span dir="ltr" style="display:inline-block">23 – 26</span></td></tr>
+      <tr><td>7</td><td>العهد والمشتريات والمخزون والسكرتارية</td><td><b>4 أسابيع</b></td><td><span dir="ltr" style="display:inline-block">27 – 30</span></td></tr>
+      <tr><td>8</td><td>التقارير والتنبيهات ولوحات التحكم</td><td><b>3 أسابيع</b></td><td><span dir="ltr" style="display:inline-block">31 – 33</span></td></tr>
+      <tr><td>9</td><td>الاختبارات والحماية والنشر والتسليم</td><td><b>3 أسابيع</b></td><td><span dir="ltr" style="display:inline-block">34 – 36</span></td></tr>
+      <tr><td></td><td><b>الإجمالي</b></td><td><b>36 أسبوع عمل</b></td><td><span dir="ltr" style="display:inline-block">1 – 36</span></td></tr>
+      </tbody></table></div>
 
     <div class="tablewrap" style="margin-top:12px">
       <table>
@@ -227,7 +502,6 @@
     <p style="margin-top:16px"><a class="btn btn-p" href="index.html">رجوع إلى عرض المشروع ←</a></p>
   </div>
 </section>
-</main>
 
 <footer class="site">
   <div class="wrap">
@@ -242,7 +516,7 @@
       </div>
       <div>
         <h4>ملاحظة</h4>
-        <p class="small" style="color:#A9BECD">مدة التنفيذ في هذه الصفحة؛ السعر في <a href="pricing.html">صفحة المراحل والأسعار</a>.</p>
+        <p class="small" style="color:#A9BECD">هذه الصفحة للمتطلبات والصلاحيات ومدة التنفيذ، ولا تحتوي أي أسعار. تكلفة كل مرحلة تُتفق منفصلة.</p>
       </div>
     </div>
     <div class="fnote">
