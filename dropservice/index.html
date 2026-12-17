@@ -2367,7 +2367,7 @@ function apply(){
     if(vis) shown++;
   });
   empty.style.display=shown?'none':'block';
-  countEl.textContent='معروض '+shown.toLocaleString('ar-EG')+' من '+cards.length.toLocaleString('ar-EG')+' فرصة';
+  countEl.textContent='معروض '+shown+' من '+cards.length+' فرصة';
   const key=sort.value;
   const sorted=[...cards].sort((a,b)=>{
     if(key==='margin') return (+b.dataset.margin)-(+a.dataset.margin);
