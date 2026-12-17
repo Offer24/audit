@@ -225,7 +225,7 @@ footer p{margin:0 0 8px}
       <span><b>${ar(totals.cats)}</b> أقسام</span>
       <span><b>${ar(num(totals.orders))}</b> طلب مثبت على المنتجات دي</span>
       <span><b>${ar(totals.bestVel)}</b> أعلى سرعة طلب/يوم</span>
-      <span>آخر تحديث: ${ar(data.updated)}</span>
+      <span>آخر تحديث: ${ar(data.updated)} · دفعة ${ar(data.batch || "1")}</span>
     </div>
     <details class="method">
       <summary>المعايير اللي بيتختار بيها المنتج، وصيغة درجة الطلب</summary>
