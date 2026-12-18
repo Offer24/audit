@@ -273,7 +273,7 @@
       "price": "من $17",
       "url": "https://www.teepublic.com/user/mosslark",
       "image": "img/teepublic-mosslark.jpg",
-      "note": "٢٧ تصميم تيشيرت لايف، ٢٢ منهم اتأكدوا واحد واحد في ١٥ ديسمبر والخمسة الجدد النهاردة ١٨ ديسمبر، وكل كارت تحت بيودّي لصفحة التصميم نفسه. لينك المتجر الكامل على TeePublic من الكارت ده."
+      "note": "٤٢ تصميم تيشيرت لايف، ٢٢ منهم اتأكدوا واحد واحد في ١٥ ديسمبر والعشرين الجداد النهاردة ١٨ ديسمبر، وكل كارت تحت بيودّي لصفحة التصميم نفسه. لينك المتجر الكامل على TeePublic من الكارت ده."
     }
   ],
   "tees": [
@@ -518,6 +518,141 @@
       "kind": "تيشيرت",
       "url": "https://www.redbubble.com/shop/ap/186941310",
       "image": "img/rb-186941310.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933028",
+      "name": "Sea Stack Shirt | Cliff, Arch, Swell",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933028",
+      "image": "img/rb-186933028.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933054",
+      "name": "Fjord Tee - Wall, Water, Sky",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933054",
+      "image": "img/rb-186933054.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933093",
+      "name": "Geyser Shirt, Pressure Plume Mineral",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933093",
+      "image": "img/rb-186933093.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933126",
+      "name": "The Glacier Tee | Ice, Crevasse, Melt",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933126",
+      "image": "img/rb-186933126.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933178",
+      "name": "Canyon Shirt - Layer, River, Light",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933178",
+      "image": "img/rb-186933178.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933208",
+      "name": "Dunes Tee, Wind Ridge Ripple",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933208",
+      "image": "img/rb-186933208.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933252",
+      "name": "The Salt Flat Shirt | Crust, Mirror, White",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933252",
+      "image": "img/rb-186933252.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933282",
+      "name": "Tide Pool Tee - Rock, Pool, Life",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933282",
+      "image": "img/rb-186933282.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933334",
+      "name": "Coral Reef Shirt, Coral Fish Blue",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933334",
+      "image": "img/rb-186933334.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933389",
+      "name": "Mangrove Tee | Root, Mud, Tide",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933389",
+      "image": "img/rb-186933389.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933441",
+      "name": "River Delta Shirt - Silt, Channel, Fan",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933441",
+      "image": "img/rb-186933441.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933495",
+      "name": "Peat Bog Tee, Moss Water Dark",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933495",
+      "image": "img/rb-186933495.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933538",
+      "name": "Granite Tor Shirt | Stone, Weather, Moor",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933538",
+      "image": "img/rb-186933538.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933576",
+      "name": "Scree Slope Tee - Stone, Slide, Edge",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933576",
+      "image": "img/rb-186933576.jpg",
+      "verified": "2026-12-18"
+    },
+    {
+      "id": "rb-186933618",
+      "name": "The Icefall Shirt, Serac Blue Crack",
+      "store": "Redbubble",
+      "kind": "تيشيرت",
+      "url": "https://www.redbubble.com/shop/ap/186933618",
+      "image": "img/rb-186933618.jpg",
       "verified": "2026-12-18"
     }
   ],
