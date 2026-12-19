@@ -5,7 +5,7 @@ const NORM = s => (s||'').toString().toLowerCase()
   .replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
 let DATA=[], state={q:'',cat:'',lang:'',sort:'pop'};
 const BASE=(window.DATA_URL||'').replace(/data\/books\.json.*$/,'');
-const BUILD='20261218a';
+const BUILD='20261219a';
 const AR=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 function card(b){
