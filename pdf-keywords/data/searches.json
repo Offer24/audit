@@ -558,5 +558,18 @@
    }
   ],
   "questions": []
+ },
+ {
+  "q": "تحميل كتب القدرات pdf",
+  "db": "sa",
+  "volume": 0,
+  "kd": null,
+  "global_volume": null,
+  "cpc": null,
+  "density": null,
+  "intent": "",
+  "variations": [],
+  "questions": [],
+  "note": "حجم صفر — الأداة عرضت الصفر صراحةً"
  }
 ]
