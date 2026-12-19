@@ -121,7 +121,8 @@
     "kd": 20
    }
   ],
-  "file": "01-eg.json"
+  "file": "01-eg.json",
+  "intitle_bing": 315000
  },
  {
   "q": "تحميل pdf",
@@ -160,7 +161,8 @@
    }
   ],
   "questions": [],
-  "file": "02-eg.json"
+  "file": "02-eg.json",
+  "intitle_bing": 892000
  },
  {
   "q": "كتب pdf",
@@ -238,7 +240,8 @@
    }
   ],
   "questions": [],
-  "file": "04-eg.json"
+  "file": "04-eg.json",
+  "intitle_bing": 114000
  },
  {
   "q": "عقود pdf",
@@ -250,7 +253,8 @@
   "density": 0.0,
   "variations": [],
   "questions": [],
-  "file": "05-eg.json"
+  "file": "05-eg.json",
+  "intitle_bing": 592000
  },
  {
   "q": "الكتب المدرسية pdf",
@@ -290,7 +294,8 @@
    }
   ],
   "questions": [],
-  "file": "06-eg.json"
+  "file": "06-eg.json",
+  "intitle_bing": 5250
  },
  {
   "q": "كتب مدرسية pdf",
@@ -369,6 +374,7 @@
    }
   ],
   "questions": [],
-  "file": "08-eg.json"
+  "file": "08-eg.json",
+  "intitle_bing": 245
  }
 ]
