@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19 12:35",
+ "generated_at": "2026-12-19 14:22",
  "source": "Offer24/audit + باقي ريبوهات Pages في نفس الحساب",
  "groups": [
   "أدوات",
@@ -193,7 +193,7 @@
    "group": "قناصة",
    "type": "دليل خدمات",
    "status": "لايف",
-   "updated": "2026-12-18",
+   "updated": "2026-12-19",
    "url": "https://offer24.github.io/audit/dropservice/index.html"
   },
   {
@@ -864,9 +864,10 @@
    "name": "لوحة متابعة الليدز",
    "group": "صفحات متابعة",
    "type": "لوحة متابعة الليدز",
-   "status": "لايف",
+   "status": "متوقف",
    "updated": "2026-12-16",
-   "url": "https://offer24.github.io/audit/t/index.html"
+   "url": "https://offer24.github.io/audit/t/index.html",
+   "note": "بيرجع 503"
   },
   {
    "name": "مركز اللينكات — خريطة كل الصفحات",
