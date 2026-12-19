@@ -34,6 +34,9 @@ export function renderHtml(data) {
         url: p.url,
         img: p.image,
         available: p.available !== false,
+        platform: p.platform || "Beacons",
+        cta: p.cta || "افتح الصفحة",
+        note: p.note || "",
     }));
 
     const chips = [{ id: "all", label: "كل المنتجات" }].concat(usableCats.map((c) => ({ id: c.id, label: c.label })));
@@ -238,13 +241,13 @@ function paint() {
     }
     card.querySelector(".type").textContent = p.catLabel;
     card.querySelector(".name").textContent = p.name;
-    card.querySelector(".price").textContent = "$" + p.price;
-    card.querySelector(".platform").textContent = "Beacons";
+    card.querySelector(".price").textContent = p.price ? "$" + p.price : "";
+    card.querySelector(".platform").textContent = p.platform;
     const body = card.querySelector(".body");
     if (p.available) {
       const a = document.createElement("a");
       a.className = "open"; a.href = p.url; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "افتح الصفحة";
+      a.textContent = p.cta;
       body.appendChild(a);
     } else {
       const s = document.createElement("span");

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "source": "https://beacons.ai/creatives",
   "platform": "Beacons",
   "currency": "USD",
@@ -263,6 +263,138 @@
       "image": "img/ed863bfb-0487-4c5f-9d58-498fa34b8113.jpg",
       "available": true,
       "added": "2026-12-13"
+    },
+    {
+      "id": "d25-01",
+      "name": "The Appointment Day - 24-page appointment-day planner (English + Arabic)",
+      "category": "planners",
+      "url": "https://drive.google.com/drive/folders/1k3Ny8uv2sK_G1rc-lWv3tf992ufECqWY",
+      "image": "img/d25-01.jpg",
+      "available": true,
+      "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d25-02",
+      "name": "The Two-Week Horizon - 24-page fortnight planner (English + Arabic)",
+      "category": "planners",
+      "url": "https://drive.google.com/drive/folders/1k3Ny8uv2sK_G1rc-lWv3tf992ufECqWY",
+      "image": "img/d25-02.jpg",
+      "available": true,
+      "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d25-03",
+      "name": "The Second Draft - 24-page revision workbook (English + Arabic)",
+      "category": "workbooks",
+      "url": "https://drive.google.com/drive/folders/1k3Ny8uv2sK_G1rc-lWv3tf992ufECqWY",
+      "image": "img/d25-03.jpg",
+      "available": true,
+      "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d25-04",
+      "name": "The Task You Inherit - 24-page handover workbook (English + Arabic)",
+      "category": "workbooks",
+      "url": "https://drive.google.com/drive/folders/1k3Ny8uv2sK_G1rc-lWv3tf992ufECqWY",
+      "image": "img/d25-04.jpg",
+      "available": true,
+      "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d25-05",
+      "name": "One Room, One Week - 24-page seven-zone room reset (English + Arabic)",
+      "category": "planners",
+      "url": "https://drive.google.com/drive/folders/1k3Ny8uv2sK_G1rc-lWv3tf992ufECqWY",
+      "image": "img/d25-05.jpg",
+      "available": true,
+      "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d25-06",
+      "name": "Fifteen Minutes Outside - 24-page daily walk practice (English + Arabic)",
+      "category": "journals",
+      "url": "https://drive.google.com/drive/folders/1k3Ny8uv2sK_G1rc-lWv3tf992ufECqWY",
+      "image": "img/d25-06.jpg",
+      "available": true,
+      "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d25-07",
+      "name": "The Leftover Plan - 24-page leftovers planner (English + Arabic)",
+      "category": "planners",
+      "url": "https://drive.google.com/drive/folders/1k3Ny8uv2sK_G1rc-lWv3tf992ufECqWY",
+      "image": "img/d25-07.jpg",
+      "available": true,
+      "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d25-08",
+      "name": "One Pot, Four Meals - 24-page batch cooking planner (English + Arabic)",
+      "category": "planners",
+      "url": "https://drive.google.com/drive/folders/1k3Ny8uv2sK_G1rc-lWv3tf992ufECqWY",
+      "image": "img/d25-08.jpg",
+      "available": true,
+      "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d25-09",
+      "name": "What Held - 24-page gratitude journal (English + Arabic)",
+      "category": "journals",
+      "url": "https://drive.google.com/drive/folders/1k3Ny8uv2sK_G1rc-lWv3tf992ufECqWY",
+      "image": "img/d25-09.jpg",
+      "available": true,
+      "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d25-10",
+      "name": "Birds at the Window - 24-page bird colouring book (English + Arabic)",
+      "category": "colouring",
+      "url": "https://drive.google.com/drive/folders/1k3Ny8uv2sK_G1rc-lWv3tf992ufECqWY",
+      "image": "img/d25-10.jpg",
+      "available": true,
+      "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d25-11",
+      "name": "Which One Is Heavier? - 24-page weight workbook (English + Arabic)",
+      "category": "kids",
+      "url": "https://drive.google.com/drive/folders/1k3Ny8uv2sK_G1rc-lWv3tf992ufECqWY",
+      "image": "img/d25-11.jpg",
+      "available": true,
+      "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d25-12",
+      "name": "How Many Altogether? - 24-page first adding workbook (English + Arabic)",
+      "category": "kids",
+      "url": "https://drive.google.com/drive/folders/1k3Ny8uv2sK_G1rc-lWv3tf992ufECqWY",
+      "image": "img/d25-12.jpg",
+      "available": true,
+      "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
     }
   ],
   "external": [
