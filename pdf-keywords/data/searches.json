@@ -376,5 +376,204 @@
   "questions": [],
   "file": "08-eg.json",
   "intitle_bing": 245
+ },
+ {
+  "q": "كتب وزارة التعليم pdf",
+  "db": "sa",
+  "volume": null,
+  "kd": null,
+  "global_volume": null,
+  "cpc": null,
+  "density": null,
+  "intent": "",
+  "variations": [],
+  "questions": [],
+  "no_data": true
+ },
+ {
+  "q": "الكتب المدرسية pdf",
+  "db": "sa",
+  "volume": 30,
+  "kd": null,
+  "global_volume": 950,
+  "cpc": 0.0,
+  "density": 0.1,
+  "intent": "",
+  "variations": [
+   {
+    "kw": "كتب مدرسية قديمة pdf",
+    "vol": 320,
+    "kd": 25
+   }
+  ],
+  "questions": [],
+  "no_data": true
+ },
+ {
+  "q": "نماذج pdf",
+  "db": "sa",
+  "volume": 30,
+  "kd": null,
+  "global_volume": 150,
+  "cpc": 0.0,
+  "density": 0.29,
+  "intent": "",
+  "variations": [
+   {
+    "kw": "نماذج اختبار الرخصة المهنية للمعلمين pdf",
+    "vol": 1900,
+    "kd": 16
+   },
+   {
+    "kw": "نماذج اختبار القيادة النظري السعودية pdf",
+    "vol": 1600,
+    "kd": 14
+   },
+   {
+    "kw": "نماذج اختبار القدرات مع الحل pdf",
+    "vol": 1000,
+    "kd": 7
+   },
+   {
+    "kw": "نماذج اختبار القدرة المعرفية pdf",
+    "vol": 390,
+    "kd": 21
+   },
+   {
+    "kw": "نماذج اختبار قياس للمهندسين pdf",
+    "vol": 260,
+    "kd": 20
+   }
+  ],
+  "questions": [],
+  "no_data": true
+ },
+ {
+  "q": "كتاب pdf",
+  "db": "sa",
+  "volume": 3600,
+  "kd": null,
+  "global_volume": 12900,
+  "cpc": 0.44,
+  "density": 0.07,
+  "intent": "",
+  "variations": [
+   {
+    "kw": "كتاب أدعية الطواف والسعي pdf",
+    "vol": 4400,
+    "kd": 21
+   },
+   {
+    "kw": "الكتابة على ملف pdf",
+    "vol": 2400,
+    "kd": 33
+   },
+   {
+    "kw": "حل كتاب رياضيات رابع ابتدائي الفصل الثاني pdf",
+    "vol": 2400,
+    "kd": 11
+   },
+   {
+    "kw": "كتاب العمرة pdf",
+    "vol": 2400,
+    "kd": 22
+   },
+   {
+    "kw": "كتاب كفايات اول ثانوي مسارات pdf",
+    "vol": 2400,
+    "kd": 14
+   }
+  ],
+  "questions": [],
+  "no_data": true
+ },
+ {
+  "q": "تحميل pdf",
+  "db": "sa",
+  "volume": 720,
+  "kd": 42.0,
+  "global_volume": 3000,
+  "cpc": 0.13,
+  "density": 0.27,
+  "intent": "Informational",
+  "variations": [
+   {
+    "kw": "تحميل برنامج pdf مجانا",
+    "vol": 1300,
+    "kd": 35
+   },
+   {
+    "kw": "تحميل برنامج pdf مجانى",
+    "vol": 1300,
+    "kd": 39
+   },
+   {
+    "kw": "تحميل برنامج pdf مجانًا",
+    "vol": 1300,
+    "kd": 39
+   },
+   {
+    "kw": "تحميل pdf",
+    "vol": 720,
+    "kd": 42
+   },
+   {
+    "kw": "تحميل ملف pdf",
+    "vol": 720,
+    "kd": 45
+   }
+  ],
+  "questions": []
+ },
+ {
+  "q": "نماذج اختبارات pdf",
+  "db": "sa",
+  "volume": null,
+  "kd": null,
+  "global_volume": null,
+  "cpc": null,
+  "density": null,
+  "intent": "",
+  "variations": [],
+  "questions": [],
+  "no_data": true
+ },
+ {
+  "q": "كتب pdf",
+  "db": "sa",
+  "volume": 3600,
+  "kd": 48.0,
+  "global_volume": 13200,
+  "cpc": 0.44,
+  "density": 0.07,
+  "intent": "Informational",
+  "variations": [
+   {
+    "kw": "كتب pdf",
+    "vol": 3600,
+    "kd": 48
+   },
+   {
+    "kw": "كتب pdf مجانية",
+    "vol": 720,
+    "kd": 48
+   },
+   {
+    "kw": "كتب القدرات pdf",
+    "vol": 720,
+    "kd": 15
+   },
+   {
+    "kw": "كتب pdf مجانا",
+    "vol": 590,
+    "kd": 27
+   },
+   {
+    "kw": "كتب الصف الأول الابتدائي pdf",
+    "vol": 590,
+    "kd": 11
+   }
+  ],
+  "questions": []
  }
 ]
