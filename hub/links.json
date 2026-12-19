@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19 12:28",
+ "generated_at": "2026-12-19 12:33",
  "source": "Offer24/audit + باقي ريبوهات Pages في نفس الحساب",
  "groups": [
   "أدوات",
@@ -10,7 +10,7 @@
   "مشاريع",
   "أرشيف"
  ],
- "count": 128,
+ "count": 129,
  "items": [
   {
    "name": "الأدوات — مكتبة برومبتات أحمد عاشور",
@@ -955,6 +955,15 @@
    "status": "لايف",
    "updated": "2026-12-18",
    "url": "https://offer24.github.io/audit/products/index.html"
+  },
+  {
+   "name": "مركز اللينكات — خريطة كل صفحاتنا",
+   "group": "مشاريع",
+   "type": "صفحة",
+   "status": "متوقف",
+   "updated": "2026-12-19",
+   "url": "https://offer24.github.io/audit/hub/index.html",
+   "note": "بيرجع 404"
   },
   {
    "name": "OX — الميزانية (نسخة g8)",
