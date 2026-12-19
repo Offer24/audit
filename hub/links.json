@@ -1,0 +1,1043 @@
+{
+ "generated_at": "2026-12-19 12:28",
+ "source": "Offer24/audit + باقي ريبوهات Pages في نفس الحساب",
+ "groups": [
+  "أدوات",
+  "قناصة",
+  "مواقع منتجات",
+  "تقارير عملاء",
+  "صفحات متابعة",
+  "مشاريع",
+  "أرشيف"
+ ],
+ "count": 128,
+ "items": [
+  {
+   "name": "الأدوات — مكتبة برومبتات أحمد عاشور",
+   "group": "أدوات",
+   "type": "أدوات البرومبتات",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/prompts/tools.html"
+  },
+  {
+   "name": "الفهرس الشامل — مكتبة برومبتات أحمد عاشور",
+   "group": "أدوات",
+   "type": "فهرس البرومبتات",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/prompts/all-prompts.html"
+  },
+  {
+   "name": "امتحان — ورقة أسئلة من درسك في دقيقة",
+   "group": "أدوات",
+   "type": "أداة امتحانات",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/emtehan.html"
+  },
+  {
+   "name": "توقيت — خط زمني لليوم جاهز للطبع",
+   "group": "أدوات",
+   "type": "أداة جدول يومي",
+   "status": "لايف",
+   "updated": "2026-12-14",
+   "url": "https://offer24.github.io/audit/tawqit.html"
+  },
+  {
+   "name": "جدول — جدول الحصص المدرسي جاهز للطبع",
+   "group": "أدوات",
+   "type": "أداة جداول",
+   "status": "لايف",
+   "updated": "2026-12-16",
+   "url": "https://offer24.github.io/audit/gadwal.html"
+  },
+  {
+   "name": "سطر — ورقة خط عربي جاهزة للطبع في دقيقة",
+   "group": "أدوات",
+   "type": "أداة خطوط",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/satar.html"
+  },
+  {
+   "name": "صورة — قص وتصغير الصور بمقاسات جاهزة",
+   "group": "أدوات",
+   "type": "أداة صور",
+   "status": "لايف",
+   "updated": "2026-12-16",
+   "url": "https://offer24.github.io/audit/sura.html"
+  },
+  {
+   "name": "عرض — من ملاحظاتك لعرض PowerPoint عربي جاهز",
+   "group": "أدوات",
+   "type": "أداة عروض",
+   "status": "لايف",
+   "updated": "2026-12-19",
+   "url": "https://offer24.github.io/audit/ard.html"
+  },
+  {
+   "name": "عزومة — احسب كمية الأكل لعزيمتك قبل ما تنزل السوق",
+   "group": "أدوات",
+   "type": "أداة حساب عزائم",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/azouma.html"
+  },
+  {
+   "name": "فاتورة — فاتورة وعرض سعر عربي جاهز للطبع",
+   "group": "أدوات",
+   "type": "أداة فواتير",
+   "status": "لايف",
+   "updated": "2026-12-18",
+   "url": "https://offer24.github.io/audit/fatoura.html"
+  },
+  {
+   "name": "قاعة — مخطّط جلوس القاعة والمعازيم",
+   "group": "أدوات",
+   "type": "أداة تخطيط قاعات",
+   "status": "لايف",
+   "updated": "2026-12-15",
+   "url": "https://offer24.github.io/audit/qaa.html"
+  },
+  {
+   "name": "قرعة — سحب عادل وكل واحد يقدر يتأكد بنفسه",
+   "group": "أدوات",
+   "type": "أداة قرعة",
+   "status": "لايف",
+   "updated": "2026-12-13",
+   "url": "https://offer24.github.io/audit/qarea.html"
+  },
+  {
+   "name": "كود — استوديو أكواد QR وورق الأكواد للطبع",
+   "group": "أدوات",
+   "type": "أداة QR",
+   "status": "لايف",
+   "updated": "2026-12-15",
+   "url": "https://offer24.github.io/audit/kod.html"
+  },
+  {
+   "name": "مبيان — اعمل رسم بياني بالعربي من جدول ملصوق",
+   "group": "أدوات",
+   "type": "أداة رسوم بيانية",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/mibyan.html"
+  },
+  {
+   "name": "مذكرة — حوّل ملاحظاتك لورقة A4 نضيفة",
+   "group": "أدوات",
+   "type": "أداة مذكرات",
+   "status": "لايف",
+   "updated": "2026-12-18",
+   "url": "https://offer24.github.io/audit/mozakra.html"
+  },
+  {
+   "name": "مقاس — صغّر صورك ونزّلها ملف واحد",
+   "group": "أدوات",
+   "type": "أداة صور",
+   "status": "لايف",
+   "updated": "2026-12-13",
+   "url": "https://offer24.github.io/audit/maqas.html"
+  },
+  {
+   "name": "مكتبة البرومبتات",
+   "group": "أدوات",
+   "type": "مكتبة برومبتات",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/prompts/index.html"
+  },
+  {
+   "name": "ملصق — ورق ملصقات لمنتجاتك جاهز للطبع",
+   "group": "أدوات",
+   "type": "أداة ملصقات",
+   "status": "لايف",
+   "updated": "2026-12-14",
+   "url": "https://offer24.github.io/audit/malasq.html"
+  },
+  {
+   "name": "نقلة — رقّم كراتين النقل واطبع ملصقاتها",
+   "group": "أدوات",
+   "type": "أداة ملصقات نقل",
+   "status": "لايف",
+   "updated": "2026-12-19",
+   "url": "https://offer24.github.io/audit/naqla.html"
+  },
+  {
+   "name": "أرخص — عروض أسعار",
+   "group": "قناصة",
+   "type": "مقارنة أسعار",
+   "status": "لايف",
+   "updated": "2026-12-13",
+   "url": "https://offer24.github.io/audit/prices/index.html"
+  },
+  {
+   "name": "أرخص — مصادر العروض",
+   "group": "قناصة",
+   "type": "مصادر العروض",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/prices/sources.html"
+  },
+  {
+   "name": "قناص الجديد — الموقع",
+   "group": "قناصة",
+   "type": "ريبو · قناص الجديد",
+   "status": "لايف",
+   "updated": "",
+   "url": "https://offer24.github.io/qanas/"
+  },
+  {
+   "name": "قناص الدروب سيرفيس",
+   "group": "قناصة",
+   "type": "دليل خدمات",
+   "status": "لايف",
+   "updated": "2026-12-18",
+   "url": "https://offer24.github.io/audit/dropservice/index.html"
+  },
+  {
+   "name": "قناص الكتب و PDF",
+   "group": "قناصة",
+   "type": "فهرس كتب PDF",
+   "status": "لايف",
+   "updated": "2026-12-19",
+   "url": "https://offer24.github.io/audit/qannas-kotob/index.html"
+  },
+  {
+   "name": "قناص الوظائف — الموقع",
+   "group": "قناصة",
+   "type": "ريبو · قناص الوظائف",
+   "status": "لايف",
+   "updated": "",
+   "url": "https://offer24.github.io/qanas-jobs/"
+  },
+  {
+   "name": "متابعة الإرسال — قناص الأفلييت",
+   "group": "قناصة",
+   "type": "متابعة الإرسال",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/sending/index.html"
+  },
+  {
+   "name": "منتجات علي إكسبريس المختارة",
+   "group": "قناصة",
+   "type": "منتجات مختارة",
+   "status": "لايف",
+   "updated": "2026-12-19",
+   "url": "https://offer24.github.io/audit/aliexpress/index.html"
+  },
+  {
+   "name": "إشارات الحيوان — سجل الأدلة",
+   "group": "مواقع منتجات",
+   "type": "سجل أدلة",
+   "status": "لايف",
+   "updated": "2026-12-15",
+   "url": "https://offer24.github.io/audit/animals/index.html"
+  },
+  {
+   "name": "اتصل بنا — واتساب ‎+20 102 663 8047 | قواعد الخليج",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/gulfbase/contact.html"
+  },
+  {
+   "name": "اطلب قاعدة بيانات على واتساب | قواعد الخليج",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/gulfbase/order.html"
+  },
+  {
+   "name": "الأسئلة الشائعة — بيانات، تسليم، وقانون | قواعد الخليج",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/gulfbase/faq.html"
+  },
+  {
+   "name": "الأسعار والباقات — قواعد بيانات من ٦٩٠ ر.س مع عينة مجانية | قواعد الخليج",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/gulfbase/pricing.html"
+  },
+  {
+   "name": "الباقات والهدايا | ورد الشيم أبها",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/sheam-flower/products.html"
+  },
+  {
+   "name": "الشروط والأحكام وسياسة الاستخدام | ورد الشيم | Sheam Flower",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/sheam-flower/terms.html"
+  },
+  {
+   "name": "تواصل معنا | ورد الشيم أبها",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/sheam-flower/contact.html"
+  },
+  {
+   "name": "خدماتنا — كوشات، طاولات ملك، دروع وتغليف | ورد الشيم أبها",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/sheam-flower/services.html"
+  },
+  {
+   "name": "خصوماتي — أكواد الخصم",
+   "group": "مواقع منتجات",
+   "type": "موقع أكواد خصم",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/khasmati/index.html"
+  },
+  {
+   "name": "ريلز — النسخة الحالية",
+   "group": "مواقع منتجات",
+   "type": "ريلز",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/reels/index.html"
+  },
+  {
+   "name": "سياسة التوصيل والاستبدال والإلغاء | ورد الشيم | Sheam Flower",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/sheam-flower/delivery.html"
+  },
+  {
+   "name": "سياسة الخصوصية | ورد الشيم | Sheam Flower",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/sheam-flower/privacy.html"
+  },
+  {
+   "name": "فيلا السكون — جولة ٣د",
+   "group": "مواقع منتجات",
+   "type": "جولة ٣د",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/villa/index.html"
+  },
+  {
+   "name": "فيلا — جولة المشاهد",
+   "group": "مواقع منتجات",
+   "type": "جولة مشهد",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/tour/index.html"
+  },
+  {
+   "name": "قواعد الخليج — الموقع",
+   "group": "مواقع منتجات",
+   "type": "موقع منتج",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/gulfbase/index.html"
+  },
+  {
+   "name": "كتاب PDF — مكتبة كتب وأدوات",
+   "group": "مواقع منتجات",
+   "type": "موقع منتج",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/ketabpdf/index.html"
+  },
+  {
+   "name": "كوبون وفير — مقالات الشراء",
+   "group": "مواقع منتجات",
+   "type": "ريبو · موقع مقالات شراء",
+   "status": "لايف",
+   "updated": "",
+   "url": "https://offer24.github.io/couponwafir/1.html"
+  },
+  {
+   "name": "معرض الأعمال | ورد الشيم أبها",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/sheam-flower/gallery.html"
+  },
+  {
+   "name": "من نحن | ورد الشيم أبها",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/sheam-flower/about.html"
+  },
+  {
+   "name": "من نحن — قواعد الخليج | قواعد بيانات شركات في السعودية والخليج",
+   "group": "مواقع منتجات",
+   "type": "صفحة موقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/gulfbase/about.html"
+  },
+  {
+   "name": "مهنة — موقع الوظائف",
+   "group": "مواقع منتجات",
+   "type": "ريبو · موقع وظائف",
+   "status": "لايف",
+   "updated": "",
+   "url": "https://offer24.github.io/mahna/"
+  },
+  {
+   "name": "نانوسوفت — مقالات تقنية",
+   "group": "مواقع منتجات",
+   "type": "ريبو · موقع مقالات تقنية",
+   "status": "لايف",
+   "updated": "",
+   "url": "https://offer24.github.io/nanosoft/article_%D8%A3%D9%81%D8%B6%D9%84_%D8%A7%D9%84%D9%85%D9%85%D8%A7%D8%B1%D8%B3%D8%A7%D8%AA_%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86_%D8%A3%D9%86%D8%B8%D9%85%D8%A9_%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA_%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9.html"
+  },
+  {
+   "name": "هناء — لاندنج المنتج",
+   "group": "مواقع منتجات",
+   "type": "ريبو · لاندنج منتج",
+   "status": "لايف",
+   "updated": "",
+   "url": "https://offer24.github.io/henaa/land1.html"
+  },
+  {
+   "name": "ورد الشيم أبها — الموقع",
+   "group": "مواقع منتجات",
+   "type": "موقع منتج",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/sheam-flower/index.html"
+  },
+  {
+   "name": "A'mie — دليل الهوية والتقارير",
+   "group": "تقارير عملاء",
+   "type": "ريبو · دليل هوية وتقارير منافسين",
+   "status": "لايف",
+   "updated": "",
+   "url": "https://offer24.github.io/amie/Amie_Guide.html"
+  },
+  {
+   "name": "آبار — تقارير SEO",
+   "group": "تقارير عملاء",
+   "type": "ريبو · تقرير SEO لموقع آبار",
+   "status": "لايف",
+   "updated": "",
+   "url": "https://offer24.github.io/abar/seo-abar.html"
+  },
+  {
+   "name": "بيوني — دليل التسجيل",
+   "group": "تقارير عملاء",
+   "type": "ريبو · دليل تسجيل",
+   "status": "لايف",
+   "updated": "",
+   "url": "https://offer24.github.io/bayoni/dlil.html"
+  },
+  {
+   "name": "تشخيص ظهور Aqar360",
+   "group": "تقارير عملاء",
+   "type": "تشخيص ظهور",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/s/aqar360.com.sa.html"
+  },
+  {
+   "name": "تشخيص ظهور KhozaimClinic",
+   "group": "تقارير عملاء",
+   "type": "تشخيص ظهور",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/s/khozaimclinic.com.html"
+  },
+  {
+   "name": "تقرير SEO",
+   "group": "تقارير عملاء",
+   "type": "تقرير SEO",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/blog-qtr.html"
+  },
+  {
+   "name": "تقرير التحليل الاستراتيجي",
+   "group": "تقارير عملاء",
+   "type": "تقرير استراتيجي",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/alsalam.html"
+  },
+  {
+   "name": "تقرير التحليل الاستراتيجي",
+   "group": "تقارير عملاء",
+   "type": "تقرير استراتيجي",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/care.html"
+  },
+  {
+   "name": "تقرير التحليل الاستراتيجي",
+   "group": "تقارير عملاء",
+   "type": "تقرير استراتيجي",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/eradah.html"
+  },
+  {
+   "name": "تقرير التحليل الاستراتيجي",
+   "group": "تقارير عملاء",
+   "type": "تقرير استراتيجي",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/fit.html"
+  },
+  {
+   "name": "تقرير التحليل الاستراتيجي",
+   "group": "تقارير عملاء",
+   "type": "تقرير استراتيجي",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/hive.html"
+  },
+  {
+   "name": "تقرير التحليل الاستراتيجي",
+   "group": "تقارير عملاء",
+   "type": "تقرير استراتيجي",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/sedr.html"
+  },
+  {
+   "name": "تقرير التدقيق الاستراتيجي الشامل - FLUXIA 2025",
+   "group": "تقارير عملاء",
+   "type": "تدقيق استراتيجي",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/flux.html"
+  },
+  {
+   "name": "تقرير المخاطر — حذف وتحويل وسوم قطرة عسل — 8 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-tags-risk.html"
+  },
+  {
+   "name": "تقرير المراجعة التقنية بعد نقل DNS — متجر قطرة عسل",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-migration-seo.html"
+  },
+  {
+   "name": "تقرير تحليل احترافي",
+   "group": "تقارير عملاء",
+   "type": "تقرير تحليل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/Lenssme.html"
+  },
+  {
+   "name": "تقرير تحليل احترافي",
+   "group": "تقارير عملاء",
+   "type": "تقرير تحليل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/enabat.html"
+  },
+  {
+   "name": "تقرير تحليل احترافي",
+   "group": "تقارير عملاء",
+   "type": "تقرير تحليل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/izone.html"
+  },
+  {
+   "name": "تقرير تحليل احترافي",
+   "group": "تقارير عملاء",
+   "type": "تقرير تحليل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/sh7na20.html"
+  },
+  {
+   "name": "تقرير تحليل احترافي",
+   "group": "تقارير عملاء",
+   "type": "تقرير تحليل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/zain.html"
+  },
+  {
+   "name": "تقرير قطرة عسل اليومي — 10 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-10.html"
+  },
+  {
+   "name": "تقرير قطرة عسل اليومي — 11 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-11.html"
+  },
+  {
+   "name": "تقرير قطرة عسل اليومي — 12 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-12.html"
+  },
+  {
+   "name": "تقرير قطرة عسل اليومي — 13 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-13",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-13.html"
+  },
+  {
+   "name": "تقرير قطرة عسل اليومي — 14 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-14",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-14.html"
+  },
+  {
+   "name": "تقرير قطرة عسل اليومي — 15 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-15",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-15.html"
+  },
+  {
+   "name": "تقرير قطرة عسل اليومي — 16 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-16",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-16.html"
+  },
+  {
+   "name": "تقرير قطرة عسل اليومي — 17 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-17",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-17.html"
+  },
+  {
+   "name": "تقرير قطرة عسل اليومي — 18 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-18",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-18.html"
+  },
+  {
+   "name": "تقرير قطرة عسل اليومي — 19 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-19",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-19.html"
+  },
+  {
+   "name": "تقرير قطرة عسل اليومي — 9 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-09.html"
+  },
+  {
+   "name": "تقرير مراجعة الوسوم v2",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-tags-cleanup-v2.html"
+  },
+  {
+   "name": "تقرير مراجعة وتنظيف وسوم المنتجات",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-tags-cleanup-v3.html"
+  },
+  {
+   "name": "تقرير مراجعة وتنظيف وسوم المنتجات — متجر قطرة عسل",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-tags-cleanup.html"
+  },
+  {
+   "name": "تقرير: Gemini 3.5 Flash",
+   "group": "تقارير عملاء",
+   "type": "تقرير تحليل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/blda.html"
+  },
+  {
+   "name": "تقرير: Gemini 3.5 Flash",
+   "group": "تقارير عملاء",
+   "type": "تقرير تحليل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/cyreport.html"
+  },
+  {
+   "name": "جاهز للتنفيذ",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-16",
+   "url": "https://offer24.github.io/audit/r/qatretasal-decisions-2026-12-16.html"
+  },
+  {
+   "name": "خطة تركيب شهادات التحليل",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-15",
+   "url": "https://offer24.github.io/audit/r/qatretasal-certs-rollout.html"
+  },
+  {
+   "name": "خطة تنفيذ الوسوم والروابط الداخلية",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-tags-plan.html"
+  },
+  {
+   "name": "دليل تنفيذ تنظيف الوسوم على سلة",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-salla-execution-guide.html"
+  },
+  {
+   "name": "شهادات تحليل عسل قطرة عسل — مختبرات التأكيد CLC",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-certificates.html"
+  },
+  {
+   "name": "قطرة عسل — التحليل الاستراتيجي",
+   "group": "تقارير عملاء",
+   "type": "تحليل استراتيجي",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/qatretasal.html"
+  },
+  {
+   "name": "قطرة عسل — التقرير الشامل (٢٨ يوم)",
+   "group": "تقارير عملاء",
+   "type": "تقرير شامل ٢٨ يوم",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/qatretasal-report-8.html"
+  },
+  {
+   "name": "قطرة عسل — تقرير SEO اليومي 8 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-08.html"
+  },
+  {
+   "name": "قطرة عسل — تقرير SEO شامل + كود جوجل تاج مانجر",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-14",
+   "url": "https://offer24.github.io/audit/r/qatretasal-seo-2026-12-14.html"
+  },
+  {
+   "name": "قطرة عسل — خطة الوسوم والروابط",
+   "group": "تقارير عملاء",
+   "type": "خطة وسوم",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/qatretasal-tags-plan.html"
+  },
+  {
+   "name": "كلمات البحث حول PDF — تحليل",
+   "group": "تقارير عملاء",
+   "type": "تحليل كلمات",
+   "status": "لايف",
+   "updated": "2026-12-19",
+   "url": "https://offer24.github.io/audit/pdf-keywords/index.html"
+  },
+  {
+   "name": "الدليل الشامل — كل مخرجات الشغل",
+   "group": "صفحات متابعة",
+   "type": "الدليل الشامل للمخرجات",
+   "status": "لايف",
+   "updated": "2026-12-13",
+   "url": "https://offer24.github.io/audit/dalil/index.html"
+  },
+  {
+   "name": "تدقيق أدلة قطرة عسل — ١٩ ديسمبر",
+   "group": "صفحات متابعة",
+   "type": "تدقيق أدلة قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-19",
+   "url": "https://offer24.github.io/audit/qatret/index.html"
+  },
+  {
+   "name": "خريطة المتابعة الشاملة — ٦٥ بند",
+   "group": "صفحات متابعة",
+   "type": "خريطة المتابعة الشاملة",
+   "status": "لايف",
+   "updated": "2026-12-19",
+   "url": "https://offer24.github.io/audit/work/index.html"
+  },
+  {
+   "name": "دستور الجودة — نسخة ٥",
+   "group": "صفحات متابعة",
+   "type": "دستور الجودة",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/quality/index.html"
+  },
+  {
+   "name": "قاعدة الليدز",
+   "group": "صفحات متابعة",
+   "type": "قاعدة الليدز",
+   "status": "لايف",
+   "updated": "2026-12-16",
+   "url": "https://offer24.github.io/audit/db/index.html"
+  },
+  {
+   "name": "كل أصحاب الأنشطة — ٣٩٢ نشاط",
+   "group": "صفحات متابعة",
+   "type": "لوحة أصحاب الأنشطة",
+   "status": "لايف",
+   "updated": "2026-12-19",
+   "url": "https://offer24.github.io/audit/all-owners.html"
+  },
+  {
+   "name": "لوحة الأفكار والبوتات",
+   "group": "صفحات متابعة",
+   "type": "لوحة أفكار وبوتات",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/ideas/index.html"
+  },
+  {
+   "name": "لوحة متابعة الليدز",
+   "group": "صفحات متابعة",
+   "type": "لوحة متابعة الليدز",
+   "status": "لايف",
+   "updated": "2026-12-16",
+   "url": "https://offer24.github.io/audit/t/index.html"
+  },
+  {
+   "name": "HRlight — المتطلبات والصلاحيات",
+   "group": "مشاريع",
+   "type": "المتطلبات والصلاحيات",
+   "status": "لايف",
+   "updated": "2026-12-17",
+   "url": "https://offer24.github.io/audit/hrlight/requirements.html"
+  },
+  {
+   "name": "HRlight — المراحل والأسعار",
+   "group": "مشاريع",
+   "type": "المراحل والأسعار",
+   "status": "لايف",
+   "updated": "2026-12-13",
+   "url": "https://offer24.github.io/audit/hrlight/pricing.html"
+  },
+  {
+   "name": "HRlight — عرض نظام HR",
+   "group": "مشاريع",
+   "type": "عرض نظام HR",
+   "status": "لايف",
+   "updated": "2026-12-13",
+   "url": "https://offer24.github.io/audit/hrlight/index.html"
+  },
+  {
+   "name": "OX — الجدول الشامل للمواقع",
+   "group": "مشاريع",
+   "type": "جدول مواقع",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/ox/all-sites.html"
+  },
+  {
+   "name": "OX — الميزانية والتشكيلات",
+   "group": "مشاريع",
+   "type": "ميزانية",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/ox/budget.html"
+  },
+  {
+   "name": "OX — تفاصيل موقع",
+   "group": "مشاريع",
+   "type": "تفاصيل موقع",
+   "status": "لايف",
+   "updated": "2026-12-13",
+   "url": "https://offer24.github.io/audit/ox/site.html"
+  },
+  {
+   "name": "OX — دليل مواقع الجيست بوست",
+   "group": "مشاريع",
+   "type": "دليل مواقع الجيست بوست",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/ox/index.html"
+  },
+  {
+   "name": "أوفر أطلس — الصفحة الرئيسية",
+   "group": "مشاريع",
+   "type": "بوابة أوفر أطلس",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/index.html"
+  },
+  {
+   "name": "أوفر أطلس — صفحة الخدمات",
+   "group": "مشاريع",
+   "type": "موقع الخدمات",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/offer-atlas.html"
+  },
+  {
+   "name": "أوفرز — صفحات العروض",
+   "group": "مشاريع",
+   "type": "ريبو · صفحات عروض وسحب",
+   "status": "لايف",
+   "updated": "",
+   "url": "https://offer24.github.io/offers/a-20dollars/index.html"
+  },
+  {
+   "name": "كل المنتجات الرقمية",
+   "group": "مشاريع",
+   "type": "كل المنتجات الرقمية",
+   "status": "لايف",
+   "updated": "2026-12-18",
+   "url": "https://offer24.github.io/audit/products/index.html"
+  },
+  {
+   "name": "OX — الميزانية (نسخة g8)",
+   "group": "أرشيف",
+   "type": "صفحة قديمة",
+   "status": "متوقف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/g8/budget.html",
+   "note": "الصفحة شغالة بس البند متوقف"
+  },
+  {
+   "name": "OX — جدول المواقع (نسخة g8)",
+   "group": "أرشيف",
+   "type": "صفحة قديمة",
+   "status": "متوقف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/g8/all-sites.html",
+   "note": "الصفحة شغالة بس البند متوقف"
+  },
+  {
+   "name": "OX — نسخة g8 القديمة (منقولة)",
+   "group": "أرشيف",
+   "type": "نسخة قديمة",
+   "status": "متوقف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/g8/index.html",
+   "note": "الصفحة شغالة بس البند متوقف"
+  },
+  {
+   "name": "PAYSKY — كود عيّنة (أرشيف)",
+   "group": "أرشيف",
+   "type": "كود عيّنة",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/ppp.html"
+  },
+  {
+   "name": "ريلز — النسخة القديمة (legacy)",
+   "group": "أرشيف",
+   "type": "نسخة قديمة من ريلز",
+   "status": "مسودة",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/reels-legacy/index.html"
+  },
+  {
+   "name": "ريلز — نسخة v48",
+   "group": "أرشيف",
+   "type": "نسخة تجريبية من ريلز",
+   "status": "مسودة",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/reels-v48/index.html"
+  },
+  {
+   "name": "ريلز — نسخة v5",
+   "group": "أرشيف",
+   "type": "نسخة تجريبية",
+   "status": "مسودة",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/v5/index.html"
+  },
+  {
+   "name": "ريلز — نسخة v6",
+   "group": "أرشيف",
+   "type": "نسخة تجريبية من ريلز",
+   "status": "مسودة",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/reels-v6/index.html"
+  },
+  {
+   "name": "ريلز — نسخة معاينة",
+   "group": "أرشيف",
+   "type": "نسخة تجريبية",
+   "status": "مسودة",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/preview/index.html"
+  },
+  {
+   "name": "قطرة عسل — تقرير يومي ٩ ديسمبر (نسخة قديمة)",
+   "group": "أرشيف",
+   "type": "تقرير يومي قديم",
+   "status": "لايف",
+   "updated": "2026-12-12",
+   "url": "https://offer24.github.io/audit/qatretasal-2026-12-09.html"
+  }
+ ]
+}

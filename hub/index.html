@@ -1,0 +1,385 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مركز اللينكات — خريطة كل صفحاتنا</title>
+<meta name="description" content="خريطة ذهنية وجدول بكل صفحات وريبوهات offer24.github.io: المجموعة والنوع والحالة وآخر تحديث والرابط.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef2f8;color:#101a30;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit}
+header{background:linear-gradient(135deg,#101a30,#1f3a68);color:#fff;padding:22px 16px 0}
+.hw{max-width:1220px;margin:0 auto}
+header h1{margin:0;font-size:25px;letter-spacing:-.2px}
+header .sub{margin:7px 0 0;font-size:13.5px;opacity:.88;max-width:820px}
+.tabs{display:flex;gap:6px;margin:16px 0 0}
+.tab{appearance:none;border:0;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:10px 20px;border-radius:12px 12px 0 0;cursor:pointer}
+.tab.on{background:#eef2f8;color:#101a30}
+.tab:focus-visible{outline:2px solid #8fb4ff;outline-offset:2px}
+.wrap{max-width:1220px;margin:0 auto;padding:14px 16px 60px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.stat{background:#fff;border-radius:12px;padding:7px 13px;font-weight:700;font-size:13.5px;border-right:5px solid #2f6fed;box-shadow:0 1px 2px rgba(16,26,48,.06)}
+.stat.g{border-color:#1a9e5c}.stat.o{border-color:#d98200}.stat.n{border-color:#8a94a6}
+.panel{display:none}.panel.on{display:block}
+/* ---------- map ---------- */
+.mapbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.chip{border:1px solid #c9d4e6;background:#fff;border-radius:20px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;color:#101a30;display:inline-flex;gap:6px;align-items:center}
+.chip.on{background:#101a30;color:#fff;border-color:#101a30}
+.chip .n{font-size:11px;opacity:.75}
+.zoom{display:flex;gap:6px;margin-inline-start:auto}
+.zbtn{width:34px;height:34px;border-radius:9px;border:1px solid #c9d4e6;background:#fff;font-size:16px;line-height:1;cursor:pointer;color:#101a30;font-family:inherit}
+.zbtn:hover{background:#e6edf9}
+.zbtn.wide{width:auto;padding:0 12px;font-size:13px;font-weight:700}
+#stage{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(16,26,48,.08);overflow:hidden;position:relative;touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}
+#svg{display:block;width:100%;height:min(66vh,560px);min-height:340px;user-select:none}
+.node-root{fill:#101a30}
+.node-root-t{fill:#fff;font-size:17px;font-weight:700}
+.node-g{cursor:pointer}
+.node-g rect{fill:#fff;stroke:#c9d4e6;stroke-width:1.4}
+.node-g.on rect{fill:#101a30;stroke:#101a30}
+.node-g.on text{fill:#fff}
+.node-g text{fill:#101a30;font-size:13.5px;font-weight:700}
+.node-g .cnt{font-size:11px;font-weight:400;opacity:.75}
+.leaf rect{fill:#f7f9fd;stroke:#dde5f2;stroke-width:1}
+.leaf:hover rect{fill:#eaf1fd;stroke:#9db8e8}
+.leaf text{fill:#101a30;font-size:12px}
+.leaf .dot{stroke:none}
+.link{stroke:#c2cfe3;stroke-width:1.6;fill:none}
+.link.on{stroke:#101a30;stroke-width:2}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:#5a6b8c;padding:9px 4px 0}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px}
+.legend .lk{color:#8a94a6}
+.hint{position:absolute;inset-inline-start:12px;bottom:10px;font-size:11.5px;color:#7a8aa5;background:rgba(255,255,255,.9);padding:3px 9px;border-radius:8px;pointer-events:none}
+/* ---------- table ---------- */
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tbar input[type=search]{flex:1 1 240px;min-width:0;padding:11px 15px;border-radius:12px;border:1px solid #c9d4e6;font-size:14.5px;font-family:inherit;background:#fff}
+select{padding:10px 12px;border-radius:12px;border:1px solid #c9d4e6;font-family:inherit;font-size:13.5px;background:#fff;color:#101a30;max-width:100%}
+.tbox{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(16,26,48,.08);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:0}
+thead th{position:sticky;top:0;background:#f4f7fc;text-align:right;padding:10px 12px;font-size:12.5px;color:#3c4a63;white-space:nowrap;cursor:pointer;border-bottom:1px solid #dde5f2;user-select:none}
+thead th:hover{background:#e9effa}
+thead th .ar{opacity:.45;font-size:10px}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef2f8;vertical-align:top}
+tbody tr:hover{background:#f7f9fd}
+td.nm{font-weight:600;max-width:420px}
+td.nm a{text-decoration:none}
+td.nm a:hover{text-decoration:underline}
+td.ty{color:#5a6b8c;font-size:12.5px;white-space:nowrap}
+td.up{color:#5a6b8c;font-size:12.5px;white-space:nowrap;direction:ltr;text-align:right}
+.badge{display:inline-block;font-size:11px;border-radius:7px;padding:1px 9px;color:#fff;white-space:nowrap}
+.b-live{background:#1a9e5c}.b-draft{background:#d98200}.b-stop{background:#8a94a6}
+.gtag{display:inline-block;font-size:11.5px;background:#eef2f8;color:#3c4a63;border-radius:7px;padding:1px 8px;white-space:nowrap}
+.empty{display:none;padding:26px;text-align:center;color:#5a6b8c;font-size:14px}
+footer{text-align:center;font-size:12.5px;color:#5a6b8c;padding:24px 16px 40px;line-height:1.9}
+footer b{color:#101a30}
+@media(max-width:700px){
+ #tbl th:last-child,#tbl td:last-child{display:none}
+ td.nm{max-width:none}
+ tbody td{padding:9px 7px}
+ header h1{font-size:20px}
+ .tab{padding:9px 14px;font-size:13px}
+ .wrap{padding:12px 10px 48px}
+ td.nm{max-width:180px}
+ thead th,tbody td{padding:8px 8px}
+ .stat{font-size:12.5px;padding:6px 10px}
+}
+@media(max-width:420px){
+ .hide-xs{display:none}
+}
+</style></head><body>
+<header><div class="hw">
+  <h1>مركز اللينكات — خريطة كل صفحاتنا</h1>
+  <p class="sub">كل صفحة وريبو على <b>offer24.github.io</b> في مكان واحد: خريطة ذهنية للشكل العام، وجدول للبحث والفلترة. البيانات بتتحدث تلقائيًا كل ٣ ساعات من الريبو نفسه. آخر تحديث: <span id="gen">—</span>.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="t-map" role="tab" aria-selected="true">الخريطة</button>
+    <button class="tab" id="t-tbl" role="tab" aria-selected="false">الجدول</button>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <section class="panel on" id="p-map" role="tabpanel" aria-labelledby="t-map">
+    <div class="mapbar">
+      <button class="chip on" id="chip-all" data-g="__all">الكل <span class="n" id="c-all"></span></button>
+      <div class="zoom">
+        <button class="zbtn" id="z-in" aria-label="تكبير">+</button>
+        <button class="zbtn" id="z-out" aria-label="تصغير">−</button>
+        <button class="zbtn wide" id="z-fit">ملاءمة</button>
+      </div>
+    </div>
+    <div class="mapbar" id="gchips"></div>
+    <div id="stage">
+      <svg id="svg" role="img" aria-label="خريطة ذهنية لكل صفحات الشغل"></svg>
+      <span class="hint">اسحب للتحريك · عجلة الماوس أو +/− للتكبير · اضغط مجموعة تفتح صفحاتها</span>
+    </div>
+    <div class="legend"><span><i style="background:#1a9e5c"></i>لايف</span><span><i style="background:#d98200"></i>مسودة</span><span><i style="background:#8a94a6"></i>متوقف</span><span class="lk">اضغط أي كارت يفتح الصفحة في تاب جديد</span></div>
+  </section>
+
+  <section class="panel" id="p-tbl" role="tabpanel" aria-labelledby="t-tbl">
+    <div class="mapbar" id="tchips"></div>
+    <div class="tbar">
+      <input type="search" id="q" placeholder="ابحث بالاسم أو النوع أو اللينك…" aria-label="بحث">
+      <select id="f-g" aria-label="فلتر المجموعة"><option value="">كل المجموعات</option></select>
+      <select id="f-s" aria-label="فلتر الحالة"><option value="">كل الحالات</option><option>لايف</option><option>مسودة</option><option>متوقف</option></select>
+      <select id="f-y" aria-label="فلتر السنة"><option value="">كل السنوات</option></select>
+    </div>
+    <div class="tbox">
+      <table id="tbl">
+        <thead><tr>
+          <th data-k="name">الاسم <span class="ar">↕</span></th>
+          <th data-k="group">المجموعة <span class="ar">↕</span></th>
+          <th data-k="type" class="hide-xs">النوع <span class="ar">↕</span></th>
+          <th data-k="status">الحالة <span class="ar">↕</span></th>
+          <th data-k="updated">آخر تحديث <span class="ar">↕</span></th>
+          <th>الرابط</th>
+        </tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+      <div class="empty" id="empty">مفيش نتائج مطابقة للبحث.</div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <b>المصدر:</b> ملف <code>hub/links.json</code> اللي بيتولّد من ريبو <b>Offer24/audit</b> + باقي ريبوهات GitHub Pages في نفس الحساب (العناوين بتتقري من الريبو نفسه، مش من الذاكرة).<br>
+  الحالة من فحص HTTP وقت التوليد: <b>لايف</b> = الصفحة بترجع 200 · <b>متوقف</b> = مش بترجع صفحة · <b>مسودة</b> = نسخة تجريبية/قديمة.<br>
+  الصفحة مش مفهرسة في محركات البحث (noindex).
+</footer>
+
+<script>
+const S={data:null,items:[],group:'__all',open:new Set(),sortK:'group',sortD:1,q:'',fg:'',fs:'',fy:''};
+const fmt=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const cls=s=>s==='لايف'?'b-live':s==='مسودة'?'b-draft':'b-stop';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+fetch('links.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  S.data=d; S.items=d.items||[];
+  document.getElementById('gen').textContent=d.generated_at||'—';
+  buildStats(); buildChips(); buildTable(); drawMap(true);
+}).catch(e=>{
+  document.getElementById('gen').textContent='مش قادر أقرا links.json';
+});
+
+function counts(){
+  const g={},s={};
+  S.items.forEach(i=>{g[i.group]=(g[i.group]||0)+1;s[i.status]=(s[i.status]||0)+1});
+  return {g,s};
+}
+function buildStats(){
+  const {g,s}=counts();
+  const groups=(S.data.groups||Object.keys(g));
+  const el=document.getElementById('stats');
+  el.innerHTML='<span class="stat">إجمالي اللينكات: '+fmt(S.items.length)+'</span>'
+   +'<span class="stat">مجموعات: '+fmt(groups.length)+'</span>'
+   +'<span class="stat g">لايف: '+fmt(s['لايف']||0)+'</span>'
+   +'<span class="stat o">مسودة: '+fmt(s['مسودة']||0)+'</span>'
+   +'<span class="stat n">متوقف: '+fmt(s['متوقف']||0)+'</span>';
+  document.getElementById('c-all').textContent=fmt(S.items.length);
+}
+function buildChips(){
+  const {g}=counts();
+  const groups=S.data.groups||[];
+  const el=document.getElementById('gchips');
+  el.innerHTML='';
+  groups.forEach(gr=>{
+    const b=document.createElement('button');
+    b.className='chip'+(S.open.has(gr)?' on':'');
+    b.innerHTML=esc(gr)+' <span class="n">'+fmt(g[gr]||0)+'</span>';
+    b.onclick=()=>toggleGroup(gr);
+    el.appendChild(b);
+  });
+}
+document.getElementById('chip-all').onclick=()=>{S.open.clear();buildChips();drawMap(false);setTimeout(fitView,30)};
+/* ---------------- table ---------------- */
+function buildTable(){
+  const {g}=counts();
+  const tc=document.getElementById('tchips'); tc.innerHTML='';
+  (S.data.groups||[]).forEach(gr=>{
+    const b=document.createElement('button');
+    b.className='chip'+(S.fg===gr?' on':'');
+    b.innerHTML=esc(gr)+' <span class="n">'+fmt(g[gr]||0)+'</span>';
+    b.onclick=()=>{S.fg=(S.fg===gr?'':gr);document.getElementById('f-g').value=S.fg;buildTable();renderRows();};
+    tc.appendChild(b);
+  });
+  const years=new Set(S.items.map(i=>(i.updated||'').slice(0,4)).filter(Boolean));
+  const fg=document.getElementById('f-g');
+  (S.data.groups||[]).forEach(gr=>{const o=document.createElement('option');o.value=gr;o.textContent=gr;fg.appendChild(o)});
+  const fy=document.getElementById('f-y');
+  [...years].sort().reverse().forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=y;fy.appendChild(o)});
+  document.getElementById('q').oninput=e=>{S.q=e.target.value.trim().toLowerCase();renderRows()};
+  fg.onchange=e=>{S.fg=e.target.value;renderRows()};
+  document.getElementById('f-s').onchange=e=>{S.fs=e.target.value;renderRows()};
+  fy.onchange=e=>{S.fy=e.target.value;renderRows()};
+  document.querySelectorAll('#tbl thead th[data-k]').forEach(th=>{
+    th.onclick=()=>{const k=th.dataset.k; if(S.sortK===k)S.sortD*=-1; else {S.sortK=k;S.sortD=1} renderRows()};
+  });
+  renderRows();
+}
+function renderRows(){
+  const tb=document.getElementById('tb');
+  let rows=S.items.filter(i=>{
+    if(S.fg&&i.group!==S.fg)return false;
+    if(S.fs&&i.status!==S.fs)return false;
+    if(S.fy&&(i.updated||'').slice(0,4)!==S.fy)return false;
+    if(S.q){const h=(i.name+' '+i.type+' '+i.group+' '+i.url).toLowerCase(); if(!h.includes(S.q))return false}
+    return true;
+  });
+  const k=S.sortK,d=S.sortD;
+  rows.sort((a,b)=>String(a[k]||'').localeCompare(String(b[k]||''),'ar')*d);
+  tb.innerHTML=rows.map(i=>
+    '<tr><td class="nm"><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a></td>'
+    +'<td><span class="gtag">'+esc(i.group)+'</span></td>'
+    +'<td class="ty hide-xs">'+esc(i.type||'')+'</td>'
+    +'<td><span class="badge '+cls(i.status)+'">'+esc(i.status)+'</span></td>'
+    +'<td class="up">'+esc(i.updated||'—')+'</td>'
+    +'<td class="ty"><a href="'+esc(i.url)+'" target="_blank" rel="noopener">فتح ↗</a></td></tr>').join('');
+  document.getElementById('empty').style.display=rows.length?'none':'block';
+}
+/* ---------------- mind map ---------------- */
+const SVGNS='http://www.w3.org/2000/svg';
+let view={x:0,y:0,k:1}, CONTENT={w:0,h:0};
+const svg=document.getElementById('svg');
+function el(n,a){const e=document.createElementNS(SVGNS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
+const LAY={LH:40,GH:64,PAD:26,CW:250,GAP:16,MAXR:13,GW:210};
+function layout(){
+  const {LH,GH,PAD,CW,GAP,MAXR}=LAY;
+  const itemsByG={};
+  S.items.forEach(i=>{(itemsByG[i.group]=itemsByG[i.group]||[]).push(i)});
+  const groups=S.data.groups||[];
+  const branches=[]; let y=PAD, maxCols=1;
+  groups.forEach(gr=>{
+    const leaves=itemsByG[gr]||[];
+    const open=S.open.has(gr);
+    const cols=!open?1:Math.min(4,Math.ceil(leaves.length/MAXR));
+    const rows=!open?0:Math.ceil(leaves.length/cols);
+    const h=open?Math.max(GH,rows*LH+18):GH;
+    branches.push({gr,leaves,open,cols,rows,y:y+h/2,h,top:y});
+    if(open) maxCols=Math.max(maxCols,cols);
+    y+=h+14;
+  });
+  const anyOpen=branches.some(b=>b.open);
+  const leafW=anyOpen?maxCols*(CW+GAP):0;
+  const GW=LAY.GW;
+  const xGroup=leafW+56;              // group column left edge
+  const xRoot=xGroup+GW+44;           // root left edge
+  return {branches,totalH:y+PAD,maxCols,leafW,xGroup,xRoot,rootW:160,
+          contentW:xRoot+160+16, contentH:Math.max(y+PAD,320)};
+}
+function drawMap(fit){
+  const L=layout();
+  CONTENT={w:L.contentW,h:L.contentH};
+  svg.removeAttribute('viewBox');
+  svg.innerHTML='';
+  const g=el('g',{id:'vp'}); svg.appendChild(g);
+  const ry=L.contentH/2;
+  const {CW,GAP,GW}=LAY;
+  g.appendChild(el('rect',{x:L.xRoot,y:ry-36,width:160,height:72,rx:36,class:'node-root'}));
+  const rt=el('text',{x:L.xRoot+80,y:ry-2,'text-anchor':'middle',class:'node-root-t'}); rt.textContent='كل الصفحات'; g.appendChild(rt);
+  const rt2=el('text',{x:L.xRoot+80,y:ry+22,'text-anchor':'middle','font-size':12.5,fill:'#9db8e8'}); rt2.textContent=fmt(S.items.length)+' لينك'; g.appendChild(rt2);
+  L.branches.forEach(b=>{
+    const by=b.y, gx=L.xGroup;
+    g.appendChild(el('path',{d:'M'+(gx+GW)+' '+by+' C'+((gx+GW+L.xRoot)/2)+' '+by+' '+((gx+GW+L.xRoot)/2)+' '+ry+' '+L.xRoot+' '+ry,class:'link'+(b.open?' on':'')}));
+    const gg=el('g',{class:'node-g'+(b.open?' on':'')});
+    gg.appendChild(el('rect',{x:gx,y:by-23,width:GW,height:46,rx:14}));
+    const t=el('text',{x:gx+GW-16,y:by-2,'text-anchor':'start'}); t.textContent=b.gr; gg.appendChild(t);
+    const c=el('text',{x:gx+GW-16,y:by+17,'text-anchor':'start',class:'cnt'}); c.textContent=fmt(b.leaves.length)+' لينك'; gg.appendChild(c);
+    gg.style.cursor='pointer';
+    gg.onclick=()=>toggleGroup(b.gr);
+    g.appendChild(gg);
+    if(b.open){
+      // one spine per column, then short stubs to each card
+      for(let col=0;col<b.cols;col++){
+        const lx=L.leafW-(col+1)*(CW+GAP)+GAP;
+        const spineX=lx+CW+22;
+        const firstY=b.top+18+15, lastRow=Math.min(b.rows,b.leaves.length-col*b.rows)-1;
+        const lastY=b.top+18+lastRow*LAY.LH+15;
+        g.appendChild(el('path',{d:'M'+gx+' '+by+' C'+(gx-60)+' '+by+' '+(spineX+40)+' '+by+' '+spineX+' '+by,class:'link on'}));
+        g.appendChild(el('path',{d:'M'+spineX+' '+Math.min(firstY,by)+' V'+Math.max(lastY,by),class:'link on'}));
+        for(let row=0;row<=lastRow;row++){
+          const ly=b.top+18+row*LAY.LH+15;
+          g.appendChild(el('path',{d:'M'+spineX+' '+ly+' H'+(lx+CW),class:'link on'}));
+        }
+      }
+      b.leaves.forEach((it,i)=>{
+        const col=Math.floor(i/b.rows), row=i%b.rows;
+        const lx=L.leafW-(col+1)*(CW+GAP)+GAP;   // col 0 nearest the group
+        const ly=b.top+18+row*LAY.LH+15;
+        const a=el('a',{href:it.url,target:'_blank',rel:'noopener'});
+        const lg=el('g',{class:'leaf'});
+        lg.appendChild(el('rect',{x:lx,y:ly-15,width:CW,height:30,rx:9}));
+        lg.appendChild(el('circle',{cx:lx+CW-16,cy:ly,r:4.5,class:'dot',fill:it.status==='لايف'?'#1a9e5c':it.status==='مسودة'?'#d98200':'#8a94a6'}));
+        const tx=el('text',{x:lx+CW-24,y:ly+4,'text-anchor':'start','font-size':11.5});
+        tx.textContent=(it.name.length>27?it.name.slice(0,26)+'…':it.name);
+        lg.appendChild(tx); a.appendChild(lg); g.appendChild(a);
+      });
+    }
+  });
+  applyView();
+  if(fit) setTimeout(fitView,20);
+}
+function applyView(){const vp=document.getElementById('vp'); if(vp) vp.setAttribute('transform','translate('+view.x+','+view.y+') scale('+view.k+')')}
+function fitView(){
+  const box=svg.getBoundingClientRect(); if(!box.width||!CONTENT.w) return;
+  const k=Math.min(1.15, box.width/CONTENT.w, box.height/CONTENT.h);
+  view.k=k; view.x=(box.width-CONTENT.w*k)/2; view.y=(box.height-CONTENT.h*k)/2;
+  applyView();
+}
+function toggleGroup(gr){
+  if(S.open.has(gr)) S.open.delete(gr); else S.open.add(gr);
+  buildChips(); drawMap(false);
+  if(S.open.has(gr)) setTimeout(()=>focusGroup(gr),30); else setTimeout(fitView,30);
+}
+function focusGroup(gr){
+  const box=svg.getBoundingClientRect(); if(!box.width) return;
+  const L=layout(); const b=L.branches.find(x=>x.gr===gr); if(!b) return;
+  const x0=Math.max(0, L.leafW-(b.cols)*(LAY.CW+LAY.GAP)), x1=L.contentW;
+  const y0=b.top-6, y1=b.top+b.h+6;
+  const k=Math.max(0.55, Math.min(1.1, box.width/(x1-x0), box.height/(y1-y0)));
+  view.k=k;
+  view.x=(box.width-(x1-x0)*k)/2 - x0*k;
+  view.y=(box.height-(y1-y0)*k)/2 - y0*k;
+  applyView();
+}
+document.getElementById('z-in').onclick=()=>{view.k=Math.min(3,view.k*1.25);applyView()};
+document.getElementById('z-out').onclick=()=>{view.k=Math.max(.15,view.k/1.25);applyView()};
+document.getElementById('z-fit').onclick=fitView;
+(function(){
+  let down=false,px=0,py=0,pts=new Map(),d0=0,k0=1;
+  const st=document.getElementById('stage');
+  st.addEventListener('pointerdown',e=>{
+    st.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===1){down=true;px=e.clientX;py=e.clientY;st.classList.add('drag')}
+    else if(pts.size===2){const p=[...pts.values()];d0=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);k0=view.k}
+  });
+  st.addEventListener('pointermove',e=>{
+    if(!pts.has(e.pointerId))return;
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){const p=[...pts.values()];const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);if(d0>0){view.k=Math.max(.15,Math.min(3,k0*d/d0));applyView()}return}
+    if(down){view.x+=e.clientX-px;view.y+=e.clientY-py;px=e.clientX;py=e.clientY;applyView()}
+  });
+  const up=e=>{pts.delete(e.pointerId); if(pts.size<2)d0=0; if(!pts.size){down=false;st.classList.remove('drag')}};
+  st.addEventListener('pointerup',up); st.addEventListener('pointercancel',up);
+  st.addEventListener('wheel',e=>{e.preventDefault();const r=st.getBoundingClientRect();
+    const mx=e.clientX-r.left,my=e.clientY-r.top;
+    const f=e.deltaY<0?1.12:1/1.12; const nk=Math.max(.15,Math.min(3,view.k*f));
+    view.x=mx-(mx-view.x)*(nk/view.k); view.y=my-(my-view.y)*(nk/view.k); view.k=nk; applyView();
+  },{passive:false});
+})();
+/* tabs */
+function showTab(which){
+  const map=which==='map';
+  document.getElementById('p-map').classList.toggle('on',map);
+  document.getElementById('p-tbl').classList.toggle('on',!map);
+  document.getElementById('t-map').classList.toggle('on',map);
+  document.getElementById('t-tbl').classList.toggle('on',!map);
+  document.getElementById('t-map').setAttribute('aria-selected',map);
+  document.getElementById('t-tbl').setAttribute('aria-selected',!map);
+  if(map) setTimeout(fitView,30);
+  history.replaceState(null,'',map?'?t=map':'?t=table');
+}
+document.getElementById('t-map').onclick=()=>showTab('map');
+document.getElementById('t-tbl').onclick=()=>showTab('table');
+if(new URLSearchParams(location.search).get('t')==='table') showTab('table');
+window.addEventListener('resize',()=>{if(document.getElementById('p-map').classList.contains('on'))fitView()});
+</script></body></html>
