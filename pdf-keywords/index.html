@@ -128,6 +128,7 @@ const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=n=>n==null?'—':String(n).replace(/[0-9]/g,d=>AR[+d]);
 const fmt=n=>n==null?'—':ar(Number(n).toLocaleString('en-US'));
 const vc=v=>v==='سهلة'?'easy':v==='متوسطة'?'mid':v==='صعبة'?'hard':'none';
+document.addEventListener('DOMContentLoaded',function(){
 const oc=o=>o==='عالية'?'easy':o==='متوسطة'?'mid':'hard';
 function rowHtml(r){
  return `<tr><td class="q" title="${r.q}">${r.q}</td><td>${r.market}</td><td class="num">${fmt(r.vol)}</td>`
@@ -166,5 +167,6 @@ document.getElementById('trend').innerHTML='<thead><tr><th>الكلمة</th><th>
 document.getElementById('unfinished-note').textContent=(ERRS.note||'')+' — الكلمات التالية بلا أرقام على الصفحة، وتُعاد في النافذة القادمة.';
 document.getElementById('unfinished-list').innerHTML='<ul class="plain">'+[...(ERRS.keywords||[]),...NODATA].map(k=>`<li>${k}</li>`).join('')+'</ul>';
 render();
+});
 </script>
 </body></html>
