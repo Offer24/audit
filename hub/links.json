@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19 14:22",
+ "generated_at": "2026-12-19 14:23",
  "source": "Offer24/audit + باقي ريبوهات Pages في نفس الحساب",
  "groups": [
   "أدوات",
@@ -864,10 +864,9 @@
    "name": "لوحة متابعة الليدز",
    "group": "صفحات متابعة",
    "type": "لوحة متابعة الليدز",
-   "status": "متوقف",
+   "status": "لايف",
    "updated": "2026-12-16",
-   "url": "https://offer24.github.io/audit/t/index.html",
-   "note": "بيرجع 503"
+   "url": "https://offer24.github.io/audit/t/index.html"
   },
   {
    "name": "مركز اللينكات — خريطة كل الصفحات",
