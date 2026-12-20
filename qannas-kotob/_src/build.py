@@ -4,8 +4,8 @@ from collections import Counter, OrderedDict
 
 ROOT = '/tmp/audit/qannas-kotob'
 SITE = 'https://offer24.github.io/audit/qannas-kotob'
-TODAY = '2026-12-17'
-TODAY_AR = '١٧ ديسمبر ٢٠٢٦'
+TODAY = '2026-12-20'
+TODAY_AR = '٢٠ ديسمبر ٢٠٢٦'
 
 CATS = OrderedDict([
     ('tafsir', 'تفسير وعلوم القرآن'), ('hadith', 'حديث وسيرة'), ('fiqh', 'فقه وأصول'),
@@ -13,6 +13,7 @@ CATS = OrderedDict([
     ('shir', 'شعر ودواوين'), ('lugha', 'لغة ومعاجم'), ('falsafa', 'فلسفة ومنطق'),
     ('rihlat', 'جغرافيا ورحلات'), ('tibb', 'طب وعلوم'), ('siyasa', 'سياسة وعمران'),
     ('maraji', 'مراجع وببليوغرافيا'), ('ulum', 'علوم'),
+    ('dirasi', 'كتب دراسية'), ('namadhij', 'نماذج رسمية'),
 ])
 LANGS = OrderedDict([('ar', 'العربية'), ('en', 'الإنجليزية'), ('fr', 'الفرنسية')])
 
@@ -238,7 +239,7 @@ def head(title, desc, base, canonical, extra=''):
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{base}fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{base}assets/style.css?v=20261217">{extra}</head><body>
+<link rel="stylesheet" href="{base}assets/style.css?v=20261220a">{extra}</head><body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>"""
 
 def header(base, current=None):
@@ -255,7 +256,7 @@ def footer(base):
 <div><h4>الأقسام</h4><ul><li><a href="{base}library/">المكتبة</a></li><li><a href="{base}library/#cats">التصنيفات</a></li><li><a href="{base}library/#langs">حسب اللغة</a></li></ul></div>
 <div><h4>الموقع</h4><ul><li><a href="{base}about/">سياسة المحتوى والمصادر</a></li><li><a href="{base}sitemap.xml">خريطة الموقع</a></li></ul></div>
 </div><p class="fine">كل رابط تحميل في الموقع يشير إلى ملف منشور بإذن أو إلى عمل دخل الملكية العامة، وكل عنوان يُفحص قبل إضافته. بيانات الكتب مأخوذة من صفحات مصادرها كما هي، وأي حقل غير مؤكد يظهر فارغًا بدل تقديره. آخر تحديث للفهرس: {TODAY_AR}.</p></div></footer>
-<script src="{base}assets/app.js?v=20261217" defer></script></body></html>"""
+<script src="{base}assets/app.js?v=20261220a" defer></script></body></html>"""
 
 def card_html(b, base):
     cover = (f'<img src="{base}{b["cover"]}" alt="غلاف {esc(b["title"])}" loading="lazy" decoding="async" width="300" height="400">'
