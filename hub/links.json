@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20 11:23",
+ "generated_at": "2026-12-20 14:19",
  "source": "Offer24/audit + باقي ريبوهات Pages في نفس الحساب",
  "groups": [
   "أدوات",
@@ -10,7 +10,7 @@
   "مشاريع",
   "أرشيف"
  ],
- "count": 132,
+ "count": 133,
  "items": [
   {
    "name": "الأدوات — مكتبة برومبتات أحمد عاشور",
@@ -193,7 +193,7 @@
    "group": "قناصة",
    "type": "دليل خدمات",
    "status": "لايف",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "url": "https://offer24.github.io/audit/dropservice/index.html"
   },
   {
@@ -971,6 +971,14 @@
    "status": "لايف",
    "updated": "2026-12-20",
    "url": "https://offer24.github.io/audit/hodor/index.html"
+  },
+  {
+   "name": "خريطة كل الشغل",
+   "group": "مشاريع",
+   "type": "صفحة",
+   "status": "لايف",
+   "updated": "2026-12-20",
+   "url": "https://offer24.github.io/audit/workmap/index.html"
   },
   {
    "name": "كل المنتجات الرقمية",
