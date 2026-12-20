@@ -1,92 +1,496 @@
 {
  "_kw": {
-  "logo": ["شعار", "لوجو", "هوية بصرية", "هوية", "براند"],
-  "social-design": ["تصميم بوستات", "سوشيال ميديا", "تصاميم سوشيال", "بوستات"],
-  "reels": ["مونتاج", "ريلز", "فيديو قصير", "تيك توك", "شورتس"],
-  "smm": ["إدارة حسابات", "سوشيال ميديا", "إدارة منصات", "إدارة صفحة"],
-  "media-buying": ["إعلانات", "ميديا باير", "حملات إعلانية", "فيسبوك", "سناب", "تيك توك"],
-  "google-ads": ["جوجل ادز", "إعلانات جوجل", "google ads", "أدز"],
-  "seo-content": ["كتابة محتوى", "مقالات", "محتوى SEO", "كتابة مقالات"],
-  "stores": ["متجر", "سلة", "زد", "شوبيفاي", "متجر إلكتروني"],
-  "ai-automation": ["أتمتة", "n8n", "وكيل ذكاء", "ذكاء اصطناعي", "automation"],
-  "voiceover": ["تعليق صوتي", "صوت", "فويس اوفر", "دبلجة"],
-  "interior": ["تصميم داخلي", "ديكور", "3d", "مخطط"],
-  "cv": ["سيرة ذاتية", "cv", "resume"],
-  "profile": ["بروفايل", "عرض تقديمي", "بريزنتيشن", "company profile"],
-  "ugc": ["ugc", "فيديو ugc", "محتوى ugc", "مؤثر"],
-  "guest-posts": ["جيست بوست", "روابط خلفية", "باك لينك", "guest post"],
-  "feasibility": ["دراسة جدوى", "جدوى"],
-  "arch": ["مخطط", "معماري", "تصميم معماري", "autocad"],
-  "pack": ["عبوة", "عبوات", "باكدج", "ملصقات", "تغليف"],
-  "legal": ["عقد", "عقود", "قانوني", "اتفاقية"],
-  "web": ["موقع", "مواقع", "تصميم موقع", "ويب"],
-  "advideo": ["فيديو إعلاني", "إعلان فيديو", "فيديو اعلاني", "موشن"],
-  "motion": ["موشن", "موشن جرافيك", "أنيميشن", "انفوجرافيك"],
-  "acct": ["محاسب", "محاسبية", "ضريبة", "ضريبي", "قيود"],
-  "webapp": ["تطبيق ويب", "تطبيق", "لوحة تحكم", "داشبورد"],
-  "aidesign": ["ذكاء اصطناعي", "ai", "تصميم ai"]
+  "logo": [
+   "شعار",
+   "لوجو",
+   "هوية بصرية",
+   "هوية",
+   "براند"
+  ],
+  "social-design": [
+   "تصميم بوستات",
+   "سوشيال ميديا",
+   "تصاميم سوشيال",
+   "بوستات"
+  ],
+  "reels": [
+   "مونتاج",
+   "ريلز",
+   "فيديو قصير",
+   "تيك توك",
+   "شورتس"
+  ],
+  "smm": [
+   "إدارة حسابات",
+   "سوشيال ميديا",
+   "إدارة منصات",
+   "إدارة صفحة"
+  ],
+  "media-buying": [
+   "إعلانات",
+   "ميديا باير",
+   "حملات إعلانية",
+   "فيسبوك",
+   "سناب",
+   "تيك توك"
+  ],
+  "google-ads": [
+   "جوجل ادز",
+   "إعلانات جوجل",
+   "google ads",
+   "أدز"
+  ],
+  "seo-content": [
+   "كتابة محتوى",
+   "مقالات",
+   "محتوى SEO",
+   "كتابة مقالات"
+  ],
+  "stores": [
+   "متجر",
+   "سلة",
+   "زد",
+   "شوبيفاي",
+   "متجر إلكتروني"
+  ],
+  "ai-automation": [
+   "أتمتة",
+   "n8n",
+   "وكيل ذكاء",
+   "ذكاء اصطناعي",
+   "automation"
+  ],
+  "voiceover": [
+   "تعليق صوتي",
+   "صوت",
+   "فويس اوفر",
+   "دبلجة"
+  ],
+  "interior": [
+   "تصميم داخلي",
+   "ديكور",
+   "3d",
+   "مخطط"
+  ],
+  "cv": [
+   "سيرة ذاتية",
+   "cv",
+   "resume"
+  ],
+  "profile": [
+   "بروفايل",
+   "عرض تقديمي",
+   "بريزنتيشن",
+   "company profile"
+  ],
+  "ugc": [
+   "ugc",
+   "فيديو ugc",
+   "محتوى ugc",
+   "مؤثر"
+  ],
+  "guest-posts": [
+   "جيست بوست",
+   "روابط خلفية",
+   "باك لينك",
+   "guest post"
+  ],
+  "feasibility": [
+   "دراسة جدوى",
+   "جدوى"
+  ],
+  "arch": [
+   "مخطط",
+   "معماري",
+   "تصميم معماري",
+   "autocad"
+  ],
+  "pack": [
+   "عبوة",
+   "عبوات",
+   "باكدج",
+   "ملصقات",
+   "تغليف"
+  ],
+  "legal": [
+   "عقد",
+   "عقود",
+   "قانوني",
+   "اتفاقية"
+  ],
+  "web": [
+   "موقع",
+   "مواقع",
+   "تصميم موقع",
+   "ويب"
+  ],
+  "advideo": [
+   "فيديو إعلاني",
+   "إعلان فيديو",
+   "فيديو اعلاني",
+   "موشن"
+  ],
+  "motion": [
+   "موشن",
+   "موشن جرافيك",
+   "أنيميشن",
+   "انفوجرافيك"
+  ],
+  "acct": [
+   "محاسب",
+   "محاسبية",
+   "ضريبة",
+   "ضريبي",
+   "قيود"
+  ],
+  "webapp": [
+   "تطبيق ويب",
+   "تطبيق",
+   "لوحة تحكم",
+   "داشبورد"
+  ],
+  "aidesign": [
+   "ذكاء اصطناعي",
+   "ai",
+   "تصميم ai"
+  ]
  },
  "_fkw": {
-  "logo": ["logo"],
-  "social-design": ["social media", "instagram", "facebook", "post", "creative"],
-  "reels": ["short form", "reels", "shorts", "tiktok", "video edit"],
-  "smm": ["social media manager", "social media marketing"],
-  "media-buying": ["media buyer", "meta ads", "facebook ads", "instagram ads", "ads campaign", "campaign manager", "paid ads", "ppc", "google ads", "advertising"],
-  "google-ads": ["google ads", "adwords", "ppc"],
-  "seo-content": ["seo", "content writer", "copywriting", "article"],
-  "stores": ["shopify"],
-  "ai-automation": ["n8n", "automation", "ai agent"],
-  "voiceover": ["arabic"],
-  "interior": ["interior", "3d render", "rendering", "architecture"],
-  "cv": ["resume", "cv", "ats"],
-  "profile": ["company profile", "brochure", "annual report", "proposal"],
-  "ugc": ["ugc"],
-  "guest-posts": ["guest post", "backlink", "backlinks"],
-  "feasibility": ["feasibility"],
-  "arch": ["architect", "floor plan", "autocad", "3d", "plan"],
-  "pack": ["packaging", "label", "package"],
-  "legal": ["contract", "legal", "nda", "agreement"],
-  "web": ["website", "web design", "landing page", "wordpress"],
-  "advideo": ["video ad", "ads", "commercial", "promo"],
-  "motion": ["motion", "animation", "explainer", "animated"],
-  "acct": ["accounting", "bookkeeping", "tax", "payroll"],
-  "webapp": ["web app", "webapp", "dashboard", "saas"],
-  "aidesign": ["ai", "midjourney", "generative"]
+  "logo": [
+   "logo"
+  ],
+  "social-design": [
+   "social media",
+   "instagram",
+   "facebook",
+   "post",
+   "creative"
+  ],
+  "reels": [
+   "short form",
+   "reels",
+   "shorts",
+   "tiktok",
+   "video edit"
+  ],
+  "smm": [
+   "social media manager",
+   "social media marketing"
+  ],
+  "media-buying": [
+   "media buyer",
+   "meta ads",
+   "facebook ads",
+   "instagram ads",
+   "ads campaign",
+   "campaign manager",
+   "paid ads",
+   "ppc",
+   "google ads",
+   "advertising"
+  ],
+  "google-ads": [
+   "google ads",
+   "adwords",
+   "ppc"
+  ],
+  "seo-content": [
+   "seo",
+   "content writer",
+   "copywriting",
+   "article"
+  ],
+  "stores": [
+   "shopify"
+  ],
+  "ai-automation": [
+   "n8n",
+   "automation",
+   "ai agent"
+  ],
+  "voiceover": [
+   "arabic"
+  ],
+  "interior": [
+   "interior",
+   "3d render",
+   "rendering",
+   "architecture"
+  ],
+  "cv": [
+   "resume",
+   "cv",
+   "ats"
+  ],
+  "profile": [
+   "company profile",
+   "brochure",
+   "annual report",
+   "proposal"
+  ],
+  "ugc": [
+   "ugc"
+  ],
+  "guest-posts": [
+   "guest post",
+   "backlink",
+   "backlinks"
+  ],
+  "feasibility": [
+   "feasibility"
+  ],
+  "arch": [
+   "architect",
+   "floor plan",
+   "autocad",
+   "3d",
+   "plan"
+  ],
+  "pack": [
+   "packaging",
+   "label",
+   "package"
+  ],
+  "legal": [
+   "contract",
+   "legal",
+   "nda",
+   "agreement"
+  ],
+  "web": [
+   "website",
+   "web design",
+   "landing page",
+   "wordpress"
+  ],
+  "advideo": [
+   "video ad",
+   "ads",
+   "commercial",
+   "promo"
+  ],
+  "motion": [
+   "motion",
+   "animation",
+   "explainer",
+   "animated"
+  ],
+  "acct": [
+   "accounting",
+   "bookkeeping",
+   "tax",
+   "payroll"
+  ],
+  "webapp": [
+   "web app",
+   "webapp",
+   "dashboard",
+   "saas"
+  ],
+  "aidesign": [
+   "ai",
+   "midjourney",
+   "generative"
+  ]
  },
  "motion": {
-  "cat": "video", "label": "موشن جرافيك وفيديوهات شرح", "kh": "video-design/motion-graphics", "fv": "motion graphics",
-  "why": ["فيديو الشرح والموشن مطلوب في العروض التقديمية وإعلانات المتاجر، وسعره أعلى من المونتاج العادي.", "فيه مقدمين عندنا بتقييمات عالية وتسليم بالأيام."],
+  "cat": "video",
+  "label": "موشن جرافيك وفيديوهات شرح",
+  "kh": "video-design/motion-graphics",
+  "fv": "motion graphics",
+  "why": [
+   "فيديو الشرح والموشن مطلوب في العروض التقديمية وإعلانات المتاجر، وسعره أعلى من المونتاج العادي.",
+   "فيه مقدمين عندنا بتقييمات عالية وتسليم بالأيام."
+  ],
   "buyer": "شركات بتشرح خدمة أو منتج، ومتاجر بتحتاج إعلان موشن قصير.",
   "video": "فيديو «موشن جرافيك 30 ثانية» قبل/بعد بشرح السعر.",
   "scope": "فيديو موشن واحد مقابل فيديو — المدة وعدد المشاهد بيتحددوا في العرض",
-  "kw": ["موشن", "موشن جرافيك", "أنيميشن", "انفوجرافيك"],
-  "fkw": ["motion", "animation", "explainer", "animated"]
+  "kw": [
+   "موشن",
+   "موشن جرافيك",
+   "أنيميشن",
+   "انفوجرافيك"
+  ],
+  "fkw": [
+   "motion",
+   "animation",
+   "explainer",
+   "animated"
+  ]
  },
  "acct": {
-  "cat": "business", "label": "خدمات محاسبية وضريبية", "kh": "business/finance-services", "fv": "accounting bookkeeping",
-  "why": ["الطلب الخليجي على المحاسبة والضريبة مستمر شهريًا مع كل منشأة صغيرة.", "قيمة الصفقة عالية والتكرار مضمون، مش خدمة لمرة واحدة."],
+  "cat": "business",
+  "label": "خدمات محاسبية وضريبية",
+  "kh": "business/finance-services",
+  "fv": "accounting bookkeeping",
+  "why": [
+   "الطلب الخليجي على المحاسبة والضريبة مستمر شهريًا مع كل منشأة صغيرة.",
+   "قيمة الصفقة عالية والتكرار مضمون، مش خدمة لمرة واحدة."
+  ],
   "buyer": "متاجر ومنشآت صغيرة بتحتاج مسك دفاتر وإقرارات ضريبية شهرية.",
   "video": "فيديو «إقرار ضريبي لمنشأة صغيرة» بالخطوات والمدة.",
   "scope": "مهمة محاسبية واحدة أو شهر مقابل نفس النطاق — راجع عدد العمليات والالتزامات في العرض",
-  "kw": ["محاسب", "محاسبية", "ضريبة", "ضريبي", "قيود"],
-  "fkw": ["accounting", "bookkeeping", "tax", "payroll"]
+  "kw": [
+   "محاسب",
+   "محاسبية",
+   "ضريبة",
+   "ضريبي",
+   "قيود"
+  ],
+  "fkw": [
+   "accounting",
+   "bookkeeping",
+   "tax",
+   "payroll"
+  ]
  },
  "webapp": {
-  "cat": "web", "label": "تطبيقات ويب ولوحات تحكم", "kh": "programming/web-application-development", "fv": "web app development",
-  "why": ["من أعلى قيم الصفقات: تطبيق أو لوحة تحكم مشروع كامل.", "المنافسة العربية أقل من تصميم المواقع، والسعر على فيفر أعلى بوضوح."],
+  "cat": "web",
+  "label": "تطبيقات ويب ولوحات تحكم",
+  "kh": "programming/web-application-development",
+  "fv": "web app development",
+  "why": [
+   "من أعلى قيم الصفقات: تطبيق أو لوحة تحكم مشروع كامل.",
+   "المنافسة العربية أقل من تصميم المواقع، والسعر على فيفر أعلى بوضوح."
+  ],
   "buyer": "شركات بتحتاج لوحة تحكم أو نظام داخلي بسيط بدل الإكسل.",
   "video": "فيديو «من إكسل للوحة تحكم» بعرض حي.",
   "scope": "تطبيق/لوحة تحكم مقابل نفس النطاق — عدد الشاشات والوظائف بيتحددوا في العرض",
-  "kw": ["تطبيق ويب", "تطبيق", "لوحة تحكم", "داشبورد"],
-  "fkw": ["web app", "webapp", "dashboard", "saas"]
+  "kw": [
+   "تطبيق ويب",
+   "تطبيق",
+   "لوحة تحكم",
+   "داشبورد"
+  ],
+  "fkw": [
+   "web app",
+   "webapp",
+   "dashboard",
+   "saas"
+  ]
  },
  "aidesign": {
-  "cat": "ai", "label": "تصميم بالذكاء الاصطناعي", "kh": "designing/ai-design", "fv": "ai design",
-  "why": ["خدمة جديدة = منافسة أقل بالعربي وطلب متزايد.", "التسليم سريع لأن الأدوات بتختصر الوقت، فالسعر بيبقى هامش عالي."],
+  "cat": "ai",
+  "label": "تصميم بالذكاء الاصطناعي",
+  "kh": "designing/ai-design",
+  "fv": "ai design",
+  "why": [
+   "خدمة جديدة = منافسة أقل بالعربي وطلب متزايد.",
+   "التسليم سريع لأن الأدوات بتختصر الوقت، فالسعر بيبقى هامش عالي."
+  ],
   "buyer": "متاجر ووكالات بتحتاج صور منتجات وخلفيات إعلانية بسرعة.",
   "video": "فيديو «صورة منتج بخلفية إعلانية في 5 دقايق».",
   "scope": "عدد الصور/التصاميم بيتحدد في العرض — قارن قبل الشراء",
-  "kw": ["ذكاء اصطناعي", "ai", "تصميم ai"],
-  "fkw": ["ai", "midjourney", "generative"]
+  "kw": [
+   "ذكاء اصطناعي",
+   "ai",
+   "تصميم ai"
+  ],
+  "fkw": [
+   "ai",
+   "midjourney",
+   "generative"
+  ]
+ },
+ "exterior": {
+  "cat": "design",
+  "label": "تصميم خارجي وواجهات 3D",
+  "kh": "engineering/exterior-design",
+  "fv": "3d exterior design",
+  "why": [
+   "سوق الفلل والمشاريع الجديدة في الخليج بيدفع على مشاهد 3D خارجية قبل التنفيذ.",
+   "قيمة الصفقة عالية والتنفيذ عندنا بأجزاء بسيطة من سعر السوق."
+  ],
+  "buyer": "مالكي أراضي وفلل، مقاولين، ومكاتب هندسية بتحتاج مشهد خارجي مقنع للعميل.",
+  "video": "فيديو «فيلا من المخطط لصورة واقعية» قبل/بعد.",
+  "scope": "مشهد خارجي واحد مقابل مشهد — عدد المشاهد والتعديلات بيتحددوا في العرض",
+  "kw": [
+   "واجهات",
+   "تصميم خارجي",
+   "3d",
+   "خارجي",
+   "منظور"
+  ],
+  "fkw": [
+   "exterior",
+   "3d",
+   "render",
+   "facade"
+  ]
+ },
+ "influencer": {
+  "cat": "marketing",
+  "label": "تسويق عبر المؤثرين",
+  "kh": "marketing/influencer-marketing",
+  "fv": "influencer marketing",
+  "why": [
+   "السوق الخليجي بيشتري عبر المؤثرين أكتر من أي قناة تانية، والميزانيات شهرية.",
+   "الخدمة قابلة لإعادة البيع كباكدج شهري مع تقرير نتائج."
+  ],
+  "buyer": "متاجر ومطاعم وعيادات بتدور مؤثرين مناسبين بدل ما تدور بنفسها.",
+  "video": "فيديو «إزاي تختار مؤثر لمتجرك» بمعايير واضحة.",
+  "scope": "حملة/باقة مؤثرين مقابل نفس النطاق — عدد المؤثرين والمنصات بيتحددوا في العرض",
+  "kw": [
+   "مؤثر",
+   "مؤثرين",
+   "انفلونسر",
+   "حملة مؤثرين"
+  ],
+  "fkw": [
+   "influencer",
+   "ugc",
+   "promotion",
+   "tiktok"
+  ]
+ },
+ "aidev": {
+  "cat": "ai",
+  "label": "تطوير حلول بالذكاء الاصطناعي",
+  "kh": "programming/ai-development",
+  "fv": "ai development",
+  "why": [
+   "خدمة عالية القيمة ومنافستها بالعربي لسه قليلة.",
+   "العميل بيدفع مقابل حل كامل، مش ساعة شغل."
+  ],
+  "buyer": "شركات بتحتاج شات بوت أو نموذج مخصص لبياناتها.",
+  "video": "فيديو «شات بوت على بيانات شركتك في أسبوع».",
+  "scope": "حل واحد مقابل حل — نطاق البيانات والتكاملات بيتحددوا في العرض",
+  "kw": [
+   "ذكاء اصطناعي",
+   "ai",
+   "نموذج",
+   "شات بوت"
+  ],
+  "fkw": [
+   "ai",
+   "machine learning",
+   "chatbot",
+   "gpt"
+  ]
+ },
+ "audiomix": {
+  "cat": "video",
+  "label": "مكساج وهندسة صوتية",
+  "kh": "audio/mixing",
+  "fv": "audio mixing",
+  "why": [
+   "البودكاست والمحتوى الصوتي بيكبر في الخليج، والمكساج خدمة متكررة لكل حلقة.",
+   "التسليم سريع والتكلفة منخفضة، فالهامش بيتكرر مع كل حلقة."
+  ],
+  "buyer": "أصحاب بودكاست، يوتيوبرز، وشركات بتسجل محتوى صوتي.",
+  "video": "فيديو «حلقة بودكاست قبل/بعد المكساج» بسمع الفرق.",
+  "scope": "حلقة/دقيقة واحدة مقابل نفس النطاق — المدة وعدد المسارات بيتحددوا في العرض",
+  "kw": [
+   "مكساج",
+   "صوت",
+   "هندسة صوتية",
+   "بودكاست"
+  ],
+  "fkw": [
+   "audio",
+   "mixing",
+   "mastering",
+   "podcast"
+  ]
  }
 }

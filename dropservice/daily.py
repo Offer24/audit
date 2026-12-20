@@ -187,7 +187,10 @@ def mode_merge(d, niches, fiverr_path, date, human):
         except Exception as e:
             print("img fail", name, e); return ""
 
+    existing = {o["id"] for o in old["opportunities"]}
     for nid, n in niches.items():
+        if nid in existing:
+            print("skip existing niche", nid); continue
         rows = new.get(nid, [])
         ps = [dict(title=r["title"], seller=r["seller"], seller_url=r["seller_url"], level=r.get("level"),
                    price=r["price"], rating=r["rating"], reviews=r["reviews"], delivery=r["delivery"],
