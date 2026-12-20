@@ -49,7 +49,7 @@ export function renderHtml(data) {
 <title>كل منتجاتي الرقمية في صفحة واحدة</title>
 <meta name="description" content="الكتب والبلانرز والجورنالز وأنشطة الأطفال في مكان واحد. كل منتج بلينك لصفحته على ${esc(data.platform || "Beacons")}، والشراء بيتم هناك.">
 <meta property="og:title" content="كل منتجاتي الرقمية في صفحة واحدة">
-<meta property="og:description" content="${products.length} منتج على ${esc(data.platform || "Beacons")}: كتب، بلانرز، دفاتر عمل، جورنالز، أنشطة أطفال وتلوين.">
+<meta property="og:description" content="${products.length} منتج رقمي: كتب، بلانرز، دفاتر عمل، جورنالز، أنشطة أطفال وتلوين.">
 <meta property="og:type" content="website">
 <style>
 :root{--ink:#2b2622;--ink2:#6b625b;--hair:#e4dcd5;--cream:#faf7f4;--teal:#1f6f63;--frame:#f2ece6}
@@ -125,7 +125,7 @@ h2{margin:0 0 10px}
 <div class="wrap">
   <header class="top">
     <h1>كل منتجاتي الرقمية في صفحة واحدة</h1>
-    <p class="fact">${products.length} منتج على ${esc(data.platform || "Beacons")}</p>
+    <p class="fact">${products.length} منتج رقمي في ${usableCats.length} أقسام</p>
     <p class="intro">الكتب والبلانرز والجورنالز وأنشطة الأطفال في مكان واحد. الشراء بيتم على ${esc(data.platform || "Beacons")} زي ما هو، والصفحة دي بتوصّلك لكل منتج بصفحته.</p>
   </header>
   <section>
