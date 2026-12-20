@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عرض تنفيذ تطبيق أزياء رقمية — Flutter · iOS و Android | أوفر أطلس</title>
-<meta name="description" content="عرض تنفيذ تطبيق جوال للأزياء الرقمية بالذكاء الاصطناعي: Flutter لمنصتي iOS وAndroid، رفع ومعالجة وتصنيف الصور، قاعدة بيانات وحسابات، وخطة تنفيذ ٣ شهور — أوفر أطلس.">
+<title>عرض تنفيذ تطبيق أزياء رقمية بالذكاء الاصطناعي — تصميم وشاشات · Flutter | أوفر أطلس</title>
+<meta name="description" content="عرض تنفيذ تطبيق أزياء رقمية بالذكاء الاصطناعي: الهوية البصرية، تسع شاشات مصممة، رحلة المستخدم، التصور التقني، وخطة تنفيذ ٣ شهور — أوفر أطلس.">
 <meta name="robots" content="noindex, follow">
 <meta property="og:title" content="عرض تنفيذ تطبيق أزياء رقمية بالذكاء الاصطناعي — Flutter">
-<meta property="og:description" content="فهم المشروع · التصور التقني · خطة ٣ شهور · التكلفة والدفعات · الصيانة — أوفر أطلس.">
+<meta property="og:description" content="فهم المشروع · الهوية · الشاشات · رحلة المستخدم · خطة ٣ شهور · التكلفة والدفعات — أوفر أطلس.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://offer24.github.io/audit/flutter/assets/hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -81,11 +82,11 @@ a:hover{text-decoration:underline}
 }
 .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--copper)}
 .hero h1{
-  margin:0; font-size:clamp(30px,4.6vw,54px); line-height:1.28; font-weight:600;
+  margin:0; font-size:clamp(27px,3.4vw,45px); line-height:1.34; font-weight:600;
   letter-spacing:-.8px; max-width:820px
 }
 .hero h1 em{font-style:normal; color:#E4C79B}
-.hero .sub{margin:22px 0 0; max-width:660px; color:#C7CFC9; font-size:18px; line-height:1.9}
+.hero .sub{margin:20px 0 0; max-width:660px; color:#C7CFC9; font-size:17px; line-height:1.85}
 .hero .sub strong{color:#fff; font-weight:600}
 .facts{
   position:relative; z-index:2; max-width:var(--maxw); margin:52px auto 0; padding:0 24px;
@@ -103,10 +104,11 @@ a:hover{text-decoration:underline}
 section{padding:78px 0 8px}
 .eyebrow{display:flex; align-items:center; gap:14px; margin-bottom:16px}
 .eyebrow .num{
-  font-size:13.5px; font-weight:600; color:var(--copper); letter-spacing:.08em;
-  border:1px solid var(--copper-soft); background:#fff; padding:4px 10px; border-radius:8px
+  font-size:14px; font-weight:600; color:var(--copper); letter-spacing:0; line-height:1.5;
+  border:1px solid var(--copper-soft); background:#fff; padding:3px 12px; border-radius:8px;
+  min-width:46px; text-align:center; font-variant-numeric:normal; font-size:15px
 }
-.eyebrow .line{flex:1; height:1px; background:var(--line)}
+.eyebrow .line{flex:1; height:1px; background:linear-gradient(to left, var(--line2), rgba(211,200,182,.25))}
 h2{font-size:clamp(25px,3.1vw,36px); line-height:1.35; margin:0 0 14px; font-weight:600; letter-spacing:-.5px}
 h3{font-size:20px; margin:0 0 8px; font-weight:600; letter-spacing:-.2px}
 h4{font-size:16.5px; margin:0 0 6px; font-weight:600}
@@ -231,20 +233,14 @@ td code, p code, li code{
 .slots{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:22px}
 .slot{
   border:1.5px dashed var(--line2); border-radius:16px; background:linear-gradient(180deg,#fff,#FBF8F2);
-  padding:16px; text-align:center
+  padding:30px 18px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px
 }
-.slot .ph{
-  aspect-ratio:9/16; max-height:250px; margin:0 auto 12px; width:auto; border-radius:12px;
-  border:1px solid var(--line); background:
-    linear-gradient(180deg,#fff,#F3EEE4); display:grid; place-items:center; position:relative; overflow:hidden
+.slot .plus{
+  width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); background:#fff;
+  color:var(--copper); font-size:19px; line-height:1; display:grid; place-items:center; margin-bottom:8px
 }
-.slot .ph::before{
-  content:""; position:absolute; top:10px; inset-inline-start:50%; transform:translateX(-50%);
-  width:46px; height:7px; border-radius:99px; background:var(--line2)
-}
-.slot .ph span{font-size:12.5px; color:var(--muted); padding:0 14px; line-height:1.6}
-.slot b{display:block; font-size:14.5px}
-.slot small{font-size:12.5px; color:var(--muted)}
+.slot b{display:block; font-size:15px}
+.slot small{font-size:12.8px; color:var(--muted)}
 
 /* ---------- faq ---------- */
 details{background:#fff; border:1px solid var(--line); border-radius:12px; padding:2px 20px; margin-bottom:10px}
@@ -282,12 +278,80 @@ footer a{color:var(--ink2)}
 .hero .sub{animation-delay:.08s}
 @media (prefers-reduced-motion:reduce){.hero h1,.hero .sub,.hero .kicker{animation:none} html{scroll-behavior:auto}}
 
+
+/* ---------- visuals ---------- */
+.hero-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:30px; align-items:center; padding-bottom:30px}
+.hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+.hero .btn-primary{background:#E4C79B; color:#1A130A}
+.hero .btn-primary:hover{background:#F0D8B2}
+.hero .btn-ghost{border-color:rgba(255,255,255,.32); color:#fff}
+.hero .btn-ghost:hover{border-color:#E4C79B; color:#E4C79B; text-decoration:none}
+.hero-visual{position:relative}
+.hero-visual img{display:block; width:100%; height:auto; filter:drop-shadow(0 26px 40px rgba(0,0,0,.45))}
+.disclaim{
+  display:flex; gap:10px; align-items:flex-start; margin-top:24px; max-width:580px;
+  font-size:13.6px; line-height:1.75; color:#D6C6AE;
+  background:rgba(228,199,155,.09); border:1px solid rgba(228,199,155,.30); border-radius:12px; padding:11px 15px
+}
+.disclaim b{color:#E4C79B; font-weight:600}
+.disclaim .ic{flex:0 0 auto; margin-top:1px; font-size:14px}
+
+.board{background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:var(--shadow)}
+.board a{display:block}
+.board img{display:block; width:100%; height:auto}
+.board .cap{
+  padding:13px 18px; font-size:13.4px; color:var(--muted); border-top:1px solid var(--line);
+  background:#FCFAF6; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap
+}
+.boards{display:grid; gap:22px; margin-top:26px}
+.boardlink{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  margin-top:18px; padding:14px 18px; background:#fff; border:1px solid var(--line); border-radius:12px; font-size:14.5px}
+
+.screens{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:28px}
+.screen{text-align:center}
+.screen .frame{
+  display:block; border-radius:22px; overflow:hidden; border:1px solid var(--line2); background:#fff;
+  box-shadow:0 14px 34px -20px rgba(18,22,27,.5); transition:transform .2s ease, box-shadow .2s ease
+}
+.screen .frame:hover{transform:translateY(-3px); box-shadow:0 22px 44px -22px rgba(18,22,27,.55)}
+.screen img{display:block; width:100%; height:auto}
+.screen b{display:block; margin-top:12px; font-size:15px; font-weight:600}
+.screen span{display:block; font-size:11.5px; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; margin-top:3px}
+
+.palette{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.sw{
+  display:flex; align-items:center; gap:9px; background:#fff; border:1px solid var(--line);
+  border-radius:10px; padding:8px 12px 8px 10px; font-size:13px
+}
+.sw i{width:20px; height:20px; border-radius:6px; display:block; border:1px solid rgba(0,0,0,.08)}
+.sw code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; direction:ltr; color:var(--ink2); background:none; border:0; padding:0}
+.sw b{font-weight:600; font-size:12.8px}
+
+.feat{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px}
+.feat .card p{margin:0}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr; gap:26px}
+  .hero-visual{max-width:480px; margin:0 auto}
+  .screens{grid-template-columns:repeat(2,1fr); gap:20px}
+  .feat{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .screens{gap:14px}
+  .screen b{font-size:13.5px; margin-top:9px}
+  .screen span{font-size:10.5px}
+  .disclaim{font-size:13px}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   .navlinks{display:none}
   .facts .grid{grid-template-columns:repeat(2,1fr)}
   .fact:nth-child(3){border-inline-start:0}
-  .grid3,.months,.pays,.slots,.pipe{grid-template-columns:1fr}
+  .grid3,.grid2,.months,.pays,.slots,.pipe{grid-template-columns:1fr}
+  table{font-size:13.6px}
+  th,td{padding:10px 11px}
+  th{white-space:normal}
   .layer{grid-template-columns:1fr; gap:10px}
   .incl{grid-template-columns:1fr}
 }
@@ -302,20 +366,6 @@ footer a{color:var(--ink2)}
   .pricecard{padding:24px 20px}
   .card{padding:20px}
   .cta{padding:48px 0}
-}
-
-@media (max-width:760px){
-  .tablewrap{border:0; background:transparent; overflow:visible}
-  table{font-size:15px}
-  thead{display:none}
-  tbody,tbody tr,tbody td{display:block; width:100%}
-  tbody tr{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px}
-  tbody td{border:0; padding:0 0 10px}
-  tbody td:last-child{padding-bottom:0}
-  tbody td[data-label]::before{
-    content:attr(data-label); display:block; font-size:11.5px; font-weight:600;
-    letter-spacing:.04em; color:var(--muted); margin-bottom:3px
-  }
 }
 @media print{
   .topbar,.cta .actions{display:none}
@@ -337,11 +387,12 @@ footer a{color:var(--ink2)}
     </div>
     <nav class="navlinks">
       <a href="#understand">فهم المشروع</a>
+      <a href="#identity">الهوية</a>
+      <a href="#screens">الشاشات</a>
+      <a href="#journey">رحلة المستخدم</a>
       <a href="#tech">التصور التقني</a>
       <a href="#plan">خطة التنفيذ</a>
       <a href="#cost">التكلفة</a>
-      <a href="#maintenance">الصيانة</a>
-      <a href="#why">ليه إحنا</a>
     </nav>
     <a class="btn btn-primary" href="https://wa.me/201026638047" target="_blank" rel="noopener">نتكلم واتساب</a>
   </div>
@@ -350,89 +401,182 @@ footer a{color:var(--ink2)}
 <!-- ================= HERO ================= -->
 <header class="hero">
   <div class="inner">
-    <div class="kicker"><span class="dot"></span> عرض تنفيذ مشروع · ديسمبر ٢٠٢٦</div>
-    <h1>تطبيق أزياء رقمية بالذكاء الاصطناعي<br><em>iOS و Android بكود واحد</em></h1>
-    <p class="sub">
-      إحنا فاهمين طلبك: تطبيق يجمع <strong>رفع الصور ومعالجتها وتصنيفها</strong> مع <strong>قاعدة بيانات ونظام حسابات</strong> وتكامل حقيقي مع <strong>خدمات الذكاء الاصطناعي وتحليل الصور</strong> — بواجهات حديثة وبنية تقدر تكبر عليها بعدين.
-      في الصفحة دي: فهمنا للمشروع، تصورنا التقني الكامل، خطة التنفيذ ٣ شهور شهر بشهر، التكلفة والدفعات، والصيانة بعد التسليم.
-    </p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="dot"></span> عرض مشروع · ديسمبر ٢٠٢٦</div>
+        <h1>تطبيق أزياء رقمية بالذكاء الاصطناعي<br><em>iOS و Android بكود واحد</em></h1>
+        <p class="sub">
+          من متطلباتك السبع لـ<strong>هوية بصرية كاملة</strong> و<strong>تسع شاشات مصممة</strong> و<strong>رحلة مستخدم مرسومة</strong> — وبعدها كود Flutter حقيقي على منصتين.
+          الصفحة دي فيها الشكل اللي هتشوفه بعينك قبل أي سطر كود، وبعدها الخطة والتكلفة والدفعات.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#screens">شوف الشاشات التسعة</a>
+          <a class="btn btn-ghost" href="https://wa.me/201026638047" target="_blank" rel="noopener">نتكلم واتساب</a>
+        </div>
+        <div class="disclaim">
+          <span class="ic">◈</span>
+          <span><b>تنبيه واضح:</b> كل الشاشات والهوية في الصفحة دي <b>تصميم مقترح لمشروع سيتم تنفيذه</b> — مش تطبيق منشور على المتاجر، ومفيش تطبيق شغّال باسم المشروع لحد الآن.</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/hero.webp" width="1400" height="1194" alt="ثلاث شاشات من تصميم تطبيق لَبِس: الرئيسية، مساعد الستايل، وتجربة القطعة">
+      </div>
+    </div>
   </div>
   <div class="facts">
     <div class="grid">
       <div class="fact"><b>٣ شهور</b><span>مدة التنفيذ الكاملة</span></div>
       <div class="fact"><b>15,000$</b><span>إجمالي المشروع (5,000$ شهريًا)</span></div>
+      <div class="fact"><b>٩ شاشات</b><span>مصممة بالعربية RTL قبل الكود</span></div>
       <div class="fact"><b>منصتان</b><span>iOS و Android بكود Flutter واحد</span></div>
-      <div class="fact"><b>٣ دفعات</b><span>كل دفعة مربوطة بإنجاز واعتماد</span></div>
     </div>
   </div>
 </header>
 
-<!-- ================= 01 UNDERSTAND ================= -->
-<section id="understand">
+<!-- ================= 02 IDENTITY ================= -->
+<section id="identity">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠١</span><span class="line"></span></div>
-    <h2>فهمنا للمشروع — قبل أي كود</h2>
+    <div class="eyebrow"><span class="num">٠٢</span><span class="line"></span></div>
+    <h2>الهوية البصرية — لوجو، ألوان، خطوط، وأيقونة التطبيق</h2>
     <p class="lead">
-      المشروع مش «تطبيق صور». اللي بيخليه مشروع مختلف إن الصورة هي المحتوى الأساسي، والذكاء الاصطناعي هو اللي بيرتّبها ويوصّلها للمستخدم الصح في الوقت الصح.
-      عشان كده بدأنا من متطلباتك السبع، وحوّلنا كل متطلب إلى قرار تنفيذي واضح.
+      التطبيق محتاج شخصية قبل ما يحتاج شاشات. الهوية دي اتبنت كاملة: علامة، كلمة عربية، لوحة ألوان بأكوادها، زوج خطوط عربي/لاتيني، وتطبيق الهوية على أيقونة التطبيق وشاشة البداية والمكوّنات — كل ده في لوحة واحدة تقدر تعتمدها أو تعدّلها قبل بدء الكود.
     </p>
 
-    <div class="grid2" style="margin-top:26px">
+    <div class="boards">
+      <div class="board">
+        <a href="assets/identity.webp" target="_blank" rel="noopener">
+          <img src="assets/identity.webp" width="1600" height="1120" loading="lazy" alt="لوحة الهوية البصرية: الشعار، الخطوط، لوحة الألوان بأكواد HEX، أيقونة التطبيق وشاشة البداية، وتطبيق الهوية على المكوّنات">
+        </a>
+        <div class="cap"><span>لوحة الهوية الكاملة — اضغط على الصورة لعرضها بالحجم الكامل</span><span>Brand · Visual identity</span></div>
+      </div>
+    </div>
+
+    <div class="feat">
       <div class="card">
-        <span class="tag">١ · المنصتان</span>
-        <h3>تطبيق iOS و Android بـ Flutter</h3>
-        <p>كود واحد، هوية واحدة، وسلوك واحد على المنصتين. أي تعديل في الواجهة أو المنطق بيتعمل مرة واحدة ويظهر على الاثنين — وده اللي بيخلّي التنفيذ الاقتصادي ممكن من غير ما تنزل بالجودة.</p>
-        <p class="small">النتيجة: تكلفة أقل من مشروعين منفصلين، ووقت أقل في الاختبار، وتحديثات أسرع بعد الإطلاق.</p>
+        <span class="tag">الشعار</span>
+        <h4>علامة + كلمة عربية</h4>
+        <p class="small">حرف «ل» جوه مربع بحواف دائرية، وجنبه كلمة «لَبِس» بخط عربي حديث وتحتها الاسم اللاتيني. العلامة بتشتغل لوحدها في المساحات الصغيرة من غير ما تفقد شكلها.</p>
+      </div>
+      <div class="card">
+        <span class="tag">الخطوط</span>
+        <h4>زوج عربي/لاتيني</h4>
+        <p class="small">خط عربي بسبعة أوزان للعناوين والنصوص والأرقام، ومعه خط لاتيني للكلمات الإنجليزية والأرقام المختلطة — عشان السطر العربي ما يتكسرش ولا يتلخبط اتجاهه.</p>
+      </div>
+      <div class="card">
+        <span class="tag copper">التطبيق</span>
+        <h4>أيقونة وشاشة بداية</h4>
+        <p class="small">أيقونة بمقاسات المتاجر، شاشة بداية بنفس الألوان، وأزرار وحقول ومكوّنات مبنية على نفس النظام — يعني اللي في اللوحة هو اللي في التطبيق فعلًا.</p>
+      </div>
+    </div>
+
+    <div class="palette">
+      <span class="sw"><i style="background:#15110E"></i><b>أسود حبر</b><code>#15110E</code></span>
+      <span class="sw"><i style="background:#A75B3F"></i><b>نحاسي</b><code>#A75B3F</code></span>
+      <span class="sw"><i style="background:#F7F2EA"></i><b>عاجي</b><code>#F7F2EA</code></span>
+      <span class="sw"><i style="background:#E7DED1"></i><b>رملي</b><code>#E7DED1</code></span>
+      <span class="sw"><i style="background:#39463C"></i><b>أخضر داكن</b><code>#39463C</code></span>
+    </div>
+    <p class="small" style="margin-top:14px">
+      <b>ملاحظة أمانة:</b> اسم «لَبِس» وكل تفاصيل الهوية هنا <b>مقترح تصميمي</b> بيتغيّر لأي اسم وألوان تختارها — بنعيد تطبيقه على الشاشات في نفس اليوم، والهوية جزء من الشهر الأول مش بند إضافي.
+    </p>
+  </div>
+</section>
+
+<!-- ================= 03 SCREENS ================= -->
+<section id="screens">
+  <div class="wrap">
+    <div class="eyebrow"><span class="num">٠٣</span><span class="line"></span></div>
+    <h2>شاشات التطبيق — تسع شاشات من الرحلة كاملة</h2>
+    <p class="lead">
+      مش صور تصميم متفرقة: التسع شاشات دي بتغطي الرحلة من أول فتح لحد إتمام الشراء، بنفس الهوية ونفس المكوّنات، بعربية RTL كاملة وأسعار وأرقام منطقية — عشان تحكم على الشكل قبل ما تحكم على الوعود.
+    </p>
+
+    <div class="disclaim" style="color:var(--ink2); background:#FBF6EE; border-color:#EBDCC6; max-width:100%">
+      <span class="ic" style="color:var(--copper)">◈</span>
+      <span><b style="color:#8A5A28">تصميم مقترح لمشروع سيتم تنفيذه</b> — الشاشات دي موك أب تصميمي (Design mockup)، مش تطبيق شغّال ولا منشور على App Store أو Google Play. الهدف منها إنك تشوف الشكل النهائي وتوافق عليه قبل التنفيذ.</span>
+    </div>
+
+    <div class="screens">
+      <div class="screen">
+        <a class="frame" href="assets/01-onboarding.webp" target="_blank" rel="noopener"><img src="assets/01-onboarding.webp" width="780" height="1688" loading="lazy" alt="شاشة التعريف والتسجيل: صورة أزياء كاملة الشاشة مع عنوان عربي وأزرار بدء"></a>
+        <b>التعريف والتسجيل</b><span>Onboarding</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/02-home.webp" target="_blank" rel="noopener"><img src="assets/02-home.webp" width="780" height="1688" loading="lazy" alt="الشاشة الرئيسية: بحث، تصنيفات، تنسيقات مقترحة، وقطع من الخزانة"></a>
+        <b>الرئيسية والاكتشاف</b><span>Home · Discover</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/03-wardrobe.webp" target="_blank" rel="noopener"><img src="assets/03-wardrobe.webp" width="780" height="1688" loading="lazy" alt="شاشة خزانتي: شبكة صور القطع مع فلتر النوع وعدد القطع"></a>
+        <b>خزانتي</b><span>Wardrobe</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/05-scan.webp" target="_blank" rel="noopener"><img src="assets/05-scan.webp" width="780" height="1688" loading="lazy" alt="شاشة رفع وتحليل القطعة: صورة مرفوعة مع وسوم مقترحة وتصنيف تلقائي"></a>
+        <b>رفع وتحليل القطعة</b><span>Scan · AI tag</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/04-ai-stylist.webp" target="_blank" rel="noopener"><img src="assets/04-ai-stylist.webp" width="780" height="1688" loading="lazy" alt="شاشة مساعد الستايل: محادثة عربية مع اقتراح تنسيق كامل من قطع الخزانة"></a>
+        <b>مساعد الستايل بالذكاء الاصطناعي</b><span>AI stylist</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/06-product.webp" target="_blank" rel="noopener"><img src="assets/06-product.webp" width="780" height="1688" loading="lazy" alt="شاشة تجربة القطعة: صورة القطعة، السعر، المقاسات، والتوصيل"></a>
+        <b>تجربة القطعة</b><span>Product</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/07-cart.webp" target="_blank" rel="noopener"><img src="assets/07-cart.webp" width="780" height="1688" loading="lazy" alt="شاشة السلة: ثلاث قطع بأسعارها، ملخص الحساب، والإجمالي"></a>
+        <b>السلة</b><span>Cart</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/08-checkout.webp" target="_blank" rel="noopener"><img src="assets/08-checkout.webp" width="780" height="1688" loading="lazy" alt="شاشة الدفع: عنوان التوصيل، طريقة الشحن، طريقة الدفع، والإجمالي النهائي"></a>
+        <b>الدفع</b><span>Checkout</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/09-profile.webp" target="_blank" rel="noopener"><img src="assets/09-profile.webp" width="780" height="1688" loading="lazy" alt="شاشة الملف الشخصي: بيانات المستخدم، طلباته، المفضلة، وإعدادات الحساب"></a>
+        <b>الملف الشخصي</b><span>Profile</span>
+      </div>
+    </div>
+
+    <div class="boardlink">
+      <span>عايز الشاشات التسع في صورة واحدة تعرضها على فريقك أو تطبعها؟ اللوحة كاملة متاحة كملف مستقل.</span>
+      <a class="btn btn-ghost" href="assets/grid.webp" target="_blank" rel="noopener">افتح لوحة الشاشات التسع</a>
+    </div>
+
+    <div class="feat" style="margin-top:22px">
+      <div class="card"><h4>عربي RTL كامل</h4><p class="small">اتجاه، محاذاة، أرقام، وأسعار بالعربي — من غير حروف مكسورة ولا نصوص لاتينية في مكان عربي.</p></div>
+      <div class="card"><h4>أرقام منطقية</h4><p class="small">أسعار، مقاسات، عدد قطع، ورسوم توصيل كلها متسقة — عشان الصورة تتحس كتطبيق حقيقي مش ماكيت.</p></div>
+      <div class="card"><h4>حالات كاملة</h4><p class="small">الشاشات بتشمل حالات الفراغ والتحميل والخطأ، مش الحالة المثالية بس — وده اللي بيفرق في التطبيق المنشور.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 JOURNEY ================= -->
+<section id="journey">
+  <div class="wrap">
+    <div class="eyebrow"><span class="num">٠٤</span><span class="line"></span></div>
+    <h2>رحلة المستخدم — من أول فتح للشراء</h2>
+    <p class="lead">
+      الشاشات بتحكي شكل التطبيق، والرحلة بتحكي إزاي المستخدم بيتحرك جواه. ست مراحل، كل مرحلة فيها: اللي بيعمله المستخدم، واللي بيعمله النظام في الخلفية، والإحساس اللي المفروض يخرج بيه — وده اللي بنقيس عليه نجاح الشاشة.
+    </p>
+
+    <div class="boards">
+      <div class="board">
+        <a href="assets/journey-stages.webp" target="_blank" rel="noopener">
+          <img src="assets/journey-stages.webp" width="2400" height="628" loading="lazy" alt="خريطة رحلة المستخدم في ست مراحل: أول فتح، أول قطعة، تحليل ذكي، خزانة كاملة، تنسيق، شراء">
+        </a>
+        <div class="cap"><span>رحلة المستخدم — ٦ مراحل، كل مرحلة بهدف واضح وإحساس مستهدف</span><span>User journey · 6 stages</span></div>
       </div>
 
-      <div class="card">
-        <span class="tag">٢ · المحتوى المرئي</span>
-        <h3>رفع الصور ومعالجتها وتصنيفها</h3>
-        <p>رفع من الكاميرا أو من المعرض، ضغط على الجهاز قبل الرفع (عشان السرعة واستهلاك البيانات)، رفع مباشر يقدر يكمّل لو النت قطع، ثم معالجة وتصنيف تلقائي ووسوم — مع إمكانية مراجعة وتصحيح من المستخدم.</p>
-        <p class="small">الصورة مش بتتخزن زي ما هي: بتتحول لصيغة محسّنة + بيانات وصفية قابلة للبحث.</p>
+      <div class="board">
+        <a href="assets/journey-wires.webp" target="_blank" rel="noopener">
+          <img src="assets/journey-wires.webp" width="2400" height="620" loading="lazy" alt="مخططات أولية لست شاشات أساسية: التعريف والتسجيل، الرئيسية والاكتشاف، رفع وتحليل القطعة، مساعد الستايل، تجربة القطعة، السلة والدفع">
+        </a>
+        <div class="cap"><span>مخططات أولية (Wireframes) لست شاشات — بتبيّن ترتيب العناصر وأولوية المحتوى، مش الشكل النهائي (الشكل النهائي في قسم الشاشات فوق)</span><span>Wireframes · structure</span></div>
       </div>
+    </div>
 
-      <div class="card">
-        <span class="tag">٣ · البيانات والحسابات</span>
-        <h3>قاعدة بيانات ونظام حسابات كامل</h3>
-        <p>تسجيل ودخول (إيميل + Google/Apple)، استعادة كلمة السر، أدوار للمستخدم والإداري، صلاحيات على مستوى كل صورة، وسجل نشاط. البيانات مبنية بحيث كل مستخدم يشوف اللي ليه بس.</p>
-        <p class="small">الأساس اللي أي خاصية مستقبلية هتتكي عليه: المفضلة، المتابعة، الاشتراكات، المشاركة.</p>
-      </div>
-
-      <div class="card">
-        <span class="tag">٤ · الذكاء الاصطناعي</span>
-        <h3>تكامل AI وتحليل الصور</h3>
-        <p>تصنيف تلقائي (فئة، نمط، لون، خامة)، وسوم مقترحة، وصف نصي للصورة، كشف المحتوى غير المناسب، وبحث بالتشابه البصري. التحليل بيشتغل في الخلفية على طابور، فالتطبيق ما بيقفش مستني نتيجة.</p>
-        <p class="small">كل نتيجة AI بتيجي بدرجة ثقة: عالية تتقبل تلقائيًا، ومنخفضة تروح للمراجعة.</p>
-      </div>
-
-      <div class="card">
-        <span class="tag">٥ · الواجهة</span>
-        <h3>واجهات حديثة وتجربة مستخدم احترافية</h3>
-        <p>نظام تصميم كامل (ألوان، خطوط عربية، مكوّنات، حالات تحميل وفراغ وخطأ) مبني على تدفقات حقيقية مش صور تصميم. دعم كامل للعربية RTL، الوضع الليلي، وحركة خفيفة بتحسّس المستخدم بمكانه.</p>
-        <p class="small">بنعتمد التصميم في الشهر الأول قبل ما يتكتب عليه كود، عشان مفيش إعادة بناء بعدين.</p>
-      </div>
-
-      <div class="card">
-        <span class="tag">٦ · المستقبل</span>
-        <h3>بنية قابلة للتوسع من غير إعادة كتابة</h3>
-        <p>فصل واضح بين التطبيق وطبقة الخدمات، تخزين ملفات منفصل عن قاعدة البيانات مع CDN، طوابير للمعالجة، وفهارس بحث جاهزة للزيادة. أي خاصية جديدة (متجر، اشتراك، توصيات، لوحة بائعين) بتتضاف كوحدة فوق الأساس.</p>
-        <p class="small">يعني ما تدفعش تاني من الصفر لما المشروع يكبر.</p>
-      </div>
-
-      <div class="card">
-        <span class="tag copper">٧ · طريقة التعاون</span>
-        <h3>تنفيذ مقابل أجر — والملكية لك</h3>
-        <p>تنفيذ بمقابل مالي، دفع على مراحل حسب الإنجاز، و<b>ملكية كاملة للمشروع والكود لك بعد السداد</b>. مفيش شراكة، ولا حصة، ولا أي تنازل عن ملكية مشروعك.</p>
-        <p class="small">الكود بيتسلّم على مستودع خاص باسمك + توثيق، مش مقفول علينا.</p>
-      </div>
-
-      <div class="card" style="background:linear-gradient(180deg,#fff,#FBF6EE); border-color:#E9DCC7">
-        <span class="tag copper">الميزانية</span>
-        <h3>تنفيذ اقتصادي — بجودة مش بوعود</h3>
-        <p>الاقتصاد عندنا مش «شغل أرخص»، هو شغل أقل هدرًا: تصميم بيتعتمد مرة واحدة، كود واحد لمنصتين، وأتمتة للمهام المتكررة. اللي بنوفّره في الهدر بنحطه في الجودة والاختبار.</p>
-        <p class="small">نطاق محدد ومكتوب، وأي إضافة بتدخل بسجل تغييرات بسعر واضح قبل التنفيذ.</p>
-      </div>
+    <div class="feat" style="margin-top:22px">
+      <div class="card"><h4>الهدف مش الزينة</h4><p class="small">كل شاشة مربوطة بخطوة في الرحلة — لو خطوة مش بتخدم انتقال المستخدم للخطوة اللي بعدها، بتتشال.</p></div>
+      <div class="card"><h4>النظام بيشرح نفسه</h4><p class="small">لما الذكاء الاصطناعي يقترح، بيقول ليه — والسبب ده هو اللي بيخلّي المستخدم يثق ويستمر.</p></div>
+      <div class="card"><h4>أقل خطوات للشراء</h4><p class="small">من القطعة للسلة للدفع في ٣ شاشات بس، من غير تسجيل إجباري قبل ما يشوف القيمة.</p></div>
     </div>
   </div>
 </section>
@@ -440,7 +584,7 @@ footer a{color:var(--ink2)}
 <!-- ================= 02 TECH ================= -->
 <section id="tech">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٢</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">٠٥</span><span class="line"></span></div>
     <h2>التصور التقني الكامل</h2>
     <p class="lead">
       التطبيق اللي في دماغك مش شاشات فوق بعض — هو خمس طبقات كل واحدة ليها شغلة واضحة. الفصل ده هو اللي بيخلّي المشروع يكبر من غير ما نعيد كتابته،
@@ -529,17 +673,18 @@ footer a{color:var(--ink2)}
           <tr><th>القرار</th><th>اختيارنا</th><th>السبب العملي</th></tr>
         </thead>
         <tbody>
-<tr><td data-label="القرار"><strong>لغة التطبيق</strong></td><td data-label="اختيارنا">Flutter (Dart)</td><td data-label="السبب العملي">كود واحد لمنصتين، أداء قريب من التطبيقات الأصلية، وتحديث واحد بيظهر على iOS و Android.</td></tr>
-<tr><td data-label="القرار"><strong>إدارة الحالة</strong></td><td data-label="اختيارنا">Riverpod</td><td data-label="السبب العملي">فصل منطق البيانات عن الشاشات: اختبار أسهل، أخطاء أقل، وإضافة شاشات جديدة من غير ما نلمس القديم.</td></tr>
-<tr><td data-label="القرار"><strong>طبقة الخدمات</strong></td><td data-label="اختيارنا">خدمة API مستقلة</td><td data-label="السبب العملي">تخدم التطبيق ولوحة الإدارة مع بعض، وتقدر تتحدّث من غير ما تنزل نسخة جديدة من التطبيق على المتاجر.</td></tr>
-<tr><td data-label="القرار"><strong>قاعدة البيانات</strong></td><td data-label="اختيارنا">PostgreSQL</td><td data-label="السبب العملي">علاقات واضحة بين المستخدم والصور والوسوم، صلاحيات على مستوى الصف، وبحث نصي عربي قوي.</td></tr>
-<tr><td data-label="القرار"><strong>الملفات والصور</strong></td><td data-label="اختيارنا">تخزين كائنات + CDN</td><td data-label="السبب العملي">الصورة بتوصل من أقرب نقطة للمستخدم، والتخزين أرخص بكتير من تخزينها جوه قاعدة البيانات.</td></tr>
-<tr><td data-label="القرار"><strong>البحث</strong></td><td data-label="اختيارنا">محرك بحث مخصص</td><td data-label="السبب العملي">نتائج فورية بالعربي، بتتحمل الأخطاء الإملائية، وبترتّب بالوسوم والتشابه البصري.</td></tr>
-<tr><td data-label="القرار"><strong>المصادقة</strong></td><td data-label="اختيارنا">JWT + Refresh + Google/Apple</td><td data-label="السبب العملي">دخول بضغطة واحدة، وجلسة آمنة من غير ما المستخدم يسجّل دخول كل مرة.</td></tr>
-<tr><td data-label="القرار"><strong>معالجة الصور</strong></td><td data-label="اختيارنا">طابور مهام</td><td data-label="السبب العملي">التحليل بياخد ثواني — فالرفع ما يستناهش، والفشل بيتعاد لوحده.</td></tr>
-<tr><td data-label="القرار"><strong>المراقبة</strong></td><td data-label="اختيارنا">تتبع أخطاء + تحليلات</td><td data-label="السبب العملي">نعرف المشكلة قبل ما المستخدم يشتكي، ونشوف أي شاشة بيتوقف عندها.</td></tr>
-<tr><td data-label="القرار"><strong>النشر</strong></td><td data-label="اختيارنا">بناء واختبار آلي (CI/CD)</td><td data-label="السبب العملي">كل نسخة بتتبني وتتفحص تلقائيًا، فالنشر على المتاجر بيبقى خطوة مضمونة مش مغامرة.</td></tr>
-</tbody></table>
+          <tr><td><strong>لغة التطبيق</strong></td><td>Flutter (Dart)</td><td>كود واحد لمنصتين، أداء قريب من التطبيقات الأصلية، وتحديث واحد بيظهر على iOS و Android.</td></tr>
+          <tr><td><strong>إدارة الحالة</strong></td><td>Riverpod</td><td>فصل منطق البيانات عن الشاشات: اختبار أسهل، أخطاء أقل، وإضافة شاشات جديدة من غير ما نلمس القديم.</td></tr>
+          <tr><td><strong>طبقة الخدمات</strong></td><td>خدمة API مستقلة</td><td>تخدم التطبيق ولوحة الإدارة مع بعض، وتقدر تتحدّث من غير ما تنزل نسخة جديدة من التطبيق على المتاجر.</td></tr>
+          <tr><td><strong>قاعدة البيانات</strong></td><td>PostgreSQL</td><td>علاقات واضحة بين المستخدم والصور والوسوم، صلاحيات على مستوى الصف، وبحث نصي عربي قوي.</td></tr>
+          <tr><td><strong>الملفات والصور</strong></td><td>تخزين كائنات + CDN</td><td>الصورة بتوصل من أقرب نقطة للمستخدم، والتخزين أرخص بكتير من تخزينها جوه قاعدة البيانات.</td></tr>
+          <tr><td><strong>البحث</strong></td><td>محرك بحث مخصص</td><td>نتائج فورية بالعربي، بتتحمل الأخطاء الإملائية، وبترتّب بالوسوم والتشابه البصري.</td></tr>
+          <tr><td><strong>المصادقة</strong></td><td>JWT + Refresh + Google/Apple</td><td>دخول بضغطة واحدة، وجلسة آمنة من غير ما المستخدم يسجّل دخول كل مرة.</td></tr>
+          <tr><td><strong>معالجة الصور</strong></td><td>طابور مهام</td><td>التحليل بياخد ثواني — فالرفع ما يستناهش، والفشل بيتعاد لوحده.</td></tr>
+          <tr><td><strong>المراقبة</strong></td><td>تتبع أخطاء + تحليلات</td><td>نعرف المشكلة قبل ما المستخدم يشتكي، ونشوف أي شاشة بيتوقف عندها.</td></tr>
+          <tr><td><strong>النشر</strong></td><td>بناء واختبار آلي (CI/CD)</td><td>كل نسخة بتتبني وتتفحص تلقائيًا، فالنشر على المتاجر بيبقى خطوة مضمونة مش مغامرة.</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <h3 style="margin-top:44px">الذكاء الاصطناعي: إمتى نستخدم خدمة جاهزة وإمتى ندرب نموذج؟</h3>
@@ -580,16 +725,16 @@ footer a{color:var(--ink2)}
 <!-- ================= 03 PLAN ================= -->
 <section id="plan">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٣</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">٠٦</span><span class="line"></span></div>
     <h2>خطة التنفيذ — ٣ شهور، شهر بشهر</h2>
     <p class="lead">
       كل شهر له تسليم اسمه واضح، وحاجة تقدر تفتحها بنفسك وتحكم عليها قبل ما تدفع الدفعة اللي بعده. مفيش «شغل بيحصل في الخلفية ومش شايفه».
     </p>
 
     <div class="months">
-      <div class="month">
+      <div class="month reveal">
         <div class="head">
-          <div class="m">الشهر الأول · ٤ أسابيع</div>
+          <div class="m">الشهر الأول · أسابيع ١–٤</div>
           <h3>الأساس: الهوية، الحسابات، ورفع الصور</h3>
         </div>
         <div class="body">
@@ -610,9 +755,9 @@ footer a{color:var(--ink2)}
         </div>
       </div>
 
-      <div class="month">
+      <div class="month reveal">
         <div class="head">
-          <div class="m">الشهر الثاني · ٤ أسابيع</div>
+          <div class="m">الشهر الثاني · أسابيع ٥–٨</div>
           <h3>التصنيف والذكاء الاصطناعي والبحث</h3>
         </div>
         <div class="body">
@@ -632,9 +777,9 @@ footer a{color:var(--ink2)}
         </div>
       </div>
 
-      <div class="month">
+      <div class="month reveal">
         <div class="head">
-          <div class="m">الشهر الثالث · ٤ أسابيع</div>
+          <div class="m">الشهر الثالث · أسابيع ٩–١٢</div>
           <h3>الاختبار، الأداء، والنشر على المتجرين</h3>
         </div>
         <div class="body">
@@ -667,7 +812,7 @@ footer a{color:var(--ink2)}
 <!-- ================= 04 COST ================= -->
 <section id="cost">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٤</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">٠٧</span><span class="line"></span></div>
     <h2>التكلفة والدفعات</h2>
     <p class="lead">سعر واحد واضح، مقسوم على ٣ مراحل مربوطة بالإنجاز. مفيش بنود مخفية ولا مفاجآت في النص.</p>
 
@@ -733,7 +878,7 @@ footer a{color:var(--ink2)}
 <!-- ================= 05 MAINTENANCE ================= -->
 <section id="maintenance">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٥</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">٠٨</span><span class="line"></span></div>
     <h2>الصيانة بعد التسليم</h2>
     <p class="lead">التطبيق مش بيخلص يوم النشر — المتاجر بتحدّث أنظمتها، والمكتبات بتتطور، والمستخدمين بيكتشفوا حالات جديدة. عشان كده عندنا ٣ مستويات واضحة، تختار منها اللي يناسبك.</p>
 
@@ -782,39 +927,39 @@ footer a{color:var(--ink2)}
 <!-- ================= 06 WHY ================= -->
 <section id="why">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٦</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">٠٩</span><span class="line"></span></div>
     <h2>ليه إحنا</h2>
     <p class="lead">
       مش بنقول «خبرة سنين» وخلاص — بنقولك بالظبط إيه اللي اتعمل، وتقدر تفتحه وتشوفه.
     </p>
 
     <div class="grid2" style="margin-top:24px">
-      <div class="card">
+      <div class="card reveal">
         <span class="tag">١</span>
         <h3>١٠+ سنين في بناء المواقع وتنميتها</h3>
         <p>شغلنا الأساسي من أكتر من ١٠ سنين هو بناء المواقع وتطويرها وتنميتها للسوق العربي — يعني بنعرف إيه اللي بيمشي مع المستخدم العربي، وإيه اللي بيوقفه.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <span class="tag">٢</span>
         <h3>منصات كاملة، مش صفحات</h3>
         <p>بنبني أنظمة كاملة: قواعد بيانات، بحث وفلاتر، صلاحيات، لوحات إدارة، وتقارير. التطبيق هنا هو واجهة لنظام حقيقي وراه — مش شاشات فوق بعض.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <span class="tag">٣</span>
         <h3>ذكاء اصطناعي في الإنتاج، مش تجارب</h3>
         <p>بنشغّل خطوط إنتاج يومية بتعتمد على الذكاء الاصطناعي في التوليد والمعالجة والتصنيف. اتعلمنا إمتى النموذج يشتغل لوحده وإمتى يحتاج مراجعة بشرية — وده بالظبط اللي محتاجه تطبيق صور.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <span class="tag">٤</span>
         <h3>أنظمة نشر وأتمتة</h3>
         <p>بنبني أنظمة بتولّد وتنشر المحتوى آليًا بشكل منتظم. نفس المنطق بنستخدمه في التطبيق: مهام متكررة تتأتمت، ومهام محتاجة قرار تفضل في إيدك.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <span class="tag">٥</span>
         <h3>تسليم يومي منظم</h3>
         <p>شغلنا بيشتغل بمواعيد ثابتة وتسليمات يومية مكتوبة — بتعرف كل يوم إيه اللي اتحرك، وإيه اللي جاي. مفيش «بشتغل عليه» من غير أثر تشوفه.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <span class="tag">٦</span>
         <h3>شفافية كاملة في التعامل</h3>
         <p>سعر مكتوب، نطاق مكتوب، ملكية كاملة لك، ومفيش شراكة ولا حصة. اللي بنعده بنكتبه، واللي مش في النطاق بنقوله قبل ما نعمله.</p>
@@ -835,26 +980,15 @@ footer a{color:var(--ink2)}
 <!-- ================= 07 SAMPLES ================= -->
 <section id="samples">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٧</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">١٠</span><span class="line"></span></div>
     <h2>نماذج التطبيقات</h2>
-    <p class="lead">بنعرض هنا نماذج حقيقية للتطبيقات اللي اتنفذت — صور من التطبيق ولينك كل تطبيق على متجره. القسم ده مخصص للنماذج، وبيتحدّث فور إضافتها.</p>
+    <p class="lead">بنعرض هنا نماذج حقيقية لتطبيقات Flutter اتنفذت — صور من التطبيق ولينك كل تطبيق على متجره. القسم ده مخصص للنماذج الحقيقية بس، وبيتحدّث فور إضافتها.</p>
+    <div class="note" style="margin-bottom:6px"><b>فرق مهم:</b> الشاشات والهوية اللي فوق في الصفحة دي <b>تصميم مقترح للمشروع الحالي</b> — مش أعمال منفذة. والقسم ده مخصص لأعمال Flutter الحقيقية، وبيفضل فاضي لحد ما تتحط فيه نماذج فعلية.</div>
 
     <div class="slots">
-      <div class="slot">
-        <div class="ph"><span>مكان مخصص لصور التطبيق</span></div>
-        <b>نموذج ١</b>
-        <small>صور الشاشات + لينك المتجر</small>
-      </div>
-      <div class="slot">
-        <div class="ph"><span>مكان مخصص لصور التطبيق</span></div>
-        <b>نموذج ٢</b>
-        <small>صور الشاشات + لينك المتجر</small>
-      </div>
-      <div class="slot">
-        <div class="ph"><span>مكان مخصص لصور التطبيق</span></div>
-        <b>نموذج ٣</b>
-        <small>صور الشاشات + لينك المتجر</small>
-      </div>
+      <div class="slot"><span class="plus">+</span><b>نموذج ١</b><small>صور الشاشات + لينك المتجر</small></div>
+      <div class="slot"><span class="plus">+</span><b>نموذج ٢</b><small>صور الشاشات + لينك المتجر</small></div>
+      <div class="slot"><span class="plus">+</span><b>نموذج ٣</b><small>صور الشاشات + لينك المتجر</small></div>
     </div>
     <div class="note" style="margin-top:16px">
       <b>مبدأ ثابت عندنا:</b> ما بنحطش نموذج مش من تنفيذنا، ولا اسم عميل مش بتاعنا. اللي بيتعرض هنا حقيقي بس — ولو نموذج مش موجود، المكان بيفضل فاضي لحد ما يبقى موجود.
@@ -865,7 +999,7 @@ footer a{color:var(--ink2)}
 <!-- ================= 08 FAQ ================= -->
 <section id="faq">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٨</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">١١</span><span class="line"></span></div>
     <h2>أسئلة متوقعة</h2>
     <div style="margin-top:20px">
       <details open>
@@ -899,7 +1033,7 @@ footer a{color:var(--ink2)}
 <!-- ================= CTA ================= -->
 <div class="cta" id="contact">
   <div class="wrap">
-    <h2>جاهزين نبدأ</h2>
+    <h2>جاهزين نبدأ — اجتماع ٣٠ دقيقة</h2>
     <p>ابعت لنا موعد يناسبك، ونجهّز لك خطة تفصيلية للشهر الأول في اجتماع ٣٠ دقيقة — بالأسماء والمواعيد، وبإجابة على أي سؤال في الصفحة دي.</p>
     <div class="actions">
       <a class="btn btn-primary" href="https://wa.me/201026638047" target="_blank" rel="noopener">تواصل واتساب · 01026638047</a>
