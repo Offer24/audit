@@ -22,7 +22,7 @@ document.addEventListener("click",function(e){
  var sd=document.getElementById("cart-send"); if(sd&&(t===sd||sd.contains(t))){
   var a3=rd(); if(!a3.length){ alert("أضف بند أول"); return; }
   var msg="مرحبا، عايز أستفسر عن: "+a3.map(function(x){return x.n+(x.q>1?" ×"+x.q:"")}).join("، ");
-  window.open("https://wa.me/966163267851?text="+encodeURIComponent(msg),"blank"); }
+  window.open("tel:+966163267851"+encodeURIComponent(msg),"blank"); }
 });
 document.addEventListener("DOMContentLoaded",paint);
 })();
