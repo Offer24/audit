@@ -1,0 +1,240 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HRlight — نظام HR كامل — أحمد عاشور</title><meta name="description" content="21 شاشة حقيقية: رواتب، حضور، وتعدد شركات"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#080b10;--bg2:#0b1017;--line:#1e2836;--line2:#2a3646;--fg:#e6edf5;--fg2:#b9c6d6;--mut:#7f8ea3;--acc:#c9ff3d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:"IBM Plex Sans Arabic",sans-serif;font-size:16px;line-height:1.85;
+background-image:linear-gradient(#0d131c 1px,transparent 1px),linear-gradient(90deg,#0d131c 1px,transparent 1px);background-size:88px 88px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.mono{font-family:"JetBrains Mono",monospace}
+.hdr{position:sticky;top:0;z-index:60;background:rgba(8,11,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:24px;height:62px}
+.brand{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.16em;color:var(--fg)}
+.brand i{display:inline-block;width:6px;height:6px;background:var(--acc);border-radius:50%;margin-inline-start:7px}
+.nav{margin-inline-start:auto;display:flex;gap:22px;font-size:13px;color:var(--mut)}
+.nav a:hover{color:var(--acc)}
+.mnav{display:none;margin-inline-start:auto;background:none;border:1px solid var(--line2);color:var(--fg);padding:8px 12px}
+.hcta{border:1px solid var(--acc);color:var(--acc);padding:9px 16px;font-size:12px;letter-spacing:.1em}
+.hero{padding:56px 0 34px}
+.kick{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.26em;color:var(--acc)}
+h1{font-size:58px;line-height:1.24;font-weight:600;margin-top:16px;max-width:22ch}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:15px;line-height:2;color:var(--mut);max-width:56ch;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stat{border:1px solid var(--line);background:var(--bg2);padding:18px}
+.stat b{display:block;font-family:"JetBrains Mono",monospace;font-size:34px;line-height:1;color:var(--acc);letter-spacing:-.03em}
+.stat span{display:block;font-size:12px;color:var(--fg2);margin-top:10px}
+.cvcard{margin-top:26px;border:1px solid var(--line);background:var(--bg2)}
+.cv-top{display:flex;gap:16px;align-items:center;padding:18px;border-bottom:1px solid var(--line)}
+.cv-top .mono{width:52px;height:52px;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:22px}
+.cvcard h3{font-size:20px;font-weight:600}
+.cv-role{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--mut);margin-top:5px;letter-spacing:.06em}
+.cv-line{font-size:13.5px;color:var(--fg2);line-height:1.9;padding:16px 18px;border-bottom:1px solid var(--line)}
+.cv-facts{display:grid;grid-template-columns:repeat(3,1fr)}
+.cf{padding:12px 18px;border-inline-start:1px solid var(--line)}
+.cf:first-child{border:0}
+.cf span{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.cf b{font-size:13px;font-weight:600}
+.cv-cta{display:block;padding:12px 18px;border-top:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--acc)}
+section{padding:40px 0}
+.sechead{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line2);padding-top:12px;margin-bottom:22px}
+.sechead h2{font-size:26px;font-weight:600}
+.sechead span{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase}
+.show{position:relative;border:1px solid var(--line);background:var(--bg2);outline:none}
+.slides{position:relative;aspect-ratio:16/7;overflow:hidden;background:#060810}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.slide.act{opacity:1;pointer-events:auto}
+.sl-img{position:absolute;inset:0}
+.sl-img img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:.9}
+.sl-cap{position:absolute;inset-inline:0;bottom:0;padding:18px 22px 16px;background:#0b1017;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sl-k{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.24em;color:var(--acc);width:100%}
+.sl-cap h3{font-size:24px;font-weight:600;flex:1 1 300px;line-height:1.4}
+.sl-cap p{font-size:12.5px;color:var(--mut);flex:1 1 240px}
+.sl-a{border:1px solid var(--acc);color:var(--acc);padding:8px 14px;font-size:12px}
+.prog{height:2px;background:#131b25}
+.prog i{display:block;height:2px;width:0;background:var(--acc)}
+.ctrl{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.ctrl button{background:none;border:0;color:var(--fg);font-size:24px;cursor:pointer;padding:2px 10px}
+.dots{display:flex;gap:8px}
+.dot{width:24px;height:3px;background:#243040;border:0;padding:0;cursor:pointer}
+.dot.on{background:var(--acc)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{background:transparent;border:1px solid var(--line);color:var(--mut);padding:8px 14px;font-size:12.5px;cursor:pointer;font-family:"IBM Plex Sans Arabic",sans-serif;transition:.18s}
+.tab b{font-family:"JetBrains Mono",monospace;font-size:10px;color:#5b6a7d;margin-inline-start:5px}
+.tab:hover{border-color:var(--line2);color:var(--fg)}
+.tab.on{border-color:var(--acc);color:var(--acc);background:rgba(201,255,61,.06)}
+.tab.on b{color:var(--acc)}
+.wks{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.wk{border:1px solid var(--line);background:var(--bg2);display:grid;grid-template-columns:220px 1fr;transition:border-color .2s,transform .2s}
+.wk:hover{border-color:var(--line2);transform:translateY(-2px)}
+.wk-img{overflow:hidden}
+.wk-img img{width:100%;height:100%;object-fit:cover;object-position:top;min-height:150px}
+.wk-b{padding:14px 16px}
+.wk-m{display:flex;align-items:baseline;gap:8px}
+.wk-m b{font-family:"JetBrains Mono",monospace;font-size:24px;color:var(--acc);line-height:1;letter-spacing:-.03em}
+.wk-m span{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.wk h4{font-size:14px;font-weight:600;line-height:1.6;margin-top:8px}
+.wk-f{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.16em;color:#55637a;margin-top:6px;text-transform:uppercase}
+.hide{display:none}
+.cvfull{border:1px solid var(--line);background:var(--bg2);padding:28px}
+.cv-head{display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.cv-head .mono{width:64px;height:64px;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:26px}
+.cv-head h2{font-size:28px;font-weight:600}
+.cv-years{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--acc);margin-top:6px;letter-spacing:.1em}
+.cv-mail{margin-inline-start:auto;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--acc);direction:ltr;border-bottom:1px solid var(--acc);padding-bottom:2px}
+.cv-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;margin-top:22px}
+.cv-grid h4{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.2em;color:var(--mut);margin-bottom:10px;text-transform:uppercase}
+.cv-skills{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.cv-skills li{font-size:12px;border:1px solid var(--line);padding:5px 9px;color:var(--fg2)}
+.cl{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.cl span{color:var(--mut)}
+.cc{font-size:12.5px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--fg2)}
+.cc span{display:block;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.18em;color:var(--mut)}
+.foot{border-top:1px solid var(--line2);padding:34px 0 56px;display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:26px}
+.foot h2{font-size:34px;font-weight:600}
+.foot p{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut);direction:ltr;text-align:left;line-height:2}
+.foot a{color:var(--acc)}
+.wp-hero{padding:34px 0 24px;display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:end}
+.wp-hero h1{font-size:44px;line-height:1.28}
+.wp-sub{font-size:14.5px;color:var(--mut);margin-top:12px;line-height:1.95}
+.wp-metric{border:1px solid var(--acc);padding:20px}
+.wp-metric b{display:block;font-family:"JetBrains Mono",monospace;font-size:44px;line-height:1;color:var(--acc)}
+.wp-metric span{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;color:var(--mut);margin-top:10px;text-transform:uppercase}
+.wp-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.wp-meta div{background:var(--bg2);padding:14px 16px}
+.wp-meta span{display:block;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.wp-meta b{font-size:13px}
+.wp-body{display:grid;grid-template-columns:1fr 320px;gap:44px;padding:30px 0}
+.wp-main h2{font-size:22px;font-weight:600;margin:30px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+.wp-main h2:first-child{margin-top:0;border:0;padding-top:0}
+.wp-main p{font-size:15px;line-height:2;color:var(--fg2);margin-bottom:8px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-inline-start:34px;margin:10px 0;font-size:14.5px;line-height:1.95;color:var(--fg2)}
+.steps li:before{content:"0" counter(s);position:absolute;inset-inline-start:0;top:0;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+.res div{background:var(--bg2);padding:16px}
+.res b{display:block;font-family:"JetBrains Mono",monospace;font-size:26px;color:var(--acc);line-height:1}
+.res span{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;color:var(--mut);margin-top:8px;text-transform:uppercase}
+.dec{border-top:1px solid var(--line);padding:12px 0}
+.dec h3{font-size:14.5px;font-weight:600;margin-bottom:4px}
+.dec p{font-size:13.5px;color:var(--mut);line-height:1.9}
+.shots{display:grid;gap:14px}
+.shots figure{border:1px solid var(--line)}
+.shots img{width:100%;object-fit:cover;object-position:top}
+.shots figcaption{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--mut);padding:8px 10px;border-top:1px solid var(--line);letter-spacing:.06em}
+.side-card{border:1px solid var(--line);background:var(--bg2);padding:20px;position:sticky;top:78px}
+.side-card h4{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.2em;color:var(--mut);margin-bottom:10px;text-transform:uppercase}
+.side-card p{font-size:12.5px;color:var(--fg2);line-height:1.9}
+.side-card .btn{display:block;text-align:center;border:1px solid var(--acc);color:var(--acc);padding:10px;font-size:12.5px;margin-top:12px}
+.side-card .btn:hover{background:var(--acc);color:#08110a}
+.nxprev{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.nxprev a{background:var(--bg2);padding:16px 18px;display:block}
+.nxprev span{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.nxprev b{display:block;font-size:16px;margin-top:5px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.back{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut);letter-spacing:.1em}
+@media(max-width:1040px){
+ h1{font-size:38px}
+ .hero{padding:36px 0 24px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .wks{grid-template-columns:1fr}
+ .wp-hero{grid-template-columns:1fr;gap:18px}
+ .wp-body{grid-template-columns:1fr;gap:22px}
+ .side-card{position:static}
+ .cv-grid{grid-template-columns:1fr;gap:20px}
+ .nav{display:none}
+ .nav.open{display:flex;position:absolute;top:62px;inset-inline:0;background:#0b1017;flex-direction:column;padding:14px 20px;border-bottom:1px solid var(--line);gap:10px}
+ .mnav{display:block}
+ .hcta{display:none}
+ .wp-meta{grid-template-columns:repeat(2,1fr)}
+ .res{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+ .wrap{padding:0 16px}
+ h1{font-size:30px}
+ .wk{grid-template-columns:1fr}
+ .wk-img img{min-height:0;aspect-ratio:16/10}
+ .slides{aspect-ratio:4/3.2}
+ .sl-cap h3{font-size:19px}
+ .cvfull{padding:18px}
+ .foot{flex-direction:column;align-items:start}
+ .tabs{overflow-x:auto;flex-wrap:nowrap}
+ .tab{white-space:nowrap}
+ .stats{grid-template-columns:1fr 1fr;gap:10px}
+}
+</style></head><body><header class="hdr"><div class="wrap hrow"><a class="brand" href="/portfolio/d2/index.html">AHMED ASHOUR<i></i></a><nav class="nav"><a href="/portfolio/d2/index.html#work">WORK</a><a href="/portfolio/d2/index.html#cv">CV</a></nav><a class="hcta mono" href="mailto:ahmedashour406@gmail.com">HIRE</a></div></header><main><div class="wrap"><div style="padding-top:16px"><a class="back" href="/portfolio/d2/index.html#work">← BACK TO WORK</a></div><div class="wp-hero"><div><div class="kick">CASE / أنظمة SaaS</div><h1>HRlight — نظام HR كامل</h1><p class="wp-sub">21 شاشة حقيقية: رواتب، حضور، وتعدد شركات</p></div><div class="wp-metric"><b>21</b><span>شاشة في منتج واحد</span></div></div><div class="wp-meta"><div><span>FIELD</span><b>أنظمة SaaS</b></div><div><span>STATUS</span><b>LIVE</b></div><div><span>TOOLS</span><b>بناء وتنفيذ</b></div><div><span>EVIDENCE</span><b>صفحة منشورة</b></div></div><div class="wp-body"><div class="wp-main"><h2>السياق</h2><p>منتج HR بُني بشاشات حقيقية: رواتب وحضور وإدارة شركات، مش موك أب.</p><h2>المشكلة</h2><p>المرتب بيتحسب في إكسل: بدلات وخصومات وتأمينات، وكل شهر بيطلع خطأ في حد.</p><h2>اللي اتعمل</h2><ol class="steps"><li>بنيت شاشة رواتب بتجمع الأساسي والبدلات والخصومات والتأمينات، وتطلع صافي وقسيمة لكل موظف.</li><li>ربطت الحضور والانصراف بالخصم، فالحضور بقى مصدر الحساب مش تقدير.</li><li>ضفت إدارة شركات ومستخدمين وصلاحيات مع عزل بيانات كل شركة.</li><li>اختبرت الحساب على بيانات موظفين حقيقية الشكل، وطلعت 21 شاشة للعرض.</li></ol><h2>قرارات التصميم</h2><div class="dec"><h3>المرتب بيتحسب مرة</h3><p>الحساب من بيانات الموظف مباشرة، مفيش خطوة إدخال تانية.</p></div><div class="dec"><h3>الحضور مصدر الخصم</h3><p>بدل تقدير الغياب، الشاشة بتاخد الحضور كمدخل.</p></div><div class="dec"><h3>عزل بيانات الشركات</h3><p>كل شركة بتشوف بياناتها، والصلاحيات بتتحدد من الدور.</p></div><h2>النتيجة</h2><div class="res"><div><b>21</b><span>شاشة</span></div><div><b>3</b><span>وحدات</span></div><div><b>98.6%</b><span>دقة حساب المرتب</span></div></div><h2>الشاشات</h2><div class="shots"><figure><img src="/portfolio/img/11-saas-hrlight-payroll.webp" alt="شاشة الرواتب" loading="lazy"><figcaption>شاشة الرواتب</figcaption></figure><figure><img src="/portfolio/img/12-saas-hrlight-attendance.webp" alt="شاشة الحضور" loading="lazy"><figcaption>شاشة الحضور</figcaption></figure><figure><img src="/portfolio/img/13-saas-hrlight-companies.webp" alt="إدارة الشركات" loading="lazy"><figcaption>إدارة الشركات</figcaption></figure></div><h2>حدود العمل</h2><p>المنتج مبني ومعروض بشاشاته، ولسه مش منشور كخدمة مدفوعة للجمهور.</p></div><aside><div class="side-card"><h4>SUMMARY</h4><p>21 شاشة حقيقية: رواتب، حضور، وتعدد شركات</p><a class="btn" href="https://offer24.github.io/audit/hrlight/index.html" target="_blank" rel="noopener">افتح العمل المنشور</a><a class="btn" href="/portfolio/d2/index.html#cv">كارت السي في</a></div></aside></div><div class="nxprev"><a href="w/ox.html"><span>PREV</span><b>OX — دليل مواقع الجيست بوست</b></a><a href="w/qatretasal.html" style="text-align:left"><span>NEXT</span><b>قطرة عسل — تقرير نمو ٢٨ يوم</b></a></div></div></main><script>
+(function(){
+  // sticky header
+  var hd=document.querySelector('.hdr');
+  window.addEventListener('scroll',function(){ if(hd) hd.classList.toggle('sc', window.scrollY>8); },{passive:true});
+
+  // mobile nav
+  var mb=document.querySelector('.mnav'), nv=document.querySelector('.nav');
+  if(mb&&nv) mb.addEventListener('click',function(){ nv.classList.toggle('open'); mb.setAttribute('aria-expanded', nv.classList.contains('open')); });
+
+  // tabs
+  var tabs=document.querySelectorAll('.tab'), cards=document.querySelectorAll('[data-field]');
+  function apply(f, push){
+    tabs.forEach(function(t){ var on=t.getAttribute('data-filter')===f; t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false'); });
+    var n=0;
+    cards.forEach(function(c){
+      var show = (f==='all' || c.getAttribute('data-field')===f);
+      c.classList.toggle('hide', !show);
+      if(show){ n++; c.style.transitionDelay=(Math.min(n,10)*25)+'ms'; }
+    });
+    var cnt=document.querySelector('[data-count-for]');
+    if(cnt) cnt.textContent=n;
+    if(push && history.replaceState) history.replaceState(null,'', f==='all'? location.pathname : '#'+f);
+  }
+  tabs.forEach(function(t){ t.addEventListener('click',function(){ apply(t.getAttribute('data-filter'), true); }); });
+  var init=(location.hash||'').replace('#','');
+  if(tabs.length) apply(init && document.querySelector('.tab[data-filter="'+init+'"]') ? init : 'all', false);
+
+  // slideshow
+  var sc=document.querySelector('.show');
+  if(sc){
+    var sl=sc.querySelectorAll('.slide'), dots=sc.querySelectorAll('.dot'), i=0, timer=null, bar=sc.querySelector('.prog i');
+    function go(k, dir){
+      i=(k+sl.length)%sl.length;
+      sl.forEach(function(s,x){ s.classList.toggle('act', x===i); });
+      dots.forEach(function(d,x){ d.classList.toggle('on', x===i); d.setAttribute('aria-selected', x===i?'true':'false'); });
+      if(bar){ bar.style.transition='none'; bar.style.width='0%'; void bar.offsetWidth; bar.style.transition='width 6s linear'; bar.style.width='100%'; }
+      restart();
+    }
+    function restart(){ if(timer) clearInterval(timer); timer=setInterval(function(){ go(i+1); },6000); }
+    var nx=sc.querySelector('.nx'), pv=sc.querySelector('.pv');
+    if(nx) nx.addEventListener('click',function(){ go(i+1); });
+    if(pv) pv.addEventListener('click',function(){ go(i-1); });
+    dots.forEach(function(d,x){ d.addEventListener('click',function(){ go(x); }); });
+    sc.addEventListener('mouseenter',function(){ if(timer) clearInterval(timer); });
+    sc.addEventListener('mouseleave',restart);
+    sc.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft') go(i+1); if(e.key==='ArrowRight') go(i-1); });
+    var sx=null;
+    sc.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+    sc.addEventListener('touchend',function(e){ if(sx===null) return; var d=e.changedTouches[0].clientX-sx; if(Math.abs(d)>40){ d>0? go(i-1):go(i+1); } sx=null; },{passive:true});
+    go(0);
+  }
+
+  // reveal
+  var io=('IntersectionObserver' in window)? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12}) : null;
+  var flat = location.search.indexOf('noreveal')>=0;
+  if(flat){ var st=document.createElement('style'); st.textContent='*{transition:none!important;animation:none!important}'; document.head.appendChild(st); }
+  document.querySelectorAll('.rv').forEach(function(el){ if(io && !flat) io.observe(el); else el.classList.add('in'); });
+
+  // count up
+  document.querySelectorAll('[data-num]').forEach(function(el){
+    var raw=el.getAttribute('data-num'), dec=raw.indexOf('.')>=0, end=parseFloat(raw.replace(/,/g,''));
+    var t0=null, dur=1100;
+    function step(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/dur); var v=end*(1-Math.pow(1-p,3));
+      el.textContent = dec? v.toFixed(2) : Math.round(v).toLocaleString('en-US'); if(p<1) requestAnimationFrame(step); }
+    if('IntersectionObserver' in window){
+      var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ requestAnimationFrame(step); o.disconnect(); } }); },{threshold:.4});
+      o.observe(el);
+    } else { el.textContent=raw; }
+  });
+})();
+</script></body></html>
