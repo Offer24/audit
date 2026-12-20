@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "source": "https://beacons.ai/creatives",
   "platform": "Beacons",
   "currency": "USD",
@@ -393,6 +393,138 @@
       "image": "img/d25-12.jpg",
       "available": true,
       "added": "2026-12-19",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d20-01",
+      "name": "The Before You Go Page - 24-page leaving-the-house planner (English + Arabic)",
+      "category": "planners",
+      "url": "https://drive.google.com/drive/folders/1eI8rT6xHXt95MYjMDLDpe0xS62v0w3WV",
+      "image": "img/d20-01.jpg",
+      "available": true,
+      "added": "2026-12-20",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d20-02",
+      "name": "The Long Errand Day - 24-page errand-batching planner (English + Arabic)",
+      "category": "planners",
+      "url": "https://drive.google.com/drive/folders/1eI8rT6xHXt95MYjMDLDpe0xS62v0w3WV",
+      "image": "img/d20-02.jpg",
+      "available": true,
+      "added": "2026-12-20",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d20-03",
+      "name": "The Meeting Note That Survives - 24-page meeting-notes workbook (English + Arabic)",
+      "category": "workbooks",
+      "url": "https://drive.google.com/drive/folders/1eI8rT6xHXt95MYjMDLDpe0xS62v0w3WV",
+      "image": "img/d20-03.jpg",
+      "available": true,
+      "added": "2026-12-20",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d20-04",
+      "name": "The Invoice Follow-Up Book - 24-page invoice follow-up workbook (English + Arabic)",
+      "category": "workbooks",
+      "url": "https://drive.google.com/drive/folders/1eI8rT6xHXt95MYjMDLDpe0xS62v0w3WV",
+      "image": "img/d20-04.jpg",
+      "available": true,
+      "added": "2026-12-20",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d20-05",
+      "name": "The Thirty-Day No - 24-page thirty-day refusal practice (English + Arabic)",
+      "category": "journals",
+      "url": "https://drive.google.com/drive/folders/1eI8rT6xHXt95MYjMDLDpe0xS62v0w3WV",
+      "image": "img/d20-05.jpg",
+      "available": true,
+      "added": "2026-12-20",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d20-06",
+      "name": "The Two-Minute Start - 24-page two-minute starting practice (English + Arabic)",
+      "category": "journals",
+      "url": "https://drive.google.com/drive/folders/1eI8rT6xHXt95MYjMDLDpe0xS62v0w3WV",
+      "image": "img/d20-06.jpg",
+      "available": true,
+      "added": "2026-12-20",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d20-07",
+      "name": "The Freezer Inventory - 24-page freezer inventory planner (English + Arabic)",
+      "category": "planners",
+      "url": "https://drive.google.com/drive/folders/1eI8rT6xHXt95MYjMDLDpe0xS62v0w3WV",
+      "image": "img/d20-07.jpg",
+      "available": true,
+      "added": "2026-12-20",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d20-08",
+      "name": "The Breakfast Rotation - 24-page breakfast rotation planner (English + Arabic)",
+      "category": "planners",
+      "url": "https://drive.google.com/drive/folders/1eI8rT6xHXt95MYjMDLDpe0xS62v0w3WV",
+      "image": "img/d20-08.jpg",
+      "available": true,
+      "added": "2026-12-20",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d20-09",
+      "name": "What I Noticed Today - 24-page daily noticing journal (English + Arabic)",
+      "category": "journals",
+      "url": "https://drive.google.com/drive/folders/1eI8rT6xHXt95MYjMDLDpe0xS62v0w3WV",
+      "image": "img/d20-09.jpg",
+      "available": true,
+      "added": "2026-12-20",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d20-10",
+      "name": "Kitchen Windows - 24-page kitchen colouring book (English + Arabic)",
+      "category": "colouring",
+      "url": "https://drive.google.com/drive/folders/1eI8rT6xHXt95MYjMDLDpe0xS62v0w3WV",
+      "image": "img/d20-10.jpg",
+      "available": true,
+      "added": "2026-12-20",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d20-11",
+      "name": "The Garden Gate - 24-page garden colouring book (English + Arabic)",
+      "category": "colouring",
+      "url": "https://drive.google.com/drive/folders/1eI8rT6xHXt95MYjMDLDpe0xS62v0w3WV",
+      "image": "img/d20-11.jpg",
+      "available": true,
+      "added": "2026-12-20",
+      "platform": "درايف",
+      "cta": "افتح الفولدر"
+    },
+    {
+      "id": "d20-12",
+      "name": "Count the Bus Riders - 24-page counting 1-10 workbook (English + Arabic)",
+      "category": "kids",
+      "url": "https://drive.google.com/drive/folders/1eI8rT6xHXt95MYjMDLDpe0xS62v0w3WV",
+      "image": "img/d20-12.jpg",
+      "available": true,
+      "added": "2026-12-20",
       "platform": "درايف",
       "cta": "افتح الفولدر"
     }
