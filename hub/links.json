@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20 14:19",
+ "generated_at": "2026-12-20 17:28",
  "source": "Offer24/audit + باقي ريبوهات Pages في نفس الحساب",
  "groups": [
   "أدوات",
@@ -10,7 +10,7 @@
   "مشاريع",
   "أرشيف"
  ],
- "count": 133,
+ "count": 135,
  "items": [
   {
    "name": "الأدوات — مكتبة برومبتات أحمد عاشور",
@@ -941,6 +941,14 @@
    "url": "https://offer24.github.io/audit/ox/index.html"
   },
   {
+   "name": "أحمد عاشور — بورتفوليو أعمال",
+   "group": "مشاريع",
+   "type": "صفحة",
+   "status": "لايف",
+   "updated": "2026-12-20",
+   "url": "https://offer24.github.io/audit/portfolio/index.html"
+  },
+  {
    "name": "أوفر أطلس — الصفحة الرئيسية",
    "group": "مشاريع",
    "type": "بوابة أوفر أطلس",
@@ -981,11 +989,19 @@
    "url": "https://offer24.github.io/audit/workmap/index.html"
   },
   {
+   "name": "عرض تنفيذ تطبيق أزياء رقمية بالذكاء الاصطناعي — تصميم وشاشات · Flutter | أوفر أطلس",
+   "group": "مشاريع",
+   "type": "صفحة",
+   "status": "لايف",
+   "updated": "2026-12-20",
+   "url": "https://offer24.github.io/audit/flutter/index.html"
+  },
+  {
    "name": "كل المنتجات الرقمية",
    "group": "مشاريع",
    "type": "كل المنتجات الرقمية",
    "status": "لايف",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "url": "https://offer24.github.io/audit/products/index.html"
   },
   {
