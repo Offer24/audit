@@ -39,6 +39,9 @@ export function renderHtml(data) {
         note: p.note || "",
     }));
 
+    const paidCount = products.filter((p) => p.price).length;
+    const folderCount = products.length - paidCount;
+
     const chips = [{ id: "all", label: "كل المنتجات" }].concat(usableCats.map((c) => ({ id: c.id, label: c.label })));
 
     return `<!doctype html>
@@ -47,7 +50,7 @@ export function renderHtml(data) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كل منتجاتي الرقمية في صفحة واحدة</title>
-<meta name="description" content="الكتب والبلانرز والجورنالز وأنشطة الأطفال في مكان واحد. كل منتج بلينك لصفحته على ${esc(data.platform || "Beacons")}، والشراء بيتم هناك.">
+<meta name="description" content="كل منتجاتي الرقمية في صفحة واحدة: ${paidCount} منتج بسعرهم على ${esc(data.platform || "Beacons")} و${folderCount} في فولدرات على درايف. كتب، بلانرز، دفاتر عمل، جورنالز، أنشطة أطفال وتلوين.">
 <meta property="og:title" content="كل منتجاتي الرقمية في صفحة واحدة">
 <meta property="og:description" content="${products.length} منتج رقمي: كتب، بلانرز، دفاتر عمل، جورنالز، أنشطة أطفال وتلوين.">
 <meta property="og:type" content="website">
@@ -126,7 +129,7 @@ h2{margin:0 0 10px}
   <header class="top">
     <h1>كل منتجاتي الرقمية في صفحة واحدة</h1>
     <p class="fact">${products.length} منتج رقمي في ${usableCats.length} أقسام</p>
-    <p class="intro">الكتب والبلانرز والجورنالز وأنشطة الأطفال في مكان واحد. الشراء بيتم على ${esc(data.platform || "Beacons")} زي ما هو، والصفحة دي بتوصّلك لكل منتج بصفحته.</p>
+    <p class="intro">الكتب والبلانرز والجورنالز وأنشطة الأطفال في مكان واحد: ${paidCount} منتج بسعرهم بيتباعوا على ${esc(data.platform || "Beacons")}، و${folderCount} معروضين في فولدرات على درايف من غير سعر.</p>
   </header>
   <section>
     <h2>ابحث واختار</h2>
