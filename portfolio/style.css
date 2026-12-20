@@ -63,6 +63,9 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);margin-top:70px;colo
 .hero-shot img{width:100%}
 .hero-shot.phone{max-width:430px;margin:26px auto 0;background:#0b0b0c;border-color:#1c1c1e}
 .hero-shot.phone img{width:100%}
+.hero-shot.portrait{max-width:660px;margin:26px auto 0}
+.hero-shot.portrait.dark{background:#0b0b0c;border-color:#1c1c1e}
+.hero-shot.portrait img{width:100%;max-height:72vh;object-fit:contain}
 .wtitle{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:30px 0 10px;font-weight:700;letter-spacing:-.4px}
 .wsub{color:var(--muted);font-size:17px;margin:0 0 18px}
 .meta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 34px}
