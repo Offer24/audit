@@ -348,10 +348,7 @@ footer a{color:var(--ink2)}
   .navlinks{display:none}
   .facts .grid{grid-template-columns:repeat(2,1fr)}
   .fact:nth-child(3){border-inline-start:0}
-  .grid3,.grid2,.months,.pays,.slots,.pipe{grid-template-columns:1fr}
-  table{font-size:13.6px}
-  th,td{padding:10px 11px}
-  th{white-space:normal}
+  .grid3,.months,.pays,.slots,.pipe{grid-template-columns:1fr}
   .layer{grid-template-columns:1fr; gap:10px}
   .incl{grid-template-columns:1fr}
 }
@@ -374,6 +371,47 @@ footer a{color:var(--ink2)}
   .hero h1,.cta h2,.pricecard .big{color:#000 !important}
   section{padding:24px 0 0; page-break-inside:avoid}
 }
+
+/* ---------- directions ---------- */
+.dir{border:1px solid var(--line); border-radius:20px; background:#fff; padding:24px 24px 22px; margin-top:20px; box-shadow:var(--shadow)}
+.dirnum{font-size:12px; letter-spacing:.14em; color:var(--copper); font-weight:700; margin-bottom:4px}
+.dirhead h3{font-size:22px; margin:0 0 4px}
+.dirhead p{margin:0; color:var(--muted); font-size:14.5px}
+.dirboard{display:block; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:4px}
+.dirboard img{display:block; width:100%; height:auto}
+.dirscreens{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:16px}
+.dirscreens .screen b{font-size:13.5px}
+
+/* ---------- ideas ---------- */
+.aistrip{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:20px}
+.aichip{display:flex; gap:11px; align-items:flex-start; border:1px solid var(--line); border-radius:13px; padding:13px 15px; background:#fff}
+.aichip .dot{flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:#EEF3EE; color:var(--green); display:grid; place-items:center; font-size:13px}
+.aichip b{display:block; font-size:14px; margin-bottom:2px}
+.aichip span{font-size:12.5px; color:var(--muted); line-height:1.6}
+.ideas{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:22px}
+.idea{border:1px solid var(--line); border-radius:16px; background:#fff; padding:20px 22px; box-shadow:var(--shadow)}
+.idea .no{font-size:12px; color:var(--muted); letter-spacing:.06em}
+.idea h3{font-size:17.5px; margin:5px 0 7px}
+.idea p{margin:0; font-size:14.5px; color:var(--ink2); line-height:1.85}
+.idea .why{margin-top:10px; font-size:13.5px; color:var(--muted); line-height:1.8; border-top:1px dashed var(--line); padding-top:10px}
+.idea .meta{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; font-size:12px}
+.idea .meta span{border:1px solid var(--line); border-radius:999px; padding:4px 11px; color:var(--ink2)}
+.fit{border-radius:999px; padding:4px 11px; font-size:12px; font-weight:600; border:1px solid transparent}
+.f-yes{background:#E8F1EC; color:#1B5340}
+.f-part{background:#FBF0DC; color:#8A5A28}
+.f-later{background:#F2F0EB; color:#6B6660}
+.tops{margin-top:26px}
+.tops .t{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.srcnote{margin-top:20px; font-size:13px; color:var(--muted); line-height:1.9}
+.srcnote a{color:var(--green); text-decoration:underline; text-underline-offset:3px}
+@media (max-width:960px){
+  .aistrip{grid-template-columns:1fr 1fr}
+  .ideas{grid-template-columns:1fr}
+  .tops .t{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .aistrip{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -389,6 +427,8 @@ footer a{color:var(--ink2)}
       <a href="#understand">فهم المشروع</a>
       <a href="#identity">الهوية</a>
       <a href="#screens">الشاشات</a>
+      <a href="#directions">الاتجاهات</a>
+      <a href="#ideas">أفكار استثنائية</a>
       <a href="#journey">رحلة المستخدم</a>
       <a href="#tech">التصور التقني</a>
       <a href="#plan">خطة التنفيذ</a>
@@ -547,11 +587,234 @@ footer a{color:var(--ink2)}
     </div>
   </div>
 </section>
+<!-- ================= 04 DIRECTIONS ================= -->
+<section id="directions">
+  <div class="wrap">
+    <div class="eyebrow"><span class="num">٠٤</span><span class="line"></span></div>
+    <h2>ثلاثة اتجاهات للتصور — تختار منها قبل ما نكتب سطر كود</h2>
+    <p class="lead">
+      الهوية اللي فوق هي اتجاه واحد من تلاتة. بنرشّحه لأنه الأقرب لجمهور التطبيق، بس القرار في الآخر قرارك — فجهّزنا تلات اتجاهات كاملة، كل واحد باسم ولوجو وألوان وخط وشكل أزرار مختلف، ومعه تلات شاشات بنفس الوظائف. كل اتجاه بيتغيّر بالكامل في التنفيذ، مش لون بدل لون.
+    </p>
+
+    <div class="disclaim" style="color:var(--ink2); background:#FBF6EE; border-color:#EBDCC6; max-width:100%">
+      <span class="ic" style="color:var(--copper)">◈</span>
+      <span><b style="color:#8A5A28">التلاتة تصميم مقترح لمشروع سيتم تنفيذه</b> — دي لوحات هوية وموك أبس تصميمية (Design mockups)، مش تطبيق شغّال ولا منشور على App Store أو Google Play. الأسماء والألوان مقترحة وقابلة للتغيير بالكامل.</span>
+    </div>
+
+    <div class="dir">
+      <div class="dirhead">
+        <div>
+          <div class="dirnum">اتجاه ١</div>
+          <h3>لَبِس · LAMS</h3>
+          <p>دافي وتحريري — بيج ورقي وزيتوني، مساحات واسعة، وتايبوغرافي عربي هادي</p>
+        </div>
+      </div>
+      <p class="small" style="margin:10px 0 14px">ده الاتجاه اللي اشتغلنا عليه بالتفصيل فوق: الهوية الكاملة وتسع شاشات. اللوحة دي مختصرة عشان تقارن.</p>
+      <a class="dirboard" href="assets/d1-board.webp" target="_blank" rel="noopener"><img src="assets/d1-board.webp" width="1400" height="770" loading="lazy" alt="لوحة هوية لَبِس · LAMS: الشعار، لوحة الألوان بأكواد HEX، زوج الخطوط، شكل الأزرار، أيقونة التطبيق وشاشة البداية"></a>
+      <div class="dirscreens">
+      <div class="screen">
+        <a class="frame" href="assets/02-home.webp" target="_blank" rel="noopener"><img src="assets/02-home.webp" width="760" height="1644" loading="lazy" alt="الرئيسية — Home · Discover"></a>
+        <b>الرئيسية</b><span>Home · Discover</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/06-product.webp" target="_blank" rel="noopener"><img src="assets/06-product.webp" width="760" height="1644" loading="lazy" alt="تجربة القطعة — Product"></a>
+        <b>تجربة القطعة</b><span>Product</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/04-ai-stylist.webp" target="_blank" rel="noopener"><img src="assets/04-ai-stylist.webp" width="760" height="1644" loading="lazy" alt="مساعد الستايل — AI Stylist"></a>
+        <b>مساعد الستايل</b><span>AI Stylist</span>
+      </div>
+      </div>
+    </div>
+    <div class="dir">
+      <div class="dirhead">
+        <div>
+          <div class="dirnum">اتجاه ٢</div>
+          <h3>هَب · HYPE</h3>
+          <p>جرافيكي جريء — أسود غامق ونيون واحد، تايبوغرافي كبير، مناسب لجمهور أصغر</p>
+        </div>
+      </div>
+      <p class="small" style="margin:10px 0 14px">نفس التطبيق ونفس الوظائف، بس الشخصية شبابية وسريعة ومصممة للسوشيال.</p>
+      <a class="dirboard" href="assets/d2-board.webp" target="_blank" rel="noopener"><img src="assets/d2-board.webp" width="1400" height="770" loading="lazy" alt="لوحة هوية هَب · HYPE: الشعار، لوحة الألوان بأكواد HEX، زوج الخطوط، شكل الأزرار، أيقونة التطبيق وشاشة البداية"></a>
+      <div class="dirscreens">
+      <div class="screen">
+        <a class="frame" href="assets/2a.webp" target="_blank" rel="noopener"><img src="assets/2a.webp" width="760" height="1644" loading="lazy" alt="التعريف والتسجيل — Onboarding"></a>
+        <b>التعريف والتسجيل</b><span>Onboarding</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/2b.webp" target="_blank" rel="noopener"><img src="assets/2b.webp" width="760" height="1644" loading="lazy" alt="الرئيسية — Home"></a>
+        <b>الرئيسية</b><span>Home</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/2c.webp" target="_blank" rel="noopener"><img src="assets/2c.webp" width="760" height="1644" loading="lazy" alt="تجربة القطعة — Product"></a>
+        <b>تجربة القطعة</b><span>Product</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/2d.webp" target="_blank" rel="noopener"><img src="assets/2d.webp" width="760" height="1644" loading="lazy" alt="مولّد الإطلالة بالذكاء الاصطناعي — AI Look Generator"></a>
+        <b>مولّد الإطلالة · AI</b><span>AI look generator</span>
+      </div>
+      </div>
+    </div>
+    <div class="dir">
+      <div class="dirhead">
+        <div>
+          <div class="dirnum">اتجاه ٣</div>
+          <h3>مَجْد · MAJD</h3>
+          <p>فاخر مونوكروم — أبيض وأسود، سيريف عربي، مساحات واسعة وإحساس دار أزياء</p>
+        </div>
+      </div>
+      <p class="small" style="margin:10px 0 14px">نفس التطبيق بمنطق دار أزياء: عناصر أقل في الشاشة، مساحة أكبر للصورة، وسعر بيتكلم لوحده.</p>
+      <a class="dirboard" href="assets/d3-board.webp" target="_blank" rel="noopener"><img src="assets/d3-board.webp" width="1400" height="770" loading="lazy" alt="لوحة هوية مَجْد · MAJD: الشعار، لوحة الألوان بأكواد HEX، زوج الخطوط، شكل الأزرار، أيقونة التطبيق وشاشة البداية"></a>
+      <div class="dirscreens">
+      <div class="screen">
+        <a class="frame" href="assets/3a.webp" target="_blank" rel="noopener"><img src="assets/3a.webp" width="760" height="1644" loading="lazy" alt="التعريف والتسجيل — Onboarding"></a>
+        <b>التعريف والتسجيل</b><span>Onboarding</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/3b.webp" target="_blank" rel="noopener"><img src="assets/3b.webp" width="760" height="1644" loading="lazy" alt="المجموعة — Collection"></a>
+        <b>المجموعة</b><span>Collection</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/3c.webp" target="_blank" rel="noopener"><img src="assets/3c.webp" width="760" height="1644" loading="lazy" alt="تجربة القطعة — Product"></a>
+        <b>تجربة القطعة</b><span>Product</span>
+      </div>
+      <div class="screen">
+        <a class="frame" href="assets/3d.webp" target="_blank" rel="noopener"><img src="assets/3d.webp" width="760" height="1644" loading="lazy" alt="التجربة الافتراضية وترشيح المقاس بالذكاء الاصطناعي — Virtual try-on"></a>
+        <b>تجربة افتراضية · AI</b><span>Virtual try-on</span>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px">لمين يناسب كل اتجاه؟</h3>
+    <div class="grid3" style="margin-top:16px">
+      <div class="card">
+        <span class="tag">اتجاه ١</span>
+        <h4>لَبِس — دافي وتحريري</h4>
+        <p class="small">لمستخدمة عندها خزانة أصلًا وبتحب تنسّق، ولعلامة عايزة إحساس هادي وتحريري مش متجر صاخب. بيخدم «التنسيق بالذكاء الاصطناعي» كأصل أساسي في التطبيق، مش زرار إضافي.</p>
+      </div>
+      <div class="card">
+        <span class="tag">اتجاه ٢</span>
+        <h4>هَب — جرافيكي جريء</h4>
+        <p class="small">لجمهور أصغر، وإطلاق سريع، وحملات سوشيال. بيشتغل أحسن مع ستريت وير وسنيكرز، ولما يكون التسويق كله على تيك توك وإنستجرام ومحتاج شكل يوقف السكرول.</p>
+      </div>
+      <div class="card">
+        <span class="tag">اتجاه ٣</span>
+        <h4>مَجْد — فاخر مونوكروم</h4>
+        <p class="small">لدار أزياء أو براند راقي: منتجات أقل وغالية، وجمهور بيشتري الهدوء والذوق. عناصر أقل في الشاشة ومساحة أكبر للصورة، والسعر بيتكلم لوحده.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:18px"><b>توصيتنا:</b> الاتجاه الأول — لأنه بيخدم فكرة التطبيق الأساسية (تنسيق وذكاء اصطناعي على خزانتك) مش البيع بس. ولو اخترت التاني أو التالت، بننفّذ بيه بنفس الخطة ونفس التكلفة ونفس المدة — والشاشات التسعة اللي فوق بتتبني بنفس المنطق في أي اتجاه.</div>
+  </div>
+</section><!-- ================= 04c IDEAS ================= -->
+<section id="ideas">
+  <div class="wrap">
+    <div class="eyebrow"><span class="num">٠٥</span><span class="line"></span></div>
+    <h2>أفكار استثنائية — عشان يبقى تطبيق، مش متجر بلبس</h2>
+    <p class="lead">
+      الذكاء الاصطناعي مش شات على الجنب ولا زرار «جرّب الذكاء الاصطناعي». في التصور ده هو جوّه دورة الاستخدام نفسها: بيفهم القطعة، بيفهم جسمك، وبيقترح. تحت ٨ أفكار بتفرّق التطبيق عن أي متجر عادي — كل واحدة مكتوب مكانها في الشاشات، وهل تتنفّذ في الـ٣ شهور ولا لأ، وليه هي فرق حقيقي.
+    </p>
+
+    <h3 style="margin:26px 0 0; font-size:18px">الذكاء الاصطناعي ظاهر في ٦ شاشات من التسعة</h3>
+    <div class="aistrip">
+      <div class="aichip"><div class="dot">◈</div><div><b>الرئيسية</b><span>«تنسيق اليوم» مولّد من الطقس وخزانتك</span></div></div>
+      <div class="aichip"><div class="dot">◈</div><div><b>خزانتي</b><span>فهرسة تلقائية: قص خلفية + وسم + تكلفة اللبسة</span></div></div>
+      <div class="aichip"><div class="dot">◈</div><div><b>رفع وتحليل القطعة</b><span>٦ خصائص مستخرجة من صورة واحدة</span></div></div>
+      <div class="aichip"><div class="dot">◈</div><div><b>مساعد الستايل</b><span>محادثة بتبني إطلالة من قطعك إنت</span></div></div>
+      <div class="aichip"><div class="dot">◈</div><div><b>من قطعة لإطلالة</b><span>٣ إطلالات + نسبة مطابقة معلنة</span></div></div>
+      <div class="aichip"><div class="dot">◈</div><div><b>التجربة الافتراضية</b><span>القطعة على جسمك + ترشيح مقاس</span></div></div>
+    </div>
+
+    <div class="tops">
+      <h3 style="margin:0 0 4px; font-size:18px">أقوى ٣ أفكار — مرسومة كشاشات فعلية</h3>
+      <p class="small" style="margin:0 0 16px">دي مش لستة أفكار على ورق. التلاتة اترسموا بنفس هوية اتجاه لَبِس عشان تشوف شكلها في الإيد.</p>
+      <div class="t">
+        <div class="screen">
+          <a class="frame" href="assets/10-ai-outfit.webp" target="_blank" rel="noopener"><img src="assets/10-ai-outfit.webp" width="760" height="1644" loading="lazy" alt="من قطعة لإطلالة كاملة: تحليل القطعة، ٣ إطلالات مولّدة، نسبة مطابقة ٩٢٪، وقطع ناقصة"></a>
+          <b>من قطعة… إطلالة كاملة</b><span>Piece → Looks</span>
+        </div>
+        <div class="screen">
+          <a class="frame" href="assets/11-tryon.webp" target="_blank" rel="noopener"><img src="assets/11-tryon.webp" width="760" height="1644" loading="lazy" alt="التجربة الافتراضية: القطعة على الجسم، ترشيح مقاس M بثقة ٩٢٪، ومقارنة طول القطعة بالطول"></a>
+          <b>غرفة القياس الافتراضية</b><span>Virtual try-on</span>
+        </div>
+        <div class="screen">
+          <a class="frame" href="assets/12-catalog.webp" target="_blank" rel="noopener"><img src="assets/12-catalog.webp" width="760" height="1644" loading="lazy" alt="كتالوج تلقائي: قص الخلفية، وسم آلي بمعطف ٩٤٪ وصوف ٨٨٪، قيمة إعادة البيع، عدد اللبسات وتكلفة اللبسة"></a>
+          <b>فهرسة الخزانة بالكاميرا</b><span>Auto catalog</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:32px 0 0; font-size:18px">باقي الأفكار</h3>
+    <div class="ideas">
+      <div class="idea">
+        <div class="no">فكرة 01</div>
+        <h3>من قطعة… إطلالة كاملة</h3>
+        <p>المستخدم يصوّر قطعة واحدة، والمساعد يبني منها ٣ إطلالات كاملة من قطع عنده فعلًا، ويقول له القطعة الناقصة لو فيه.</p>
+        <div class="why">أي متجر بيبيع قطعة؛ إحنا بنستخدم اللي عنده أصلًا. ده اللي بيخلي التطبيق يتفتح تاني بعد الشراء.</div>
+        <div class="meta"><span>شاشة «من قطعة لإطلالة» — نعم</span><span class="fit f-yes">نعم في ٣ شهور</span></div>
+      </div>
+      <div class="idea">
+        <div class="no">فكرة 02</div>
+        <h3>غرفة قياس افتراضية</h3>
+        <p>تشوف القطعة على جسمك قبل الشراء، مع ترشيح مقاس وثقة معلنة ونسبة خطأ صريحة.</p>
+        <div class="why">أكبر سبب لإرجاع الملابس أونلاين هو المقاس. التجربة دي بتقلل الإرجاع وبتحمي هامش الربح.</div>
+        <div class="meta"><span>شاشة «التجربة الافتراضية» — نعم (نسخة أولى)</span><span class="fit f-yes">نعم في ٣ شهور</span></div>
+      </div>
+      <div class="idea">
+        <div class="no">فكرة 03</div>
+        <h3>فهرسة الخزانة بالكاميرا</h3>
+        <p>تصوير القطعة مرة واحدة: قص خلفية، وسم آلي (نوع، لون، خامة، موسم)، وقيمة إعادة بيع، وتكلفة اللبسة.</p>
+        <div class="why">بيحوّل الخزانة لبيانات. من غير الخطوة دي مفيش أي ذكاء اصطناعي ممكن يشتغل بعدها.</div>
+        <div class="meta"><span>شاشة «كتالوج تلقائي» — نعم</span><span class="fit f-yes">نعم في ٣ شهور</span></div>
+      </div>
+      <div class="idea">
+        <div class="no">فكرة 04</div>
+        <h3>تصويت الإطلالة</h3>
+        <p>تنشر إطلالتين وأصحابك يصوّتوا في ٢٤ ساعة، والنتيجة بترجع كإحصائية مش كلام.</p>
+        <div class="why">نمو اجتماعي بدون ميزانية إعلانات: كل تصويت بيجيب مستخدم جديد للتطبيق.</div>
+        <div class="meta"><span>شاشة «اعتمد الإطلالة» + مشاركة — جزئي</span><span class="fit f-part">جزئي في ٣ شهور</span></div>
+      </div>
+      <div class="idea">
+        <div class="no">فكرة 05</div>
+        <h3>مساعد المناسبة</h3>
+        <p>تكتب «فرح يوم ١٢» فيبني إطلالة كاملة + قائمة اللي ناقص + ميزانية، ويفكّرك قبلها بيومين.</p>
+        <div class="why">بيبدأ من الحدث مش من المنتج — ده اللي بيفرّقه عن أي متجر إلكتروني.</div>
+        <div class="meta"><span>الرئيسية ومساعد الستايل — نعم</span><span class="fit f-yes">نعم في ٣ شهور</span></div>
+      </div>
+      <div class="idea">
+        <div class="no">فكرة 06</div>
+        <h3>دوائر الخزانة (استعارة)</h3>
+        <p>تفتح خزانتك لدائرة صغيرة (أخت، صاحبة) فتشوفوا قطع بعض وتستعيروا وتقترحوا لبعض.</p>
+        <div class="why">بيخلق سبب يومي لفتح التطبيق حتى لما محدش بيشتري حاجة.</div>
+        <div class="meta"><span>خزانتي ← دائرة — جزئي</span><span class="fit f-part">جزئي في ٣ شهور</span></div>
+      </div>
+      <div class="idea">
+        <div class="no">فكرة 07</div>
+        <h3>مقاسك من صورة جسمك</h3>
+        <p>قياسات مستخرجة من صورة واحدة (طول، كتف، طول الذراع) بدل جدول مقاسات عام، مع حدود واضحة للدقة.</p>
+        <div class="why">بيحل مشكلة الشرق الأوسط الحقيقية: المقاسات مختلفة بين كل براند والتاني.</div>
+        <div class="meta"><span>تحليل القطعة — جزئي</span><span class="fit f-part">جزئي في ٣ شهور</span></div>
+      </div>
+      <div class="idea">
+        <div class="no">فكرة 08</div>
+        <h3>بيع اللي مش بتلبسه</h3>
+        <p>القطعة اللي عدّت سنة من غير لبس، التطبيق يقترح بيعها ويجهّز الإعلان بالسعر والوصف.</p>
+        <div class="why">بيقفل الدورة: الخزانة بتتجدد والتطبيق بيربح عمولة من غير مخزون.</div>
+        <div class="meta"><span>خزانتي ← قطعة ← بيع — مرحلة تانية</span><span class="fit f-later">مرحلة تانية في ٣ شهور</span></div>
+      </div>
+    </div>
+
+    <p class="srcnote">
+      الأفكار دي مش خيال: كل واحدة ليها سابقة في السوق — Google Doppl بقت تجربة افتراضية وفيد استكشاف، وWhering وIndyx وAcloset عاملين خزانة رقمية بتكلفة اللبسة وإعادة البيع. اللي مفيش حد عمله عربي واحد بيجمعهم في دورة واحدة: قطعة ← إطلالة ← مقاس ← قرار. <a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/doppl/" target="_blank" rel="noopener">Doppl</a> · <a href="https://whering.co.uk/best-wardrobe-apps-2025" target="_blank" rel="noopener">Whering</a> · <a href="https://www.myindyx.com/blog/the-best-wardrobe-apps" target="_blank" rel="noopener">Indyx</a>
+    </p>
+  </div>
+</section>
 
 <!-- ================= 04 JOURNEY ================= -->
 <section id="journey">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٤</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">٠٦</span><span class="line"></span></div>
     <h2>رحلة المستخدم — من أول فتح للشراء</h2>
     <p class="lead">
       الشاشات بتحكي شكل التطبيق، والرحلة بتحكي إزاي المستخدم بيتحرك جواه. ست مراحل، كل مرحلة فيها: اللي بيعمله المستخدم، واللي بيعمله النظام في الخلفية، والإحساس اللي المفروض يخرج بيه — وده اللي بنقيس عليه نجاح الشاشة.
@@ -584,7 +847,7 @@ footer a{color:var(--ink2)}
 <!-- ================= 02 TECH ================= -->
 <section id="tech">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٥</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">٠٧</span><span class="line"></span></div>
     <h2>التصور التقني الكامل</h2>
     <p class="lead">
       التطبيق اللي في دماغك مش شاشات فوق بعض — هو خمس طبقات كل واحدة ليها شغلة واضحة. الفصل ده هو اللي بيخلّي المشروع يكبر من غير ما نعيد كتابته،
@@ -725,7 +988,7 @@ footer a{color:var(--ink2)}
 <!-- ================= 03 PLAN ================= -->
 <section id="plan">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٦</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">٠٨</span><span class="line"></span></div>
     <h2>خطة التنفيذ — ٣ شهور، شهر بشهر</h2>
     <p class="lead">
       كل شهر له تسليم اسمه واضح، وحاجة تقدر تفتحها بنفسك وتحكم عليها قبل ما تدفع الدفعة اللي بعده. مفيش «شغل بيحصل في الخلفية ومش شايفه».
@@ -812,7 +1075,7 @@ footer a{color:var(--ink2)}
 <!-- ================= 04 COST ================= -->
 <section id="cost">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٧</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">٠٩</span><span class="line"></span></div>
     <h2>التكلفة والدفعات</h2>
     <p class="lead">سعر واحد واضح، مقسوم على ٣ مراحل مربوطة بالإنجاز. مفيش بنود مخفية ولا مفاجآت في النص.</p>
 
@@ -878,7 +1141,7 @@ footer a{color:var(--ink2)}
 <!-- ================= 05 MAINTENANCE ================= -->
 <section id="maintenance">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٨</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">١٠</span><span class="line"></span></div>
     <h2>الصيانة بعد التسليم</h2>
     <p class="lead">التطبيق مش بيخلص يوم النشر — المتاجر بتحدّث أنظمتها، والمكتبات بتتطور، والمستخدمين بيكتشفوا حالات جديدة. عشان كده عندنا ٣ مستويات واضحة، تختار منها اللي يناسبك.</p>
 
@@ -927,7 +1190,7 @@ footer a{color:var(--ink2)}
 <!-- ================= 06 WHY ================= -->
 <section id="why">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">٠٩</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">١١</span><span class="line"></span></div>
     <h2>ليه إحنا</h2>
     <p class="lead">
       مش بنقول «خبرة سنين» وخلاص — بنقولك بالظبط إيه اللي اتعمل، وتقدر تفتحه وتشوفه.
@@ -977,29 +1240,10 @@ footer a{color:var(--ink2)}
   </div>
 </section>
 
-<!-- ================= 07 SAMPLES ================= -->
-<section id="samples">
-  <div class="wrap">
-    <div class="eyebrow"><span class="num">١٠</span><span class="line"></span></div>
-    <h2>نماذج التطبيقات</h2>
-    <p class="lead">بنعرض هنا نماذج حقيقية لتطبيقات Flutter اتنفذت — صور من التطبيق ولينك كل تطبيق على متجره. القسم ده مخصص للنماذج الحقيقية بس، وبيتحدّث فور إضافتها.</p>
-    <div class="note" style="margin-bottom:6px"><b>فرق مهم:</b> الشاشات والهوية اللي فوق في الصفحة دي <b>تصميم مقترح للمشروع الحالي</b> — مش أعمال منفذة. والقسم ده مخصص لأعمال Flutter الحقيقية، وبيفضل فاضي لحد ما تتحط فيه نماذج فعلية.</div>
-
-    <div class="slots">
-      <div class="slot"><span class="plus">+</span><b>نموذج ١</b><small>صور الشاشات + لينك المتجر</small></div>
-      <div class="slot"><span class="plus">+</span><b>نموذج ٢</b><small>صور الشاشات + لينك المتجر</small></div>
-      <div class="slot"><span class="plus">+</span><b>نموذج ٣</b><small>صور الشاشات + لينك المتجر</small></div>
-    </div>
-    <div class="note" style="margin-top:16px">
-      <b>مبدأ ثابت عندنا:</b> ما بنحطش نموذج مش من تنفيذنا، ولا اسم عميل مش بتاعنا. اللي بيتعرض هنا حقيقي بس — ولو نموذج مش موجود، المكان بيفضل فاضي لحد ما يبقى موجود.
-    </div>
-  </div>
-</section>
-
 <!-- ================= 08 FAQ ================= -->
 <section id="faq">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">١١</span><span class="line"></span></div>
+    <div class="eyebrow"><span class="num">١٢</span><span class="line"></span></div>
     <h2>أسئلة متوقعة</h2>
     <div style="margin-top:20px">
       <details open>
