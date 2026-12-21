@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20",
- "updated_human": "٢٠ ديسمبر ٢٠٢٦ — ١:٠٠ م (توقيت القاهرة)",
+ "updated": "2026-12-21",
+ "updated_human": "٢١ ديسمبر ٢٠٢٦ — ١٢:٥٠ م (توقيت القاهرة)",
  "categories": [
   {
    "id": "design",
@@ -97,7 +97,7 @@
    "market": {
     "platform": "Fiverr",
     "query": "website design",
-    "results": "98,000+",
+    "results": "97,000+",
     "matched": 48,
     "url": "https://www.fiverr.com/search/gigs?query=website%20design",
     "gigs": [
@@ -118,7 +118,7 @@
       "level": "level_two_seller",
       "price": 75,
       "rating": 4.99,
-      "reviews": 2690,
+      "reviews": 2691,
       "days": 4,
       "country": "PK",
       "url": "https://www.fiverr.com/waleedparvez71/create-awesome-text-logo-for-your-company"
@@ -146,15 +146,15 @@
       "url": "https://www.fiverr.com/malikahmed/make-a-professional-responsive-wordpress-site"
      },
      {
-      "title": "design awesome website or landing page",
-      "seller": "skydesigner",
+      "title": "create a mobile responsive wordpress website design",
+      "seller": "chellerose",
       "level": "top_rated_seller",
-      "price": 385,
-      "rating": 4.89,
-      "reviews": 1334,
-      "days": 3,
-      "country": "BA",
-      "url": "https://www.fiverr.com/skydesigner/design-awesome-website-or-landing-page"
+      "price": 195,
+      "rating": 4.93,
+      "reviews": 1147,
+      "days": 4,
+      "country": "US",
+      "url": "https://www.fiverr.com/chellerose/design-a-modern-wordpress-business-website-or-blog"
      }
     ]
    },
@@ -163,18 +163,18 @@
     "cat": "programming/website-development"
    },
    "demand": {
-    "reviews": 13504,
-    "mostaql": 21,
+    "reviews": 13318,
+    "mostaql": 13,
     "examples": [
      {
       "t": "نظام mini erp لمحل بنشر",
       "u": "https://mostaql.com/project/1299877-%D9%86%D8%B8%D8%A7%D9%85-mini-erp-%D9%84%D9%85%D8%AD%D9%84-%D8%A8%D9%86%D8%B4%D8%B1",
-      "offers": 95
+      "offers": 100
      },
      {
-      "t": "تصميم متجر إلكتروني احترافي متخصص في بيع السجاد",
-      "u": "https://mostaql.com/project/1299761-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-%D9%81%D9%8A-%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%B3%D8%AC%D8%A7%D8%AF",
-      "offers": 94
+      "t": "تصميم وتطوير موقع إلكتروني احترافي لشركة مقاولات متوافق مع محركات البحث SEO",
+      "u": "https://mostaql.com/project/1299944-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%88%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D9%85%D9%88%D9%82%D8%B9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D9%85%D8%B9-%D9%85%D8%AD%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB-seo",
+      "offers": 97
      }
     ]
    },
@@ -184,7 +184,7 @@
     "cost_cred": 5.0,
     "market_med": 90,
     "market_min": 75,
-    "market_max": 385,
+    "market_max": 295,
     "margin": 18.0,
     "med_delivery": 1.0,
     "suggested": 90,
@@ -293,7 +293,7 @@
       "level": "level_two_seller",
       "price": 110,
       "rating": 4.9,
-      "reviews": 3803,
+      "reviews": 3804,
       "days": 14,
       "country": "PK",
       "url": "https://www.fiverr.com/onyourservice1/be-your-social-marketing-advisor-e0539b02-c839-4e23-a0c5-ad94ecd3d36d"
@@ -326,7 +326,7 @@
       "level": "top_rated_seller",
       "price": 180,
       "rating": 4.89,
-      "reviews": 1269,
+      "reviews": 1270,
       "days": 10,
       "country": "AL",
       "url": "https://www.fiverr.com/blinks_hub/do-your-social-media-marketing-manager"
@@ -338,17 +338,17 @@
     "cat": "marketing/social-media-management"
    },
    "demand": {
-    "reviews": 17131,
+    "reviews": 17133,
     "mostaql": 4,
     "examples": [
      {
-      "t": "مصمم سوشيال ميديا لتصميم محتوى لصفحة Instagram",
-      "u": "https://mostaql.com/project/1299952-%D9%85%D8%B5%D9%85%D9%85-%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84-%D9%85%D9%8A%D8%AF%D9%8A%D8%A7-%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D8%AD%D8%AA%D9%88%D9%89-%D9%84%D8%B5%D9%81%D8%AD%D8%A9-instagram",
-      "offers": 28
+      "t": "تصميم فيديوهات تسويقية للسوشيال ميديا",
+      "u": "https://mostaql.com/project/1300098-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D8%AA%D8%B3%D9%88%D9%8A%D9%82%D9%8A%D8%A9-%D9%84%D9%84%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84-%D9%85%D9%8A%D8%AF%D9%8A%D8%A7",
+      "offers": 44
      },
      {
-      "t": "نبحث عن  مستقل في التسويق الرقمي وإدارة المواقع",
-      "u": "https://mostaql.com/project/1294408-%D9%86%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86-%D9%85%D8%B3%D8%AA%D9%82%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%88%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9",
+      "t": "مطلوب صانع محتوى رقمي متخصص بالذكاء الاصطناعي وإدارة السوشيال ميديا",
+      "u": "https://mostaql.com/project/1300103-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%B5%D8%A7%D9%86%D8%B9-%D9%85%D8%AD%D8%AA%D9%88%D9%89-%D8%B1%D9%82%D9%85%D9%8A-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84-%D9%85%D9%8A%D8%AF%D9%8A%D8%A7",
       "offers": 28
      }
     ]
@@ -455,7 +455,7 @@
       "level": "top_rated_seller",
       "price": 295,
       "rating": 4.96,
-      "reviews": 3027,
+      "reviews": 3029,
       "days": 5,
       "country": "SI",
       "url": "https://www.fiverr.com/nickjohnson1/build-your-professional-dropshipping-shopify-store"
@@ -477,7 +477,7 @@
       "level": "top_rated_seller",
       "price": 120,
       "rating": 4.91,
-      "reviews": 2264,
+      "reviews": 2266,
       "days": 3,
       "country": "PK",
       "url": "https://www.fiverr.com/noorahmed007/create-customize-and-manage-your-shopify-business-site"
@@ -511,18 +511,18 @@
     "cat": "programming/ecommerce-development"
    },
    "demand": {
-    "reviews": 11818,
-    "mostaql": 17,
+    "reviews": 11822,
+    "mostaql": 11,
     "examples": [
-     {
-      "t": "تصميم متجر إلكتروني احترافي متخصص في بيع السجاد",
-      "u": "https://mostaql.com/project/1299761-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-%D9%81%D9%8A-%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%B3%D8%AC%D8%A7%D8%AF",
-      "offers": 94
-     },
      {
       "t": "تصميم شعار لعلامة تجارية نسائية",
       "u": "https://mostaql.com/project/1299870-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B4%D8%B9%D8%A7%D8%B1-%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A9-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D9%86%D8%B3%D8%A7%D8%A6%D9%8A%D8%A9",
-      "offers": 79
+      "offers": 80
+     },
+     {
+      "t": "تصميم متجر إلكتروني موقع وتطبيق",
+      "u": "https://mostaql.com/project/1299905-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D9%85%D9%88%D9%82%D8%B9-%D9%88%D8%AA%D8%B7%D8%A8%D9%8A%D9%82",
+      "offers": 67
      }
     ]
    },
@@ -619,7 +619,7 @@
     "platform": "Fiverr",
     "query": "web app development",
     "results": "57,000+",
-    "matched": 26,
+    "matched": 24,
     "url": "https://www.fiverr.com/search/gigs?query=web%20app%20development",
     "gigs": [
      {
@@ -688,14 +688,14 @@
     "mostaql": 17,
     "examples": [
      {
-      "t": "مراجعة تطبيق React وTypeScript قائم",
-      "u": "https://mostaql.com/project/1299785-%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-react-%D9%88typescript-%D9%82%D8%A7%D8%A6%D9%85",
-      "offers": 87
+      "t": "تطبيق ويب محلي لإدخال فواتير الجملة والمخازن وربطه مع دفترة",
+      "u": "https://mostaql.com/project/1299925-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D9%88%D9%8A%D8%A8-%D9%85%D8%AD%D9%84%D9%8A-%D9%84%D8%A5%D8%AF%D8%AE%D8%A7%D9%84-%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1-%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D8%B2%D9%86-%D9%88%D8%B1%D8%A8%D8%B7%D9%87-%D9%85%D8%B9-%D8%AF%D9%81%D8%AA%D8%B1%D8%A9",
+      "offers": 97
      },
      {
-      "t": "مراجعة تطبيق React وTypeScript قائم",
-      "u": "https://mostaql.com/project/1299785-%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-react-%D9%88typescript-%D9%82%D8%A7%D8%A6%D9%85",
-      "offers": 87
+      "t": "تحديثendpoint برمجة تطبيقات بايثون الحالية",
+      "u": "https://mostaql.com/project/1300012-%D8%AA%D8%AD%D8%AF%D9%8A%D8%ABendpoint-%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-%D8%A8%D8%A7%D9%8A%D8%AB%D9%88%D9%86-%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9",
+      "offers": 73
      }
     ]
    },
@@ -809,6 +809,17 @@
       "url": "https://www.fiverr.com/roshan_101/edit-your-videos-professionally"
      },
      {
+      "title": "do professional video editing and motion graphics with fast 24 hour delivery",
+      "seller": "waleedsaeed946",
+      "level": "level_two_seller",
+      "price": 30,
+      "rating": 4.85,
+      "reviews": 801,
+      "days": 2,
+      "country": "PK",
+      "url": "https://www.fiverr.com/waleedsaeed946/do-amazing-video-editing-and-motion-graphics-for-your-videos"
+     },
+     {
       "title": "do motion graphics animation with after effects in 24 hours",
       "seller": "animateblog",
       "level": "level_two_seller",
@@ -840,17 +851,6 @@
       "days": 3,
       "country": "MX",
       "url": "https://www.fiverr.com/nikopaul_cwr/do-jaw-dropping-video-editing-and-motion-graphics"
-     },
-     {
-      "title": "do professional video editing and motion graphics",
-      "seller": "creatorist_shan",
-      "level": "level_two_seller",
-      "price": 50,
-      "rating": 4.95,
-      "reviews": 593,
-      "days": 2,
-      "country": "BD",
-      "url": "https://www.fiverr.com/creatorist_shan/make-a-professional-motion-graphic-video"
      }
     ]
    },
@@ -859,18 +859,18 @@
     "cat": "video-design/motion-graphics"
    },
    "demand": {
-    "reviews": 4844,
-    "mostaql": 2,
+    "reviews": 5052,
+    "mostaql": 5,
     "examples": [
      {
-      "t": "مطلوب مصمم موشن جرافيك محترف",
-      "u": "https://mostaql.com/project/1299953-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%B5%D9%85%D9%85-%D9%85%D9%88%D8%B4%D9%86-%D8%AC%D8%B1%D8%A7%D9%81%D9%8A%D9%83-%D9%85%D8%AD%D8%AA%D8%B1%D9%81",
-      "offers": 11
+      "t": "متخصص Claude Code وAI Agents للمساعدة في أتمتة الأعمال وإنشاء المحتوى",
+      "u": "https://mostaql.com/project/1295136-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-claude-code-%D9%88ai-agents-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A3%D8%AA%D9%85%D8%AA%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D9%88%D8%A5%D9%86%D8%B4%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89",
+      "offers": 74
      },
      {
-      "t": "مطلوب محترف إنتاج فيديوهات AI Animation لقنوات يوتيوب – تعاون طويل الأمد",
-      "u": "https://mostaql.com/project/1299965-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%AD%D8%AA%D8%B1%D9%81-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-ai-animation-%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8-%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D8%B7%D9%88%D9%8A%D9%84-%D8%A7%D9%84%D8%A3%D9%85%D8%AF",
-      "offers": 0
+      "t": "تصميم فيديوهات تسويقية للسوشيال ميديا",
+      "u": "https://mostaql.com/project/1300098-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D8%AA%D8%B3%D9%88%D9%8A%D9%82%D9%8A%D8%A9-%D9%84%D9%84%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84-%D9%85%D9%8A%D8%AF%D9%8A%D8%A7",
+      "offers": 44
      }
     ]
    },
@@ -968,7 +968,7 @@
    "market": {
     "platform": "Fiverr",
     "query": "ai development",
-    "results": "93,000+",
+    "results": "92,000+",
     "matched": 48,
     "url": "https://www.fiverr.com/search/gigs?query=ai%20development",
     "gigs": [
@@ -1035,17 +1035,17 @@
    },
    "demand": {
     "reviews": 1168,
-    "mostaql": 15,
+    "mostaql": 13,
     "examples": [
      {
-      "t": "مطلوب مبرمج لبناء تطبيق مشاوير ركشات «ركشتي الشمالية» — أندرويد (Flutter)",
-      "u": "https://mostaql.com/project/1299793-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%A8%D8%B1%D9%85%D8%AC-%D9%84%D8%A8%D9%86%D8%A7%D8%A1-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D9%85%D8%B4%D8%A7%D9%88%D9%8A%D8%B1-%D8%B1%D9%83%D8%B4%D8%A7%D8%AA-%D8%B1%D9%83%D8%B4%D8%AA%D9%8A-%D8%A7%D9%84%D8%B4%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF-flutter",
-      "offers": 79
+      "t": "طباعة مجسم سدادسي الأبعاد",
+      "u": "https://mostaql.com/project/1300054-%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9-%D9%85%D8%AC%D8%B3%D9%85-%D8%B3%D8%AF%D8%A7%D8%AF%D8%B3%D9%8A-%D8%A7%D9%84%D8%A3%D8%A8%D8%B9%D8%A7%D8%AF",
+      "offers": 250
      },
      {
-      "t": "عمل أداة mcp لقراءة واستقبال البريد الإلكتروني الخاص بي والرد عليها من خلال وكيل ذكاء اصطناعي",
-      "u": "https://mostaql.com/project/1299737-%D8%B9%D9%85%D9%84-%D8%A3%D8%AF%D8%A7%D8%A9-mcp-%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D9%88%D8%A7%D8%B3%D8%AA%D9%82%D8%A8%D8%A7%D9%84-%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5-%D8%A8%D9%8A-%D9%88%D8%A7%D9%84%D8%B1%D8%AF-%D8%B9%D9%84%D9%8A%D9%87%D8%A7-%D9%85%D9%86-%D8%AE%D9%84%D8%A7%D9%84-%D9%88%D9%83%D9%8A%D9%84-%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "offers": 78
+      "t": "متخصص Claude Code وAI Agents للمساعدة في أتمتة الأعمال وإنشاء المحتوى",
+      "u": "https://mostaql.com/project/1295136-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-claude-code-%D9%88ai-agents-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A3%D8%AA%D9%85%D8%AA%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D9%88%D8%A5%D9%86%D8%B4%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89",
+      "offers": 74
      }
     ]
    },
@@ -1140,7 +1140,7 @@
       "level": "top_rated_seller",
       "price": 45,
       "rating": 4.88,
-      "reviews": 6041,
+      "reviews": 6044,
       "days": 3,
       "country": "NP",
       "url": "https://www.fiverr.com/nisa_ban/create-a-commercial-business-ad-video-for-your-marketing-and-promotion"
@@ -1172,8 +1172,8 @@
       "seller": "usmanakbar8615",
       "level": "top_rated_seller",
       "price": 55,
-      "rating": 4.88,
-      "reviews": 2604,
+      "rating": 4.89,
+      "reviews": 2606,
       "days": 3,
       "country": "PK",
       "url": "https://www.fiverr.com/usmanakbar8615/make-a-short-video-ad"
@@ -1196,18 +1196,18 @@
     "cat": "video-design/social-media-video-ads"
    },
    "demand": {
-    "reviews": 17742,
-    "mostaql": 2,
+    "reviews": 17747,
+    "mostaql": 4,
     "examples": [
      {
-      "t": "مطلوب مصمم موشن جرافيك محترف",
-      "u": "https://mostaql.com/project/1299953-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%B5%D9%85%D9%85-%D9%85%D9%88%D8%B4%D9%86-%D8%AC%D8%B1%D8%A7%D9%81%D9%8A%D9%83-%D9%85%D8%AD%D8%AA%D8%B1%D9%81",
-      "offers": 11
+      "t": "متخصص Claude Code وAI Agents للمساعدة في أتمتة الأعمال وإنشاء المحتوى",
+      "u": "https://mostaql.com/project/1295136-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-claude-code-%D9%88ai-agents-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A3%D8%AA%D9%85%D8%AA%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D9%88%D8%A5%D9%86%D8%B4%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89",
+      "offers": 74
      },
      {
-      "t": "مطلوب مقدم فيديو إعلاني احترافي باللهجة السعودية لتصوير فيديو تعريفي وتسويقي",
-      "u": "https://mostaql.com/project/1299668-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D9%82%D8%AF%D9%85-%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D8%A8%D8%A7%D9%84%D9%84%D9%87%D8%AC%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%84%D8%AA%D8%B5%D9%88%D9%8A%D8%B1-%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A-%D9%88%D8%AA%D8%B3%D9%88%D9%8A%D9%82%D9%8A",
-      "offers": 0
+      "t": "تصميم فيديوهات تسويقية للسوشيال ميديا",
+      "u": "https://mostaql.com/project/1300098-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D8%AA%D8%B3%D9%88%D9%8A%D9%82%D9%8A%D8%A9-%D9%84%D9%84%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84-%D9%85%D9%8A%D8%AF%D9%8A%D8%A7",
+      "offers": 44
      }
     ]
    },
@@ -1305,7 +1305,7 @@
    "market": {
     "platform": "Fiverr",
     "query": "3d exterior design",
-    "results": "97,000+",
+    "results": "96,000+",
     "matched": 48,
     "url": "https://www.fiverr.com/search/gigs?query=3d%20exterior%20design",
     "gigs": [
@@ -1315,7 +1315,7 @@
       "level": "top_rated_seller",
       "price": 70,
       "rating": 4.89,
-      "reviews": 2329,
+      "reviews": 2330,
       "days": 3,
       "country": "VN",
       "url": "https://www.fiverr.com/lehuy_design/model-render-photoshop"
@@ -1371,18 +1371,18 @@
     "cat": "engineering/exterior-design"
    },
    "demand": {
-    "reviews": 5960,
-    "mostaql": 6,
+    "reviews": 5961,
+    "mostaql": 5,
     "examples": [
      {
-      "t": "ربط تطبيق نيفو ماركت مع شركات التوصيل عبر API ونظام تتبع الطلبات",
-      "u": "https://mostaql.com/project/1299757-%D8%B1%D8%A8%D8%B7-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D9%86%D9%8A%D9%81%D9%88-%D9%85%D8%A7%D8%B1%D9%83%D8%AA-%D9%85%D8%B9-%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84-%D8%B9%D8%A8%D8%B1-api-%D9%88%D9%86%D8%B8%D8%A7%D9%85-%D8%AA%D8%AA%D8%A8%D8%B9-%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA",
-      "offers": 62
+      "t": "طباعة مجسم سدادسي الأبعاد",
+      "u": "https://mostaql.com/project/1300054-%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9-%D9%85%D8%AC%D8%B3%D9%85-%D8%B3%D8%AF%D8%A7%D8%AF%D8%B3%D9%8A-%D8%A7%D9%84%D8%A3%D8%A8%D8%B9%D8%A7%D8%AF",
+      "offers": 250
      },
      {
-      "t": "تصميم واجهات موقع إلكتروني لشركة (UI/UX)",
-      "u": "https://mostaql.com/project/1299856-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA-%D9%85%D9%88%D9%82%D8%B9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D9%84%D8%B4%D8%B1%D9%83%D8%A9-uiux",
-      "offers": 61
+      "t": "تصميم تجربة المستخدم (UI/UX) وهوية بصرية (سيرفا) لموقع خدمات توظيف وسير ذاتية",
+      "u": "https://mostaql.com/project/1299918-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85-uiux-%D9%88%D9%87%D9%88%D9%8A%D8%A9-%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9-%D8%B3%D9%8A%D8%B1%D9%81%D8%A7-%D9%84%D9%85%D9%88%D9%82%D8%B9-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%AA%D9%88%D8%B8%D9%8A%D9%81-%D9%88%D8%B3%D9%8A%D8%B1-%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9",
+      "offers": 56
      }
     ]
    },
@@ -1410,6 +1410,176 @@
     "3d",
     "render",
     "facade"
+   ]
+  },
+  {
+   "id": "legal",
+   "cat": "business",
+   "label": "صياغة عقود ومستندات قانونية",
+   "scope": "عقد واحد مقابل عقد — عدد الصفحات والمراجعات بيتحددوا في العرض",
+   "why": [
+    "سوق خليجي مباشر: الشركات الصغيرة والمشاريع الجديدة بتحتاج عقود واتفاقيات بصيغة نظامية.",
+    "قيمة الصفقة أعلى من الخدمات التصميمية، والتسليم بيوم واحد في أغلب العروض."
+   ],
+   "buyer": "شركات ورواد أعمال بيدوروا عقود عمل/شراكة/NDA جاهزة للمراجعة.",
+   "video": "فيديو «3 عقود كل شركة صغيرة محتاجاها» بنماذج.",
+   "hero": "img/legal.jpg",
+   "providers": [
+    {
+     "title": "إعداد عقود أعمال ومذكرات واتفاقيات",
+     "seller": ".Ahmed F",
+     "seller_url": "https://khamsat.com/user/ahmed_elmaitre",
+     "level": 1,
+     "price": 25.0,
+     "rating": 4.7,
+     "reviews": 55,
+     "delivery": "يوم واحد",
+     "days": 1,
+     "url": "https://khamsat.com/business/legal-documents/2126936-%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF-%D8%B9%D9%82%D9%88%D8%AF-%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D9%88%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA-%D9%88%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA",
+     "desc": "اعداد و صياغة كافة أنواع العقود والاتفاقيات والمذكرات والدعاوي باللغات \" العربية والإنجليزية والفرنسية \" : بصفتي محام متمرس لأكثر من ثمانية أعوام استطيع تقديم الإجابة علي الأسئلة والاستفسارات القانونية في كافة فروع القانون واساعدك علي حل القضايا الجنائية والمد"
+    },
+    {
+     "title": "صياغة كافة العقود وفقاً للأنظمة السعودية",
+     "seller": ".Abeer A",
+     "seller_url": "https://khamsat.com/user/abeerhassoun",
+     "level": 1,
+     "price": 40.0,
+     "rating": 4.9,
+     "reviews": 43,
+     "delivery": "يومين",
+     "days": 2,
+     "url": "https://khamsat.com/business/legal-documents/1762046-%D8%B5%D9%8A%D8%A7%D8%BA%D8%A9-%D9%83%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF-%D9%88%D9%81%D9%82%D8%A7-%D9%84%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+     "desc": "أقدم في هذه الخدمة صياغة احترافية ومخصصة لمختلف أنواع العقود القانونية وفقاً للأنظمة واللوائح المعمول بها في المملكة العربية السعودية، بما يحمي حقوق الأطراف ويحد من المخاطر النظامية. » ​تشمل الخدمة صياغة: ​عقود العمل. ​عقود وتأسيس الشركات. ​عقود التجارة الإلكت"
+    },
+    {
+     "title": "صياغة كافة المذكرات وصحف الدعاوى القانونية",
+     "seller": ".Mina A",
+     "seller_url": "https://khamsat.com/user/mina_amin89",
+     "level": 2,
+     "price": 25.0,
+     "rating": 5.0,
+     "reviews": 34,
+     "delivery": "أسبوع",
+     "days": 7,
+     "url": "https://khamsat.com/business/legal-documents/2668410-%D8%B5%D9%8A%D8%A7%D8%BA%D8%A9-%D9%83%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA-%D9%88%D8%B5%D8%AD%D9%81-%D8%A7%D9%84%D8%AF%D8%B9%D8%A7%D9%88%D9%89-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9",
+     "desc": "بصفتي محام ومستشار قانوني ولدي خبرة قانونية تقارب ال 15 عام ، وايضا بصفتي حاصلا على ماجستير في القانون وحاصل على العديد من الدورات الدراسية والتدريبية في دراسة القوانين العربية المقارنة ومنها النظام السعودي والاماراتي والكويتي ، وايضا لكوني دائم الإطلاع على ال"
+    },
+    {
+     "title": "صياغة اتفاقية عدم الإفصاح وعدم المنافسة التجارية",
+     "seller": "أحمد ي.",
+     "seller_url": "https://khamsat.com/user/avocat_ahmed",
+     "level": 1,
+     "price": 5.0,
+     "rating": 4.8,
+     "reviews": 15,
+     "delivery": "يومين",
+     "days": 2,
+     "url": "https://khamsat.com/business/legal-documents/1035019-%D8%B5%D9%8A%D8%A7%D8%BA%D8%A9-%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D8%B9%D8%AF%D9%85-%D8%A7%D9%84%D8%A5%D9%81%D8%B5%D8%A7%D8%AD-%D9%88%D8%B9%D8%AF%D9%85-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D8%B3%D8%A9-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
+     "desc": "- عملت كمحامي امام المحاكم المدنية والتجارية والجنائية وحاصل على دبلوم العلوم القضائية ودبلوم القانون الخاص و درجة الماجستير في القانون الخاص. - مما يمكنني من تحليل وتفسير النصوص القانونية، وبنود العقود والاتفاقيات القانونية، وخياراتك القانونية التي تحقق مصلحت"
+    }
+   ],
+   "market": {
+    "platform": "Fiverr",
+    "query": "legal contract drafting",
+    "results": "29,000+",
+    "matched": 48,
+    "url": "https://www.fiverr.com/search/gigs?query=legal%20contract%20drafting",
+    "gigs": [
+     {
+      "title": "be your lawyer for legal agreements, contract, terms and conditions, mou or nda",
+      "seller": "suzannelawyer",
+      "level": "level_one_seller",
+      "price": 50,
+      "rating": 4.89,
+      "reviews": 1590,
+      "days": 2,
+      "country": "US",
+      "url": "https://www.fiverr.com/suzannelawyer/draft-contracts-and-agreements-terms-and-conditions-nda-or-privacy-policy"
+     },
+     {
+      "title": "be your lawyer for legal contracts, agreements, nda, terms and conditions",
+      "seller": "dreamzinfinite",
+      "level": "top_rated_seller",
+      "price": 30,
+      "rating": 4.95,
+      "reviews": 1321,
+      "days": 1,
+      "country": "IN",
+      "url": "https://www.fiverr.com/dreamzinfinite/write-legal-contracts-and-agreements"
+     },
+     {
+      "title": "draft custom and enforceable business contracts, agreements and legal letters",
+      "seller": "jaietco",
+      "level": "top_rated_seller",
+      "price": 195,
+      "rating": 4.98,
+      "reviews": 816,
+      "days": 3,
+      "country": "CA",
+      "url": "https://www.fiverr.com/jaietco/drafting-contracts-memoranda-research-opinions"
+     },
+     {
+      "title": "be your lawyer for legal agreement, contract review , terms and conditions, nda",
+      "seller": "sebastian_law",
+      "level": "level_one_seller",
+      "price": 50,
+      "rating": 4.87,
+      "reviews": 668,
+      "days": 2,
+      "country": "US",
+      "url": "https://www.fiverr.com/sebastian_law/draft-powerful-contracts-agreements-terms-and-conditions-privacy-policy"
+     },
+     {
+      "title": "write, review legal contracts and agreements",
+      "seller": "murrayalex",
+      "level": "level_one_seller",
+      "price": 30,
+      "rating": 4.93,
+      "reviews": 646,
+      "days": 2,
+      "country": "PK",
+      "url": "https://www.fiverr.com/murrayalex/write-legal-documents-contracts-and-agreements"
+     }
+    ]
+   },
+   "khamsat": {
+    "url": "https://khamsat.com/business/legal-documents",
+    "cat": "business/legal-documents"
+   },
+   "demand": {
+    "reviews": 5188,
+    "mostaql": 1,
+    "examples": [
+     {
+      "t": "استشارة قانونية بشأن الوضع النظامي لمدير شركة استثمار أجنبي في السعودية",
+      "u": "https://mostaql.com/project/1298975-%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9-%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%B4%D8%A3%D9%86-%D8%A7%D9%84%D9%88%D8%B6%D8%B9-%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85%D9%8A-%D9%84%D9%85%D8%AF%D9%8A%D8%B1-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+      "offers": 0
+     }
+    ]
+   },
+   "metrics": {
+    "cost_min": 5.0,
+    "cost_med": 25.0,
+    "cost_cred": 5.0,
+    "market_med": 50,
+    "market_min": 30,
+    "market_max": 195,
+    "margin": 10.0,
+    "med_delivery": 2.0,
+    "suggested": 50,
+    "score": 89
+   },
+   "kw": [
+    "عقد",
+    "عقود",
+    "قانوني",
+    "اتفاقية"
+   ],
+   "fkw": [
+    "contract",
+    "legal",
+    "nda",
+    "agreement"
    ]
   },
   {
@@ -1481,20 +1651,20 @@
    "market": {
     "platform": "Fiverr",
     "query": "media buyer",
-    "results": "79,000+",
+    "results": "78,000+",
     "matched": 42,
     "url": "https://www.fiverr.com/search/gigs?query=media%20buyer",
     "gigs": [
      {
-      "title": "be your meta ads, instagram ads and facebook ads campaign manager",
-      "seller": "compoundgroup",
+      "title": "setup shopify store meta ads, facebook ads, instagram ads, media buyer for sales",
+      "seller": "setemi_",
       "level": "level_two_seller",
-      "price": 1200,
-      "rating": 5,
-      "reviews": 165,
-      "days": 7,
-      "country": "ES",
-      "url": "https://www.fiverr.com/compoundgroup/be-your-meta-ads-instagram-ads-and-facebook-ads-campaign-manager"
+      "price": 50,
+      "rating": 4.9,
+      "reviews": 121,
+      "days": 2,
+      "country": "NG",
+      "url": "https://www.fiverr.com/setemi_/setup-facebook-ads-to-boost-shopify-marketing-ecommerce-sales-mata-ads-manager"
      },
      {
       "title": "be your meta ads media buyer for agencies, ecommerce and lead generation",
@@ -1547,18 +1717,18 @@
     "cat": "marketing/social-media-ads"
    },
    "demand": {
-    "reviews": 411,
-    "mostaql": 12,
+    "reviews": 367,
+    "mostaql": 9,
     "examples": [
      {
-      "t": "تصميم فيديوهات إعلانية قصيرة بالذكاء الاصطناعي لمنتجات أطفال وإضاءة (بطابع سعودي)",
-      "u": "https://mostaql.com/project/1299735-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9-%D9%82%D8%B5%D9%8A%D8%B1%D8%A9-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D9%88%D8%A5%D8%B6%D8%A7%D8%A1%D8%A9-%D8%A8%D8%B7%D8%A7%D8%A8%D8%B9-%D8%B3%D8%B9%D9%88%D8%AF%D9%8A",
-      "offers": 75
+      "t": "مطلوب صانع إعلانات فيديو بالذكاء الاصطناعي (Creative Strategist)، بستايلات Claymation وAI Drama Ads",
+      "u": "https://mostaql.com/project/1299890-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%B5%D8%A7%D9%86%D8%B9-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-creative-strategist-%D8%A8%D8%B3%D8%AA%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-claymation-%D9%88ai-drama-ads",
+      "offers": 59
      },
      {
-      "t": "تطوير تطبيق إعلانات مبوبة لسوريا Flutter مع لوحة تحكم وباقات مدفوعة",
-      "u": "https://mostaql.com/project/1299756-%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D9%85%D8%A8%D9%88%D8%A8%D8%A9-%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-flutter-%D9%85%D8%B9-%D9%84%D9%88%D8%AD%D8%A9-%D8%AA%D8%AD%D9%83%D9%85-%D9%88%D8%A8%D8%A7%D9%82%D8%A7%D8%AA-%D9%85%D8%AF%D9%81%D9%88%D8%B9%D8%A9",
-      "offers": 58
+      "t": "مطلوب Media Buyer عربي متخصص في إعلانات TikTok Ads للعيادات الطبية وعيادات الأسنان",
+      "u": "https://mostaql.com/project/1299942-%D9%85%D8%B7%D9%84%D9%88%D8%A8-media-buyer-%D8%B9%D8%B1%D8%A8%D9%8A-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-%D9%81%D9%8A-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-tiktok-ads-%D9%84%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9-%D9%88%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86",
+      "offers": 25
      }
     ]
    },
@@ -1566,12 +1736,12 @@
     "cost_min": 5.0,
     "cost_med": 10.0,
     "cost_cred": 5.0,
-    "market_med": 150,
+    "market_med": 100,
     "market_min": 30,
-    "market_max": 1200,
-    "margin": 30.0,
+    "market_max": 625,
+    "margin": 20.0,
     "med_delivery": 1.0,
-    "suggested": 150,
+    "suggested": 100,
     "score": 88
    },
    "kw": [
@@ -1664,7 +1834,7 @@
    "market": {
     "platform": "Fiverr",
     "query": "n8n automation",
-    "results": "50,000+",
+    "results": "49,000+",
     "matched": 48,
     "url": "https://www.fiverr.com/search/gigs?query=n8n%20automation",
     "gigs": [
@@ -1734,14 +1904,14 @@
     "mostaql": 5,
     "examples": [
      {
-      "t": "عمل أداة mcp لقراءة واستقبال البريد الإلكتروني الخاص بي والرد عليها من خلال وكيل ذكاء اصطناعي",
-      "u": "https://mostaql.com/project/1299737-%D8%B9%D9%85%D9%84-%D8%A3%D8%AF%D8%A7%D8%A9-mcp-%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D9%88%D8%A7%D8%B3%D8%AA%D9%82%D8%A8%D8%A7%D9%84-%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5-%D8%A8%D9%8A-%D9%88%D8%A7%D9%84%D8%B1%D8%AF-%D8%B9%D9%84%D9%8A%D9%87%D8%A7-%D9%85%D9%86-%D8%AE%D9%84%D8%A7%D9%84-%D9%88%D9%83%D9%8A%D9%84-%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "offers": 78
+      "t": "متخصص Claude Code وAI Agents للمساعدة في أتمتة الأعمال وإنشاء المحتوى",
+      "u": "https://mostaql.com/project/1295136-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-claude-code-%D9%88ai-agents-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A3%D8%AA%D9%85%D8%AA%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D9%88%D8%A5%D9%86%D8%B4%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89",
+      "offers": 74
      },
      {
       "t": "تنفيذ مشروع أتمتة موقع توظيف بالذكاء الاصطناعي",
       "u": "https://mostaql.com/project/1299910-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A3%D8%AA%D9%85%D8%AA%D8%A9-%D9%85%D9%88%D9%82%D8%B9-%D8%AA%D9%88%D8%B8%D9%8A%D9%81-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "offers": 21
+      "offers": 41
      }
     ]
    },
@@ -1840,7 +2010,7 @@
     "platform": "Fiverr",
     "query": "accounting bookkeeping",
     "results": "57,000+",
-    "matched": 47,
+    "matched": 48,
     "url": "https://www.fiverr.com/search/gigs?query=accounting%20bookkeeping",
     "gigs": [
      {
@@ -1877,26 +2047,26 @@
       "url": "https://www.fiverr.com/axiomconsultant/do-book-keeping-for-you"
      },
      {
-      "title": "do setup, clean up and bookkeeping in quickbooks online, xero and wave",
-      "seller": "shakil8590",
+      "title": "do quickbooks online bookkeeping, cleanup, catch up, and setup",
+      "seller": "miralfatima615",
       "level": "top_rated_seller",
-      "price": 35,
-      "rating": 4.84,
-      "reviews": 585,
-      "days": 3,
-      "country": "BD",
-      "url": "https://www.fiverr.com/shakil8590/do-setup-clean-up-and-bookkeeping-in-quickbooks-online-xero-and-wave"
+      "price": 30,
+      "rating": 4.86,
+      "reviews": 292,
+      "days": 2,
+      "country": "PK",
+      "url": "https://www.fiverr.com/miralfatima615/do-setup-catch-up-clean-up-reconciliation-and-bookkeeping-in-quickbooks"
      },
      {
-      "title": "do expert quickbooks bookkeeping, qbo clean up, and xero setup",
-      "seller": "rakibulhasanacc",
-      "level": "top_rated_seller",
-      "price": 50,
-      "rating": 4.98,
-      "reviews": 564,
-      "days": 3,
-      "country": "BD",
-      "url": "https://www.fiverr.com/rakibulhasanacc/do-accounting-and-bookkeeping-in-quickbooks-online-and-xero-with-excel"
+      "title": "do your business accounting bookkeeping on xero, sage or quickbooks",
+      "seller": "chestnutaccount",
+      "level": "level_two_seller",
+      "price": 80,
+      "rating": 4.97,
+      "reviews": 260,
+      "days": 30,
+      "country": "GB",
+      "url": "https://www.fiverr.com/chestnutaccount/do-your-business-accounting-on-xero-or-sage-accounts"
      }
     ]
    },
@@ -1905,18 +2075,18 @@
     "cat": "business/finance-services"
    },
    "demand": {
-    "reviews": 3774,
+    "reviews": 3177,
     "mostaql": 3,
     "examples": [
      {
       "t": "تطبيق ويب محلي لإدخال فواتير الجملة والمخازن وربطه مع دفترة",
       "u": "https://mostaql.com/project/1299925-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D9%88%D9%8A%D8%A8-%D9%85%D8%AD%D9%84%D9%8A-%D9%84%D8%A5%D8%AF%D8%AE%D8%A7%D9%84-%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1-%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D8%B2%D9%86-%D9%88%D8%B1%D8%A8%D8%B7%D9%87-%D9%85%D8%B9-%D8%AF%D9%81%D8%AA%D8%B1%D8%A9",
-      "offers": 68
+      "offers": 97
      },
      {
-      "t": "مطلوب مطور ومختص Odoo لتنفيذ وتهيئة النظام بشكل متكامل لشركة هندسية",
-      "u": "https://mostaql.com/project/1299813-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%B7%D9%88%D8%B1-%D9%88%D9%85%D8%AE%D8%AA%D8%B5-odoo-%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D9%88%D8%AA%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85-%D8%A8%D8%B4%D9%83%D9%84-%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84-%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%87%D9%86%D8%AF%D8%B3%D9%8A%D8%A9",
-      "offers": 25
+      "t": "ترتيب حسابات نشاط تنس طاولة",
+      "u": "https://mostaql.com/project/1300119-%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8-%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%86%D8%B4%D8%A7%D8%B7-%D8%AA%D9%86%D8%B3-%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+      "offers": 21
      }
     ]
    },
@@ -2016,7 +2186,7 @@
     "platform": "Fiverr",
     "query": "google ads",
     "results": "73,000+",
-    "matched": 45,
+    "matched": 46,
     "url": "https://www.fiverr.com/search/gigs?query=google%20ads",
     "gigs": [
      {
@@ -2110,181 +2280,6 @@
    ]
   },
   {
-   "id": "legal",
-   "cat": "business",
-   "label": "صياغة عقود ومستندات قانونية",
-   "scope": "عقد واحد مقابل عقد — عدد الصفحات والمراجعات بيتحددوا في العرض",
-   "why": [
-    "سوق خليجي مباشر: الشركات الصغيرة والمشاريع الجديدة بتحتاج عقود واتفاقيات بصيغة نظامية.",
-    "قيمة الصفقة أعلى من الخدمات التصميمية، والتسليم بيوم واحد في أغلب العروض."
-   ],
-   "buyer": "شركات ورواد أعمال بيدوروا عقود عمل/شراكة/NDA جاهزة للمراجعة.",
-   "video": "فيديو «3 عقود كل شركة صغيرة محتاجاها» بنماذج.",
-   "hero": "img/legal.jpg",
-   "providers": [
-    {
-     "title": "إعداد عقود أعمال ومذكرات واتفاقيات",
-     "seller": ".Ahmed F",
-     "seller_url": "https://khamsat.com/user/ahmed_elmaitre",
-     "level": 1,
-     "price": 25.0,
-     "rating": 4.7,
-     "reviews": 55,
-     "delivery": "يوم واحد",
-     "days": 1,
-     "url": "https://khamsat.com/business/legal-documents/2126936-%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF-%D8%B9%D9%82%D9%88%D8%AF-%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D9%88%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA-%D9%88%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA",
-     "desc": "اعداد و صياغة كافة أنواع العقود والاتفاقيات والمذكرات والدعاوي باللغات \" العربية والإنجليزية والفرنسية \" : بصفتي محام متمرس لأكثر من ثمانية أعوام استطيع تقديم الإجابة علي الأسئلة والاستفسارات القانونية في كافة فروع القانون واساعدك علي حل القضايا الجنائية والمد"
-    },
-    {
-     "title": "صياغة كافة العقود وفقاً للأنظمة السعودية",
-     "seller": ".Abeer A",
-     "seller_url": "https://khamsat.com/user/abeerhassoun",
-     "level": 1,
-     "price": 40.0,
-     "rating": 4.9,
-     "reviews": 43,
-     "delivery": "يومين",
-     "days": 2,
-     "url": "https://khamsat.com/business/legal-documents/1762046-%D8%B5%D9%8A%D8%A7%D8%BA%D8%A9-%D9%83%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF-%D9%88%D9%81%D9%82%D8%A7-%D9%84%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
-     "desc": "أقدم في هذه الخدمة صياغة احترافية ومخصصة لمختلف أنواع العقود القانونية وفقاً للأنظمة واللوائح المعمول بها في المملكة العربية السعودية، بما يحمي حقوق الأطراف ويحد من المخاطر النظامية. » ​تشمل الخدمة صياغة: ​عقود العمل. ​عقود وتأسيس الشركات. ​عقود التجارة الإلكت"
-    },
-    {
-     "title": "صياغة كافة المذكرات وصحف الدعاوى القانونية",
-     "seller": ".Mina A",
-     "seller_url": "https://khamsat.com/user/mina_amin89",
-     "level": 2,
-     "price": 15.0,
-     "rating": 5.0,
-     "reviews": 34,
-     "delivery": "يومين",
-     "days": 2,
-     "url": "https://khamsat.com/business/legal-documents/2668410-%D8%B5%D9%8A%D8%A7%D8%BA%D8%A9-%D9%83%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA-%D9%88%D8%B5%D8%AD%D9%81-%D8%A7%D9%84%D8%AF%D8%B9%D8%A7%D9%88%D9%89-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9",
-     "desc": "بصفتي محام ومستشار قانوني ولدي خبرة قانونية تقارب ال 15 عام ، وايضا بصفتي حاصلا على ماجستير في القانون وحاصل على العديد من الدورات الدراسية والتدريبية في دراسة القوانين العربية المقارنة ومنها النظام السعودي والاماراتي والكويتي ، وايضا لكوني دائم الإطلاع على ال"
-    },
-    {
-     "title": "صياغة اتفاقية عدم الإفصاح وعدم المنافسة التجارية",
-     "seller": "أحمد ي.",
-     "seller_url": "https://khamsat.com/user/avocat_ahmed",
-     "level": 1,
-     "price": 5.0,
-     "rating": 4.8,
-     "reviews": 15,
-     "delivery": "يومين",
-     "days": 2,
-     "url": "https://khamsat.com/business/legal-documents/1035019-%D8%B5%D9%8A%D8%A7%D8%BA%D8%A9-%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D8%B9%D8%AF%D9%85-%D8%A7%D9%84%D8%A5%D9%81%D8%B5%D8%A7%D8%AD-%D9%88%D8%B9%D8%AF%D9%85-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D8%B3%D8%A9-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-     "desc": "- عملت كمحامي امام المحاكم المدنية والتجارية والجنائية وحاصل على دبلوم العلوم القضائية ودبلوم القانون الخاص و درجة الماجستير في القانون الخاص. - مما يمكنني من تحليل وتفسير النصوص القانونية، وبنود العقود والاتفاقيات القانونية، وخياراتك القانونية التي تحقق مصلحت"
-    }
-   ],
-   "market": {
-    "platform": "Fiverr",
-    "query": "legal contract drafting",
-    "results": "29,000+",
-    "matched": 48,
-    "url": "https://www.fiverr.com/search/gigs?query=legal%20contract%20drafting",
-    "gigs": [
-     {
-      "title": "be your lawyer for legal agreements, contract, terms and conditions, mou or nda",
-      "seller": "suzannelawyer",
-      "level": "level_one_seller",
-      "price": 50,
-      "rating": 4.89,
-      "reviews": 1590,
-      "days": 2,
-      "country": "US",
-      "url": "https://www.fiverr.com/suzannelawyer/draft-contracts-and-agreements-terms-and-conditions-nda-or-privacy-policy"
-     },
-     {
-      "title": "draft custom and enforceable business contracts, agreements and legal letters",
-      "seller": "jaietco",
-      "level": "top_rated_seller",
-      "price": 195,
-      "rating": 4.98,
-      "reviews": 816,
-      "days": 3,
-      "country": "CA",
-      "url": "https://www.fiverr.com/jaietco/drafting-contracts-memoranda-research-opinions"
-     },
-     {
-      "title": "be your lawyer for legal agreement, contract review , terms and conditions, nda",
-      "seller": "sebastian_law",
-      "level": "level_one_seller",
-      "price": 50,
-      "rating": 4.87,
-      "reviews": 668,
-      "days": 2,
-      "country": "US",
-      "url": "https://www.fiverr.com/sebastian_law/draft-powerful-contracts-agreements-terms-and-conditions-privacy-policy"
-     },
-     {
-      "title": "write powerful legal contracts, powerful legal agreements, and legal documents",
-      "seller": "awaislegal",
-      "level": "level_two_seller",
-      "price": 15,
-      "rating": 4.99,
-      "reviews": 462,
-      "days": 1,
-      "country": "PK",
-      "url": "https://www.fiverr.com/awaislegal/write-legal-contract-and-agreement"
-     },
-     {
-      "title": "draft terms and conditions, gdpr privacy policy, contracts",
-      "seller": "ageuroconsultin",
-      "level": "top_rated_seller",
-      "price": 25,
-      "rating": 4.99,
-      "reviews": 334,
-      "days": 3,
-      "country": "IT",
-      "url": "https://www.fiverr.com/ageuroconsultin/develop-gdpr-privacy-policy-and-terms-and-conditions"
-     }
-    ]
-   },
-   "khamsat": {
-    "url": "https://khamsat.com/business/legal-documents",
-    "cat": "business/legal-documents"
-   },
-   "demand": {
-    "reviews": 4017,
-    "mostaql": 3,
-    "examples": [
-     {
-      "t": "تصميم وإدارة الهوية البصرية لحساب شخصي على إنستجرام",
-      "u": "https://mostaql.com/project/1299786-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%88%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%87%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9-%D9%84%D8%AD%D8%B3%D8%A7%D8%A8-%D8%B4%D8%AE%D8%B5%D9%8A-%D8%B9%D9%84%D9%89-%D8%A5%D9%86%D8%B3%D8%AA%D8%AC%D8%B1%D8%A7%D9%85",
-      "offers": 71
-     },
-     {
-      "t": "تقييم ومراجعة وتأكيد دقة أسئلة قانونية سعودية",
-      "u": "https://mostaql.com/project/1299936-%D8%AA%D9%82%D9%8A%D9%8A%D9%85-%D9%88%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9-%D9%88%D8%AA%D8%A3%D9%83%D9%8A%D8%AF-%D8%AF%D9%82%D8%A9-%D8%A3%D8%B3%D8%A6%D9%84%D8%A9-%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9-%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
-      "offers": 0
-     }
-    ]
-   },
-   "metrics": {
-    "cost_min": 5.0,
-    "cost_med": 20.0,
-    "cost_cred": 5.0,
-    "market_med": 50,
-    "market_min": 15,
-    "market_max": 195,
-    "margin": 10.0,
-    "med_delivery": 2.0,
-    "suggested": 50,
-    "score": 87
-   },
-   "kw": [
-    "عقد",
-    "عقود",
-    "قانوني",
-    "اتفاقية"
-   ],
-   "fkw": [
-    "contract",
-    "legal",
-    "nda",
-    "agreement"
-   ]
-  },
-  {
    "id": "pack",
    "cat": "design",
    "label": "تصميم عبوات ومنتجات",
@@ -2374,7 +2369,7 @@
       "level": "top_rated_seller",
       "price": 25,
       "rating": 4.9,
-      "reviews": 3030,
+      "reviews": 3031,
       "days": 2,
       "country": "PK",
       "url": "https://www.fiverr.com/asahab/do-all-types-of-product-packaging-label-and-sticker-design"
@@ -2391,17 +2386,6 @@
       "url": "https://www.fiverr.com/virgoking06/do-creative-product-packaging-design"
      },
      {
-      "title": "do product box packaging and label design",
-      "seller": "shavinvirojh167",
-      "level": "level_two_seller",
-      "price": 60,
-      "rating": 4.94,
-      "reviews": 1834,
-      "days": 3,
-      "country": "LK",
-      "url": "https://www.fiverr.com/shavinvirojh167/do-product-packaging-design"
-     },
-     {
       "title": "design professional product packaging, box and label design",
       "seller": "champi99",
       "level": "top_rated_seller",
@@ -2411,6 +2395,17 @@
       "days": 3,
       "country": "LK",
       "url": "https://www.fiverr.com/champi99/design-packaging-box-and-gift-box"
+     },
+     {
+      "title": "do amazing product packaging and label design",
+      "seller": "bihan07",
+      "level": "level_two_seller",
+      "price": 40,
+      "rating": 4.89,
+      "reviews": 1240,
+      "days": 3,
+      "country": "BD",
+      "url": "https://www.fiverr.com/bihan07/design-a-eye-catching-product-packaging"
      }
     ]
    },
@@ -2419,13 +2414,13 @@
     "cat": "designing/product-designs"
    },
    "demand": {
-    "reviews": 13402,
+    "reviews": 12809,
     "mostaql": 1,
     "examples": [
      {
       "t": "تصميم شعار لعلامة تجارية نسائية",
       "u": "https://mostaql.com/project/1299870-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B4%D8%B9%D8%A7%D8%B1-%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A9-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D9%86%D8%B3%D8%A7%D8%A6%D9%8A%D8%A9",
-      "offers": 79
+      "offers": 80
      }
     ]
    },
@@ -2590,17 +2585,12 @@
    },
    "demand": {
     "reviews": 6539,
-    "mostaql": 5,
+    "mostaql": 1,
     "examples": [
      {
-      "t": "ترجمة من الإنجليزية للعربية",
-      "u": "https://mostaql.com/project/1299767-%D8%AA%D8%B1%D8%AC%D9%85%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-      "offers": 117
-     },
-     {
-      "t": "نبحث عن  مستقل في التسويق الرقمي وإدارة المواقع",
-      "u": "https://mostaql.com/project/1294408-%D9%86%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86-%D9%85%D8%B3%D8%AA%D9%82%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%88%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9",
-      "offers": 28
+      "t": "مطلوب صانع محتوى محترف (Content Creator) – خبرة في التسويق والذكاء الاصطناعي",
+      "u": "https://mostaql.com/project/1299939-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%B5%D8%A7%D9%86%D8%B9-%D9%85%D8%AD%D8%AA%D9%88%D9%89-%D9%85%D8%AD%D8%AA%D8%B1%D9%81-content-creator-%D8%AE%D8%A8%D8%B1%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+      "offers": 31
      }
     ]
    },
@@ -2627,6 +2617,182 @@
     "content writer",
     "copywriting",
     "article"
+   ]
+  },
+  {
+   "id": "ecom",
+   "cat": "web",
+   "label": "إدارة متاجر إلكترونية",
+   "scope": "باقة إدارة شهرية مقابل نفس النطاق — عدد المنتجات والمهام بيتحددوا في العرض",
+   "why": [
+    "كل متجر سلة/زد محتاج إدارة يومية (منتجات، طلبات، عروض) بعد ما يتفتح.",
+    "خدمة شهرية متكررة، وقيمتها عند العميل أعلى من التصميم."
+   ],
+   "buyer": "تجار سلة/زد اللي مش فاضيين لإدارة المنتجات والطلبات والعروض.",
+   "video": "فيديو «إدارة متجر لمدة شهر» بالأرقام قبل/بعد.",
+   "hero": "img/ecom.jpg",
+   "providers": [
+    {
+     "title": "ادخال المنتجات والبيانات على المتاجر والمواقع الالكترونية",
+     "seller": ".Amir M",
+     "seller_url": "https://khamsat.com/user/al_amir_said",
+     "level": 2,
+     "price": 5.0,
+     "rating": 4.9,
+     "reviews": 43,
+     "delivery": "يوم واحد",
+     "days": 1,
+     "url": "https://khamsat.com/business/ecommerce-services/2576387-%D8%A7%D8%AF%D8%AE%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AC%D8%B1-%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A7%D9%84%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9",
+     "desc": "من خلال شرائك لهذه الخدمة ستحصل على الآتي: - كتابة وصف منتجات بطريقة جاذبة للشراء، بالتدقيق اللُغَويِّ والإملائيِّ والترقيم. -- كتابة محتوى وصف المنتجات المتاجر الالكترونية بكلا اللغتين العربية والإنجليزية. - ترجمة وصف المنتجات من الإنجليزية إلى العربية. - إدخ"
+    },
+    {
+     "title": "ادخال المنتجات في المتاجر ومنصات التجارة الالكترونية",
+     "seller": ".Ali E",
+     "seller_url": "https://khamsat.com/user/ali_elsheikh764",
+     "level": 1,
+     "price": 5.0,
+     "rating": 5.0,
+     "reviews": 31,
+     "delivery": "يوم واحد",
+     "days": 1,
+     "url": "https://khamsat.com/business/ecommerce-services/2805996-%D8%A7%D8%AF%D8%AE%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AC%D8%B1-%D9%88%D9%85%D9%86%D8%B5%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9",
+     "desc": "السلام عليكم ورحمه الله وبركاته... اذا اردت اضافه منتجات لمتجرك فانت ف المكان الصحيح معك علي الشيخ ويممكنني ان اضيف لك المنتجات باحترافية. من خلال شرائك لهذه الخدمة ستحصل على الآتي: - كتابة وصف منتجات بطريقة جاذبة للشراء، بالتدقيق اللُغَويِّ والإملائيِّ والترق"
+    },
+    {
+     "title": "إضافة منتجات على منصة سله فى متجرك",
+     "seller": ".Samir A",
+     "seller_url": "https://khamsat.com/user/samir_abouelyamin",
+     "level": 1,
+     "price": 10.0,
+     "rating": 4.9,
+     "reviews": 23,
+     "delivery": "يوم واحد",
+     "days": 1,
+     "url": "https://khamsat.com/business/ecommerce-services/1976509-%D8%A5%D8%B6%D8%A7%D9%81%D8%A9-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%B5%D8%A9-%D8%B3%D9%84%D9%87-%D9%81%D9%89-%D9%85%D8%AA%D8%AC%D8%B1%D9%83",
+     "desc": "مرحبا بك عزيزي الكريم اذا كنت تمتلك متجر على منصة سلة وتريد أن تبدأ في الربح، لكن لا تملك الوقت لإضافة المنتجات المتجر لبدء البيع! فتأكد أنك في الخدمة ولدى الشخص لتلبية طلبك بأكمله صورة في هذه الخدمة: 1. سأضيف عدد 40 منتج بكل أنواع المنتجات بسرعه ودقه عالية. 2"
+    },
+    {
+     "title": "اضافة منتجاتك علي موقع امازون",
+     "seller": ".Khader E",
+     "seller_url": "https://khamsat.com/user/khader-boh",
+     "level": 1,
+     "price": 30.0,
+     "rating": 4.9,
+     "reviews": 17,
+     "delivery": "يوم واحد",
+     "days": 1,
+     "url": "https://khamsat.com/business/ecommerce-services/2680442-%D8%A7%D8%B6%D8%A7%D9%81%D8%A9-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%83-%D8%B9%D9%84%D9%8A-%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%85%D8%A7%D8%B2%D9%88%D9%86",
+     "desc": "بسم الله الرحمن الرحيم أعزائي :-- انت جديد في العمل على متجرك في امازون او لديك منتجات ترغب في اضافتها على امازون الامارات / السعودية / امريكا ؟ لكن ليس لديك الخبرة الكافية لذلك ؟ هل لديك منتجات وترغب بعرضها بطريقة احترافية على امازون لزيادة مبيعاتك؟ لقد وصلت "
+    }
+   ],
+   "market": {
+    "platform": "Fiverr",
+    "query": "ecommerce management",
+    "results": "55,000+",
+    "matched": 47,
+    "url": "https://www.fiverr.com/search/gigs?query=ecommerce%20management",
+    "gigs": [
+     {
+      "title": "set up tiktok facebook and instagram shop with ecommerce shopify store marketing",
+      "seller": "m_mustafiz",
+      "level": "top_rated_seller",
+      "price": 15,
+      "rating": 4.84,
+      "reviews": 681,
+      "days": 2,
+      "country": "BD",
+      "url": "https://www.fiverr.com/m_mustafiz/set-up-facebook-shop-instagram-shop-add-products-instagram-marketing"
+     },
+     {
+      "title": "create product videos for ecommerce, ads and product launches",
+      "seller": "aninest",
+      "level": "top_rated_seller",
+      "price": 240,
+      "rating": 4.91,
+      "reviews": 199,
+      "days": 7,
+      "country": "IN",
+      "url": "https://www.fiverr.com/aninest/create-a-promo-video-for-your-product"
+     },
+     {
+      "title": "provide top notch amazon seller leads and ecommerce store leads",
+      "seller": "rsshahin",
+      "level": "level_two_seller",
+      "price": 10,
+      "rating": 4.91,
+      "reviews": 196,
+      "days": 2,
+      "country": "BD",
+      "url": "https://www.fiverr.com/rsshahin/provide-top-notch-amazon-seller-leads-and-ecommerce-store-leads"
+     },
+     {
+      "title": "do ecommerce store manager etsy ebay amazon shopify tik tok shop dropshipping",
+      "seller": "karen_gunn",
+      "level": "level_two_seller",
+      "price": 50,
+      "rating": 4.86,
+      "reviews": 156,
+      "days": 3,
+      "country": "US",
+      "url": "https://www.fiverr.com/karen_gunn/do-store-manager-for-etsy-ebay-amazon-shopify-tik-tok-shop-dropshipping"
+     },
+     {
+      "title": "develop shopify dropshipping store, manage shopify website virtual assistant",
+      "seller": "shopwebdev",
+      "level": "level_two_seller",
+      "price": 80,
+      "rating": 4.86,
+      "reviews": 132,
+      "days": 3,
+      "country": "US",
+      "url": "https://www.fiverr.com/shopwebdev/create-develop-shopify-dropshipping-website-seo-store-design-virtual-assistant"
+     }
+    ]
+   },
+   "khamsat": {
+    "url": "https://khamsat.com/business/ecommerce-services",
+    "cat": "business/ecommerce-services"
+   },
+   "demand": {
+    "reviews": 1478,
+    "mostaql": 15,
+    "examples": [
+     {
+      "t": "مطلوب مساعدة إدارية وخدمة عملاء",
+      "u": "https://mostaql.com/project/1299951-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9-%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9-%D9%88%D8%AE%D8%AF%D9%85%D8%A9-%D8%B9%D9%85%D9%84%D8%A7%D8%A1",
+      "offers": 74
+     },
+     {
+      "t": "تصميم متجر إلكتروني موقع وتطبيق",
+      "u": "https://mostaql.com/project/1299905-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D9%85%D9%88%D9%82%D8%B9-%D9%88%D8%AA%D8%B7%D8%A8%D9%8A%D9%82",
+      "offers": 67
+     }
+    ]
+   },
+   "metrics": {
+    "cost_min": 5.0,
+    "cost_med": 7.5,
+    "cost_cred": 5.0,
+    "market_med": 50,
+    "market_min": 10,
+    "market_max": 240,
+    "margin": 10.0,
+    "med_delivery": 1.0,
+    "suggested": 50,
+    "score": 85
+   },
+   "kw": [
+    "إدارة متجر",
+    "متجر إلكتروني",
+    "سلة",
+    "زد",
+    "طلبات"
+   ],
+   "fkw": [
+    "ecommerce",
+    "store manager",
+    "product listing",
+    "shopify"
    ]
   },
   {
@@ -2703,15 +2869,15 @@
     "url": "https://www.fiverr.com/search/gigs?query=interior%20design",
     "gigs": [
      {
-      "title": "create interior design and realistic 3d rendering",
-      "seller": "thukts193",
+      "title": "design and render your interior and exterior spaces",
+      "seller": "nhon32",
       "level": "top_rated_seller",
       "price": 50,
-      "rating": 4.82,
-      "reviews": 713,
-      "days": 6,
+      "rating": 4.86,
+      "reviews": 1340,
+      "days": 4,
       "country": "VN",
-      "url": "https://www.fiverr.com/thukts193/design-and-render-interior-exterior-by-3dsmax-and-sketchup"
+      "url": "https://www.fiverr.com/nhon32/design-and-render-interior-exterior-by-3dsmax"
      },
      {
       "title": "digital sketch architecture and interior design, concept art",
@@ -2736,6 +2902,17 @@
       "url": "https://www.fiverr.com/danyal_butt/do-interior-exterior-designing-modelling-and-rendering"
      },
      {
+      "title": "do 3d architectural design, interior design, exterior rendering, 3d floor plan",
+      "seller": "devnest_",
+      "level": "level_two_seller",
+      "price": 35,
+      "rating": 4.86,
+      "reviews": 373,
+      "days": 3,
+      "country": "BD",
+      "url": "https://www.fiverr.com/devnest_/3d-architectural-design-interior-exterior-rendering-floor-plans-house-plan"
+     },
+     {
       "title": "create exclusive interior design, photorealistic 3d visualization",
       "seller": "designereality",
       "level": "top_rated_seller",
@@ -2745,17 +2922,6 @@
       "days": 5,
       "country": "MD",
       "url": "https://www.fiverr.com/designereality/creating-impressive-interiors-photorealistic-3ds-and-plans"
-     },
-     {
-      "title": "write home decor and interior design articles and blog posts with SEO",
-      "seller": "anzahnadeem",
-      "level": "level_two_seller",
-      "price": 10,
-      "rating": 4.89,
-      "reviews": 306,
-      "days": 2,
-      "country": "PK",
-      "url": "https://www.fiverr.com/anzahnadeem/write-home-decor-and-interior-design-articles-and-blog-posts"
      }
     ]
    },
@@ -2764,18 +2930,18 @@
     "cat": "engineering/interior-design"
    },
    "demand": {
-    "reviews": 2475,
-    "mostaql": 5,
+    "reviews": 3169,
+    "mostaql": 9,
     "examples": [
-     {
-      "t": "تحويل مخطط سكني",
-      "u": "https://mostaql.com/project/1299866-%D8%AA%D8%AD%D9%88%D9%8A%D9%84-%D9%85%D8%AE%D8%B7%D8%B7-%D8%B3%D9%83%D9%86%D9%8A",
-      "offers": 44
-     },
      {
       "t": "تصميم مخططات معمارية (2D) لعمارة سكنية (شقة أرضية + دوبلكس) مع خيارين للمداخل",
       "u": "https://mostaql.com/project/1299867-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA-%D9%85%D8%B9%D9%85%D8%A7%D8%B1%D9%8A%D8%A9-2d-%D9%84%D8%B9%D9%85%D8%A7%D8%B1%D8%A9-%D8%B3%D9%83%D9%86%D9%8A%D8%A9-%D8%B4%D9%82%D8%A9-%D8%A3%D8%B1%D8%B6%D9%8A%D8%A9-%D8%AF%D9%88%D8%A8%D9%84%D9%83%D8%B3-%D9%85%D8%B9-%D8%AE%D9%8A%D8%A7%D8%B1%D9%8A%D9%86-%D9%84%D9%84%D9%85%D8%AF%D8%A7%D8%AE%D9%84",
-      "offers": 41
+      "offers": 50
+     },
+     {
+      "t": "مقارنة كميات مخططين انشائي",
+      "u": "https://mostaql.com/project/1300020-%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9-%D9%83%D9%85%D9%8A%D8%A7%D8%AA-%D9%85%D8%AE%D8%B7%D8%B7%D9%8A%D9%86-%D8%A7%D9%86%D8%B4%D8%A7%D8%A6%D9%8A",
+      "offers": 38
      }
     ]
    },
@@ -2784,12 +2950,12 @@
     "cost_med": 7.5,
     "cost_cred": 5.0,
     "market_med": 50,
-    "market_min": 10,
+    "market_min": 35,
     "market_max": 130,
     "margin": 10.0,
     "med_delivery": 4.0,
     "suggested": 50,
-    "score": 81
+    "score": 82
    },
    "kw": [
     "تصميم داخلي",
@@ -2861,9 +3027,20 @@
     "platform": "Fiverr",
     "query": "ai design",
     "results": "370,000+",
-    "matched": 46,
+    "matched": 47,
     "url": "https://www.fiverr.com/search/gigs?query=ai%20design",
     "gigs": [
+     {
+      "title": "deliver adobe illustrator work in svg, pdf, ai, eps",
+      "seller": "sak_joker",
+      "level": "level_two_seller",
+      "price": 10,
+      "rating": 4.97,
+      "reviews": 2475,
+      "days": 1,
+      "country": "PK",
+      "url": "https://www.fiverr.com/sak_joker/vector-tracing-of-any-image"
+     },
      {
       "title": "do modern minimalist business logo design and brand identity no ai",
       "seller": "sophia1248",
@@ -2907,17 +3084,6 @@
       "days": 2,
       "country": "PK",
       "url": "https://www.fiverr.com/bilaldesigner/do-badges-and-vintage-logo"
-     },
-     {
-      "title": "design, redesign, edit, or vectorize existing or ai logo for business or brand",
-      "seller": "rubi_maliks",
-      "level": "level_two_seller",
-      "price": 15,
-      "rating": 4.92,
-      "reviews": 687,
-      "days": 2,
-      "country": "PK",
-      "url": "https://www.fiverr.com/rubi_maliks/design-logo-for-ecommerce-amazon-etsy-and-shopify-dropshipping-store"
      }
     ]
    },
@@ -2926,18 +3092,18 @@
     "cat": "designing/ai-design"
    },
    "demand": {
-    "reviews": 5939,
-    "mostaql": 10,
+    "reviews": 7727,
+    "mostaql": 11,
     "examples": [
      {
-      "t": "عمل أداة mcp لقراءة واستقبال البريد الإلكتروني الخاص بي والرد عليها من خلال وكيل ذكاء اصطناعي",
-      "u": "https://mostaql.com/project/1299737-%D8%B9%D9%85%D9%84-%D8%A3%D8%AF%D8%A7%D8%A9-mcp-%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D9%88%D8%A7%D8%B3%D8%AA%D9%82%D8%A8%D8%A7%D9%84-%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5-%D8%A8%D9%8A-%D9%88%D8%A7%D9%84%D8%B1%D8%AF-%D8%B9%D9%84%D9%8A%D9%87%D8%A7-%D9%85%D9%86-%D8%AE%D9%84%D8%A7%D9%84-%D9%88%D9%83%D9%8A%D9%84-%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "offers": 78
+      "t": "طباعة مجسم سدادسي الأبعاد",
+      "u": "https://mostaql.com/project/1300054-%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9-%D9%85%D8%AC%D8%B3%D9%85-%D8%B3%D8%AF%D8%A7%D8%AF%D8%B3%D9%8A-%D8%A7%D9%84%D8%A3%D8%A8%D8%B9%D8%A7%D8%AF",
+      "offers": 250
      },
      {
-      "t": "تصميم واجهات موقع إلكتروني لشركة (UI/UX)",
-      "u": "https://mostaql.com/project/1299856-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA-%D9%85%D9%88%D9%82%D8%B9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D9%84%D8%B4%D8%B1%D9%83%D8%A9-uiux",
-      "offers": 61
+      "t": "متخصص Claude Code وAI Agents للمساعدة في أتمتة الأعمال وإنشاء المحتوى",
+      "u": "https://mostaql.com/project/1295136-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-claude-code-%D9%88ai-agents-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A3%D8%AA%D9%85%D8%AA%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D9%88%D8%A5%D9%86%D8%B4%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89",
+      "offers": 74
      }
     ]
    },
@@ -3033,8 +3199,8 @@
    "market": {
     "platform": "Fiverr",
     "query": "audio mixing",
-    "results": "65,000+",
-    "matched": 29,
+    "results": "64,000+",
+    "matched": 27,
     "url": "https://www.fiverr.com/search/gigs?query=audio%20mixing",
     "gigs": [
      {
@@ -3054,7 +3220,7 @@
       "level": "top_rated_seller",
       "price": 10,
       "rating": 4.96,
-      "reviews": 3232,
+      "reviews": 3234,
       "days": 1,
       "country": "LK",
       "url": "https://www.fiverr.com/decibel_db/edit-cut-mix-songs-or-tracks"
@@ -3099,18 +3265,18 @@
     "cat": "audio/mixing"
    },
    "demand": {
-    "reviews": 14419,
-    "mostaql": 9,
+    "reviews": 14421,
+    "mostaql": 7,
     "examples": [
      {
-      "t": "5 إعلانات فيديو عمودية (30–45 ثانية): مونتاج وتعليق صوتي خليجي وترجمة عربية لخدمة مواقع",
-      "u": "https://mostaql.com/project/1299692-5-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%B9%D9%85%D9%88%D8%AF%D9%8A%D8%A9-3045-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC-%D9%88%D8%AA%D8%B9%D9%84%D9%8A%D9%82-%D8%B5%D9%88%D8%AA%D9%8A-%D8%AE%D9%84%D9%8A%D8%AC%D9%8A-%D9%88%D8%AA%D8%B1%D8%AC%D9%85%D8%A9-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D8%AE%D8%AF%D9%85%D8%A9-%D9%85%D9%88%D8%A7%D9%82%D8%B9",
-      "offers": 45
+      "t": "إنتاج فيديو",
+      "u": "https://mostaql.com/project/1300042-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D9%81%D9%8A%D8%AF%D9%8A%D9%88",
+      "offers": 74
      },
      {
-      "t": "تصميم نموذج تفاعلي متكامل لمنصة رَبِّع",
-      "u": "https://mostaql.com/project/1299353-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%86%D9%85%D9%88%D8%B0%D8%AC-%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A-%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84-%D9%84%D9%85%D9%86%D8%B5%D8%A9-%D8%B1%D8%A8%D8%B9",
-      "offers": 31
+      "t": "مطلوب: معلقون صوتيون (Voice Over) لفيديوهات تعليمية تشرح المنهج الكويتي، تعاون طويل المدى",
+      "u": "https://mostaql.com/project/1299960-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%B9%D9%84%D9%82%D9%88%D9%86-%D8%B5%D9%88%D8%AA%D9%8A%D9%88%D9%86-voice-over-%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9-%D8%AA%D8%B4%D8%B1%D8%AD-%D8%A7%D9%84%D9%85%D9%86%D9%87%D8%AC-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A-%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D8%B7%D9%88%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%89",
+      "offers": 60
      }
     ]
    },
@@ -3209,7 +3375,7 @@
     "platform": "Fiverr",
     "query": "arabic voice over",
     "results": "20,000+",
-    "matched": 35,
+    "matched": 37,
     "url": "https://www.fiverr.com/search/gigs?query=arabic%20voice%20over",
     "gigs": [
      {
@@ -3275,17 +3441,17 @@
    },
    "demand": {
     "reviews": 4386,
-    "mostaql": 9,
+    "mostaql": 7,
     "examples": [
      {
-      "t": "5 إعلانات فيديو عمودية (30–45 ثانية): مونتاج وتعليق صوتي خليجي وترجمة عربية لخدمة مواقع",
-      "u": "https://mostaql.com/project/1299692-5-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%B9%D9%85%D9%88%D8%AF%D9%8A%D8%A9-3045-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC-%D9%88%D8%AA%D8%B9%D9%84%D9%8A%D9%82-%D8%B5%D9%88%D8%AA%D9%8A-%D8%AE%D9%84%D9%8A%D8%AC%D9%8A-%D9%88%D8%AA%D8%B1%D8%AC%D9%85%D8%A9-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D8%AE%D8%AF%D9%85%D8%A9-%D9%85%D9%88%D8%A7%D9%82%D8%B9",
-      "offers": 45
+      "t": "إنتاج فيديو",
+      "u": "https://mostaql.com/project/1300042-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D9%81%D9%8A%D8%AF%D9%8A%D9%88",
+      "offers": 74
      },
      {
-      "t": "تصميم نموذج تفاعلي متكامل لمنصة رَبِّع",
-      "u": "https://mostaql.com/project/1299353-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%86%D9%85%D9%88%D8%B0%D8%AC-%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A-%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84-%D9%84%D9%85%D9%86%D8%B5%D8%A9-%D8%B1%D8%A8%D8%B9",
-      "offers": 31
+      "t": "مطلوب: معلقون صوتيون (Voice Over) لفيديوهات تعليمية تشرح المنهج الكويتي، تعاون طويل المدى",
+      "u": "https://mostaql.com/project/1299960-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%B9%D9%84%D9%82%D9%88%D9%86-%D8%B5%D9%88%D8%AA%D9%8A%D9%88%D9%86-voice-over-%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9-%D8%AA%D8%B4%D8%B1%D8%AD-%D8%A7%D9%84%D9%85%D9%86%D9%87%D8%AC-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A-%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D8%B7%D9%88%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%89",
+      "offers": 60
      }
     ]
    },
@@ -3369,7 +3535,7 @@
      "seller_url": "https://khamsat.com/user/massin_saad",
      "level": 1,
      "price": 25.0,
-     "rating": 4.9,
+     "rating": 5.0,
      "reviews": 16,
      "delivery": "أسبوعين",
      "days": 14,
@@ -3606,17 +3772,17 @@
    },
    "demand": {
     "reviews": 14223,
-    "mostaql": 5,
+    "mostaql": 12,
     "examples": [
-     {
-      "t": "تحويل مخطط سكني",
-      "u": "https://mostaql.com/project/1299866-%D8%AA%D8%AD%D9%88%D9%8A%D9%84-%D9%85%D8%AE%D8%B7%D8%B7-%D8%B3%D9%83%D9%86%D9%8A",
-      "offers": 44
-     },
      {
       "t": "تصميم مخططات معمارية (2D) لعمارة سكنية (شقة أرضية + دوبلكس) مع خيارين للمداخل",
       "u": "https://mostaql.com/project/1299867-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA-%D9%85%D8%B9%D9%85%D8%A7%D8%B1%D9%8A%D8%A9-2d-%D9%84%D8%B9%D9%85%D8%A7%D8%B1%D8%A9-%D8%B3%D9%83%D9%86%D9%8A%D8%A9-%D8%B4%D9%82%D8%A9-%D8%A3%D8%B1%D8%B6%D9%8A%D8%A9-%D8%AF%D9%88%D8%A8%D9%84%D9%83%D8%B3-%D9%85%D8%B9-%D8%AE%D9%8A%D8%A7%D8%B1%D9%8A%D9%86-%D9%84%D9%84%D9%85%D8%AF%D8%A7%D8%AE%D9%84",
-      "offers": 41
+      "offers": 50
+     },
+     {
+      "t": "مقارنة كميات مخططين انشائي",
+      "u": "https://mostaql.com/project/1300020-%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9-%D9%83%D9%85%D9%8A%D8%A7%D8%AA-%D9%85%D8%AE%D8%B7%D8%B7%D9%8A%D9%86-%D8%A7%D9%86%D8%B4%D8%A7%D8%A6%D9%8A",
+      "offers": 38
      }
     ]
    },
@@ -3715,21 +3881,10 @@
    "market": {
     "platform": "Fiverr",
     "query": "social media design",
-    "results": "490,000+",
+    "results": "480,000+",
     "matched": 48,
     "url": "https://www.fiverr.com/search/gigs?query=social%20media%20design",
     "gigs": [
-     {
-      "title": "design an amazing insta and fb social media flyer in 24 hrs",
-      "seller": "shanmark002",
-      "level": "level_two_seller",
-      "price": 10,
-      "rating": 4.91,
-      "reviews": 7223,
-      "days": 1,
-      "country": "LK",
-      "url": "https://www.fiverr.com/shanmark002/design-an-amazing-insta-and-fb-social-media-flyer-in-24-hrs"
-     },
      {
       "title": "design instagram ads, facebook ads, social media posts, and meta ad creatives",
       "seller": "hamzarr",
@@ -3773,6 +3928,17 @@
       "days": 5,
       "country": "PK",
       "url": "https://www.fiverr.com/shahbazafzal/create-100-social-media-posts-with-curated-content"
+     },
+     {
+      "title": "create premium quality social media designs for you",
+      "seller": "kaankeysan",
+      "level": "top_rated_seller",
+      "price": 25,
+      "rating": 4.96,
+      "reviews": 1296,
+      "days": 3,
+      "country": "TR",
+      "url": "https://www.fiverr.com/kaankeysan/create-premium-quality-social-media-designs-for-you"
      }
     ]
    },
@@ -3781,17 +3947,17 @@
     "cat": "designing/social-media-design"
    },
    "demand": {
-    "reviews": 16923,
-    "mostaql": 2,
+    "reviews": 10996,
+    "mostaql": 3,
     "examples": [
      {
-      "t": "ريلز احترافية لمركز طب أسنان",
-      "u": "https://mostaql.com/project/1299738-%D8%B1%D9%8A%D9%84%D8%B2-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%B7%D8%A8-%D8%A3%D8%B3%D9%86%D8%A7%D9%86",
-      "offers": 101
+      "t": "تصميم فيديوهات تسويقية للسوشيال ميديا",
+      "u": "https://mostaql.com/project/1300098-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D8%AA%D8%B3%D9%88%D9%8A%D9%82%D9%8A%D8%A9-%D9%84%D9%84%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84-%D9%85%D9%8A%D8%AF%D9%8A%D8%A7",
+      "offers": 44
      },
      {
-      "t": "مصمم سوشيال ميديا لتصميم محتوى لصفحة Instagram",
-      "u": "https://mostaql.com/project/1299952-%D9%85%D8%B5%D9%85%D9%85-%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84-%D9%85%D9%8A%D8%AF%D9%8A%D8%A7-%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D8%AD%D8%AA%D9%88%D9%89-%D9%84%D8%B5%D9%81%D8%AD%D8%A9-instagram",
+      "t": "مطلوب صانع محتوى رقمي متخصص بالذكاء الاصطناعي وإدارة السوشيال ميديا",
+      "u": "https://mostaql.com/project/1300103-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%B5%D8%A7%D9%86%D8%B9-%D9%85%D8%AD%D8%AA%D9%88%D9%89-%D8%B1%D9%82%D9%85%D9%8A-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84-%D9%85%D9%8A%D8%AF%D9%8A%D8%A7",
       "offers": 28
      }
     ]
@@ -3820,176 +3986,6 @@
     "facebook",
     "post",
     "creative"
-   ]
-  },
-  {
-   "id": "profile",
-   "cat": "design",
-   "label": "بروفايل شركات وعروض تقديمية",
-   "scope": "بروفايل كامل مقابل بروفايل — عدد الصفحات بيتحدد في العرض",
-   "why": [
-    "قيمة عالية: البروفايل بيتباع للشركات مش للأفراد.",
-    "منافسة عربية متوسطة، وسعر السوق على فيفر أعلى بعدة أضعاف."
-   ],
-   "buyer": "شركات مقاولات، عيادات، مكاتب استشارية محتاجة بروفايل وعرض تعريفي.",
-   "video": "فيديو «بروفايل شركة في ٧٢ ساعة» بعرض صفحات حقيقية.",
-   "hero": "img/profile.jpg",
-   "providers": [
-    {
-     "title": "تصميم بروفايل شركة / كتالوج / كتيب إحترافي وجذاب",
-     "seller": ".Ehab G",
-     "seller_url": "https://khamsat.com/user/ehabhussein92",
-     "level": 2,
-     "price": 15.0,
-     "rating": 4.9,
-     "reviews": 156,
-     "delivery": "ثلاثة أيام",
-     "days": 3,
-     "url": "https://khamsat.com/designing/company-profile-design/1506184-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84-%D8%B4%D8%B1%D9%83%D8%A9-%D9%83%D8%AA%D8%A7%D9%84%D9%88%D8%AC-%D9%83%D8%AA%D9%8A%D8%A8-%D8%A5%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D9%88%D8%AC%D8%B0%D8%A7%D8%A8",
-     "desc": "السلام عليكم ورحمة الله وبركاته, مصمم محترف متخصص في تصميم الشعارات والهوية البصرية وبروفايلات الشركات وتصاميم السوشيال ميديا. يرجى قراءة وصف الخدمة جيدا *** الخدمة الأساسية تشمل : 1 - تصميم وتنسيق 4 صفحات من \"البروفايل أو الكتالوج أو الكتيب\" وتسليمها كملف pdf"
-    },
-    {
-     "title": "تصميم ملف تعريفي Company Profile متكامل يعكس قوة شركتك ويبرز هويتها",
-     "seller": ".Malaak M",
-     "seller_url": "https://khamsat.com/user/malak-medhat",
-     "level": 2,
-     "price": 25.0,
-     "rating": 4.9,
-     "reviews": 135,
-     "delivery": "ثلاثة أيام",
-     "days": 3,
-     "url": "https://khamsat.com/designing/company-profile-design/1157140-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D9%84%D9%81-%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A-company-profile-%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84-%D9%8A%D8%B9%D9%83%D8%B3-%D9%82%D9%88%D8%A9-%D8%B4%D8%B1%D9%83%D8%AA%D9%83-%D9%88%D9%8A%D8%A8%D8%B1%D8%B2-%D9%87%D9%88%D9%8A%D8%AA%D9%87%D8%A7",
-     "desc": "السلام عليكم، شكرًا لزيارتك خدمتي مهمتي هي تحويل أفكارك وتخيّلاتك إلى تصميم احترافي جميل يعكس هويتك بشكل مميز. سأضع خبرة 10 سنوات في مجال التصميم لتنفيذ طلبك بأعلى جودة ممكنة، مع خبرة قوية في دور النشر وإلمام كامل بجميع مراحل الطباعة والتجهيز. تفاصيل الخدمة: -"
-    },
-    {
-     "title": "تصميم بروفايل شركتك أو مؤسستك برؤية عصرية احترافية",
-     "seller": "نور ا.",
-     "seller_url": "https://khamsat.com/user/%D9%86%D9%88%D8%B1-%D8%A7%D9%84%D8%AD%D8%B3%D9%86-%D8%A7%D9%84%D8%A8%D9%86%D8%A7",
-     "level": 1,
-     "price": 15.0,
-     "rating": 4.9,
-     "reviews": 45,
-     "delivery": "يومين",
-     "days": 2,
-     "url": "https://khamsat.com/designing/company-profile-design/1576819-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84-%D8%B4%D8%B1%D9%83%D8%AA%D9%83-%D8%A3%D9%88-%D9%85%D8%A4%D8%B3%D8%B3%D8%AA%D9%83-%D8%A8%D8%B1%D8%A4%D9%8A%D8%A9-%D8%B9%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9",
-     "desc": "أصمم لك بروفايل شركتك أو مؤسستك بتصميم عصري يعكس هويتك ومجال عملك، بخبرة تزيد عن 8 سنوات وأكثر من 40 تقييمًا بمعدل 4.95 على هذه الخدمة. ماذا ستحصل: • تصميم صفحة واحدة باحترافية عالية • ألوان وخطوط متناسقة مع هوية شركتك • تعديلان مجانيان • ملف PDF عالي الدقة جا"
-    },
-    {
-     "title": "تصميم بروفايل شركة ملف تعريفي احترافي بلمسة إبداعية",
-     "seller": ".Ghazi H",
-     "seller_url": "https://khamsat.com/user/ghazidesigner98",
-     "level": 1,
-     "price": 20.0,
-     "rating": 5.0,
-     "reviews": 32,
-     "delivery": "ثلاثة أيام",
-     "days": 3,
-     "url": "https://khamsat.com/designing/company-profile-design/2760955-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D9%84%D9%81-%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D8%A8%D9%84%D9%85%D8%B3%D8%A9-%D8%A5%D8%A8%D8%AF%D8%A7%D8%B9%D9%8A%D8%A9",
-     "desc": "خدمتي المميزة لك تحديداً أهلاً بك في خدمتي المتميزة لتصميم ملف تعريفي احترافي وأنيق يعرض هوية شركتك ومعلوماتها الأساسية بأسلوب يجذب الزوار ويترك انطباعًا مميزًا! لضمان جودة الخدمة، أدعوك لإلقاء نظرة على تقييمات العملاء السابقين في صفحتي. ستجد آراء حقيقية وتجار"
-    }
-   ],
-   "market": {
-    "platform": "Fiverr",
-    "query": "company profile design",
-    "results": "57,000+",
-    "matched": 46,
-    "url": "https://www.fiverr.com/search/gigs?query=company%20profile%20design",
-    "gigs": [
-     {
-      "title": "design professional flyer, brochure, company profile, booklet in 8 hours",
-      "seller": "aamarteam",
-      "level": "level_one_seller",
-      "price": 25,
-      "rating": 4.82,
-      "reviews": 2436,
-      "days": 3,
-      "country": "PT",
-      "url": "https://www.fiverr.com/aamarteam/submit-your-flyer-poster-in-6-hours"
-     },
-     {
-      "title": "design amazing brochure, company profile, annual report or proposal",
-      "seller": "dexterrart",
-      "level": "top_rated_seller",
-      "price": 145,
-      "rating": 4.96,
-      "reviews": 783,
-      "days": 4,
-      "country": "BD",
-      "url": "https://www.fiverr.com/dexterrart/do-creative-flyer-design-in-24-hrs"
-     },
-     {
-      "title": "design business flyer, brochure, company profile, proposal, annual report",
-      "seller": "sohag_hasan24",
-      "level": "level_two_seller",
-      "price": 30,
-      "rating": 4.89,
-      "reviews": 760,
-      "days": 2,
-      "country": "BD",
-      "url": "https://www.fiverr.com/sohag_hasan24/design-business-flyer-trifold-brochure-catalog-magazine"
-     },
-     {
-      "title": "do brochure design, annual report, company profile, flyer, booklet, white paper",
-      "seller": "hmmirazulislam",
-      "level": "level_two_seller",
-      "price": 100,
-      "rating": 4.84,
-      "reviews": 510,
-      "days": 3,
-      "country": "BD",
-      "url": "https://www.fiverr.com/hmmirazulislam/do-business-brochure-design-company-profile-proposal-white-paper-by-indesign"
-     },
-     {
-      "title": "design a professional company profile, brochure and catalog",
-      "seller": "a7admukhtar",
-      "level": "level_two_seller",
-      "price": 55,
-      "rating": 4.82,
-      "reviews": 447,
-      "days": 2,
-      "country": "PK",
-      "url": "https://www.fiverr.com/a7admukhtar/design-a-professional-company-profile"
-     }
-    ]
-   },
-   "khamsat": {
-    "url": "https://khamsat.com/designing/company-profile-design",
-    "cat": "designing/company-profile-design"
-   },
-   "demand": {
-    "reviews": 5304,
-    "mostaql": 1,
-    "examples": [
-     {
-      "t": "تصميم بروفايل لمؤسسة مقاولات",
-      "u": "https://mostaql.com/project/1299781-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84-%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA",
-      "offers": 61
-     }
-    ]
-   },
-   "metrics": {
-    "cost_min": 15.0,
-    "cost_med": 17.5,
-    "cost_cred": 15.0,
-    "market_med": 55,
-    "market_min": 25,
-    "market_max": 145,
-    "margin": 3.7,
-    "med_delivery": 3.0,
-    "suggested": 55,
-    "score": 73
-   },
-   "kw": [
-    "بروفايل",
-    "عرض تقديمي",
-    "بريزنتيشن",
-    "company profile"
-   ],
-   "fkw": [
-    "company profile",
-    "brochure",
-    "annual report",
-    "proposal"
    ]
   },
   {
@@ -4099,6 +4095,17 @@
       "url": "https://www.fiverr.com/david_ugc01/be-spokesperson-in-english-and-spanish-and-ugc-video-creator"
      },
      {
+      "title": "create an engaging selfie style ugc video for tiktok, reels, facebook",
+      "seller": "hfernandes94",
+      "level": "level_two_seller",
+      "price": 50,
+      "rating": 4.95,
+      "reviews": 715,
+      "days": 6,
+      "country": "US",
+      "url": "https://www.fiverr.com/hfernandes94/create-a-selfie-style-video"
+     },
+     {
       "title": "create a ugc selfie style video",
       "seller": "aly_ugc",
       "level": "level_two_seller",
@@ -4108,17 +4115,6 @@
       "days": 5,
       "country": "US",
       "url": "https://www.fiverr.com/aly_ugc/create-ugc-content-for-tiktok-instagram-youtube"
-     },
-     {
-      "title": "make an authentic ugc video ad for your service or product",
-      "seller": "lauracvoiceover",
-      "level": "top_rated_seller",
-      "price": 25,
-      "rating": 4.91,
-      "reviews": 433,
-      "days": 5,
-      "country": "GB",
-      "url": "https://www.fiverr.com/lauracvoiceover/make-a-natural-video-for-your-service-or-product"
      }
     ]
    },
@@ -4127,18 +4123,18 @@
     "cat": "video-design/ugc-videos"
    },
    "demand": {
-    "reviews": 5013,
+    "reviews": 5295,
     "mostaql": 3,
     "examples": [
      {
-      "t": "مونتاج ألعاب الفيديو، لصناعة مقاطع يوتيوب بأسلوب ممتع واحترافي.",
-      "u": "https://mostaql.com/project/1287946-%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC-%D8%A3%D9%84%D8%B9%D8%A7%D8%A8-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D9%85%D9%82%D8%A7%D8%B7%D8%B9-%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8-%D8%A8%D8%A3%D8%B3%D9%84%D9%88%D8%A8-%D9%85%D9%85%D8%AA%D8%B9-%D9%88%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A",
-      "offers": 30
+      "t": "إنتاج فيديو",
+      "u": "https://mostaql.com/project/1300042-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D9%81%D9%8A%D8%AF%D9%8A%D9%88",
+      "offers": 74
      },
      {
-      "t": "تنفيذ فيلم تعريفي احترافي لجمعية خيرية",
-      "u": "https://mostaql.com/project/1299934-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D9%81%D9%8A%D9%84%D9%85-%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%AE%D9%8A%D8%B1%D9%8A%D8%A9",
-      "offers": 0
+      "t": "فيديو (شرح طريقة الطلب من متجر إلكتروني) بلهجة خليجية",
+      "u": "https://mostaql.com/project/1300088-%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%B4%D8%B1%D8%AD-%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D9%85%D9%86-%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%A8%D9%84%D9%87%D8%AC%D8%A9-%D8%AE%D9%84%D9%8A%D8%AC%D9%8A%D8%A9",
+      "offers": 24
      }
     ]
    },
@@ -4146,13 +4142,13 @@
     "cost_min": 10.0,
     "cost_med": 37.5,
     "cost_cred": 10.0,
-    "market_med": 30,
+    "market_med": 40,
     "market_min": 10,
-    "market_max": 40,
-    "margin": 3.0,
+    "market_max": 50,
+    "margin": 4.0,
     "med_delivery": 3.0,
-    "suggested": 30,
-    "score": 70
+    "suggested": 40,
+    "score": 74
    },
    "kw": [
     "ugc",
@@ -4233,10 +4229,21 @@
    "market": {
     "platform": "Fiverr",
     "query": "resume design",
-    "results": "250,000+",
+    "results": "240,000+",
     "matched": 48,
     "url": "https://www.fiverr.com/search/gigs?query=resume%20design",
     "gigs": [
+     {
+      "title": "perform professional resume design and CV design",
+      "seller": "hasimbola",
+      "level": "",
+      "price": 15,
+      "rating": 4.81,
+      "reviews": 3182,
+      "days": 2,
+      "country": "MG",
+      "url": "https://www.fiverr.com/hasimbola/design-infographic-resume-cv-portfolio-and-cover-letter-for-you"
+     },
      {
       "title": "design professional resume, cv and cover letter template",
       "seller": "marziashafa",
@@ -4249,15 +4256,15 @@
       "url": "https://www.fiverr.com/marziashafa/design-professional-modern-resume-or-cv-design"
      },
      {
-      "title": "do clean attractive resume design CV design",
-      "seller": "designmastercom",
-      "level": "",
-      "price": 20,
-      "rating": 4.86,
-      "reviews": 1207,
-      "days": 2,
-      "country": "LK",
-      "url": "https://www.fiverr.com/designmastercom/do-clean-attractive-resume-design-cv-design"
+      "title": "design and format professional resume, cv and cover letter template",
+      "seller": "juliyakorneeva",
+      "level": "level_two_seller",
+      "price": 15,
+      "rating": 4.94,
+      "reviews": 1003,
+      "days": 1,
+      "country": "UA",
+      "url": "https://www.fiverr.com/juliyakorneeva/design-an-awesome-cv-and-a-covering-letter-for-you"
      },
      {
       "title": "rewrite, edit and design a professional ats resume or CV",
@@ -4280,17 +4287,6 @@
       "days": 1,
       "country": "PK",
       "url": "https://www.fiverr.com/sultandzine/do-professional-cv-design-resume-design-and-cover-letter-in-editable-formats"
-     },
-     {
-      "title": "provide professional resume writing services",
-      "seller": "ayesha_cvs",
-      "level": "level_two_seller",
-      "price": 5,
-      "rating": 4.82,
-      "reviews": 666,
-      "days": 1,
-      "country": "PK",
-      "url": "https://www.fiverr.com/ayesha_cvs/write-resume-cv-cover-letter-linkedin-that-gets-you-hired"
      }
     ]
    },
@@ -4299,13 +4295,13 @@
     "cat": "designing/resume-design"
    },
    "demand": {
-    "reviews": 5711,
+    "reviews": 8023,
     "mostaql": 1,
     "examples": [
      {
       "t": "تصميم تجربة المستخدم (UI/UX) وهوية بصرية (سيرفا) لموقع خدمات توظيف وسير ذاتية",
       "u": "https://mostaql.com/project/1299918-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85-uiux-%D9%88%D9%87%D9%88%D9%8A%D8%A9-%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9-%D8%B3%D9%8A%D8%B1%D9%81%D8%A7-%D9%84%D9%85%D9%88%D9%82%D8%B9-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%AA%D9%88%D8%B8%D9%8A%D9%81-%D9%88%D8%B3%D9%8A%D8%B1-%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9",
-      "offers": 29
+      "offers": 56
      }
     ]
    },
@@ -4313,13 +4309,13 @@
     "cost_min": 5.0,
     "cost_med": 7.5,
     "cost_cred": 5.0,
-    "market_med": 10,
-    "market_min": 5,
-    "market_max": 20,
-    "margin": 2.0,
+    "market_med": 15,
+    "market_min": 10,
+    "market_max": 15,
+    "margin": 3.0,
     "med_delivery": 1.5,
-    "suggested": 10,
-    "score": 68
+    "suggested": 15,
+    "score": 74
    },
    "kw": [
     "سيرة ذاتية",
@@ -4330,6 +4326,521 @@
     "resume",
     "cv",
     "ats"
+   ]
+  },
+  {
+   "id": "influencer",
+   "cat": "marketing",
+   "label": "تسويق عبر المؤثرين",
+   "scope": "حملة/باقة مؤثرين مقابل نفس النطاق — عدد المؤثرين والمنصات بيتحددوا في العرض",
+   "why": [
+    "السوق الخليجي بيشتري عبر المؤثرين أكتر من أي قناة تانية، والميزانيات شهرية.",
+    "الخدمة قابلة لإعادة البيع كباكدج شهري مع تقرير نتائج."
+   ],
+   "buyer": "متاجر ومطاعم وعيادات بتدور مؤثرين مناسبين بدل ما تدور بنفسها.",
+   "video": "فيديو «إزاي تختار مؤثر لمتجرك» بمعايير واضحة.",
+   "hero": "img/influencer.jpg",
+   "providers": [
+    {
+     "title": "تسويق قنوات اليوتوب بشكل احترافي",
+     "seller": "صدام م.",
+     "seller_url": "https://khamsat.com/user/%D8%B5%D8%AF%D8%A7%D9%85-%D8%A8%D9%83%D9%84-%D9%81%D8%AE%D8%B1",
+     "level": 3,
+     "price": 5.0,
+     "rating": 4.7,
+     "reviews": 157,
+     "delivery": "أسبوع",
+     "days": 7,
+     "url": "https://khamsat.com/marketing/youtube-marketing/454062-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D8%AA%D9%88%D8%A8-%D8%A8%D8%B4%D9%83%D9%84-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A",
+     "desc": "السلام عليكم خاصة بقنوات اليوتوب فقط YouTube channel أخي / أختي فـي الله سوف أقوم بنشر قناتك و تسويقها في : أنشر قناتك في 15 منتديات عربية النشر في 30 جروب كبير النشر في 3 حسابات شخصية كبيرة ( مدة 7 ايام فقط ) تقديم تقرير النشر الكامل تــنــويـه لا أضمن لك أي "
+    },
+    {
+     "title": "تسويق لحسابك بالانستجرام عن طريق النشر في حسابات متفاعله",
+     "seller": ".Ali R",
+     "seller_url": "https://khamsat.com/user/ali-rizk",
+     "level": 1,
+     "price": 5.0,
+     "rating": 4.9,
+     "reviews": 58,
+     "delivery": "يومين",
+     "days": 2,
+     "url": "https://khamsat.com/marketing/instagram-marketing/1510486-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D9%83-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%B3%D8%AA%D8%AC%D8%B1%D8%A7%D9%85-%D8%B9%D9%86-%D8%B7%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D9%86%D8%B4%D8%B1-%D9%81%D9%8A-%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%85%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%87",
+     "desc": "سأقوم بعمل تسويق الكتروني لحسابك بالانستجرام وذلك عن طريق النشر في صفحات الانستجرام التاليه https://www.instagram.com/ali.rizk93/ ✪يتم عمل اعلان لحسابكم لمده 24 ساعه وبعد الانتهاء يتم حذف الإعلان ✪ طبقاً لشروط خمسات الجديدة لا يمكننى ذكر او تحديد نتائج حمله ال"
+    },
+    {
+     "title": "سأقوم بنشر وترويج الفيديو او المنتج الخاص بك على حسابى بتيك توك",
+     "seller": ".Ahmed M",
+     "seller_url": "https://khamsat.com/user/moussaart1",
+     "level": 1,
+     "price": 5.0,
+     "rating": 4.9,
+     "reviews": 51,
+     "delivery": "يوم واحد",
+     "days": 1,
+     "url": "https://khamsat.com/marketing/tiktok-marketing/2245899-%D8%B3%D8%A3%D9%82%D9%88%D9%85-%D8%A8%D9%86%D8%B4%D8%B1-%D9%88%D8%AA%D8%B1%D9%88%D9%8A%D8%AC-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%A7%D9%88-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5-%D8%A8%D9%83-%D8%B9%D9%84%D9%89-%D8%AD%D8%B3%D8%A7%D8%A8%D9%89-%D8%A8%D8%AA%D9%8A%D9%83-%D8%AA%D9%88%D9%83",
+     "desc": "سأقوم بنشر وترويج الفيديو او المنتج او الموقع او التطبيق الخاص بك على قناتى بالتيك توك التى بها أكثر من 700K متابع وتفاعل قوى ما شاء الله تبارك الرحمن وصل الى 8 ملايين اعجابات. ملاحظات هامه - المقطع الذى يحتوى على موسيقى سيتم ازالتها واستبدالها بما هو ليس بموس"
+    },
+    {
+     "title": "سأعلن لقناتك أو منتجك في قناتي المتفاعلة",
+     "seller": ".Ibrahem M",
+     "seller_url": "https://khamsat.com/user/hemo_x7",
+     "level": 1,
+     "price": 5.0,
+     "rating": 4.7,
+     "reviews": 27,
+     "delivery": "شهر",
+     "days": 30,
+     "url": "https://khamsat.com/marketing/youtube-marketing/2012868-%D8%B3%D8%A3%D8%B9%D9%84%D9%86-%D9%84%D9%82%D9%86%D8%A7%D8%AA%D9%83-%D8%A3%D9%88-%D9%85%D9%86%D8%AA%D8%AC%D9%83-%D9%81%D9%8A-%D9%82%D9%86%D8%A7%D8%AA%D9%8A-%D8%A7%D9%84%D9%85%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D8%A9",
+     "desc": "انتبه جيدا: سأعلن لقناتك او لعبتك او متجرك داخل المنتدى الخاص بقناتي لمدة 30 يوم . يمكنك الاطلاع على المنتدى والقناة من هنا: https://youtube.com/@hemo_x?si=I_hA1a4ws7EyENvS بعض المعلومات عن القناة: 1-معدل الظهور 1M ظهور شهريا. 2-مشاهدات من 10K الى 30K مشاهدة ي"
+    }
+   ],
+   "market": {
+    "platform": "Fiverr",
+    "query": "influencer marketing",
+    "results": "240,000+",
+    "matched": 32,
+    "url": "https://www.fiverr.com/search/gigs?query=influencer%20marketing",
+    "gigs": [
+     {
+      "title": "be your social media influencer, ugc content creator",
+      "seller": "musicbymauve",
+      "level": "level_two_seller",
+      "price": 60,
+      "rating": 4.95,
+      "reviews": 916,
+      "days": 3,
+      "country": "CA",
+      "url": "https://www.fiverr.com/musicbymauve/be-your-social-media-influencer-and-brand-ambassador-model"
+     },
+     {
+      "title": "research best instagram, tiktok influencers for influencer marketing",
+      "seller": "husnainnadeem",
+      "level": "level_two_seller",
+      "price": 10,
+      "rating": 4.88,
+      "reviews": 402,
+      "days": 2,
+      "country": "PK",
+      "url": "https://www.fiverr.com/husnainnadeem/research-best-instagram-influencers"
+     },
+     {
+      "title": "be your social media influencer and model",
+      "seller": "danudab",
+      "level": "level_two_seller",
+      "price": 15,
+      "rating": 5,
+      "reviews": 173,
+      "days": 5,
+      "country": "IT",
+      "url": "https://www.fiverr.com/danudab/be-your-social-media-influencer-and-model"
+     },
+     {
+      "title": "promote your music with influencer style videos to my 1m plus audience",
+      "seller": "larocque89",
+      "level": "top_rated_seller",
+      "price": 100,
+      "rating": 4.79,
+      "reviews": 168,
+      "days": 5,
+      "country": "CH",
+      "url": "https://www.fiverr.com/larocque89/give-you-a-shoutout-on-my-verified-instagram"
+     },
+     {
+      "title": "be your influencer marketing for music and app promotion",
+      "seller": "isanielsen",
+      "level": "level_one_seller",
+      "price": 35,
+      "rating": 4.84,
+      "reviews": 163,
+      "days": 1,
+      "country": "BR",
+      "url": "https://www.fiverr.com/isanielsen/your-influencer-on-my-98k-instagram-account"
+     }
+    ]
+   },
+   "khamsat": {
+    "url": "https://khamsat.com/marketing/influencer-marketing",
+    "cat": "marketing/influencer-marketing"
+   },
+   "demand": {
+    "reviews": 2115,
+    "mostaql": 2,
+    "examples": [
+     {
+      "t": "إنتاج فيديو",
+      "u": "https://mostaql.com/project/1300042-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D9%81%D9%8A%D8%AF%D9%8A%D9%88",
+      "offers": 74
+     },
+     {
+      "t": "تنفيذ فيلم تعريفي احترافي لجمعية خيرية",
+      "u": "https://mostaql.com/project/1299934-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D9%81%D9%8A%D9%84%D9%85-%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%AE%D9%8A%D8%B1%D9%8A%D8%A9",
+      "offers": 18
+     }
+    ]
+   },
+   "metrics": {
+    "cost_min": 5.0,
+    "cost_med": 5.0,
+    "cost_cred": 5.0,
+    "market_med": 35,
+    "market_min": 10,
+    "market_max": 100,
+    "margin": 7.0,
+    "med_delivery": 4.5,
+    "suggested": 35,
+    "score": 74
+   },
+   "kw": [
+    "مؤثر",
+    "مؤثرين",
+    "انفلونسر",
+    "حملة مؤثرين"
+   ],
+   "fkw": [
+    "influencer",
+    "ugc",
+    "promotion",
+    "tiktok"
+   ]
+  },
+  {
+   "id": "profile",
+   "cat": "design",
+   "label": "بروفايل شركات وعروض تقديمية",
+   "scope": "بروفايل كامل مقابل بروفايل — عدد الصفحات بيتحدد في العرض",
+   "why": [
+    "قيمة عالية: البروفايل بيتباع للشركات مش للأفراد.",
+    "منافسة عربية متوسطة، وسعر السوق على فيفر أعلى بعدة أضعاف."
+   ],
+   "buyer": "شركات مقاولات، عيادات، مكاتب استشارية محتاجة بروفايل وعرض تعريفي.",
+   "video": "فيديو «بروفايل شركة في ٧٢ ساعة» بعرض صفحات حقيقية.",
+   "hero": "img/profile.jpg",
+   "providers": [
+    {
+     "title": "تصميم بروفايل شركة / كتالوج / كتيب إحترافي وجذاب",
+     "seller": ".Ehab G",
+     "seller_url": "https://khamsat.com/user/ehabhussein92",
+     "level": 2,
+     "price": 15.0,
+     "rating": 4.9,
+     "reviews": 156,
+     "delivery": "ثلاثة أيام",
+     "days": 3,
+     "url": "https://khamsat.com/designing/company-profile-design/1506184-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84-%D8%B4%D8%B1%D9%83%D8%A9-%D9%83%D8%AA%D8%A7%D9%84%D9%88%D8%AC-%D9%83%D8%AA%D9%8A%D8%A8-%D8%A5%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D9%88%D8%AC%D8%B0%D8%A7%D8%A8",
+     "desc": "السلام عليكم ورحمة الله وبركاته, مصمم محترف متخصص في تصميم الشعارات والهوية البصرية وبروفايلات الشركات وتصاميم السوشيال ميديا. يرجى قراءة وصف الخدمة جيدا *** الخدمة الأساسية تشمل : 1 - تصميم وتنسيق 4 صفحات من \"البروفايل أو الكتالوج أو الكتيب\" وتسليمها كملف pdf"
+    },
+    {
+     "title": "تصميم ملف تعريفي Company Profile متكامل يعكس قوة شركتك ويبرز هويتها",
+     "seller": ".Malaak M",
+     "seller_url": "https://khamsat.com/user/malak-medhat",
+     "level": 2,
+     "price": 25.0,
+     "rating": 4.9,
+     "reviews": 135,
+     "delivery": "ثلاثة أيام",
+     "days": 3,
+     "url": "https://khamsat.com/designing/company-profile-design/1157140-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D9%84%D9%81-%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A-company-profile-%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84-%D9%8A%D8%B9%D9%83%D8%B3-%D9%82%D9%88%D8%A9-%D8%B4%D8%B1%D9%83%D8%AA%D9%83-%D9%88%D9%8A%D8%A8%D8%B1%D8%B2-%D9%87%D9%88%D9%8A%D8%AA%D9%87%D8%A7",
+     "desc": "السلام عليكم، شكرًا لزيارتك خدمتي مهمتي هي تحويل أفكارك وتخيّلاتك إلى تصميم احترافي جميل يعكس هويتك بشكل مميز. سأضع خبرة 10 سنوات في مجال التصميم لتنفيذ طلبك بأعلى جودة ممكنة، مع خبرة قوية في دور النشر وإلمام كامل بجميع مراحل الطباعة والتجهيز. تفاصيل الخدمة: -"
+    },
+    {
+     "title": "تصميم بروفايل شركتك أو مؤسستك برؤية عصرية احترافية",
+     "seller": "نور ا.",
+     "seller_url": "https://khamsat.com/user/%D9%86%D9%88%D8%B1-%D8%A7%D9%84%D8%AD%D8%B3%D9%86-%D8%A7%D9%84%D8%A8%D9%86%D8%A7",
+     "level": 1,
+     "price": 15.0,
+     "rating": 4.9,
+     "reviews": 45,
+     "delivery": "يومين",
+     "days": 2,
+     "url": "https://khamsat.com/designing/company-profile-design/1576819-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84-%D8%B4%D8%B1%D9%83%D8%AA%D9%83-%D8%A3%D9%88-%D9%85%D8%A4%D8%B3%D8%B3%D8%AA%D9%83-%D8%A8%D8%B1%D8%A4%D9%8A%D8%A9-%D8%B9%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9",
+     "desc": "أصمم لك بروفايل شركتك أو مؤسستك بتصميم عصري يعكس هويتك ومجال عملك، بخبرة تزيد عن 8 سنوات وأكثر من 40 تقييمًا بمعدل 4.95 على هذه الخدمة. ماذا ستحصل: • تصميم صفحة واحدة باحترافية عالية • ألوان وخطوط متناسقة مع هوية شركتك • تعديلان مجانيان • ملف PDF عالي الدقة جا"
+    },
+    {
+     "title": "تصميم بروفايل شركة ملف تعريفي احترافي بلمسة إبداعية",
+     "seller": ".Ghazi H",
+     "seller_url": "https://khamsat.com/user/ghazidesigner98",
+     "level": 1,
+     "price": 20.0,
+     "rating": 5.0,
+     "reviews": 32,
+     "delivery": "ثلاثة أيام",
+     "days": 3,
+     "url": "https://khamsat.com/designing/company-profile-design/2760955-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D9%84%D9%81-%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D8%A8%D9%84%D9%85%D8%B3%D8%A9-%D8%A5%D8%A8%D8%AF%D8%A7%D8%B9%D9%8A%D8%A9",
+     "desc": "خدمتي المميزة لك تحديداً أهلاً بك في خدمتي المتميزة لتصميم ملف تعريفي احترافي وأنيق يعرض هوية شركتك ومعلوماتها الأساسية بأسلوب يجذب الزوار ويترك انطباعًا مميزًا! لضمان جودة الخدمة، أدعوك لإلقاء نظرة على تقييمات العملاء السابقين في صفحتي. ستجد آراء حقيقية وتجار"
+    }
+   ],
+   "market": {
+    "platform": "Fiverr",
+    "query": "company profile design",
+    "results": "57,000+",
+    "matched": 42,
+    "url": "https://www.fiverr.com/search/gigs?query=company%20profile%20design",
+    "gigs": [
+     {
+      "title": "design professional flyer, brochure, company profile, booklet in 8 hours",
+      "seller": "aamarteam",
+      "level": "level_one_seller",
+      "price": 25,
+      "rating": 4.82,
+      "reviews": 2437,
+      "days": 3,
+      "country": "PT",
+      "url": "https://www.fiverr.com/aamarteam/submit-your-flyer-poster-in-6-hours"
+     },
+     {
+      "title": "design amazing brochure, company profile, annual report or proposal",
+      "seller": "dexterrart",
+      "level": "top_rated_seller",
+      "price": 145,
+      "rating": 4.96,
+      "reviews": 783,
+      "days": 4,
+      "country": "BD",
+      "url": "https://www.fiverr.com/dexterrart/do-creative-flyer-design-in-24-hrs"
+     },
+     {
+      "title": "design business flyer, brochure, company profile, proposal, annual report",
+      "seller": "sohag_hasan24",
+      "level": "level_two_seller",
+      "price": 30,
+      "rating": 4.89,
+      "reviews": 760,
+      "days": 2,
+      "country": "BD",
+      "url": "https://www.fiverr.com/sohag_hasan24/design-business-flyer-trifold-brochure-catalog-magazine"
+     },
+     {
+      "title": "design a professional company profile, brochure and catalog",
+      "seller": "a7admukhtar",
+      "level": "level_two_seller",
+      "price": 55,
+      "rating": 4.82,
+      "reviews": 447,
+      "days": 2,
+      "country": "PK",
+      "url": "https://www.fiverr.com/a7admukhtar/design-a-professional-company-profile"
+     },
+     {
+      "title": "design business brochure, company profile, proposal, reports",
+      "seller": "almamun_pro",
+      "level": "level_one_seller",
+      "price": 75,
+      "rating": 4.82,
+      "reviews": 268,
+      "days": 4,
+      "country": "BD",
+      "url": "https://www.fiverr.com/almamun_pro/design-business-brochure-company-profile-proposal-reports"
+     }
+    ]
+   },
+   "khamsat": {
+    "url": "https://khamsat.com/designing/company-profile-design",
+    "cat": "designing/company-profile-design"
+   },
+   "demand": {
+    "reviews": 5063,
+    "mostaql": 0,
+    "examples": []
+   },
+   "metrics": {
+    "cost_min": 15.0,
+    "cost_med": 17.5,
+    "cost_cred": 15.0,
+    "market_med": 55,
+    "market_min": 25,
+    "market_max": 145,
+    "margin": 3.7,
+    "med_delivery": 3.0,
+    "suggested": 55,
+    "score": 73
+   },
+   "kw": [
+    "بروفايل",
+    "عرض تقديمي",
+    "بريزنتيشن",
+    "company profile"
+   ],
+   "fkw": [
+    "company profile",
+    "brochure",
+    "annual report",
+    "proposal"
+   ]
+  },
+  {
+   "id": "structural",
+   "cat": "design",
+   "label": "مخططات إنشائية",
+   "scope": "مخطط/عنصر إنشائي مقابل نفس النطاق — المساحة والتفاصيل بيتحددوا في العرض",
+   "why": [
+    "مشاريع البناء الخليجية بتحتاج مخططات إنشائية معتمدة، وقيمة الصفقة عالية.",
+    "المنافسة العربية أقل من المعماري، والسعر على فيفر أعلى بوضوح."
+   ],
+   "buyer": "مكاتب هندسية ومقاولين وملاك بيحتاجوا مخطط إنشائي للتنفيذ.",
+   "video": "فيديو «من مخطط معماري لمخطط إنشائي» بشرح الفرق.",
+   "hero": "img/structural.jpg",
+   "providers": [
+    {
+     "title": "تصميم معماري وإنشائي طبقا للكود واشتراطات البلديه",
+     "seller": ".Moamen M",
+     "seller_url": "https://khamsat.com/user/moamenmostafa1",
+     "level": 2,
+     "price": 5.0,
+     "rating": 4.6,
+     "reviews": 36,
+     "delivery": "يوم واحد",
+     "days": 1,
+     "url": "https://khamsat.com/engineering/structural-design/4297538-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D8%B9%D9%85%D8%A7%D8%B1%D9%8A-%D9%88%D8%A5%D9%86%D8%B4%D8%A7%D8%A6%D9%8A-%D8%B7%D8%A8%D9%82%D8%A7-%D9%84%D9%84%D9%83%D9%88%D8%AF-%D9%88%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D9%87",
+     "desc": "جودة عالية | دقة هندسية | التزام كامل بالكود أقدم لك خدمة تصميم معماري وإنشائي احترافية للمشاريع السكنية والتجارية طبقًا للأكواد: الكود السعودي الكود الكويتي الكود المصري الكود الإماراتي وذلك بخبرة عملية تزيد عن 5 سنوات في مجال التصميم والإشراف الهندسي. سعر ال"
+    },
+    {
+     "title": "سأقوم بنمذجة أي بناء سكني على برنامج ETABS",
+     "seller": ".Youssef S",
+     "seller_url": "https://khamsat.com/user/%D9%8A%D9%88%D8%B3%D9%81-%D8%B3%D9%84%D9%88%D9%85",
+     "level": 2,
+     "price": 5.0,
+     "rating": 5.0,
+     "reviews": 16,
+     "delivery": "ثلاثة أيام",
+     "days": 3,
+     "url": "https://khamsat.com/engineering/structural-design/748819-%D8%B3%D8%A3%D9%82%D9%88%D9%85-%D8%A8%D9%86%D9%85%D8%B0%D8%AC%D8%A9-%D8%A3%D9%8A-%D8%A8%D9%86%D8%A7%D8%A1-%D8%B3%D9%83%D9%86%D9%8A-%D8%B9%D9%84%D9%89-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-etabs",
+     "desc": "مهندس مدني ( انشائي ) , خبرة 9 سنوات في احدى شركات الاستشارات الهندسية وذلك في مجالات : التصميم الانشائي , اخراج المخططات التنفيذية . محترف في التعامل مع : ETABS - SAFE - AUTOCAD - REVIT -PROKON سأقوم بنمذجة أي بناء سكني على برنامج ETABS وذلك باحترافية عالية و"
+    },
+    {
+     "title": "تصميم انشائي هندسي وحسابي لمنشات معدنية عبر Robot Structul",
+     "seller": ".Aymane H",
+     "seller_url": "https://khamsat.com/user/%D8%A3%D9%8A%D9%85%D9%86-aymane-hmme",
+     "level": 1,
+     "price": 5.0,
+     "rating": 4.6,
+     "reviews": 13,
+     "delivery": "ستة أيام",
+     "days": 6,
+     "url": "https://khamsat.com/engineering/structural-design/831364-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%86%D8%B4%D8%A7%D8%A6%D9%8A-%D9%87%D9%86%D8%AF%D8%B3%D9%8A-%D9%88%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A-%D9%84%D9%85%D9%86%D8%B4%D8%A7%D8%AA-%D9%85%D8%B9%D8%AF%D9%86%D9%8A%D8%A9-%D8%B9%D8%A8%D8%B1-robot-structul",
+     "desc": "مهندس مدنى خبرة اكثر من 3 سنوات فى مجالات التصميم الانشائي للمباني المعدنية. -استطيع رسم اي تصميم من صورة او اي صيغة ملف. -فقط يجب ارسال الابعاد بدقة -او يمكن تحويل التصاميم من ثنائية الابعاد الى ثلاثية الابعاد عبر برنامج Tekla. _أقوم بحساب ماهية الفولاذ المست"
+    },
+    {
+     "title": "تصميم انشائي لكفاة المنشئات الخرسانية",
+     "seller": ".Amr E",
+     "seller_url": "https://khamsat.com/user/%D8%B9%D9%85%D8%B1%D9%88-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B1%D9%83%D9%8A",
+     "level": 2,
+     "price": 30.0,
+     "rating": 4.9,
+     "reviews": 12,
+     "delivery": "خمسة أيام",
+     "days": 5,
+     "url": "https://khamsat.com/engineering/structural-design/1460625-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%86%D8%B4%D8%A7%D8%A6%D9%8A-%D9%84%D9%83%D9%81%D8%A7%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A6%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D9%8A%D8%A9",
+     "desc": "سأقوم بعمل تصميم انشائي لأى منشأ خرساني ( بيت -فيلا- مبنى اداري -سكنى ) مع اظهار كافة التفاصيل للأبعاد الخرسانية وحديد التسليح لكافة الأسقف والأعمدة والأساسات وذلك فى رسومات هندسية قابلة للاعتماد من أى جهات رسمية وذلك بحد أدنى 100 م2 للدور الواحد."
+    }
+   ],
+   "market": {
+    "platform": "Fiverr",
+    "query": "structural engineering",
+    "results": "39,000+",
+    "matched": 47,
+    "url": "https://www.fiverr.com/search/gigs?query=structural%20engineering",
+    "gigs": [
+     {
+      "title": "create 2d floor plans, architectural, structural and mep permit drawings",
+      "seller": "ali_zafar",
+      "level": "level_two_seller",
+      "price": 20,
+      "rating": 4.87,
+      "reviews": 2117,
+      "days": 2,
+      "country": "PK",
+      "url": "https://www.fiverr.com/ali_zafar/design-halloween-event-flyer-and-posters"
+     },
+     {
+      "title": "create 2d floor plans, architectural, structural and mep permit drawings",
+      "seller": "mobigraphics1",
+      "level": "level_two_seller",
+      "price": 40,
+      "rating": 4.87,
+      "reviews": 1132,
+      "days": 2,
+      "country": "PK",
+      "url": "https://www.fiverr.com/mobigraphics1/design-custom-logo-with-brand-guidelines-and-copyright"
+     },
+     {
+      "title": "create 2d floor plans, architectural, structural and mep permit drawings",
+      "seller": "xadich",
+      "level": "level_two_seller",
+      "price": 20,
+      "rating": 4.87,
+      "reviews": 389,
+      "days": 4,
+      "country": "PK",
+      "url": "https://www.fiverr.com/xadich/design-amazon-thank-you-card-product-insert-package-insert-a3de"
+     },
+     {
+      "title": "create architectural plans, structural, hvac, electrical and mep permit drawings",
+      "seller": "apple_ate",
+      "level": "level_two_seller",
+      "price": 20,
+      "rating": 4.99,
+      "reviews": 289,
+      "days": 2,
+      "country": "PK",
+      "url": "https://www.fiverr.com/apple_ate/design-and-draw-professional-art-work"
+     },
+     {
+      "title": "create architectural plans, structural, hvac, electrical and mep permit drawings",
+      "seller": "nitrogen543",
+      "level": "level_two_seller",
+      "price": 20,
+      "rating": 4.96,
+      "reviews": 205,
+      "days": 3,
+      "country": "PK",
+      "url": "https://www.fiverr.com/nitrogen543/microsoft-excel-macros-excel-vba-ms-excel-formulas-fast"
+     }
+    ]
+   },
+   "khamsat": {
+    "url": "https://khamsat.com/engineering/structural-design",
+    "cat": "engineering/structural-design"
+   },
+   "demand": {
+    "reviews": 4209,
+    "mostaql": 7,
+    "examples": [
+     {
+      "t": "مقارنة كميات مخططين انشائي",
+      "u": "https://mostaql.com/project/1300020-%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9-%D9%83%D9%85%D9%8A%D8%A7%D8%AA-%D9%85%D8%AE%D8%B7%D8%B7%D9%8A%D9%86-%D8%A7%D9%86%D8%B4%D8%A7%D8%A6%D9%8A",
+      "offers": 38
+     },
+     {
+      "t": "مطلوب Media Buyer عربي متخصص في إعلانات TikTok Ads للعيادات الطبية وعيادات الأسنان",
+      "u": "https://mostaql.com/project/1299942-%D9%85%D8%B7%D9%84%D9%88%D8%A8-media-buyer-%D8%B9%D8%B1%D8%A8%D9%8A-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-%D9%81%D9%8A-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-tiktok-ads-%D9%84%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9-%D9%88%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86",
+      "offers": 25
+     }
+    ]
+   },
+   "metrics": {
+    "cost_min": 5.0,
+    "cost_med": 5.0,
+    "cost_cred": 5.0,
+    "market_med": 20,
+    "market_min": 20,
+    "market_max": 40,
+    "margin": 4.0,
+    "med_delivery": 4.0,
+    "suggested": 20,
+    "score": 71
+   },
+   "kw": [
+    "إنشائي",
+    "خرسانه",
+    "حديد",
+    "مخطط إنشائي"
+   ],
+   "fkw": [
+    "structural",
+    "autocad",
+    "sap2000",
+    "etabs",
+    "engineering"
    ]
   },
   {
@@ -4352,7 +4863,7 @@
      "level": 2,
      "price": 30.0,
      "rating": 4.9,
-     "reviews": 252,
+     "reviews": 253,
      "delivery": "يوم واحد",
      "days": 1,
      "url": "https://khamsat.com/designing/logo-design/1686915-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B4%D8%B9%D8%A7%D8%B1-%D9%84%D9%88%D8%AC%D9%88-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D9%85%D9%85%D9%8A%D8%B2-%D9%84%D9%87-%D9%85%D8%B9%D9%86%D9%89",
@@ -4428,23 +4939,12 @@
       "url": "https://www.fiverr.com/mewindson/do-minimal-logo-design"
      },
      {
-      "title": "design a timeless logo",
-      "seller": "softriver",
-      "level": "top_rated_seller",
-      "price": 130,
-      "rating": 4.79,
-      "reviews": 13565,
-      "days": 2,
-      "country": "US",
-      "url": "https://www.fiverr.com/softriver/design-a-cutting-edge-logo-for-your-company"
-     },
-     {
       "title": "create minimalist logo design for your business",
       "seller": "thedesignaffair",
       "level": "top_rated_seller",
       "price": 45,
       "rating": 4.79,
-      "reviews": 12719,
+      "reviews": 12721,
       "days": 3,
       "country": "IN",
       "url": "https://www.fiverr.com/thedesignaffair/design-minimalist-logo-design"
@@ -4459,6 +4959,17 @@
       "days": 2,
       "country": "PK",
       "url": "https://www.fiverr.com/bilalhaider23/design-professional-logo-design"
+     },
+     {
+      "title": "do modern minimalist business logo design",
+      "seller": "queenofgrafiks",
+      "level": "level_two_seller",
+      "price": 20,
+      "rating": 4.84,
+      "reviews": 9075,
+      "days": 1,
+      "country": "PK",
+      "url": "https://www.fiverr.com/queenofgrafiks/design-perfect-logo-for-your-business-df1a"
      }
     ]
    },
@@ -4467,18 +4978,18 @@
     "cat": "designing/logo-design"
    },
    "demand": {
-    "reviews": 80806,
-    "mostaql": 19,
+    "reviews": 76319,
+    "mostaql": 21,
     "examples": [
-     {
-      "t": "تصميم متجر إلكتروني احترافي متخصص في بيع السجاد",
-      "u": "https://mostaql.com/project/1299761-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-%D9%81%D9%8A-%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%B3%D8%AC%D8%A7%D8%AF",
-      "offers": 94
-     },
      {
       "t": "تصميم وتطوير موقع إلكتروني احترافي لشركة مقاولات متوافق مع محركات البحث SEO",
       "u": "https://mostaql.com/project/1299944-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%88%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D9%85%D9%88%D9%82%D8%B9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D9%85%D8%B9-%D9%85%D8%AD%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB-seo",
-      "offers": 79
+      "offers": 97
+     },
+     {
+      "t": "تصميم شعار لعلامة تجارية نسائية",
+      "u": "https://mostaql.com/project/1299870-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B4%D8%B9%D8%A7%D8%B1-%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A9-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D9%86%D8%B3%D8%A7%D8%A6%D9%8A%D8%A9",
+      "offers": 80
      }
     ]
    },
@@ -4486,13 +4997,13 @@
     "cost_min": 20.0,
     "cost_med": 40.0,
     "cost_cred": 20.0,
-    "market_med": 45,
-    "market_min": 35,
-    "market_max": 130,
-    "margin": 2.2,
+    "market_med": 35,
+    "market_min": 20,
+    "market_max": 45,
+    "margin": 1.8,
     "med_delivery": 2.5,
-    "suggested": 45,
-    "score": 67
+    "suggested": 35,
+    "score": 65
    },
    "kw": [
     "شعار",
@@ -4503,181 +5014,6 @@
    ],
    "fkw": [
     "logo"
-   ]
-  },
-  {
-   "id": "influencer",
-   "cat": "marketing",
-   "label": "تسويق عبر المؤثرين",
-   "scope": "حملة/باقة مؤثرين مقابل نفس النطاق — عدد المؤثرين والمنصات بيتحددوا في العرض",
-   "why": [
-    "السوق الخليجي بيشتري عبر المؤثرين أكتر من أي قناة تانية، والميزانيات شهرية.",
-    "الخدمة قابلة لإعادة البيع كباكدج شهري مع تقرير نتائج."
-   ],
-   "buyer": "متاجر ومطاعم وعيادات بتدور مؤثرين مناسبين بدل ما تدور بنفسها.",
-   "video": "فيديو «إزاي تختار مؤثر لمتجرك» بمعايير واضحة.",
-   "hero": "img/influencer.jpg",
-   "providers": [
-    {
-     "title": "تسويق قنوات اليوتوب بشكل احترافي",
-     "seller": "صدام م.",
-     "seller_url": "https://khamsat.com/user/%D8%B5%D8%AF%D8%A7%D9%85-%D8%A8%D9%83%D9%84-%D9%81%D8%AE%D8%B1",
-     "level": 3,
-     "price": 5.0,
-     "rating": 4.7,
-     "reviews": 157,
-     "delivery": "أسبوع",
-     "days": 7,
-     "url": "https://khamsat.com/marketing/youtube-marketing/454062-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D8%AA%D9%88%D8%A8-%D8%A8%D8%B4%D9%83%D9%84-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A",
-     "desc": "السلام عليكم خاصة بقنوات اليوتوب فقط YouTube channel أخي / أختي فـي الله سوف أقوم بنشر قناتك و تسويقها في : أنشر قناتك في 15 منتديات عربية النشر في 30 جروب كبير النشر في 3 حسابات شخصية كبيرة ( مدة 7 ايام فقط ) تقديم تقرير النشر الكامل تــنــويـه لا أضمن لك أي "
-    },
-    {
-     "title": "تسويق لحسابك بالانستجرام عن طريق النشر في حسابات متفاعله",
-     "seller": ".Ali R",
-     "seller_url": "https://khamsat.com/user/ali-rizk",
-     "level": 1,
-     "price": 5.0,
-     "rating": 4.9,
-     "reviews": 58,
-     "delivery": "يومين",
-     "days": 2,
-     "url": "https://khamsat.com/marketing/instagram-marketing/1510486-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D9%83-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%B3%D8%AA%D8%AC%D8%B1%D8%A7%D9%85-%D8%B9%D9%86-%D8%B7%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D9%86%D8%B4%D8%B1-%D9%81%D9%8A-%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%85%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%87",
-     "desc": "سأقوم بعمل تسويق الكتروني لحسابك بالانستجرام وذلك عن طريق النشر في صفحات الانستجرام التاليه https://www.instagram.com/ali.rizk93/ ✪يتم عمل اعلان لحسابكم لمده 24 ساعه وبعد الانتهاء يتم حذف الإعلان ✪ طبقاً لشروط خمسات الجديدة لا يمكننى ذكر او تحديد نتائج حمله ال"
-    },
-    {
-     "title": "سأقوم بنشر وترويج الفيديو او المنتج الخاص بك على حسابى بتيك توك",
-     "seller": ".Ahmed M",
-     "seller_url": "https://khamsat.com/user/moussaart1",
-     "level": 1,
-     "price": 5.0,
-     "rating": 4.9,
-     "reviews": 51,
-     "delivery": "يوم واحد",
-     "days": 1,
-     "url": "https://khamsat.com/marketing/tiktok-marketing/2245899-%D8%B3%D8%A3%D9%82%D9%88%D9%85-%D8%A8%D9%86%D8%B4%D8%B1-%D9%88%D8%AA%D8%B1%D9%88%D9%8A%D8%AC-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%A7%D9%88-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5-%D8%A8%D9%83-%D8%B9%D9%84%D9%89-%D8%AD%D8%B3%D8%A7%D8%A8%D9%89-%D8%A8%D8%AA%D9%8A%D9%83-%D8%AA%D9%88%D9%83",
-     "desc": "سأقوم بنشر وترويج الفيديو او المنتج او الموقع او التطبيق الخاص بك على قناتى بالتيك توك التى بها أكثر من 700K متابع وتفاعل قوى ما شاء الله تبارك الرحمن وصل الى 8 ملايين اعجابات. ملاحظات هامه - المقطع الذى يحتوى على موسيقى سيتم ازالتها واستبدالها بما هو ليس بموس"
-    },
-    {
-     "title": "سأعلن لقناتك أو منتجك في قناتي المتفاعلة",
-     "seller": ".Ibrahem M",
-     "seller_url": "https://khamsat.com/user/hemo_x7",
-     "level": 1,
-     "price": 5.0,
-     "rating": 4.7,
-     "reviews": 27,
-     "delivery": "شهر",
-     "days": 30,
-     "url": "https://khamsat.com/marketing/youtube-marketing/2012868-%D8%B3%D8%A3%D8%B9%D9%84%D9%86-%D9%84%D9%82%D9%86%D8%A7%D8%AA%D9%83-%D8%A3%D9%88-%D9%85%D9%86%D8%AA%D8%AC%D9%83-%D9%81%D9%8A-%D9%82%D9%86%D8%A7%D8%AA%D9%8A-%D8%A7%D9%84%D9%85%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D8%A9",
-     "desc": "انتبه جيدا: سأعلن لقناتك او لعبتك او متجرك داخل المنتدى الخاص بقناتي لمدة 30 يوم . يمكنك الاطلاع على المنتدى والقناة من هنا: https://youtube.com/@hemo_x?si=I_hA1a4ws7EyENvS بعض المعلومات عن القناة: 1-معدل الظهور 1M ظهور شهريا. 2-مشاهدات من 10K الى 30K مشاهدة ي"
-    }
-   ],
-   "market": {
-    "platform": "Fiverr",
-    "query": "influencer marketing",
-    "results": "250,000+",
-    "matched": 34,
-    "url": "https://www.fiverr.com/search/gigs?query=influencer%20marketing",
-    "gigs": [
-     {
-      "title": "be your social media influencer, ugc content creator",
-      "seller": "musicbymauve",
-      "level": "level_two_seller",
-      "price": 60,
-      "rating": 4.95,
-      "reviews": 916,
-      "days": 3,
-      "country": "CA",
-      "url": "https://www.fiverr.com/musicbymauve/be-your-social-media-influencer-and-brand-ambassador-model"
-     },
-     {
-      "title": "promote your instagram post through influencer marketing",
-      "seller": "broadcastking",
-      "level": "level_two_seller",
-      "price": 20,
-      "rating": 4.66,
-      "reviews": 549,
-      "days": 3,
-      "country": "US",
-      "url": "https://www.fiverr.com/broadcastking/promote-your-instagram-posts"
-     },
-     {
-      "title": "promote shopify, ebay, influencer with 3,6 million on pinterest no fakes",
-      "seller": "bercium",
-      "level": "top_rated_seller",
-      "price": 20,
-      "rating": 4.77,
-      "reviews": 287,
-      "days": 4,
-      "country": "SI",
-      "url": "https://www.fiverr.com/bercium/promote-your-store-or-product-on-my-high-traffic-pinterest-boars"
-     },
-     {
-      "title": "research and find instagram influencer marketing for your niche brand",
-      "seller": "momin5671",
-      "level": "level_two_seller",
-      "price": 5,
-      "rating": 4.84,
-      "reviews": 193,
-      "days": 1,
-      "country": "BD",
-      "url": "https://www.fiverr.com/momin5671/research-and-find-instagram-influencer-marketing-for-your-niche-bran"
-     },
-     {
-      "title": "promote your music with influencer style videos to my 1m plus audience",
-      "seller": "larocque89",
-      "level": "top_rated_seller",
-      "price": 100,
-      "rating": 4.79,
-      "reviews": 168,
-      "days": 5,
-      "country": "CH",
-      "url": "https://www.fiverr.com/larocque89/give-you-a-shoutout-on-my-verified-instagram"
-     }
-    ]
-   },
-   "khamsat": {
-    "url": "https://khamsat.com/marketing/influencer-marketing",
-    "cat": "marketing/influencer-marketing"
-   },
-   "demand": {
-    "reviews": 2406,
-    "mostaql": 2,
-    "examples": [
-     {
-      "t": "مونتاج ألعاب الفيديو، لصناعة مقاطع يوتيوب بأسلوب ممتع واحترافي.",
-      "u": "https://mostaql.com/project/1287946-%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC-%D8%A3%D9%84%D8%B9%D8%A7%D8%A8-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D9%85%D9%82%D8%A7%D8%B7%D8%B9-%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8-%D8%A8%D8%A3%D8%B3%D9%84%D9%88%D8%A8-%D9%85%D9%85%D8%AA%D8%B9-%D9%88%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A",
-      "offers": 30
-     },
-     {
-      "t": "تنفيذ فيلم تعريفي احترافي لجمعية خيرية",
-      "u": "https://mostaql.com/project/1299934-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D9%81%D9%8A%D9%84%D9%85-%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%AE%D9%8A%D8%B1%D9%8A%D8%A9",
-      "offers": 0
-     }
-    ]
-   },
-   "metrics": {
-    "cost_min": 5.0,
-    "cost_med": 5.0,
-    "cost_cred": 5.0,
-    "market_med": 20,
-    "market_min": 5,
-    "market_max": 100,
-    "margin": 4.0,
-    "med_delivery": 4.5,
-    "suggested": 20,
-    "score": 67
-   },
-   "kw": [
-    "مؤثر",
-    "مؤثرين",
-    "انفلونسر",
-    "حملة مؤثرين"
-   ],
-   "fkw": [
-    "influencer",
-    "ugc",
-    "promotion",
-    "tiktok"
    ]
   },
   {
@@ -4734,7 +5070,7 @@
     },
     {
      "title": "مونتاج احترافي لفيديوهات Reels بدقة عالية",
-     "seller": ".Rabia H",
+     "seller": ".Rabee H",
      "seller_url": "https://khamsat.com/user/ahmedmxw25",
      "level": 2,
      "price": 15.0,
@@ -4749,7 +5085,7 @@
    "market": {
     "platform": "Fiverr",
     "query": "short form video editing",
-    "results": "45,000+",
+    "results": "44,000+",
     "matched": 48,
     "url": "https://www.fiverr.com/search/gigs?query=short%20form%20video%20editing",
     "gigs": [
@@ -4759,7 +5095,7 @@
       "level": "top_rated_seller",
       "price": 10,
       "rating": 4.79,
-      "reviews": 1704,
+      "reviews": 1705,
       "days": 1,
       "country": "PK",
       "url": "https://www.fiverr.com/anwarzaib100/edit-your-viral-tiktok-youtube-short-instagram-reel-video"
@@ -4769,8 +5105,8 @@
       "seller": "rahibmadni",
       "level": "level_two_seller",
       "price": 10,
-      "rating": 4.87,
-      "reviews": 1038,
+      "rating": 4.88,
+      "reviews": 1040,
       "days": 1,
       "country": "PK",
       "url": "https://www.fiverr.com/rahibmadni/create-viral-tiktok-dropshipping-video-ads-tik-tok-ads-dropshipping-pro"
@@ -4815,18 +5151,18 @@
     "cat": "video-design/short-videos"
    },
    "demand": {
-    "reviews": 4276,
+    "reviews": 4279,
     "mostaql": 10,
     "examples": [
      {
-      "t": "ريلز احترافية لمركز طب أسنان",
-      "u": "https://mostaql.com/project/1299738-%D8%B1%D9%8A%D9%84%D8%B2-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%B7%D8%A8-%D8%A3%D8%B3%D9%86%D8%A7%D9%86",
-      "offers": 101
+      "t": "إنتاج فيديو",
+      "u": "https://mostaql.com/project/1300042-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D9%81%D9%8A%D8%AF%D9%8A%D9%88",
+      "offers": 74
      },
      {
-      "t": "تصميم فيديوهات إعلانية قصيرة بالذكاء الاصطناعي لمنتجات أطفال وإضاءة (بطابع سعودي)",
-      "u": "https://mostaql.com/project/1299735-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9-%D9%82%D8%B5%D9%8A%D8%B1%D8%A9-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D9%88%D8%A5%D8%B6%D8%A7%D8%A1%D8%A9-%D8%A8%D8%B7%D8%A7%D8%A8%D8%B9-%D8%B3%D8%B9%D9%88%D8%AF%D9%8A",
-      "offers": 75
+      "t": "مطلوب صانع إعلانات فيديو بالذكاء الاصطناعي (Creative Strategist)، بستايلات Claymation وAI Drama Ads",
+      "u": "https://mostaql.com/project/1299890-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%B5%D8%A7%D9%86%D8%B9-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-creative-strategist-%D8%A8%D8%B3%D8%AA%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-claymation-%D9%88ai-drama-ads",
+      "offers": 59
      }
     ]
    },
@@ -4855,6 +5191,176 @@
     "shorts",
     "tiktok",
     "video edit"
+   ]
+  },
+  {
+   "id": "study",
+   "cat": "marketing",
+   "label": "محتوى دراسي ومهني",
+   "scope": "مادة/ملخص واحد مقابل نفس النطاق — عدد الصفحات بيتحدد في العرض",
+   "why": [
+    "طلب خليجي حقيقي على ملخصات ومناهج ومحتوى تدريبي جاهز.",
+    "التكلفة منخفضة والعميل بيدفع مقابل توفير الوقت مش الكلمات."
+   ],
+   "buyer": "مراكز تدريب، معلمين، ومنصات تعليمية بتحتاج محتوى منظم.",
+   "video": "فيديو «من كتاب لمادة تدريبية جاهزة» بالخطوات.",
+   "hero": "img/study.jpg",
+   "providers": [
+    {
+     "title": "كتابة جميع أنواع البحوث الأكاديمية الحصرية والتقارير",
+     "seller": ".Youcef C",
+     "seller_url": "https://khamsat.com/user/youcefcheriet",
+     "level": 1,
+     "price": 10.0,
+     "rating": 4.9,
+     "reviews": 262,
+     "delivery": "يومين",
+     "days": 2,
+     "url": "https://khamsat.com/writing/research-writing/1722817-%D9%83%D8%AA%D8%A7%D8%A8%D8%A9-%D8%AC%D9%85%D9%8A%D8%B9-%D8%A3%D9%86%D9%88%D8%A7%D8%B9-%D8%A7%D9%84%D8%A8%D8%AD%D9%88%D8%AB-%D8%A7%D9%84%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D8%B5%D8%B1%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1",
+     "desc": "حيّاكم الله، خبرتي في سطور: • أعمال منشورة في مجلات محكمة • خبرة 10 سنوات • إتقان العربية والإنجليزية والفرنسية. الخدمة تشمل: البحث والدراسة العلمية (Scientific Study) - الورقة العلمية (Scientific Paper) - المقترح البحثي (Research Proposal ) يشمل هيكل خدمتي ما"
+    },
+    {
+     "title": "كتابة سيرة ذاتية احترافية Professional CV توافق نظام ATS",
+     "seller": "أحمد ص.",
+     "seller_url": "https://khamsat.com/user/asellithy",
+     "level": 3,
+     "price": 15.0,
+     "rating": 4.9,
+     "reviews": 109,
+     "delivery": "يومين",
+     "days": 2,
+     "url": "https://khamsat.com/writing/resume-writing/2789711-%D9%83%D8%AA%D8%A7%D8%A8%D8%A9-%D8%B3%D9%8A%D8%B1%D8%A9-%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-professional-cv-%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D9%86%D8%B8%D8%A7%D9%85-ats",
+     "desc": "اجعل سيرتك الذاتية تتألق! مع خدمتنا الاحترافية لإعداد السيرة الذاتية، سنقوم بتحويل تجاربك ومهاراتك إلى قصة مقنعة تلفت انتباه أرباب العمل. مميزات خدمتنا: 1. تخطيط احترافي لأقسام السيرة. 2. توافق مع معايير ATS لزيادة فرص التوظيف. 3. تخصيص فريد يبرز مهاراتك وإنجا"
+    },
+    {
+     "title": "كتابة محتوى او بحث باللغة الانجليزية",
+     "seller": "محمد غ.",
+     "seller_url": "https://khamsat.com/user/spyker",
+     "level": 2,
+     "price": 10.0,
+     "rating": 4.9,
+     "reviews": 94,
+     "delivery": "يوم واحد",
+     "days": 1,
+     "url": "https://khamsat.com/writing/research-writing/1386029-%D9%83%D8%AA%D8%A7%D8%A8%D8%A9-%D9%85%D8%AD%D8%AA%D9%88%D9%89-%D8%A7%D9%88-%D8%A8%D8%AD%D8%AB-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
+     "desc": "اقوم بإعداد محتوى خاص بالمجال الذي ترغب به وصياغته حسب الاسس الصحيحة للبحث العلمي او الادبي حسب رغبتك (لغة انجليزية فقط) واقوم بتسليمك الملف منسق ومرتب وسليم لغويا ونحويا وخالي من اي اخطاء بحيث يكون جاهز للتسليم او النشر امكانية كتابة محتوى 100% unique بنسبة 0"
+    },
+    {
+     "title": "كتابة الأبحاث العلمية المختلفة بشكل احترافي",
+     "seller": ".Eng Alaa R",
+     "seller_url": "https://khamsat.com/user/alaa011",
+     "level": 2,
+     "price": 5.0,
+     "rating": 5.0,
+     "reviews": 35,
+     "delivery": "يوم واحد",
+     "days": 1,
+     "url": "https://khamsat.com/writing/research-writing/1553335-%D9%83%D8%AA%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%A3%D8%A8%D8%AD%D8%A7%D8%AB-%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D9%81%D8%A9-%D8%A8%D8%B4%D9%83%D9%84-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A",
+     "desc": "السلام عليكم ورحمه الله وبركاته اهلا بحضرتك أقدّم لك مساعدة أكاديمية احترافية لمرافقتك في رحلة نشر البحث العلمي خطوة بخطوة، وفق المعايير الأكاديمية المعتمدة وبدون أي وعود غير واقعية. سأقوم بنشر رسالتك العلمية في مجلة علمية محكمة ماذا أقدم لك؟ مراجعة أولية للبح"
+    }
+   ],
+   "market": {
+    "platform": "Fiverr",
+    "query": "study guide writing",
+    "results": "47,000+",
+    "matched": 43,
+    "url": "https://www.fiverr.com/search/gigs?query=study%20guide%20writing",
+    "gigs": [
+     {
+      "title": "do case study analysis, report, assignment, paper, research and summary writing",
+      "seller": "resumeexpert786",
+      "level": "level_two_seller",
+      "price": 10,
+      "rating": 4.77,
+      "reviews": 144,
+      "days": 1,
+      "country": "PK",
+      "url": "https://www.fiverr.com/resumeexpert786/provide-professional-resume-writing-services-it-resume-tech-resume"
+     },
+     {
+      "title": "create professional study guides for your courses",
+      "seller": "muhammadameer79",
+      "level": "",
+      "price": 10,
+      "rating": 4.96,
+      "reviews": 129,
+      "days": 1,
+      "country": "PK",
+      "url": "https://www.fiverr.com/muhammadameer79/create-study-guides-to-help-you-in-your-subjects"
+     },
+     {
+      "title": "quantitative  qualitative research, data analysis, survey and case study writing",
+      "seller": "haider_abbaas",
+      "level": "level_two_seller",
+      "price": 20,
+      "rating": 4.83,
+      "reviews": 89,
+      "days": 1,
+      "country": "PK",
+      "url": "https://www.fiverr.com/haider_abbaas/do-quantitative-and-qualitative-research-assignments-and-case-studies"
+     },
+     {
+      "title": "help you in proposals, case study, essay writing, summary and reports",
+      "seller": "aneela6482",
+      "level": "level_one_seller",
+      "price": 5,
+      "rating": 5,
+      "reviews": 89,
+      "days": 1,
+      "country": "PK",
+      "url": "https://www.fiverr.com/aneela6482/help-you-in-proposals-case-study-essay-writing-summary-and-reports"
+     },
+     {
+      "title": "do case study analysis, report, assignment, apa paper, research summary writing",
+      "seller": "abeha_batol",
+      "level": "level_one_seller",
+      "price": 10,
+      "rating": 4.92,
+      "reviews": 69,
+      "days": 1,
+      "country": "PK",
+      "url": "https://www.fiverr.com/abeha_batol/help-you-to-write-assignments-case-studies-and-internship-reports-apa-papers"
+     }
+    ]
+   },
+   "khamsat": {
+    "url": "https://khamsat.com/writing/career-study-writing",
+    "cat": "writing/career-study-writing"
+   },
+   "demand": {
+    "reviews": 1020,
+    "mostaql": 1,
+    "examples": [
+     {
+      "t": "مطلوب: معلقون صوتيون (Voice Over) لفيديوهات تعليمية تشرح المنهج الكويتي، تعاون طويل المدى",
+      "u": "https://mostaql.com/project/1299960-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%B9%D9%84%D9%82%D9%88%D9%86-%D8%B5%D9%88%D8%AA%D9%8A%D9%88%D9%86-voice-over-%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9-%D8%AA%D8%B4%D8%B1%D8%AD-%D8%A7%D9%84%D9%85%D9%86%D9%87%D8%AC-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A-%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D8%B7%D9%88%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%89",
+      "offers": 60
+     }
+    ]
+   },
+   "metrics": {
+    "cost_min": 5.0,
+    "cost_med": 10.0,
+    "cost_cred": 5.0,
+    "market_med": 10,
+    "market_min": 5,
+    "market_max": 20,
+    "margin": 2.0,
+    "med_delivery": 1.5,
+    "suggested": 10,
+    "score": 61
+   },
+   "kw": [
+    "دراسي",
+    "مناهج",
+    "ملخصات",
+    "محتوى تدريبي"
+   ],
+   "fkw": [
+    "study",
+    "course",
+    "curriculum",
+    "exam"
    ]
   },
   {
@@ -5018,6 +5524,181 @@
     "guest post",
     "backlink",
     "backlinks"
+   ]
+  },
+  {
+   "id": "qa",
+   "cat": "web",
+   "label": "اختبار جودة المواقع والتطبيقات",
+   "scope": "دورة اختبار واحدة مقابل نفس النطاق — عدد الصفحات والسيناريوهات بيتحددوا في العرض",
+   "why": [
+    "كل موقع أو تطبيق بيتسلم محتاج اختبار قبل الإطلاق، والطلب متكرر.",
+    "خدمة فنية قليلة المنافسة بالعربي."
+   ],
+   "buyer": "شركات برمجة ومتاجر بتطلق ميزة جديدة ومحتاجة اختبار قبل النشر.",
+   "video": "فيديو «30 باج في يوم» بعرض تقرير اختبار حقيقي.",
+   "hero": "img/qa.jpg",
+   "providers": [
+    {
+     "title": "عمل الاختبار المغلق لتطبيقات جوجل بلاي باحترافية عالية",
+     "seller": "أحمد ح.",
+     "seller_url": "https://khamsat.com/user/ahmedhamad7600",
+     "level": 3,
+     "price": 15.0,
+     "rating": 4.9,
+     "reviews": 47,
+     "delivery": "أسبوعين",
+     "days": 14,
+     "url": "https://khamsat.com/programming/software-testing/4219300-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D8%BA%D9%84%D9%82-%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-%D8%AC%D9%88%D8%AC%D9%84-%D8%A8%D9%84%D8%A7%D9%8A-%D8%A8%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D8%B9%D8%A7%D9%84%D9%8A%D8%A9",
+     "desc": "إنهاء الاختبار المغلق وفتح انشاء الاصدار العلني او الانتاج إنهاء الاختبار المغلق وفتح انشاء الاصدار العلني او الانتاج تقديم إجابات الاختبار بطريقة احترافية لضمان القبول تقديم إجابات الاختبار بطريقة احترافية لضمان القبول هل قمت ببرمجة تطبيقك وتريد نشره على متجر"
+    },
+    {
+     "title": "اختبار مغلق لتطبيقات جوجل بلاي وتفعيل إذن الاصدار للعلن",
+     "seller": ".Akram H",
+     "seller_url": "https://khamsat.com/user/akram_hussen",
+     "level": 3,
+     "price": 10.0,
+     "rating": 4.9,
+     "reviews": 36,
+     "delivery": "ثلاثة أسابيع",
+     "days": null,
+     "url": "https://khamsat.com/programming/software-testing/3842566-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D9%85%D8%BA%D9%84%D9%82-%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-%D8%AC%D9%88%D8%AC%D9%84-%D8%A8%D9%84%D8%A7%D9%8A-%D9%88%D8%AA%D9%81%D8%B9%D9%8A%D9%84-%D8%A5%D8%B0%D9%86-%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D9%84%D9%84%D8%B9%D9%84%D9%86",
+     "desc": "سأقوم بتنفيذ مهمة الاختبار المغلق لتطبيقك على Google Play Console باحترافية، من خلال حملة مخصصة تضمن تفاعلًا حقيقيًا من مستخدمين فعليين. سأوفر 12 مختبرًا حقيقيًا + 2 إضافيين للضمان، لتجربة التطبيق واجتياز مرحلة الاختبار المغلق مع إمكانية إضافة تطوير للحصول على"
+    },
+    {
+     "title": "اختبار مغلق لتطبيقات Google play وتفعيل إذن الاصدار العلني",
+     "seller": ".Mosab M",
+     "seller_url": "https://khamsat.com/user/mosab_mohamed_sayed",
+     "level": 2,
+     "price": 10.0,
+     "rating": 4.9,
+     "reviews": 34,
+     "delivery": "أسبوعين",
+     "days": 14,
+     "url": "https://khamsat.com/programming/software-testing/3809462-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D9%85%D8%BA%D9%84%D9%82-%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-google-play-%D9%88%D8%AA%D9%81%D8%B9%D9%8A%D9%84-%D8%A5%D8%B0%D9%86-%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D9%84%D9%86%D9%8A",
+     "desc": "السلام عليكم ورحمة الله وبركاته انا مصعب محمد سأقوم بإنجاز مهمة اختبار تطبيقك على Google Play Console أثناء وجوده في مرحلة الاختبار المغلق (Closed Testing)، وذلك من خلال حملة إعلانية موجهة للحصول على عدد كافٍ من المختبرين الحقيقيين. سأوفر لك 12 مختبر حقيقي للت"
+    },
+    {
+     "title": "حل المشكلات البرمجية وتعديل وإصلاح الاكواد لأي لغة برمجية",
+     "seller": ".Seif Elden E",
+     "seller_url": "https://khamsat.com/user/seif_spitan",
+     "level": 2,
+     "price": 5.0,
+     "rating": 4.9,
+     "reviews": 13,
+     "delivery": "يوم واحد",
+     "days": 1,
+     "url": "https://khamsat.com/programming/code-review/3343979-%D8%AD%D9%84-%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D9%8A%D8%A9-%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D9%88%D8%A5%D8%B5%D9%84%D8%A7%D8%AD-%D8%A7%D9%84%D8%A7%D9%83%D9%88%D8%A7%D8%AF-%D9%84%D8%A3%D9%8A-%D9%84%D8%BA%D8%A9-%D8%A8%D8%B1%D9%85%D8%AC%D9%8A%D8%A9",
+     "desc": "سأقوم بمساعدتك في حل المشكلات البرمجية أو إصلاح الأكواد أو تعديلها لأي لغة برمجة تعمل بها، مثل: HTML, CSS, JavaScript, Python, PHP, Java, C++, C#, Ruby, TypeScript, Go، وغيرها. الخدمة الأساسية (بدون إضافة تطويرات) تشمل: حل مشكلة برمجية واحدة بسيطة. أو تعديل كو"
+    }
+   ],
+   "market": {
+    "platform": "Fiverr",
+    "query": "qa testing",
+    "results": "74,000+",
+    "matched": 44,
+    "url": "https://www.fiverr.com/search/gigs?query=qa%20testing",
+    "gigs": [
+     {
+      "title": "do app testing and website testing,QA,iphone,ipad,and android user testing",
+      "seller": "nitinpathak197",
+      "level": "level_two_seller",
+      "price": 10,
+      "rating": 4.95,
+      "reviews": 740,
+      "days": 1,
+      "country": "IN",
+      "url": "https://www.fiverr.com/nitinpathak197/qa-test-reviews-ios-apps-100-plus-ios-app-tested"
+     },
+     {
+      "title": "test and QA your website or app for bugs and usability",
+      "seller": "oleksandrhalik",
+      "level": "top_rated_seller",
+      "price": 100,
+      "rating": 4.97,
+      "reviews": 344,
+      "days": 3,
+      "country": "UA",
+      "url": "https://www.fiverr.com/oleksandrhalik/help-you-to-test-your-application"
+     },
+     {
+      "title": "qa review and test ios app, website review, and android app user experience",
+      "seller": "nitinpathak197",
+      "level": "level_two_seller",
+      "price": 10,
+      "rating": 4.93,
+      "reviews": 326,
+      "days": 1,
+      "country": "IN",
+      "url": "https://www.fiverr.com/nitinpathak197/test-your-app-of-android-or-ios-100-apps-tested-till-now"
+     },
+     {
+      "title": "be your QA and beta game tester with UI UX report",
+      "seller": "exillius",
+      "level": "level_two_seller",
+      "price": 25,
+      "rating": 4.98,
+      "reviews": 305,
+      "days": 4,
+      "country": "BR",
+      "url": "https://www.fiverr.com/exillius/test-your-game-and-give-a-review-and-feedback-on-steam"
+     },
+     {
+      "title": "do your website QA testing and report bugs",
+      "seller": "aliazam5092",
+      "level": "top_rated_seller",
+      "price": 50,
+      "rating": 4.9,
+      "reviews": 240,
+      "days": 2,
+      "country": "PK",
+      "url": "https://www.fiverr.com/aliazam5092/test-your-websites-and-mobile-apps-and-report-bugs"
+     }
+    ]
+   },
+   "khamsat": {
+    "url": "https://khamsat.com/programming/qa-testing",
+    "cat": "programming/qa-testing"
+   },
+   "demand": {
+    "reviews": 2085,
+    "mostaql": 9,
+    "examples": [
+     {
+      "t": "متخصص Claude Code وAI Agents للمساعدة في أتمتة الأعمال وإنشاء المحتوى",
+      "u": "https://mostaql.com/project/1295136-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-claude-code-%D9%88ai-agents-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A3%D8%AA%D9%85%D8%AA%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D9%88%D8%A5%D9%86%D8%B4%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89",
+      "offers": 74
+     },
+     {
+      "t": "إدارة اختبار ورفع التطبيقات الى متاجر التطبيقات",
+      "u": "https://mostaql.com/project/1299974-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D9%88%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D9%89-%D9%85%D8%AA%D8%A7%D8%AC%D8%B1-%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA",
+      "offers": 42
+     }
+    ]
+   },
+   "metrics": {
+    "cost_min": 5.0,
+    "cost_med": 10.0,
+    "cost_cred": 5.0,
+    "market_med": 25,
+    "market_min": 10,
+    "market_max": 100,
+    "margin": 5.0,
+    "med_delivery": 14,
+    "suggested": 25,
+    "score": 57
+   },
+   "kw": [
+    "اختبار",
+    "جودة",
+    "testing",
+    "باج"
+   ],
+   "fkw": [
+    "qa",
+    "testing",
+    "bug",
+    "test cases"
    ]
   }
  ],
