@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>شورت حيوان — بناء عندنا</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:linear-gradient(150deg,#0d1a2f 0%,#152a47 55%,#1c3a5e 100%);color:#fff;font-family:Tahoma,Arial,sans-serif;display:grid;place-items:center;padding:18px}
+.card{width:100%;max-width:392px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ic{width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#c08a2e,#9c6d1c);display:grid;place-items:center;margin:0 auto 14px}
+.ic svg{width:28px;height:28px;fill:#fff}
+h1{font-size:18px;margin:0 0 4px;text-align:center;font-weight:800}
+p.s{font-size:12px;color:#b9cbdd;text-align:center;margin:0 0 18px}
+label{display:block;font-size:12px;color:#c8d6e4;margin-bottom:6px}
+input{width:100%;padding:12px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px;direction:ltr;text-align:left}
+button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:11px;background:linear-gradient(135deg,#c08a2e,#a5761f);color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+button:disabled{opacity:.65}.err{color:#ffb4a8;font-size:12.5px;min-height:18px;text-align:center;margin-top:8px}
+.f{text-align:center;font-size:10.5px;color:#7d92a8;margin-top:16px}#app{display:none}
+</style></head><body>
+<div class="card" id="lock"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5Zm0 2a3 3 0 0 1 3 3v3H9V7a3 3 0 0 1 3-3Zm0 10a2 2 0 0 1 1 3.7V20h-2v-2.3A2 2 0 0 1 12 14Z"/></svg></div>
+<h1>شورت حيوان — بناء عندنا</h1><p class="s">الصفحة محمية — اكتب الباسورد للدخول</p>
+<form id="lf"><label for="lp">الباسورد</label><input id="lp" type="password" autocomplete="current-password" placeholder="••••••••"><button id="lb" type="submit">دخول</button></form>
+<div class="err" id="le"></div><div class="f">أحمد عاشور · متابعة المهام</div></div>
+<div id="app"></div>
+<script>
+(function(){
+var SALT="3RCneGcTpRytiBCfQ9EkNA==",IV="YEe0sKauClrBKEW+",CT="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",ITER=310000;
+var lock=document.getElementById('lock'),app=document.getElementById('app'),form=document.getElementById('lf'),inp=document.getElementById('lp'),btn=document.getElementById('lb'),err=document.getElementById('le');
+function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function fail(m){err.textContent=m;btn.disabled=false;btn.textContent='دخول';inp.disabled=false;try{inp.select()}catch(e){}}
+form.addEventListener('submit',function(e){e.preventDefault();run()});
+async function run(){
+ var pw=inp.value;if(!pw){fail('اكتب الباسورد');return}
+ btn.disabled=true;btn.textContent='بيفتح…';err.textContent='';
+ try{
+  var enc=new TextEncoder();
+  var km=await crypto.subtle.importKey('raw',enc.encode(pw),{name:'PBKDF2'},false,['deriveKey']);
+  var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64d(SALT),iterations:ITER,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(IV)},key,b64d(CT));
+  var html=await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  lock.style.display='none';app.style.display='block';app.innerHTML=html;
+  document.body.style.cssText='display:block;height:auto;padding:0;background:#f2f4f9;color:#16233b';
+  document.querySelectorAll('head style').forEach(function(st){st.remove()});
+  app.querySelectorAll('script').forEach(function(old){var s=document.createElement('script');s.textContent=old.textContent;old.replaceWith(s)});
+ }catch(e){fail('الباسورد غلط')}
+}
+})();
+</script></body></html>
