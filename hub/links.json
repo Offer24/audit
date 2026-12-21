@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21 08:11",
+ "generated_at": "2026-12-21 11:29",
  "source": "Offer24/audit + باقي ريبوهات Pages في نفس الحساب",
  "groups": [
   "أدوات",
@@ -10,7 +10,7 @@
   "مشاريع",
   "أرشيف"
  ],
- "count": 137,
+ "count": 140,
  "items": [
   {
    "name": "الأدوات — مكتبة برومبتات أحمد عاشور",
@@ -685,6 +685,14 @@
    "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-20.html"
   },
   {
+   "name": "تقرير قطرة عسل اليومي — 21 ديسمبر 2026",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-21",
+   "url": "https://offer24.github.io/audit/r/qatretasal-2026-12-21.html"
+  },
+  {
    "name": "تقرير قطرة عسل اليومي — 9 ديسمبر 2026",
    "group": "تقارير عملاء",
    "type": "تقرير قطرة عسل",
@@ -865,7 +873,7 @@
    "group": "صفحات متابعة",
    "type": "لوحة أصحاب الأنشطة",
    "status": "لايف",
-   "updated": "2026-12-20",
+   "updated": "2026-12-21",
    "url": "https://offer24.github.io/audit/all-owners.html"
   },
   {
@@ -987,6 +995,22 @@
    "status": "لايف",
    "updated": "",
    "url": "https://offer24.github.io/offers/a-20dollars/index.html"
+  },
+  {
+   "name": "بيان — حوّل أرقامك لرسم بياني عربي في ثانية",
+   "group": "مشاريع",
+   "type": "صفحة",
+   "status": "لايف",
+   "updated": "2026-12-21",
+   "url": "https://offer24.github.io/audit/bayan/index.html"
+  },
+  {
+   "name": "تسعير — احسب سعر منتجك من التكلفة للربح",
+   "group": "مشاريع",
+   "type": "صفحة",
+   "status": "لايف",
+   "updated": "2026-12-21",
+   "url": "https://offer24.github.io/audit/tasir/index.html"
   },
   {
    "name": "حضور — حضور العمال وحساب اليوميات والمرتب",
