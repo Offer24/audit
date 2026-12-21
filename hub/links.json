@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21 05:31",
+ "generated_at": "2026-12-21 08:11",
  "source": "Offer24/audit + باقي ريبوهات Pages في نفس الحساب",
  "groups": [
   "أدوات",
@@ -10,7 +10,7 @@
   "مشاريع",
   "أرشيف"
  ],
- "count": 135,
+ "count": 137,
  "items": [
   {
    "name": "الأدوات — مكتبة برومبتات أحمد عاشور",
@@ -443,6 +443,14 @@
    "status": "لايف",
    "updated": "",
    "url": "https://offer24.github.io/abar/seo-abar.html"
+  },
+  {
+   "name": "الوسوم المطلوبة حذفها — بالمنتج",
+   "group": "تقارير عملاء",
+   "type": "تقرير قطرة عسل",
+   "status": "لايف",
+   "updated": "2026-12-21",
+   "url": "https://offer24.github.io/audit/r/qatretasal-tags-plan-by-product.html"
   },
   {
    "name": "بيوني — دليل التسجيل",
@@ -947,6 +955,14 @@
    "status": "لايف",
    "updated": "2026-12-20",
    "url": "https://offer24.github.io/audit/portfolio/index.html"
+  },
+  {
+   "name": "أدوات مجانية — ٢٠ فكرة أداة تسوّق لمنتج حقيقي",
+   "group": "مشاريع",
+   "type": "صفحة",
+   "status": "لايف",
+   "updated": "2026-12-21",
+   "url": "https://offer24.github.io/audit/freetools/index.html"
   },
   {
    "name": "أوفر أطلس — الصفحة الرئيسية",
