@@ -246,7 +246,7 @@ ul.feats li svg{flex:0 0 auto;color:var(--acc);margin-top:4px}
 .h90-body p{margin:0;font-size:13.8px;opacity:.9;flex:1}
 @media(min-width:720px){.h90-grid{grid-template-columns:1fr 1fr}}
 
-:root{--acc:#20343d;--acc2:#c98b3a;--bg:#f6f5f1;--card:#ffffff;--ink:#101a1f;--rad:10px;--font:Tajawal,system-ui,sans-serif}
+:root{--acc:#2d2a44;--acc2:#c25b5b;--bg:#f6f5f8;--card:#ffffff;--ink:#14121f;--rad:12px;--font:Tajawal,system-ui,sans-serif}
 
 /* ---------- t111 بطاقة جانبية لاصقة ---------- */
 .h111-hero{display:grid;gap:16px;padding:24px 0 6px}
