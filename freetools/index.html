@@ -226,6 +226,15 @@ table.ideas tbody tr:hover{background:#fcfaf5}
 }
 .jump:hover{border-color:var(--mint); color:var(--mint-d)}
 
+/* شريط الأدوات الجاهزة */
+.ready-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)); gap:16px; margin-top:20px}
+.rcard{background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:18px; box-shadow:var(--sh); display:flex; flex-direction:column; gap:10px}
+.rtop{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.rname{font-family:'Cairo',sans-serif; font-weight:900; font-size:19px}
+.rtag{font-size:12px; font-weight:700; padding:6px 10px; border-radius:999px; background:#e6f8f1; color:var(--mint-d); border:1px solid #b6e8d6; white-space:nowrap}
+.rline{font-size:14.5px; color:var(--ink-2)}
+.rcard .link-btn{align-self:flex-start; margin-top:auto}
+
 </style>
 </head>
 <body>
@@ -269,6 +278,14 @@ table.ideas tbody tr:hover{background:#fcfaf5}
     </div>
     <div class="prog-grid" id="prog-grid"></div>
     <p class="note-line">تحت كل برنامج لينكات مصادره. لو رقم اتغير عندهم، اللينك بيوديك للمصدر الرسمي على طول.</p>
+  </section>
+
+  <section id="ready" class="sec">
+    <div class="sec-head">
+      <h2>أدوات جاهزة</h2>
+      <p>اتنين من الأفكار دي اتبنوا فعلاً وشغالين دلوقتي — افتحهم وجربهم.</p>
+    </div>
+    <div class="ready-grid" id="ready-grid"></div>
   </section>
 
   <section id="ideas" class="sec">
@@ -471,6 +488,25 @@ window.ART = {
 
   var ideas = window.IDEAS, programs = window.PROGRAMS;
   var active = { q: '', cat: 'الكل', type: 'الكل', view: 'table' };
+
+
+  var READY = [
+    { name: 'تسعير', line: 'تحسب تكلفة المنتج وسعر بيعه وربحه الشهري ونقطة التعادل، وتطبع كشف أسعار.',
+      url: 'https://offer24.github.io/audit/tasir/index.html', cat: 'فلوس' },
+    { name: 'بيان', line: 'تلصق أرقامك وتطلع رسم بياني عربي جاهز للعرض أو الطبع أو التحميل كصورة.',
+      url: 'https://offer24.github.io/audit/bayan/index.html', cat: 'مواقع' }
+  ];
+  function readyCard(r) {
+    var h = HUES[r.cat] || 180;
+    return '<article class="rcard">' +
+      '<div class="rtop"><span class="rname">' + r.name + '</span><span class="rtag">شغالة دلوقتي</span></div>' +
+      '<p class="rline">' + r.line + '</p>' +
+      '<a class="link-btn" href="' + r.url + '" target="_blank" rel="noopener">افتح الأداة ↗</a>' +
+      '</article>';
+  }
+  if (document.querySelector('#ready-grid')) {
+    document.querySelector('#ready-grid').innerHTML = READY.map(readyCard).join('');
+  }
 
   /* hero stats */
   var confirmed = programs.filter(function (p) { return p.state === 'confirmed'; });
